@@ -34,7 +34,7 @@ echo 'cases -v '^\$w^'/$p' > /tool/phil/ctl
 cat /tool/phil/ctl
 echo 'agenda '^\$w^'/$p' > /tool/phil/ctl
 cat /tool/phil/ctl
-for(f in claims.logic positions splits probes moves cases/story/logic) {
+for(f in claims.logic positions splits moves cases/story/logic) {
 	echo '@@ '^\$f
 	echo \$w/$p/\$f > /tool/read/ctl
 	cat /tool/read/ctl

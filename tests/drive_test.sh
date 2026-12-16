@@ -54,6 +54,8 @@ want drive 'round 2: the objector' 'the objector is given a turn'
 want drive 'phil/drive: 3 rounds: stopping with these open' 'the driver stops at its rounds, not when the model says'
 want drive 'left for a person:' 'what only a person can close is said'
 want drive 'POSITIONS - final report.' 'the philosopher'"'"'s report ends the run'
+want met 'the objector attacks what stands' 'with the rules content, the objector attacks before the driver stops'
+want met "the objector's attack changed nothing" 'the driver stops when the objector'"'"'s attack changes nothing'
 want evil_cases_plague_logic 'needed	0' 'the objector'"'"'s case is kept'
 want evil_cases_quake_verdicts 'possible	1	reader	' 'the reader'"'"'s verdict is kept beside the author'"'"'s'
 want evil_cases_quake_reading 'needed	0' 'the reader'"'"'s own reading is kept'
@@ -68,14 +70,14 @@ def check(ok, what):
     global bad
     print(("PASS: " if ok else "FAIL: ") + what)
     bad |= not ok
-check(len(judge) == 1, "the reader is asked once, by the case's one judge call")
+check(len(judge) == 2, "the reader is asked once a run, by the case's one judge call")
 q = " ".join(str(m.get("content")) for m in judge[0]["body"]["messages"]) if judge else ""
 check("An earthquake kills thousands" in q and "needed: some evil is needed" in q,
       "the reader is given the case's text and the atoms' meanings")
 check("P4" not in q and "good & power" not in q and "possible\t1\tmodel" not in q and "theodicy" not in q,
       "the reader is not given the claims, the author's verdict or the positions")
 phil = [r for r in reqs if r["who"] == "philosopher"]
-told = " ".join(str(m.get("content")) for m in phil[-1]["body"]["messages"] if m.get("role") == "user")
+told = " ".join(str(m.get("content")) for r in phil for m in r["body"]["messages"] if m.get("role") == "user")
 check("Not done: the rules say these are open" in told, "the philosopher is told what is open")
 check(not any("/nonesuch" in json.dumps(r["body"]) for r in reqs), "a problem that is not there asks the model nothing")
 sys.exit(bad)

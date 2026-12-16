@@ -21,6 +21,10 @@ echo bindpath $w rw > /mnt/toolctl/ctl
 /dis/veltro/veltrosrv.dis -A -p $w
 phil/drive -n 3 -o 2 $w/evil > $o/drive >[2=1]
 echo 'drive status '^$status >> $o/drive
+# a policy the problem meets: the objector attacks before it stops, and
+# it stops when that changes nothing
+echo -n > $o/nothing
+phil/drive -n 4 -p $o/nothing $w/evil > $o/met >[2=1]
 for(f in evil/cases/plague/logic evil/cases/quake/verdicts evil/cases/quake/reading) {
 	echo $w/$f > /tool/read/ctl
 	cat /tool/read/ctl > $o/^`{echo $f | sed 's,/,_,g'}

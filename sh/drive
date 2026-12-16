@@ -5,9 +5,10 @@
 # the problem's agenda is held to a policy (wwb/gate; lib/phil/done by
 # default), and while anything the agent can close is open and rounds
 # are left, it is told what and goes on.  Every -o rounds (3), and
-# whenever a position stands that nothing has tried to refute, an
-# objector (a second session, the objector persona) attacks the
-# positions still standing.  What is left at the end that only a person
+# whenever a position stands that no case has tested, an objector (a
+# second session, the objector persona) attacks the positions still
+# standing; and when the rules have nothing left, it attacks once more,
+# and the problem is done only if that changes nothing.  What is left at the end that only a person
 # can close (a case only models have judged; judges who differ) is said.
 #
 # It runs where the agent's services are: veltrosrv(4) at /mnt/veltro,
@@ -65,6 +66,11 @@ fn turn {
 	echo $2 > $1/input
 	cat $1/text > /dev/null
 }
+# the objector's turn: attack what stands
+fn objector {
+	turn $objector 'Attack the positions still standing in '^$dir^'. The agenda now:
+'^"{grep 'agenda/unprobed|agenda/refuted|cases/position|verdict' $tmp/agenda | sed 20q}
+}
 # the problem's agenda as the agent sees it, held to the policy
 # (whole-problem counts only: the agenda's measures, at dir).  An
 # agenda that did not run (no claims yet, a file prove cannot read) is
@@ -96,13 +102,33 @@ done=no
 while {! ~ $done yes} {
 	judge
 	if {! ftest -s $tmp/fails} {
-		echo 'phil/drive: round '^$i^': the rules have nothing left the agent can close'
-		done=yes
+		# the rules are content; the objector, who holds none of the
+		# positions, attacks what stands, and the problem is done only
+		# when that attack changes nothing
+		attacked=no
+		if {ftest -f $tmp/agenda.obj} {if {cmp -s $tmp/agenda $tmp/agenda.obj} {attacked=yes}}
+		if {~ $attacked yes} {
+			echo 'phil/drive: round '^$i^': the rules have nothing left the agent can close, and the objector''s attack changed nothing'
+			done=yes
+		} {
+			if {! ~ `{echo $i '<' $rounds | calc} 1} {
+				echo 'phil/drive: '^$rounds^' rounds: stopping before the objector has attacked what stands'
+				done=yes
+			} {
+				echo 'phil/drive: round '^$i^': the rules have nothing left the agent can close: the objector attacks what stands'
+				objector
+				judge
+				cp $tmp/agenda $tmp/agenda.obj
+				i=`{echo $i + 1 | calc}
+			}
+		}
 	} {
 		echo 'phil/drive: round '^$i^': open:'
 		sed 's/^[^ ]*: gate: /	/' $tmp/fails
 	}
-	if {~ $done no} {
+	go=no
+	if {~ $done no} {if {ftest -s $tmp/fails} {go=yes}}
+	if {~ $go yes} {
 		if {ftest -f $tmp/agenda.last} {
 			if {cmp -s $tmp/agenda $tmp/agenda.last} {
 				same=`{echo $same + 1 | calc}
@@ -120,15 +146,15 @@ while {! ~ $done yes} {
 			done=yes
 		}
 	}
-	if {~ $done no} {
+	if {~ $done no} {if {ftest -s $tmp/fails} {go=yes} {go=no}}
+	if {~ $go yes} {
 		# the objector: every few rounds, and when a position stands
-		# that nothing has tried to refute
+		# that nothing has tested
 		unprobed=`{grep agenda/unprobed $tmp/fails}
 		if {~ `{echo $i % $every | calc} 0} {unprobed=(every)}
 		if {! ~ $#unprobed 0} {
 			echo 'phil/drive: round '^$i^': the objector'
-			turn $objector 'Attack the positions still standing in '^$dir^'. The agenda now:
-'^"{grep 'agenda/unprobed|agenda/refuted|cases/position' $tmp/agenda | sed 20q}
+			objector
 		}
 		turn $phil 'Not done: the rules say these are open (the done policy, '^$policy^'):
 '^"{cat $tmp/fails}^'

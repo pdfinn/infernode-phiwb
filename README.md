@@ -247,8 +247,9 @@ general claims true and leaves it standing; `prove -k` says when a
 claim is true in a case only because the case makes its condition false
 (`cases/vacuous`), and that is no test.  Each case is read by
 `phil/judge`, a model session given the case's text and nothing of the
-argument.  The driver stops when the policy passes, at its rounds, or
-when the agenda stops changing, and says what is left that only a
+argument.  When the policy passes, the objector attacks once more, and
+the driver stops only if that changes nothing; otherwise it stops at
+its rounds, or when the agenda stops changing, and says what is left that only a
 person can close.
 
 The persona is a file, and so are the ways to give it.  An agent opened
