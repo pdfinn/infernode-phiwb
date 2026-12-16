@@ -23,6 +23,7 @@ cp -r $phil/tests/data/inquiry/evil $w
 # theodicy's claim is the general one, where there is evil some of it
 # is needed, so that a case can refute it
 sed 's/^A1	S5	needed$/A1	S5	evil -> needed/' $phil/tests/data/inquiry/evil/claims.logic > $w/evil/claims.logic
+cp -r $phil/tests/data/inquiry/abelard $w
 cp $phil/tests/data/argue/sample.md $w/sample.md
 cp $phil/demo/agents.logic $w/sample.logic
 
@@ -38,6 +39,9 @@ fn call {
 call agenda 'agenda '^$w^'/evil'
 call provek 'prove -k '^$w^'/evil/cases/fawn/logic '^$w^'/evil/claims.logic'
 call map 'map '^$w^'/sample.logic'
+# a verdict made inside a tool call, as phil/drive makes it: sat(1) and
+# drat must be in the call's name space for its certificates
+call verdict 'verdict '^$w^'/abelard material-realist nominalist'
 call argue 'argue -m fake-model -o '^$w^'/sample.logic '^$w^'/sample.md'
 call nosuch 'nosuch x'
 call notours 'rm -r '^$w

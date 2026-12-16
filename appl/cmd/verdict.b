@@ -422,7 +422,9 @@ clausal(cd: string, consistent: int): string
 	if(err != nil)
 		return "prove -D: " + err;
 	inq->writefile(cd + "/argument.cnf", cnf);
-	(ans, nil) := inq->run(SAT, "-p" :: cd + "/argument.drat" :: cd + "/argument.cnf" :: nil);
+	(ans, serr) := inq->run(SAT, "-p" :: cd + "/argument.drat" :: cd + "/argument.cnf" :: nil);
+	if(serr != nil || ans == nil)
+		return sys->sprint("sat(1) did not run (%s): no answer on the clauses", errtext(serr));
 	inq->writefile(cd + "/sat", ans);
 	if(consistent){
 		sys->remove(cd + "/argument.drat");
@@ -437,12 +439,21 @@ clausal(cd: string, consistent: int): string
 			unsat = 1;
 	if(!unsat)
 		return sys->sprint("sat(1) finds the clauses satisfiable: the argument is not valid by them; see %s/sat", cd);
-	(chk, nil) := inq->run(DRAT, cd + "/argument.cnf" :: cd + "/argument.drat" :: nil);
+	(chk, derr) := inq->run(DRAT, cd + "/argument.cnf" :: cd + "/argument.drat" :: nil);
+	if(chk == nil)
+		return sys->sprint("drat did not run (%s): the proof is not checked", errtext(derr));
 	inq->writefile(cd + "/drat", chk);
 	for(; chk != nil; chk = tl chk)
 		if(hd chk == "s VERIFIED")
 			return nil;
 	return sys->sprint("drat does not verify sat's proof; see %s/drat", cd);
+}
+
+errtext(e: string): string
+{
+	if(e == nil)
+		return "no output";
+	return e;
 }
 
 # Write the certificate: premises (claims, and the story's facts or

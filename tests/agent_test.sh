@@ -68,6 +68,8 @@ want agenda 'agenda/unjudged: value 0: case soulmaking' "the agenda through the 
 want agenda 'exit: ok' 'its exit status'
 want provek 'cases/fails: A1 (S5): fails in case fawn' 'prove -k through the tool'
 want map 'exit: ok' 'map, another of the rules, through the tool'
+want verdict 'verdict/common: material-realist refuted' 'phil verdict through the tool certifies a refutation (sat and drat in the call'"'"'s name space)'
+if grep -q 'verdict/unproved' "$o/verdict" 2>/dev/null; then echo 'FAIL: a certificate made in a tool call is unproved'; sed 's/^/	/' "$o/verdict"; fail=1; else echo 'PASS: no certificate made in a tool call is left unproved'; fi
 want argue 'phil/argue is a shell script, and a tool call cannot run one' 'a reader (a shell script) refused, saying why'
 want argue 'you are the reader' 'the refusal says who reads instead'
 want nosuch 'error: no command nosuch' 'a command the workbench lacks refused, naming those it has'
