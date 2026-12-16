@@ -75,6 +75,23 @@ Inquiry: module
 	analyse:	fn(dir: string): (ref Analysis, string);
 	counted:	fn(c: ref Case): int;	# possible, by a person or a model
 	fails:	fn(a: ref Analysis, p: ref Position, c: ref Case): list of string;	# its claims a case refutes
+	# a case begs the question against x when it settles f, which a
+	# rival's theses alone give and x's claims with the story deny: it
+	# assumes the rival's answer, and x need not accept it.  fails does
+	# not count a case that begs against p; begging says which and why
+	# (f and the rival), nil where the case fails none of p's claims or
+	# begs nothing
+	begs:	fn(a: ref Analysis, x, y: ref Position, c: ref Case): string;
+	begging:	fn(a: ref Analysis, p: ref Position, c: ref Case): (string, string);
+	# whether the claims named, with the story if story, prove f
+	entails:	fn(a: ref Analysis, claims: list of string, story: int, f: string): int;
+	situation:	fn(file: string): list of (int, string);	# a case's or the story's formulas, with their lines
+	# what a case's logic sets, atom by atom: a claim and its value, and
+	# a holds line of atoms and their denials joined by and (any other
+	# formula sets nothing here); each with its line, an atom with
+	# places written without blanks (in(socrates,rome))
+	settles:	fn(file: string): list of (int, string, int);
+	squeeze:	fn(s: string): string;	# blanks taken out
 	# a claim with no condition, choice, generality or mode: one about
 	# how things actually are, which a merely possible case, false in
 	# it, does not refute

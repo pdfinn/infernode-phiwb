@@ -222,10 +222,9 @@ init(nil: ref Draw->Context, args: list of string)
 		if(!c.read)
 			continue;
 		reading := valuation(c.dir + "/reading");
-		logic := valuation(c.dir + "/logic");
 		odd: list of string;
-		for(ll := logic; ll != nil; ll = tl ll){
-			(name, v) := hd ll;
+		for(ll := inq->settles(c.dir + "/logic"); ll != nil; ll = tl ll){
+			(nil, name, v) := hd ll;
 			rv := find(reading, name);
 			if(rv < 0)
 				odd = sys->sprint("%s (the reader leaves it open)", name) :: odd;
@@ -358,9 +357,9 @@ valuation(path: string): list of (string, int)
 	r: list of (string, int);
 	(nil, lines) := sys->tokenize(text, "\n");
 	for(; lines != nil; lines = tl lines){
-		(nf, fl) := sys->tokenize(hd lines, "\t ");
+		(nf, fl) := sys->tokenize(hd lines, "\t");
 		if(nf == 2 && (hd tl fl == "1" || hd tl fl == "0"))
-			r = (hd fl, int hd tl fl) :: r;
+			r = (inq->squeeze(hd fl), int hd tl fl) :: r;
 	}
 	return r;
 }

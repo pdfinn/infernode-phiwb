@@ -250,91 +250,7 @@ refute(x, y: ref Position): int
 # says so but of the situation.
 begs(x, y: ref Position, c: ref Case): string
 {
-	for(fl := situation(c); fl != nil; fl = tl fl){
-		(nil, f) := hd fl;
-		if(entails(ref Position(y.name + " (theses)", y.claims, "", "", 0), f) && entails(x, "!(" + f + ")"))
-			return f;
-	}
-	return nil;
-}
-
-# The formulas a case (or the story) gives, each with its line.
-situation(c: ref Case): list of (int, string)
-{
-	r: list of (int, string);
-	if(c == nil || sys->stat(c.dir + "/logic").t0 < 0)
-		return nil;
-	(nil, vl) := sys->tokenize(readfile(c.dir + "/logic"), "\n");
-	n := 0;
-	for(; vl != nil; vl = tl vl){
-		n++;
-		(nf, fl) := sys->tokenize(hd vl, "\t");
-		f := "";
-		if(nf == 2 && hd tl fl == "1")
-			f = hd fl;
-		else if(nf == 2 && hd tl fl == "0")
-			f = "!" + hd fl;
-		else if(nf == 2 && hd fl == "holds")
-			f = hd tl fl;
-		if(f != "")
-			r = (n, f) :: r;
-	}
-	return revsit(r);
-}
-
-revsit(l: list of (int, string)): list of (int, string)
-{
-	r: list of (int, string);
-	for(; l != nil; l = tl l)
-		r = hd l :: r;
-	return r;
-}
-
-# Whether x's claims, with the story, prove f; claims that contradict
-# each other prove nothing here.
-entailed: list of (string, string, int);
-entails(x: ref Position, f: string): int
-{
-	for(el := entailed; el != nil; el = tl el){
-		(n, g, v) := hd el;
-		if(n == x.name && g == f)
-			return v;
-	}
-	lines: list of string;
-	for(al := inq->atoms(dir); al != nil; al = tl al){
-		(name, nil) := hd al;
-		lines = atomline(name) :: lines;
-	}
-	k := 0;
-	for(pl := x.claims; pl != nil; pl = tl pl)
-		if((cl := claim(hd pl)) != nil)
-			lines = sys->sprint("P%d\t-\t%s", ++k, cl.text) :: lines;
-	if(sys->stat(inq->storyfile(dir)).t0 >= 0 && !suffix(" (theses)", x.name)){
-		story := ref Case(Inquiry->STORY, dir + "/cases/" + Inquiry->STORY, Inquiry->Yes, "given", 0, 0);
-		for(sl := situation(story); sl != nil; sl = tl sl){
-			(nil, g) := hd sl;
-			lines = sys->sprint("A%d\t-\t%s", ++k, g) :: lines;
-		}
-	}
-	lines = sys->sprint("C\t-\t%s", f) :: lines;
-	tmp := sys->sprint("%s/.entails.logic", certdir);
-	mkdirs(certdir);
-	inq->writefile(tmp, rev(lines));
-	(check, nil) := inq->run(PROVE, tmp :: nil);
-	sys->remove(tmp);
-	v := 0;
-	for(l := check; l != nil; l = tl l){
-		if(has(hd l, "argue/inconsistent")){
-			v = 0;
-			break;
-		}
-		# a conclusion that is a premise: circular as an argument, and
-		# entailed all the same
-		if(has(hd l, "argue/valid 1") || has(hd l, "argue/circular"))
-			v = 1;
-	}
-	entailed = (x.name, f, v) :: entailed;
-	return v;
+	return inq->begs(a, x, y, c);
 }
 
 # A side's claims, and the story, can all be true: the certificate
@@ -345,7 +261,7 @@ stands(x: ref Position)
 	ncert++;
 	cd := sys->sprint("%s/%d", certdir, ncert);
 	mkdirs(cd);
-	lines: list of string;
+	lines := headerlines();
 	plist: list of string;
 	for(al := inq->atoms(dir); al != nil; al = tl al){
 		(name, nil) := hd al;
@@ -463,7 +379,7 @@ certify(x: ref Position, rule: string, premises: list of string, target: string,
 	ncert++;
 	cd := sys->sprint("%s/%d", certdir, ncert);
 	mkdirs(cd);
-	lines: list of string;
+	lines := headerlines();
 	plist: list of string;
 	for(al := inq->atoms(dir); al != nil; al = tl al){
 		(name, nil) := hd al;
@@ -545,6 +461,24 @@ certify(x: ref Position, rule: string, premises: list of string, target: string,
 		what += " in case " + sit.id;
 	print(sys->sprint("%s: %s: %s refuted: %s; proof and certificate in %s", where(t), rule, x.name, what, cd));
 	return 1;
+}
+
+# The claims' logic and domain lines, as a certificate needs them to be
+# read in the claims' logic, over their individuals (newest first).
+headerlines(): list of string
+{
+	r: list of string;
+	b := bufio->open(inq->claimsfile(dir), Bufio->OREAD);
+	if(b != nil)
+		while((s := b.gets('\n')) != nil){
+			(nf, fl) := sys->tokenize(s, "\t\n");
+			if(nf >= 2 && (hd fl == "logic" || hd fl == "domain")){
+				if(s[len s-1] == '\n')
+					s = s[0:len s-1];
+				r = s :: r;
+			}
+		}
+	return r;
 }
 
 atomline(name: string): string

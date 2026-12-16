@@ -67,6 +67,8 @@ Each line of the verdict is one of these:
 - `verdict/begs: case C ...`: a case was set aside because it is one
   side's thesis put as a situation (a world with no universal in it,
   offered against the realist). It assumes the answer in dispute.
+  `phil cases` sets such a case aside while the work goes on too
+  (`cases/begs`), so a side is never narrowed to escape one.
 
 `phil agenda DIR` lists what is still open. The items `agenda/model-only`
 and `agenda/disputed` are cases only models have judged, or whose

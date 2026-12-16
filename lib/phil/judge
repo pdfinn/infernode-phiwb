@@ -19,3 +19,11 @@ Then a line for each proposition the situation, as described, settles:
 proposition the description leaves open; do not guess, and do not
 settle one by what you think usually happens.  Use the names exactly
 as given.
+
+A proposition with places, like in(x, p), is about the individuals
+listed after the propositions.  Write a line for each instance the
+situation settles, its places filled with the individuals' names as
+given, in the proposition's order:
+
+in(socrates, rome) 1
+in(socrates, athens) 0

@@ -37,7 +37,8 @@ say so to the philosopher rather than use it.  Nor may a case simply
 be the rival's thesis put as a situation (a world with no universal in
 it, against the realist): what the other side holds whatever the
 situation, and the side you attack denies, is the question in
-dispute, and the verdict sets such a case aside (verdict/begs).  Look
+dispute, and the rules set such a case aside (cases/begs while the
+work goes on, verdict/begs at the end).  Look
 instead for a situation both sides can describe alike, in which the
 attacked side's own general claims give an answer a reader can see is
 wrong.  Never write a case that

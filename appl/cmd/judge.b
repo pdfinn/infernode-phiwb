@@ -75,16 +75,29 @@ init(nil: ref Draw->Context, args: list of string)
 	if(instructions == nil)
 		fatal(sys->sprint("cannot read %s: %r", INSTRUCTIONS));
 
-	# the atoms and what each means: the claims' file's atom lines
+	# the atoms and what each means: the claims' file's atom lines, an
+	# atom with places as written (in(x, p)), and the individuals they
+	# are about from its domain line
 	atoms: list of string;
 	what := "";
 	for(al := inq->atoms(dir); al != nil; al = tl al){
 		(name, nil) := hd al;
 		atoms = name :: atoms;
-		what += name + ": " + meaning(dir, name) + "\n";
+		(pat, m) := meaning(dir, name);
+		what += pat + ": " + m + "\n";
 	}
 	if(atoms == nil)
 		fatal(inq->claimsfile(dir) + " declares no atoms");
+	domain := domainof(dir);
+	if(domain != nil){
+		ds := "";
+		for(d := domain; d != nil; d = tl d){
+			if(ds != "")
+				ds += ", ";
+			ds += hd d;
+		}
+		what += "\nThe individuals (a proposition with places is about these, its places filled with their names): " + ds + "\n";
+	}
 
 	# a session of its own
 	sid := strip(readfile(LLM + "/new"));
@@ -125,9 +138,9 @@ init(nil: ref Draw->Context, args: list of string)
 				}
 			continue;
 		}
-		(n, ws) := sys->tokenize(l, " \t:=");
-		if(n == 2 && inq->member(hd ws, atoms) && (hd tl ws == "1" || hd tl ws == "0"))
-			reading = (hd ws, int hd tl ws) :: reading;
+		(key, v) := readingline(l, atoms, domain);
+		if(key != nil)
+			reading = (key, v) :: reading;
 	}
 	if(possible < 0)
 		fatal("the model's answer has no possible line: " + firstline(answer));
@@ -146,35 +159,32 @@ init(nil: ref Draw->Context, args: list of string)
 	if(possible == 0)
 		print(sys->sprint("%s: judge/doubts: case %s: the reader says it could not happen: %s", vf, id, why));
 	differ := 0;
-	b := bufio->open(cdir + "/logic", Bufio->OREAD);
-	n := 0;
-	if(b != nil)
-		while((line := b.gets('\n')) != nil){
-			n++;
-			(nf, fl) := sys->tokenize(line, "\t\n");
-			if(nf != 2 || (hd tl fl != "1" && hd tl fl != "0"))
-				continue;
-			v := int hd tl fl;
-			rv := lookup(reading, hd fl);
-			if(rv < 0){
-				print(sys->sprint("%s/logic:%d: judge/unsettled: case %s sets %s to %d; to a reader of its text alone it is open", cdir, n, id, hd fl, v));
-				differ++;
-			}else if(rv != v){
-				print(sys->sprint("%s/logic:%d: judge/differs: case %s sets %s to %d; a reader of its text alone says %d", cdir, n, id, hd fl, v, rv));
-				differ++;
-			}
-		}
+	# a claim and its value; or holds and a formula, whose parts are
+	# compared when it is atoms and their denials joined by and (else
+	# the formula is not compared)
+	for(sets := inq->settles(cdir + "/logic"); sets != nil; sets = tl sets){
+				(n, a, v) := hd sets;
+				rv := lookup(reading, a);
+				if(rv < 0){
+					print(sys->sprint("%s/logic:%d: judge/unsettled: case %s sets %s to %d; to a reader of its text alone it is open", cdir, n, id, a, v));
+					differ++;
+				}else if(rv != v){
+					print(sys->sprint("%s/logic:%d: judge/differs: case %s sets %s to %d; a reader of its text alone says %d", cdir, n, id, a, v, rv));
+					differ++;
+				}
+	}
 	if(possible == 1 && differ == 0)
 		print(sys->sprint("%s: judge/agrees: case %s: a reader of its text alone says it could happen, and reads it as its logic does", vf, id));
 	print(sys->sprint("%s: judge/possible %d", cdir, possible));
 	print(sys->sprint("%s: judge/differs %d", cdir, differ));
 }
 
-meaning(dir, atom: string): string
+# An atom's line: as written (with its places), and what it means.
+meaning(dir, atom: string): (string, string)
 {
 	b := bufio->open(inq->claimsfile(dir), Bufio->OREAD);
 	if(b == nil)
-		return "";
+		return (atom, "");
 	while((s := b.gets('\n')) != nil){
 		(nf, fl) := sys->tokenize(s, "\t\n");
 		if(nf >= 3 && hd fl == "atom"){
@@ -185,18 +195,61 @@ meaning(dir, atom: string): string
 					break;
 				}
 			if(n == atom)
-				return hd tl tl fl;
+				return (hd tl fl, hd tl tl fl);
 		}
 	}
-	return "";
+	return (atom, "");
 }
 
-lookup(l: list of (string, int), name: string): int
+# The claims' domain line: the individuals, or nil.
+domainof(dir: string): list of string
 {
-	for(; l != nil; l = tl l)
-		if((hd l).t0 == name)
-			return (hd l).t1;
-	return -1;
+	b := bufio->open(inq->claimsfile(dir), Bufio->OREAD);
+	if(b == nil)
+		return nil;
+	while((s := b.gets('\n')) != nil){
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		if(nf >= 2 && hd fl == "domain"){
+			(nil, ds) := sys->tokenize(hd tl fl, ", ");
+			return ds;
+		}
+	}
+	return nil;
+}
+
+# A line of the reader's: a proposition (an atom, or an atom with its
+# places filled by individuals) and 1 or 0.  A name not an atom, or a
+# place not an individual, is no reading.
+readingline(l: string, atoms, domain: list of string): (string, int)
+{
+	l = strip(l);
+	if(len l < 3)
+		return (nil, 0);
+	c := l[len l-1];
+	if(c != '0' && c != '1')
+		return (nil, 0);
+	k := strip(l[0:len l-1]);
+	while(len k > 0 && (k[len k-1] == ':' || k[len k-1] == '=' || k[len k-1] == ' '))
+		k = k[0:len k-1];
+	k = inq->squeeze(k);
+	name := k;
+	args: list of string;
+	for(i := 0; i < len k; i++)
+		if(k[i] == '('){
+			if(k[len k-1] != ')')
+				return (nil, 0);
+			name = k[0:i];
+			(nil, args) = sys->tokenize(k[i+1:len k-1], ",");
+			if(args == nil)
+				return (nil, 0);
+			break;
+		}
+	if(!inq->member(name, atoms))
+		return (nil, 0);
+	for(; args != nil; args = tl args)
+		if(domain != nil && !inq->member(hd args, domain))
+			return (nil, 0);
+	return (k, c - '0');
 }
 
 readfile(path: string): string
@@ -269,4 +322,12 @@ fatal(s: string)
 {
 	sys->fprint(sys->fildes(2), "phil/judge: %s\n", s);
 	raise "fail:error";
+}
+
+lookup(l: list of (string, int), name: string): int
+{
+	for(; l != nil; l = tl l)
+		if((hd l).t0 == name)
+			return (hd l).t1;
+	return -1;
 }

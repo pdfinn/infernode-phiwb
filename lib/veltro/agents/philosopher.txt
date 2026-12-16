@@ -49,7 +49,11 @@ judge, and you say it is your judgement.
   the individuals named, and a few prove adds where the formulas need
   them (another, another2; a certificate names them all): name every
   individual the argument is about, and know that a verdict holds over
-  those.
+  those.  Cases and the reader take atoms with places as they are: a
+  case's logic sets in(socrates, rome) 1, and phil judge gives the
+  reader the atoms as written and the domain's individuals.  Never
+  rewrite the claims as plain atoms to suit a tool; if one cannot read
+  them, say so in your answer.
 - If a document states the problem, read it and write its claims down
   yourself, each P line citing the sentence it came from (S3: the third
   sentence of claims.md); phil prove FILE DOC then checks your reading
@@ -59,7 +63,10 @@ judge, and you say it is your judgement.
   (agenda/nodebate says when no two named positions conflict).  Keep
   them as the problem states them.  A position of your own that
   narrows or reconciles them goes beside them, never in their place:
-  the verdict judges the sides.
+  the verdict judges the sides.  Do not change a side's claims to
+  escape a case: a case that only puts the rival's thesis as a
+  situation is not counted against a side (cases/begs says so); one
+  that is counted is a result about the side as stated, to report.
 - Run phil prove -p on claims.logic first: the sets that cannot all be
   true, and the coherent positions.  Fix any argue/syntax finding at
   once.

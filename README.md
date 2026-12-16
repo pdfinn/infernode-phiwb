@@ -461,7 +461,8 @@ ROOT=/path/to/infernode tests/runner_test.sh     # ./phil from the host
 ROOT=/path/to/infernode tests/agent_test.sh      # the phil tool and the philosopher persona under Veltro
 ROOT=/path/to/infernode tests/drive_test.sh      # phil/drive's rounds, the objector and phil/judge, scripted
 ROOT=/path/to/infernode tests/verdict_test.sh    # phil/verdict, its certificates, and tools/verify-certificate
-ROOT=/path/to/infernode tests/certlink_test.sh   # certificates' clauses linked to their arguments, quantified and in S5
+ROOT=/path/to/infernode tests/certlink_test.sh   # certificates' clauses linked to their arguments, quantified, in S5, K, KT and KD
+ROOT=/path/to/infernode tests/judge_test.sh      # the reader with atoms that have places, over a scripted model
 ROOT=/path/to/infernode tests/sat_test.sh        # phil/sat and phil/drat against answers made by trying every assignment
 EMU=/path/to/sdl/o.emu ROOT=... tests/demo_test.sh  # the guide clicked through in Xenith (SDL emulator)
 ```

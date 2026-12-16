@@ -17,6 +17,10 @@ implement Cases;
 #				generality or mode) false in a case: a case that
 #				could be does not refute it, and it is not counted
 #	cases/position-fails	a position fails a case, and which claim
+#	cases/begs		a case a position fails settles what a rival
+#				named in positions holds as a thesis and the
+#				position denies with the story: it assumes the
+#				rival's answer, and is not counted against it
 #	cases/unjudged, cases/disputed, cases/model-only
 #	cases/counted N, cases/fails N, cases/positions N, cases/survives N
 #
@@ -105,8 +109,12 @@ init(nil: ref Draw->Context, args: list of string)
 			if(!inq->counted(c))
 				continue;
 			f := inq->fails(a, p, c);
-			if(f == nil)
+			if(f == nil){
+				(bf, by) := inq->begging(a, p, c);
+				if(bf != nil)
+					print(sys->sprint("%s/logic: cases/begs: case %s settles %s, which %s holds as a thesis and %s denies with the story: it assumes %s's answer, and is not counted against %s", c.dir, c.id, bf, by, posname(p), by, posname(p)));
 				continue;
+			}
 			if(failed != "")
 				failed += "; ";
 			failed += sys->sprint("case %s (%s fails there)", c.id, inq->join(f, ", "));

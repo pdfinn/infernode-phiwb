@@ -1917,6 +1917,16 @@ or whose judges disagree
 .RB ( cases/disputed ),
 is not counted; one only a model has judged is, and is said
 .RB ( cases/model-only ).
+A case that settles what a rival named in
+.B positions
+holds as a thesis, and what a position's claims with the story deny,
+puts the rival's thesis as a situation: it is not counted against the
+position
+.RB ( cases/begs ),
+as
+.I verdict
+does not count it
+.RB ( verdict/begs ).
 With
 .BR -v ,
 the claims a case leaves open or holds too.
@@ -1979,6 +1989,14 @@ at
 .B /mnt/llm
 is given the case's text and the atoms with what each means, and
 nothing else: not the claims, the case's logic or anyone's verdict.
+An atom with places is given as written, with the individuals of the
+claims'
+.B domain
+line, and read instance by instance
+.RB ( "in(socrates, rome) 1" );
+a case's logic is compared the same way, claim and value lines and a
+.B holds
+line of atoms and their denials joined by and.
 Its verdict is added to the case's
 .B verdicts
 as a

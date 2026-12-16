@@ -15,7 +15,10 @@
 # again by the checker, and the clauses linked to the argument by Z3 (a
 # proof cut short refused; clauses saying more than the argument
 # refused, though a proof refutes them); a case that settles what the
-# two sides, each with the story, settle oppositely refutes neither.  Needs python3 and z3-solver for the checker's half.
+# two sides, each with the story, settle oppositely refutes neither, and
+# phil/cases does not count it either; in S5 the same, the certificates
+# read in the claims' logic.  Needs python3 and z3-solver for the
+# checker's half.
 here=$(cd "$(dirname "$0")/.." && pwd)
 [ -n "$ROOT" ] && [ -f "$ROOT/mkconfig" ] || { echo 'tests/verdict_test.sh: set ROOT' >&2; exit 1; }
 tmp=$(mktemp -d)
@@ -61,12 +64,29 @@ want abelard 'verdict/common: material-realist refuted' 'Abelard: material-essen
 want abelard 'verdict/decided: material-realist is refuted and nominalist is not' 'Abelard: the verdict'
 if python3 -c 'import z3' 2>/dev/null; then
 	python3 "$here/tools/verify-certificate" ab/verdict > abverify 2>&1 || { echo 'FAIL: Abelard'"'"'s certificates do not verify'; cat abverify; fail=1; }
-	want abverify 'argument.cnf says what argument.logic says (all and some over rome, athens, socrates, man, plato)' 'Abelard'"'"'s certificate linked to its clauses over its individuals, properties among them'
+	want abverify 'argument.cnf says what argument.logic says (all and some over socrates, plato, man, rome, athens)' 'Abelard'"'"'s certificate linked to its clauses over its individuals, properties among them'
 fi
 cp -r "$here/tests/data/inquiry/reified" re
 "$here/phil" verdict re realist nominalist > reified 2>&1
 want reified 'verdict/begs: case brute settles !universal(man), which nominalist holds as a thesis' 'reified: a case with no universal man is the nominalist'"'"'s thesis put as a situation'
 want reified 'verdict/undecided: realist nominalist' 'reified: realist and nominalist undecided'
+# the same rule while the work goes on: phil/cases does not count the
+# begging case against the realist, and says why
+"$here/phil" cases re > recases 2>&1
+want recases 'cases/begs: case brute settles !universal(man), which nominalist holds as a thesis and realist (the realist) denies with the story' 'reified: phil/cases sets the begging case aside, saying why'
+if grep -q 'cases/position-fails: realist' recases; then echo 'FAIL: the begging case counted against the realist'; fail=1; else echo 'PASS: the begging case not counted against the realist'; fi
+# in S5: the claims' logic line goes with every argument put to prove,
+# so begging is found there and the certificates read in S5 (they were
+# written without it, and the theist's could not be read)
+cp -r "$here/tests/data/inquiry/modalbeg" mb
+"$here/phil" verdict mb theist atheist > modalbeg 2>&1
+want modalbeg 'verdict/begs: case god settles w & ![]g, which atheist holds as a thesis and theist denies' 'S5: a case that is the atheist'"'"'s thesis put as a situation begs'
+want modalbeg 'verdict/stands: theist' 'S5: the theist'"'"'s claims stand, their certificate made'
+want mb/verdict/theist-atheist/1/argument.logic 'logic	s5' 'S5: the certificate carries the claims'"'"' logic line'
+if command -v python3 >/dev/null && python3 -c 'import z3' 2>/dev/null; then
+	python3 "$here/tools/verify-certificate" mb/verdict > mbverify 2>&1
+	want mbverify '2 certificate(s): all pass' 'S5: both sides'"'"' certificates checked outside InferNode, one with no modal operator'
+fi
 # the sides replaced by one position that reconciles them, as a live
 # run did: no dispute is left to judge, and the agenda says so
 "$here/phil" agenda re > debate 2>&1

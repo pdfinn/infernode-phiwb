@@ -151,9 +151,13 @@ jobs:
       working-directory: infernode-phiwb
       run: tests/verdict_test.sh
 
-    - name: certificates linked to their clauses, quantified and in S5
+    - name: certificates linked to their clauses, quantified, in S5, K, KT and KD
       working-directory: infernode-phiwb
       run: tests/certlink_test.sh
+
+    - name: phil/judge with atoms that have places, over a scripted model
+      working-directory: infernode-phiwb
+      run: tests/judge_test.sh
 
     - name: phil/sat and phil/drat against answers made by trying every assignment
       working-directory: infernode-phiwb

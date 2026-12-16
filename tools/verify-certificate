@@ -524,6 +524,8 @@ def checkclauses(cd, prem, concl, consistent, say):
         say(False, "argument.cnf says it is in %s logic, argument.logic in %s" % (clogic, logic))
         return
     nw, claim = 1, []
+    if logic == "s5" and worlds is None and not any(hasmodal(t) for t in trees.values()):
+        worlds = 1	# no necessity or possibility: the actual world alone
     if logic == "s5":
         if not isinstance(worlds, int):
             say(False, "argument.cnf, in S5, does not say how many worlds")

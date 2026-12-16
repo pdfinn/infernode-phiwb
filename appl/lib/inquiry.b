@@ -78,6 +78,17 @@ counted(c: ref Case): int
 
 fails(a: ref Analysis, p: ref Position, c: ref Case): list of string
 {
+	r := refutes(a, p, c);
+	if(r != nil && c.id != STORY){
+		(f, nil) := begging(a, p, c);
+		if(f != nil)
+			return nil;
+	}
+	return r;
+}
+
+refutes(a: ref Analysis, p: ref Position, c: ref Case): list of string
+{
 	for(cl := a.cases; cl != nil; cl = tl cl){
 		(cc, vs) := hd cl;
 		if(cc != c)
@@ -89,6 +100,134 @@ fails(a: ref Analysis, p: ref Position, c: ref Case): list of string
 		return reverse(r);
 	}
 	return nil;
+}
+
+# Whether case c begs the question against p, as the rivals the
+# positions file names have it: the first formula it settles that a
+# rival's theses give and p, with the story, denies; and that rival.
+begcache: list of (string, string, string);
+begging(a: ref Analysis, p: ref Position, c: ref Case): (string, string)
+{
+	if(c.id == STORY || refutes(a, p, c) == nil)
+		return (nil, nil);
+	key := a.dir + "|" + c.id + "|" + p.name + "|" + join(p.claims, " ");
+	for(bl := begcache; bl != nil; bl = tl bl)
+		if((hd bl).t0 == key)
+			return ((hd bl).t1, (hd bl).t2);
+	(f, by) := (string nil, string nil);
+	for(yl := a.named; yl != nil && f == nil; yl = tl yl){
+		y := hd yl;
+		if(y.name == p.name || samelist(y.claims, p.claims))
+			continue;
+		if((f = begs(a, p, y, c)) != nil)
+			by = y.name;
+	}
+	begcache = (key, f, by) :: begcache;
+	return (f, by);
+}
+
+begs(a: ref Analysis, x, y: ref Position, c: ref Case): string
+{
+	for(fl := situation(c.dir + "/logic"); fl != nil; fl = tl fl){
+		(nil, f) := hd fl;
+		if(entails(a, y.claims, 0, f) && entails(a, x.claims, 1, "!(" + f + ")"))
+			return f;
+	}
+	return nil;
+}
+
+samelist(a, b: list of string): int
+{
+	if(len a != len b)
+		return 0;
+	for(; a != nil; a = tl a)
+		if(!member(hd a, b))
+			return 0;
+	return 1;
+}
+
+# The formulas a case or the story gives, each with its line.
+situation(file: string): list of (int, string)
+{
+	b := bufio->open(file, Bufio->OREAD);
+	if(b == nil)
+		return nil;
+	r: list of (int, string);
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		f := "";
+		if(nf == 2 && hd tl fl == "1")
+			f = hd fl;
+		else if(nf == 2 && hd tl fl == "0")
+			f = "!" + hd fl;
+		else if(nf == 2 && hd fl == "holds")
+			f = hd tl fl;
+		if(f != "")
+			r = (n, f) :: r;
+	}
+	rr: list of (int, string);
+	for(; r != nil; r = tl r)
+		rr = hd r :: rr;
+	return rr;
+}
+
+# Whether the claims named (and the story, if story) prove f: an
+# argument of them, its atoms, logic and domain the claims' file's, put
+# to prove.  Claims that contradict each other prove nothing here.
+entcache: list of (string, int);
+entails(a: ref Analysis, cl: list of string, story: int, f: string): int
+{
+	key := a.dir + "|" + join(cl, " ") + "|" + string story + "|" + f;
+	for(el := entcache; el != nil; el = tl el)
+		if((hd el).t0 == key)
+			return (hd el).t1;
+	lines: list of string;
+	b := bufio->open(claimsfile(a.dir), Bufio->OREAD);
+	if(b != nil)
+		while((s := b.gets('\n')) != nil){
+			(nf, fl) := sys->tokenize(s, "\t\n");
+			if(nf >= 2 && (hd fl == "atom" || hd fl == "domain" || hd fl == "logic")){
+				if(s[len s-1] == '\n')
+					s = s[0:len s-1];
+				lines = s :: lines;
+			}
+		}
+	k := 0;
+	for(; cl != nil; cl = tl cl)
+		if((t := claimtext(a, hd cl)) != "")
+			lines = sys->sprint("P%d\t-\t%s", ++k, t) :: lines;
+	if(story)
+		for(sl := situation(storyfile(a.dir)); sl != nil; sl = tl sl)
+			lines = sys->sprint("A%d\t-\t%s", ++k, (hd sl).t1) :: lines;
+	lines = sys->sprint("C\t-\t%s", f) :: lines;
+	tmp := sys->sprint("%s/.entails%d.logic", a.dir, sys->pctl(0, nil));
+	if(writefile(tmp, reverse(lines)) != nil)
+		return 0;
+	(check, nil) := run(PROVE, tmp :: nil);
+	sys->remove(tmp);
+	v := 0;
+	for(l := check; l != nil; l = tl l){
+		if(after(hd l, "argue/inconsistent") != nil || has(hd l, "argue/inconsistent")){
+			v = 0;
+			break;
+		}
+		# a conclusion that is a premise: circular as an argument, and
+		# entailed all the same
+		if(has(hd l, "argue/valid 1") || has(hd l, "argue/circular"))
+			v = 1;
+	}
+	entcache = (key, v) :: entcache;
+	return v;
+}
+
+has(s, t: string): int
+{
+	for(i := 0; i + len t <= len s; i++)
+		if(s[i:i+len t] == t)
+			return 1;
+	return 0;
 }
 
 claimtext(a: ref Analysis, name: string): string
@@ -688,5 +827,75 @@ revv(l: list of ref Verdict): list of ref Verdict
 	r: list of ref Verdict;
 	for(; l != nil; l = tl l)
 		r = hd l :: r;
+	return r;
+}
+
+settles(file: string): list of (int, string, int)
+{
+	b := bufio->open(file, Bufio->OREAD);
+	if(b == nil)
+		return nil;
+	r: list of (int, string, int);
+	n := 0;
+	while((line := b.gets('\n')) != nil){
+		n++;
+		(nf, fl) := sys->tokenize(line, "\t\n");
+		if(nf == 2 && hd fl == "holds"){
+			for(ll := literals(hd tl fl); ll != nil; ll = tl ll)
+				r = (n, (hd ll).t0, (hd ll).t1) :: r;
+		}else if(nf == 2 && (hd tl fl == "1" || hd tl fl == "0"))
+			r = (n, squeeze(hd fl), int hd tl fl) :: r;
+	}
+	rr: list of (int, string, int);
+	for(; r != nil; r = tl r)
+		rr = hd r :: rr;
+	return rr;
+}
+
+squeeze(s: string): string
+{
+	r := "";
+	for(i := 0; i < len s; i++)
+		if(s[i] != ' ' && s[i] != '\t')
+			r[len r] = s[i];
+	return r;
+}
+
+# A formula of atoms and their denials joined by and: each atom and
+# its value.  Anything else (or, ->, a quantifier, parentheses round
+# more than a denial) gives nil: not compared.
+literals(f: string): list of (string, int)
+{
+	r: list of (string, int);
+	f = squeeze(f);
+	depth := 0;
+	start := 0;
+	for(i := 0; i <= len f; i++){
+		if(i < len f){
+			case f[i] {
+			'(' =>	depth++;
+			')' =>	depth--;
+			}
+			if(depth > 0 || f[i] != '&')
+				continue;
+		}
+		p := f[start:i];
+		if(i < len f && i+1 < len f && f[i+1] == '&')
+			i++;
+		start = i+1;
+		v := 1;
+		while(len p > 0 && (p[0] == '!' || p[0] == '~')){
+			v = 1 - v;
+			p = p[1:];
+		}
+		if(len p > 2 && p[0] == '(' && p[len p-1] == ')')
+			return nil;
+		if(p == "")
+			return nil;
+		for(j := 0; j < len p; j++)
+			if(p[j] == '|' || p[j] == '-' || p[j] == '<' || p[j] == '>' || p[j] == ':' || p[j] == '[')
+				return nil;
+		r = (p, v) :: r;
+	}
 	return r;
 }

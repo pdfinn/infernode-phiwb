@@ -143,7 +143,14 @@ of universals, which the literature does not settle.  Its first live
 runs found the gap `verdict/begs` closes: the objector "refuted" the
 realist with cases that simply had no universal in them, judged
 possible by a reader to whom a world of singulars reads as easily as
-any other.  With those set aside the run's verdict is that realism and
+any other.  A later run showed two more ways a side was lost: `phil
+cases` still counted such a case while the work went on, and the agent
+narrowed both sides to escape it before the verdict set it aside; and
+`phil judge` could not read atoms with places, so the agent rewrote the
+claims as plain atoms, in which Abelard's argument cannot be put.
+`cases` now sets the case aside as `verdict` does (`cases/begs`), and
+`judge` reads atoms with places instance by instance.  With those set
+aside the run's verdict is that realism and
 nominalism are undecided, the dispute named (the realist's claim that
 what is predicated of many is one thing common to them, against the
 nominalist's that whatever exists is singular), and the one refutation

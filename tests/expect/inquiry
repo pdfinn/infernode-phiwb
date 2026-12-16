@@ -123,18 +123,30 @@ evil/cases/soulmaking/verdicts:1: cases/disputed: case soulmaking: its human jud
 pap/claims.logic:2: agenda/hinge: value 3: could is in every one of the 3 sets that cannot all be true: if it is one word doing two jobs, split it (two atoms, the claims rewritten over them) and see what prove -p says; either way say so in pap/splits
 pap: agenda/hinge 1
 # a reading by a reader, beside the case: what its text does not say
+pap/claims.logic: agenda/unprobed: value 6: the position that gives up P5 and A1 survives every counted case: write the case that would refute it, if there is one
+pap/positions:3: agenda/unprobed: value 6: flicker survives every counted case: write the case that would refute it, if there is one
+pap/claims.logic: agenda/unprobed: value 5: the position that gives up P4, P6 and A1 survives every counted case: write the case that would refute it, if there is one
+pap/claims.logic: agenda/unprobed: value 5: the position that gives up P1, P4 and A1 survives every counted case: write the case that would refute it, if there is one
 pap/cases/jones/logic: agenda/misread: value 1: case jones: its logic says what its text, to a reader, does not: could (the reader leaves it open): say it in the text, or take it out of the logic
 pap: agenda/hinge 0
 pap: agenda/misread 1
-pap: agenda/unprobed 0
-pap: agenda/open 14
+pap: agenda/unprobed 4
+pap: agenda/open 12
 # a reading older than its case is no reading
-pap/cases/jones/verdicts: agenda/unread: value 8: case jones: only its author has said it could happen; it refutes 8 position(s): have a reader judge it (phil judge pap jones)
+pap/cases/jones/verdicts: agenda/unread: value 0: case jones: only its author has said it could happen; it refutes 0 position(s): have a reader judge it (phil judge pap jones)
 pap: agenda/unread 2
 # with flicker gone, frankfurt survives every case: its probe names jones, now unread
+pap/claims.logic: agenda/unprobed: value 6: the position that gives up P6 and A2 survives every counted case: write the case that would refute it, if there is one
+pap/claims.logic: agenda/unprobed: value 6: the position that gives up P5 and A1 survives every counted case: write the case that would refute it, if there is one
 pap/claims.logic: agenda/unprobed: value 6: the position that gives up P1 and A2 survives every counted case: write the case that would refute it, if there is one
 pap/positions:1: agenda/unprobed: value 6: frankfurt survives every counted case: write the case that would refute it, if there is one
-pap: agenda/unprobed 2
+pap/positions:2: agenda/unprobed: value 6: pap_incompat survives every counted case: write the case that would refute it, if there is one
+pap/positions:3: agenda/unprobed: value 6: flicker survives every counted case: write the case that would refute it, if there is one
+pap/claims.logic: agenda/unprobed: value 5: the position that gives up P4, P6 and A1 survives every counted case: write the case that would refute it, if there is one
+pap/claims.logic: agenda/unprobed: value 5: the position that gives up P4, P5 and A2 survives every counted case: write the case that would refute it, if there is one
+pap/claims.logic: agenda/unprobed: value 5: the position that gives up P3, P5 and A2 survives every counted case: write the case that would refute it, if there is one
+pap/claims.logic: agenda/unprobed: value 5: the position that gives up P1, P4 and A1 survives every counted case: write the case that would refute it, if there is one
+pap: agenda/unprobed 10
 # the story held fixed: the theses alone are consistent
 story/claims.logic: positions/impossible 0
 story/claims.logic: positions/coherent 1

@@ -1,0 +1,7 @@
+possible yes: two men in two cities, one of them wholly a man, could be
+inst(socrates, man) 1
+in(socrates,rome) 1
+in(plato, athens) = 1
+in(socrates, athens): 1
+bogus(socrates) 1
+in(zeus, rome) 0
