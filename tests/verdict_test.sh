@@ -8,7 +8,9 @@
 # from phil/prove, the TPTP decided too, the premises matched, the
 # quoted sentence found in the source at its characters); and a
 # certificate tampered with (a premise changed, the source changed)
-# refused.  Needs python3 and z3-solver for the checker's half.
+# refused; the side no refutation reaches stands, its certificate a
+# model of its claims that the checker finds and checks, and refused
+# once a claim contradicting them is added.  Needs python3 and z3-solver for the checker's half.
 here=$(cd "$(dirname "$0")/.." && pwd)
 [ -n "$ROOT" ] && [ -f "$ROOT/mkconfig" ] || { echo 'tests/verdict_test.sh: set ROOT' >&2; exit 1; }
 tmp=$(mktemp -d)
@@ -25,6 +27,7 @@ want undecided 'they differ on P1 (pap only) and A1 (frankfurt only)' 'the verdi
 "$here/phil" verdict v naive frankfurt > decided 2>&1
 want decided 'verdict/common: naive refuted' 'a position holding all three theses is refuted from what the other side keeps too'
 want decided 'verdict/decided: naive is refuted and frankfurt is not' 'the verdict'
+want decided 'verdict/stands: frankfurt: its claims can all be true together in the story' 'the side no refutation reaches stands, with a certificate'
 c=v/verdict/naive-frankfurt/1
 want $c/check 'argue/valid 1' 'phil/prove finds the certificate'"'"'s argument valid'
 want $c/proof 'every branch closes' 'the certificate holds a closed tableau'
@@ -36,11 +39,14 @@ fi
 python3 "$here/tools/verify-certificate" v/verdict > verify 2>&1 || { echo 'FAIL: the certificate does not verify'; cat verify; fail=1; }
 want verify 'all pass' 'the certificate verifies outside InferNode'
 want verify 'read here, decided by Z3: valid' 'the argument read apart from phil/prove and decided by Z3'
+want verify 'have a model, every premise true in it' 'the standing side'"'"'s model found and checked outside InferNode'
+cp -r v/verdict/naive-frankfurt/2 bad3; printf 'P9\t-\t!resp\n' >> bad3/argument.logic; printf 'P9\t-\t!resp\n' >> bad3/premises
 cp -r $c bad1; sed -i.o 's/!acted$/acted/' bad1/argument.logic
 cp -r $c bad2; sed -i.o 's/morally responsible/legally responsible/' bad2/source
-for b in bad1 bad2; do
+for b in bad1 bad2 bad3; do
 	if python3 "$here/tools/verify-certificate" $b > $b.out 2>&1; then echo "FAIL: $b verified"; fail=1; else echo "PASS: $b refused"; fi
 done
 want bad1.out 'decided by Z3: invalid' 'a changed premise makes the argument invalid, and is caught'
 want bad2.out 'FAIL: bad2: C'"'"'s sentence S1' 'a changed source no longer has the quoted sentence'
+want bad3.out 'no model' 'a standing side given a claim that contradicts it has no model, and is caught'
 exit $fail

@@ -293,7 +293,11 @@ case), the problem's text (`source`), `prove -P`'s tableau, and the
 argument in TPTP.  `tools/verify-certificate` checks it on the host:
 it reads `argument.logic` with a parser of its own and decides it with
 Z3, decides the TPTP too, and finds each quoted sentence in `source` at
-its characters; a premise or source changed afterwards fails.  When
+its characters; a premise or source changed afterwards fails.  A side
+no refutation reaches stands (`verdict/stands`), and its certificate is
+a model of its claims (in the story): the checker finds one with Z3 and
+checks every premise true in it.  That is the answer to a charge of
+inconsistency, as Plantinga's free will defence is to Mackie's.  When
 neither side is refuted the verdict is undecided and names the claims
 they differ on: there, and nowhere a rule can reach, the dispute lies.
 `phil/drive` ends with `phil verdict -a`, every pair of named

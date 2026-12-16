@@ -2,7 +2,9 @@
 # tools/verify-certificate dir ... - check phil/verdict's certificates
 # outside InferNode, trusting nothing of phil/prove's.  A directory is a
 # certificate (it has argument.logic) or holds certificates below it.
-# For each:
+# For each (a refutation; a certificate with a file consistent is a
+# side's claims, and Z3 must find a model of them, checked here by
+# evaluating every premise in it):
 #
 #  1. argument.logic is read here, by a parser of its own, and the
 #     argument decided by Z3: the premises with the conclusion denied
@@ -143,6 +145,22 @@ def readlogic(path):
             prem.append((f[0], f[2]))
     return prem, concl
 
+def model(prem):
+    env = {"U": z3.DeclareSort("U"), "preds": {}, "props": {}, "consts": {}}
+    fs = []
+    for _, t in prem:
+        p = Parser(tokens(t), env)
+        fs.append(p.iff({}))
+    s = z3.Solver()
+    s.add(*fs)
+    if s.check() != z3.sat:
+        return None, "no model: the premises contradict each other"
+    m = s.model()
+    for (n, _), f in zip(prem, fs):
+        if not z3.is_true(m.eval(f, model_completion=True)):
+            return None, "the model Z3 gave does not make %s true" % n
+    return m, None
+
 def decide(prem, concl):
     env = {"U": z3.DeclareSort("U"), "preds": {}, "props": {}, "consts": {}}
     def form(s):
@@ -171,6 +189,23 @@ def check(cd):
         res.append(ok)
         print(("PASS" if ok else "FAIL") + ": %s: %s" % (cd, what))
     prem, concl = readlogic(os.path.join(cd, "argument.logic"))
+    if os.path.exists(os.path.join(cd, "consistent")):
+        if z3 is None:
+            print("SKIP: %s: no z3 for python3: consistency not checked" % cd)
+        else:
+            try:
+                m, err = model(prem)
+                if m is not None:
+                    shown = ", ".join("%s=%s" % (d.name(), m[d]) for d in sorted(m.decls(), key=lambda d: d.name()) if d.arity() == 0)
+                    say(True, "the claims, read here, have a model, every premise true in it: %s" % shown)
+                else:
+                    say(False, err)
+            except Unread as e:
+                print("SKIP: %s: argument.logic has %s, which this checker does not read" % (cd, e))
+        plines = [l.rstrip("\n").split("\t") for l in open(os.path.join(cd, "premises"), encoding="utf-8") if l.strip()]
+        pf = {f[0]: f[-1] for f in plines}
+        say(all(pf.get(n) == t for n, t in prem) and len(pf) == len(prem), "premises names argument.logic's premises, formula for formula")
+        return all(res)
     if concl is None:
         say(False, "argument.logic has no conclusion")
         return False

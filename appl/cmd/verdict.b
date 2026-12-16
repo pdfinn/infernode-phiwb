@@ -18,6 +18,13 @@ implement PhilVerdict;
 #			alone who agree), in which a general claim the side
 #			keeps fails; the certificate says who judged
 #
+# A side no refutation reaches has its own certificate:
+#
+#	verdict/stands	the side's claims can all be true together (in the
+#			story): a model of them, which the checker finds and
+#			checks; the answer to a charge of inconsistency (as
+#			Plantinga's free will defence is to Mackie's)
+#
 # None decides which side is true.  When neither side is refuted the
 # verdict is verdict/undecided, and the claims they differ on are where
 # the dispute lies: no premise both grant, and no case both accept,
@@ -131,6 +138,10 @@ pair(pa, pb: ref Position): int
 	mkdirs(certdir);
 	ra := refute(pa, pb);
 	rb := refute(pb, pa);
+	if(ra == 0)
+		stands(pa);
+	if(rb == 0)
+		stands(pb);
 	what := "";
 	if(ra > 0 && rb == 0)
 		what = sys->sprint("%s is refuted and %s is not", pa.name, pb.name);
@@ -195,6 +206,75 @@ refute(x, y: ref Position): int
 			}
 	}
 	return n;
+}
+
+# A side's claims, and the story, can all be true: the certificate
+# holds them as premises with no conclusion, and the file consistent;
+# prove's check is that it finds no contradiction among them.
+stands(x: ref Position)
+{
+	ncert++;
+	cd := sys->sprint("%s/%d", certdir, ncert);
+	mkdirs(cd);
+	lines: list of string;
+	plist: list of string;
+	for(al := inq->atoms(dir); al != nil; al = tl al){
+		(name, nil) := hd al;
+		lines = atomline(name) :: lines;
+	}
+	k := 0;
+	for(pl := x.claims; pl != nil; pl = tl pl){
+		cl := claim(hd pl);
+		if(cl == nil)
+			continue;
+		lines = sys->sprint("P%d\t%s\t%s", ++k, cite(cl), cl.text) :: lines;
+		plist = source(sys->sprint("P%d", k), cl) :: plist;
+	}
+	if(sys->stat(inq->storyfile(dir)).t0 >= 0){
+		(nil, vl) := sys->tokenize(readfile(inq->storyfile(dir)), "\n");
+		n := 0;
+		for(; vl != nil; vl = tl vl){
+			n++;
+			(nf, fl) := sys->tokenize(hd vl, "\t");
+			f := "";
+			if(nf == 2 && hd tl fl == "1")
+				f = hd fl;
+			else if(nf == 2 && hd tl fl == "0")
+				f = "!" + hd fl;
+			else if(nf == 2 && hd fl == "holds")
+				f = hd tl fl;
+			if(f == "")
+				continue;
+			lines = sys->sprint("A%d\t-\t%s", ++k, f) :: lines;
+			plist = sys->sprint("A%d\tcase story (%s:%d), given\t%s", k, inq->storyfile(dir), n, f) :: plist;
+		}
+	}
+	inq->writefile(cd + "/argument.logic", rev(lines));
+	inq->writefile(cd + "/premises", rev(plist));
+	inq->writefile(cd + "/consistent", sys->sprint("%s's claims can all be true together", x.name) :: nil);
+	if(docname != nil)
+		copyfile(inq->document(dir), cd + "/source");
+	# prove on them, with a conclusion that is beside the point: what it
+	# says of the premises is the check
+	probe := lines;
+	pa := inq->atoms(dir);
+	if(pa != nil){
+		(a0, nil) := hd pa;
+		probe = sys->sprint("C\t-\t%s", a0) :: probe;
+	}
+	inq->writefile(cd + "/probe.logic", rev(probe));
+	(check, nil) := inq->run(PROVE, cd + "/probe.logic" :: nil);
+	sys->remove(cd + "/probe.logic");
+	inq->writefile(cd + "/check", check);
+	for(l := check; l != nil; l = tl l)
+		if(has(hd l, "argue/inconsistent")){
+			print(sys->sprint("%s: verdict/unproved: %s's claims contradict each other after all; see %s/check", cd, x.name, cd));
+			return;
+		}
+	within := "";
+	if(sys->stat(inq->storyfile(dir)).t0 >= 0)
+		within = " in the story";
+	print(sys->sprint("%s: verdict/stands: %s: its claims can all be true together%s, and no refutation reaches it; certificate (a model of them) in %s", certdir, x.name, within, cd));
 }
 
 # Write the certificate: premises (claims, and the story's facts or

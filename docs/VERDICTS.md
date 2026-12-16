@@ -23,6 +23,13 @@ of that kind (`phil/verdict`):
   holds fails.  Only a person's judgement makes it binding on a side
   that denies the situation could be.
 
+And one of the other kind:
+
+- **stands**: a side's claims can all be true together (in the
+  story); its certificate is a model of them, found and checked by the
+  checker.  It answers a charge that the side is inconsistent, as
+  Plantinga's free will defence answers Mackie.
+
 What no machine certifies: that a premise is true, that a reading of a
 text is faithful, that a situation could really happen, or that a
 cheaper position (fewer entities: Ockham's razor) is the right one.
