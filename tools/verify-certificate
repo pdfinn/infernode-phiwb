@@ -369,6 +369,11 @@ def checkdrat(cnf, drat):
                     return None
                 clauses.append(cur)
             cur = []
+    # no empty clause written, but the clauses and the proof's make a
+    # conflict by unit propagation: the empty clause is RUP (as drat and
+    # drat-trim take it)
+    if rup(clauses, []):
+        return None
     return "the proof does not reach the empty clause"
 
 def cnfinfo(path):

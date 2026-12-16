@@ -76,7 +76,10 @@ want $c/drat 's VERIFIED' 'drat verifies sat'"'"'s proof of the certificate'"'"'
 want verify 'argument.drat, checked here step by step' 'the DRAT proof checked again outside InferNode'
 want verify 'argument.cnf says what argument.logic says' 'the clauses linked to the argument outside InferNode'
 want verify 'makes every premise of argument.logic, grounded here, true' 'the standing side'"'"'s model from sat is a model of its claims'
-cp -r $c bad4; sed -i.o '$d' bad4/argument.drat
+# (clauses a proof must work for, x or not x either way: unit
+# propagation alone finds no conflict, and a proof cut to nothing has
+# no step to make one)
+cp -r $c bad4; printf 'p cnf 2 4\n1 2 0\n-1 2 0\n1 -2 0\n-1 -2 0\n' > bad4/argument.cnf; : > bad4/argument.drat
 cp -r $c bad5; sed -i.o 's/^p cnf \([0-9]*\) \([0-9]*\)$/p cnf \1 X\2/' bad5/argument.cnf
 n=$(grep -c ' 0$' bad5/argument.cnf); sed -i.o "s/^p cnf \([0-9]*\) X.*/p cnf \1 $((n+1))/" bad5/argument.cnf; printf -- '-3 0\n' >> bad5/argument.cnf
 for b in bad4 bad5; do

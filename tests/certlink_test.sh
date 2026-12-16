@@ -9,7 +9,8 @@
 # individuals that leave out one the argument names, a clause no
 # statement gives, fewer worlds than the clauses use, and S5's
 # definitions cut so they no longer fix what they define; says plainly
-# that K is not linked.  Needs python3 and z3-solver.
+# that K is not linked; with drat-trim on PATH, the proofs checked by
+# it too.  Needs python3 and z3-solver.
 here=$(cd "$(dirname "$0")/.." && pwd)
 [ -n "$ROOT" ] && [ -f "$ROOT/mkconfig" ] || { echo 'tests/certlink_test.sh: set ROOT' >&2; exit 1; }
 python3 -c 'import z3' 2>/dev/null || { echo 'SKIP: no z3 for python3'; exit 0; }
@@ -59,6 +60,15 @@ want "$tmp/s5.out" 'argument.cnf says what argument.logic says (over 4 worlds, e
 want "$tmp/s5set.out" 'makes every premise of argument.logic, grounded here, true' 'sat'"'"'s model of a consistent S5 set a model of its claims'
 want "$tmp/k.out" 'in k prove makes worlds as the formulas ask for them' 'K said not to be linked'
 for x in socrates s5 s5set; do grep -q '^FAIL' "$tmp/$x.out" && bad "$x: $(grep '^FAIL' "$tmp/$x.out" | head -2)"; done
+if command -v drat-trim >/dev/null; then
+	ok=1
+	for x in socrates s5 k; do
+		drat-trim "$tmp/$x/argument.cnf" "$tmp/$x/argument.drat" | grep -q 's VERIFIED' || { echo "drat-trim refuses $x's proof"; ok=0; }
+	done
+	[ $ok = 1 ] && pass 'drat-trim verifies the certificates'"'"' proofs too' || bad 'drat-trim'
+else
+	echo 'SKIP: no drat-trim on PATH for a second check of the proofs'
+fi
 # tampering
 cp -r "$tmp/socrates" "$tmp/t1"; sed -i.o 's/^c domain socrates$/c domain another/' "$tmp/t1/argument.cnf"; v t1
 want "$tmp/t1.out" "individuals leave out socrates" 'individuals leaving out one the argument names refused'
