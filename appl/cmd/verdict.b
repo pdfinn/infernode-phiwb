@@ -46,8 +46,8 @@ implement PhilVerdict;
 #	check		phil/prove's verdict on it (argue/valid 1)
 #	argument.cnf	the clauses it is decided on (phil/prove -D): the
 #			premises with the conclusion denied, in DIMACS
-#	sat		sat(1)'s answer on them: unsatisfiable
-#	argument.drat	sat(1)'s DRAT proof of that answer
+#	sat		phil/sat's answer on them: unsatisfiable
+#	argument.drat	phil/sat's DRAT proof of that answer
 #	drat		drat's check of the proof (s VERIFIED)
 #
 # A side that stands has argument.cnf of its claims, and sat's answer
@@ -84,8 +84,8 @@ PhilVerdict: module
 };
 
 PROVE: con "/dis/phil/prove.dis";
-SAT: con "/dis/sat.dis";
-DRAT: con "/dis/drat.dis";
+SAT: con "/dis/phil/sat.dis";
+DRAT: con "/dis/phil/drat.dis";
 
 dir: string;
 a: ref Analysis;
@@ -411,7 +411,7 @@ stands(x: ref Position)
 }
 
 # The clauses the argument is decided on (prove -D, argument.cnf), and
-# sat(1)'s answer on them (sat): for an argument, unsatisfiable, with
+# phil/sat's answer on them (sat): for an argument, unsatisfiable, with
 # its DRAT proof (argument.drat) checked by drat (drat); for a side
 # that stands, satisfiable, its assignment the model.  nil if so, else
 # what is wrong.
@@ -424,21 +424,21 @@ clausal(cd: string, consistent: int): string
 	inq->writefile(cd + "/argument.cnf", cnf);
 	(ans, serr) := inq->run(SAT, "-p" :: cd + "/argument.drat" :: cd + "/argument.cnf" :: nil);
 	if(serr != nil || ans == nil)
-		return sys->sprint("sat(1) did not run (%s): no answer on the clauses", errtext(serr));
+		return sys->sprint("phil/sat did not run (%s): no answer on the clauses", errtext(serr));
 	inq->writefile(cd + "/sat", ans);
 	if(consistent){
 		sys->remove(cd + "/argument.drat");
 		for(; ans != nil; ans = tl ans)
 			if(hd ans == "s SATISFIABLE")
 				return nil;
-		return sys->sprint("sat(1) finds the clauses unsatisfiable; see %s/sat", cd);
+		return sys->sprint("phil/sat finds the clauses unsatisfiable; see %s/sat", cd);
 	}
 	unsat := 0;
 	for(; ans != nil; ans = tl ans)
 		if(hd ans == "s UNSATISFIABLE")
 			unsat = 1;
 	if(!unsat)
-		return sys->sprint("sat(1) finds the clauses satisfiable: the argument is not valid by them; see %s/sat", cd);
+		return sys->sprint("phil/sat finds the clauses satisfiable: the argument is not valid by them; see %s/sat", cd);
 	(chk, derr) := inq->run(DRAT, cd + "/argument.cnf" :: cd + "/argument.drat" :: nil);
 	if(chk == nil)
 		return sys->sprint("drat did not run (%s): the proof is not checked", errtext(derr));

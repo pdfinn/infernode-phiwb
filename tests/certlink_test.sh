@@ -1,7 +1,8 @@
 #!/bin/sh
 # tests/certlink_test.sh - tools/verify-certificate's link from an
 # argument to the clauses it is decided on, past propositional logic:
-# certificates made as phil/verdict makes them (prove -D, sat -p, drat)
+# certificates made as phil/verdict makes them (prove -D, phil/sat -p,
+# phil/drat)
 # for a quantified argument (Socrates), an S5 one, a consistent S5 set
 # and one in K; the checker grounds each statement itself, all and some
 # over the individuals argument.cnf names and [] and <> over its worlds,
@@ -17,7 +18,7 @@ python3 -c 'import z3' 2>/dev/null || { echo 'SKIP: no z3 for python3'; exit 0; 
 case $(uname -s) in Darwin) host=MacOSX;; *) host=$(uname -s);; esac
 emu=$ROOT/emu/$host/o.emu
 wwb=${WWB:-$(cd "$here/.." && pwd)/infernode-wwb}
-[ -f "$ROOT/dis/sat.dis" ] || { echo 'FAIL: no sat(1) in this InferNode'; exit 1; }
+[ -f "$here/dis/phil/sat.dis" ] || { echo 'FAIL: phil/sat not built (mk install)'; exit 1; }
 tmp=$(mktemp -d)
 trap '[ -n "$KEEP" ] || rm -rf "$tmp"' EXIT
 fail=0
@@ -44,8 +45,8 @@ cd $3
 for d in socrates s5 s5set k {
 	phil/prove -D $d/argument.logic > $d/argument.cnf
 	phil/prove -t $d/argument.logic > $d/argument.p >[2] /dev/null
-	sat -p $d/argument.drat $d/argument.cnf > $d/sat
-	if {grep -s UNSAT $d/sat} {drat $d/argument.cnf $d/argument.drat > $d/drat} {rm -f $d/argument.drat}
+	phil/sat -p $d/argument.drat $d/argument.cnf > $d/sat
+	if {grep -s UNSAT $d/sat} {phil/drat $d/argument.cnf $d/argument.drat > $d/drat} {rm -f $d/argument.drat}
 }
 echo halt > /dev/sysctl
 E

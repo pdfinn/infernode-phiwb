@@ -17,18 +17,20 @@ TARG=\
 	skeleton.dis\
 	tableau.dis\
 	verdict.dis\
+	sat.dis\
+	drat.dis\
 
 # prove and map use the Writer's Workbench's prose library, and map
 # and tableau its findings parser: WWB is its tree (the top mkfile
 # sets it).
 MODULES=\
 	../../module/inquiry.m\
+	../../module/sat.m\
 	$WWB/module/prose.m\
 	$WWB/appl/cmd/findings.b\
 
 SYSMODULES=\
 	arg.m\
-	sat.m\
 	bufio.m\
 	keyring.m\
 	sh.m\

@@ -147,5 +147,5 @@ way: `drat-trim argument.cnf argument.drat`.
 - `no phil tool at /tool`: run `philns` before `tools9p`.
 - The objector's cases do not appear to the philosopher: veltrosrv was
   started without `-A`.
-- `cannot load /dis/lib/sat.dis`: the InferNode tree predates sat(1);
-  update and build it.
+- `cannot load /dis/phil/lib/sat.dis`: the workbench is not built, or
+  `philns` was not run: `mk install` in this tree, then `run philns`.

@@ -2,9 +2,11 @@
 
 TARG=\
 	inquiry.dis\
+	sat.dis\
 
 MODULES=\
 	../../module/inquiry.m\
+	../../module/sat.m\
 
 SYSMODULES=\
 	bufio.m\

@@ -93,7 +93,8 @@ In the order they would be needed:
    is needed for that; it would be for arguments about every
    individual whatever, or mathematics.
 4. **Proofs checked, not decisions repeated.**  Done for the
-   propositional core: `prove`'s search is InferNode's sat(2); a
+   propositional core: `prove`'s search is the workbench's own solver
+   (phil-sat(1)); a
    certificate carries the clauses (`prove -D`), sat's DRAT proof, and
    the check of it by `drat`, which shares no code with the solver;
    `tools/verify-certificate` checks the proof again itself and checks

@@ -53,7 +53,7 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/agenda` | what a problem leaves open, most valuable first: positions that cannot all be true or that a case refutes, cases nobody has judged, claims in dispute no case tests, coherent positions nobody holds |
 | `phil/judge` | a reader of a problem's case apart from its author: a model session given only the case's text and the atoms' meanings says whether it could happen and what is true in it, and where the case's logic says more than its text |
 | `phil/drive` | an agent working a problem until the rules, not the model, say it is done: rounds of the philosopher, an objector attacking what stands, the agenda held to a policy (`lib/phil/done`) after each |
-| `phil/verdict` | which of two positions (or, with `-a`, any pair) the rules refute, and a certificate for each refutation: the argument, each premise traced to its sentence, `prove`'s tableau proof, TPTP, and the clauses with sat(1)'s DRAT proof checked by `drat`; `tools/verify-certificate` checks a certificate outside InferNode, by Z3 and a proof check of its own, trusting nothing of `prove`'s |
+| `phil/verdict` | which of two positions (or, with `-a`, any pair) the rules refute, and a certificate for each refutation: the argument, each premise traced to its sentence, `prove`'s tableau proof, TPTP, and the clauses with `phil/sat`'s DRAT proof checked by `phil/drat`; `tools/verify-certificate` checks a certificate outside InferNode, by Z3 and a proof check of its own, trusting nothing of `prove`'s |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
 
 The manual is `man 1 phil`. The logic file is described in
@@ -124,9 +124,8 @@ export PATH=$ROOT/MacOSX/arm64/bin:$PATH   # or Linux/amd64, and so on
 ```
 
 This builds into `dis/` inside this tree; nothing is copied into
-InferNode or into wwb.  `prove`'s search is InferNode's sat(2), and
-certificates use its `sat` and `drat` commands, so InferNode must be one
-that has them (`dis/lib/sat.dis`). `WWB` names wwb's tree if it is not
+InferNode or into wwb, and nothing of InferNode's is changed: the
+workbench is bound in.  `WWB` names wwb's tree if it is not
 `../infernode-wwb`. After wwb changes its prose module, build again from
 clean: `mk nuke` and `mk install`.
 
@@ -303,8 +302,8 @@ argument (`argument.logic`), each premise with where it came from (a
 sentence of the problem, quoted with its file and characters, or a
 case), the problem's text (`source`), `prove -P`'s tableau, the
 argument in TPTP, and the clauses it is decided on (`prove -D`, DIMACS)
-with `sat`'s answer, its DRAT proof and `drat`'s check of it (sat(1),
-in InferNode: the checker shares no code with the solver).
+with `phil/sat`'s answer, its DRAT proof and `phil/drat`'s check of it
+(phil-sat(1): the checker shares no code with the solver).
 `tools/verify-certificate` checks it on the host: it reads
 `argument.logic` with a parser of its own and decides it with Z3,
 decides the TPTP too, checks the DRAT proof again step by step with a
@@ -461,6 +460,7 @@ ROOT=/path/to/infernode tests/agent_test.sh      # the phil tool and the philoso
 ROOT=/path/to/infernode tests/drive_test.sh      # phil/drive's rounds, the objector and phil/judge, scripted
 ROOT=/path/to/infernode tests/verdict_test.sh    # phil/verdict, its certificates, and tools/verify-certificate
 ROOT=/path/to/infernode tests/certlink_test.sh   # certificates' clauses linked to their arguments, quantified and in S5
+ROOT=/path/to/infernode tests/sat_test.sh        # phil/sat and phil/drat against answers made by trying every assignment
 EMU=/path/to/sdl/o.emu ROOT=... tests/demo_test.sh  # the guide clicked through in Xenith (SDL emulator)
 ```
 

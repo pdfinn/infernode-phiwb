@@ -36,4 +36,5 @@ test:V:	install
 	tests/drive_test.sh
 	tests/verdict_test.sh
 	tests/certlink_test.sh
+	tests/sat_test.sh
 	tests/demo_test.sh

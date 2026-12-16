@@ -154,3 +154,7 @@ jobs:
     - name: certificates linked to their clauses, quantified and in S5
       working-directory: infernode-phiwb
       run: tests/certlink_test.sh
+
+    - name: phil/sat and phil/drat against answers made by trying every assignment
+      working-directory: infernode-phiwb
+      run: tests/sat_test.sh

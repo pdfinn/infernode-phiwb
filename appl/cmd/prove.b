@@ -1461,7 +1461,7 @@ tptp(prems: list of ref Stmt, c: ref Stmt)
 }
 
 # -D: the clauses whether the premises hold and the conclusion fails is
-# decided on, as sat(1) reads them (DIMACS CNF): unsatisfiable just when
+# decided on, as phil/sat reads them (DIMACS CNF): unsatisfiable just when
 # the argument is valid, or with no conclusion, satisfiable just when the
 # premises can all be true.  The atoms are the first variables, named on
 # comment lines, c atom N name; the rest stand for the formulas' parts.
@@ -3705,7 +3705,7 @@ appendforms(a, b: list of ref Form): list of ref Form
 	return hd a :: appendforms(tl a, b);
 }
 
-# The search is sat(2)'s.  Here a literal is 2v for variable v (from
+# The search is phil/sat's module's (phil-sat(1)).  Here a literal is 2v for variable v (from
 # 0), 2v+1 for its denial; the solver's, DIMACS's, v+1 and -(v+1).
 # Variables 0 to natoms-1 are the atoms, the rest stand for the
 # formulas' parts.
@@ -3878,7 +3878,7 @@ entails(fs: list of ref Form, c: ref Form): int
 # Questions put many times over to one set of formulas, each time to
 # some of them: can they all be true together?  Each formula holds
 # where its guard, a variable of its own, does; a question assumes the
-# guards of the formulas it is about and searches (sat(2)'s
+# guards of the formulas it is about and searches (the module's
 # assumptions), so the formulas go into clauses once and what one
 # question learns serves the rest.  It answers only yes or no, which is
 # a fact of logic and so the same as sat's; the case sat gives, the
