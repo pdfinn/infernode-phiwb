@@ -1,0 +1,4 @@
+atom	men	Socrates and Plato are both truly men
+atom	universal	there is a universal man, one thing common to them
+P1	S2	men -> universal
+P2	S3	!universal

@@ -10,7 +10,8 @@
 # certificate tampered with (a premise changed, the source changed)
 # refused; the side no refutation reaches stands, its certificate a
 # model of its claims that the checker finds and checks, and refused
-# once a claim contradicting them is added.  Needs python3 and z3-solver for the checker's half.
+# once a claim contradicting them is added; a case that settles what the
+# two sides, each with the story, settle oppositely refutes neither.  Needs python3 and z3-solver for the checker's half.
 here=$(cd "$(dirname "$0")/.." && pwd)
 [ -n "$ROOT" ] && [ -f "$ROOT/mkconfig" ] || { echo 'tests/verdict_test.sh: set ROOT' >&2; exit 1; }
 tmp=$(mktemp -d)
@@ -23,11 +24,26 @@ want() {	# file text what
 }
 "$here/phil" verdict v pap frankfurt > undecided 2>&1
 want undecided 'verdict/undecided' 'two coherent positions are undecided'
-want undecided 'they differ on P1 (pap only) and A1 (frankfurt only)' 'the verdict says where the dispute lies'
+want undecided 'they differ on P1 (pap only) and A1 (frankfurt only): the dispute is there' 'the verdict says where the dispute lies'
 "$here/phil" verdict v naive frankfurt > decided 2>&1
 want decided 'verdict/common: naive refuted' 'a position holding all three theses is refuted from what the other side keeps too'
 want decided 'verdict/decided: naive is refuted and frankfurt is not' 'the verdict'
 want decided 'verdict/stands: frankfurt: its claims can all be true together in the story' 'the side no refutation reaches stands, with a certificate'
+cp -r "$here/tests/data/inquiry/universals" u
+"$here/phil" verdict u realist nominalist > begs 2>&1
+want begs 'verdict/begs: case brute settles !universal, which nominalist holds as a thesis and realist denies with the story' 'a case that assumes one side'"'"'s answer to the question in dispute is not counted against the other'
+want begs 'verdict/undecided: realist nominalist' 'with that case set aside, realist and nominalist are undecided'
+if grep -q 'verdict/case: realist refuted' begs; then echo 'FAIL: the begging case refuted the realist'; fail=1; else echo 'PASS: the begging case refutes no one'; fi
+# Frankfurt's case settles that the agent is responsible, which pap and
+# frankfurt, with the story, answer differently; but neither holds it
+# whatever the situation: it is a test, not a thesis
+cp -r v f; mkdir -p f/cases/lena; rm -rf f/verdict
+printf 'own\t1\nguard\t1\nacted\t0\nresp\t1\ncould\t0\n' > f/cases/lena/logic
+printf 'Lena decides on her own; a device would have made her act had she wavered; it did nothing. She is responsible.\n' > f/cases/lena/text
+printf 'possible\t1\thand\ttester\tFrankfurt\n' > f/cases/lena/verdicts
+"$here/phil" verdict f pap frankfurt > frank 2>&1
+want frank 'verdict/case: pap refuted: in case lena' 'a case settling what neither side holds whatever the situation still refutes'
+if grep -q 'verdict/begs' frank; then echo 'FAIL: Frankfurt'"'"'s case taken for begging'; fail=1; else echo 'PASS: Frankfurt'"'"'s case is not taken for begging'; fi
 c=v/verdict/naive-frankfurt/1
 want $c/check 'argue/valid 1' 'phil/prove finds the certificate'"'"'s argument valid'
 want $c/proof 'every branch closes' 'the certificate holds a closed tableau'

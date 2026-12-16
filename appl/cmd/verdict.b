@@ -16,7 +16,10 @@ implement PhilVerdict;
 #	verdict/case	a case judged possible (by a person, by the problem
 #			for its story, or by a model and a reader of its text
 #			alone who agree), in which a general claim the side
-#			keeps fails; the certificate says who judged
+#			keeps fails; the certificate says who judged.  Not a
+#			case that settles, as the other side's theses do,
+#			what the side's claims and the story deny: it
+#			assumes the other side's answer (verdict/begs)
 #
 # A side no refutation reaches has its own certificate:
 #
@@ -154,8 +157,17 @@ pair(pa, pb: ref Position): int
 	else{
 		da := diff(pa.claims, pb.claims);
 		db := diff(pb.claims, pa.claims);
-		print(sys->sprint("%s: verdict/undecided: neither is refuted by a premise both grant, its own claims, or a case both can accept; they differ on %s (%s only) and %s (%s only): the dispute is there",
-			dir, names(da), pa.name, names(db), pb.name));
+		where: string;
+		if(da == nil && db == nil)
+			where = "they hold the same claims";
+		else if(da == nil)
+			where = sys->sprint("%s holds every claim of %s, and %s besides", pb.name, pa.name, names(db));
+		else if(db == nil)
+			where = sys->sprint("%s holds every claim of %s, and %s besides", pa.name, pb.name, names(da));
+		else
+			where = sys->sprint("they differ on %s (%s only) and %s (%s only)", names(da), pa.name, names(db), pb.name);
+		print(sys->sprint("%s: verdict/undecided: %s %s: neither is refuted by a premise both grant, its own claims, or a case both can accept; %s: the dispute is there",
+			dir, pa.name, pb.name, where));
 	}
 	return ra + rb;
 }
@@ -191,6 +203,11 @@ refute(x, y: ref Position): int
 			continue;
 		if(c.by == "model" && !c.read)
 			continue;
+		if((b := begs(x, y, c)) != nil){
+			print(sys->sprint("%s/logic: verdict/begs: case %s settles %s, which %s holds as a thesis and %s denies with the story: it assumes %s's answer to the question in dispute, and is not a case %s can accept",
+				c.dir, c.id, b, y.name, x.name, y.name, x.name));
+			continue;
+		}
 		for(ql := x.claims; ql != nil; ql = tl ql)
 			if(inq->verdict(vs, hd ql) == Inquiry->Fails && !inq->categorical(claimtext(hd ql))){
 				# y survives it?  the case counts against x alone
@@ -206,6 +223,106 @@ refute(x, y: ref Position): int
 			}
 	}
 	return n;
+}
+
+# What a case settles that is y's thesis and x's denial: it follows from
+# y's claims alone, in no situation (so y holds it whatever the case),
+# and x's claims with the story deny it.  The case assumes y's answer to the
+# question in dispute, and x need not grant that it could happen: a
+# case that there is no universal man, though both are men, is the
+# nominalist's thesis put as a situation.  A case that settles what no
+# side holds as a thesis is a test, though the sides' general claims,
+# with the story, answer it differently: that the man in Gettier's case
+# does not know, or that Frankfurt's agent is responsible, is what a
+# reader judges of the case, and is the point of it: neither theory
+# says so but of the situation.
+begs(x, y: ref Position, c: ref Case): string
+{
+	for(fl := situation(c); fl != nil; fl = tl fl){
+		(nil, f) := hd fl;
+		if(entails(ref Position(y.name + " (theses)", y.claims, "", "", 0), f) && entails(x, "!(" + f + ")"))
+			return f;
+	}
+	return nil;
+}
+
+# The formulas a case (or the story) gives, each with its line.
+situation(c: ref Case): list of (int, string)
+{
+	r: list of (int, string);
+	if(c == nil || sys->stat(c.dir + "/logic").t0 < 0)
+		return nil;
+	(nil, vl) := sys->tokenize(readfile(c.dir + "/logic"), "\n");
+	n := 0;
+	for(; vl != nil; vl = tl vl){
+		n++;
+		(nf, fl) := sys->tokenize(hd vl, "\t");
+		f := "";
+		if(nf == 2 && hd tl fl == "1")
+			f = hd fl;
+		else if(nf == 2 && hd tl fl == "0")
+			f = "!" + hd fl;
+		else if(nf == 2 && hd fl == "holds")
+			f = hd tl fl;
+		if(f != "")
+			r = (n, f) :: r;
+	}
+	return revsit(r);
+}
+
+revsit(l: list of (int, string)): list of (int, string)
+{
+	r: list of (int, string);
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+# Whether x's claims, with the story, prove f; claims that contradict
+# each other prove nothing here.
+entailed: list of (string, string, int);
+entails(x: ref Position, f: string): int
+{
+	for(el := entailed; el != nil; el = tl el){
+		(n, g, v) := hd el;
+		if(n == x.name && g == f)
+			return v;
+	}
+	lines: list of string;
+	for(al := inq->atoms(dir); al != nil; al = tl al){
+		(name, nil) := hd al;
+		lines = atomline(name) :: lines;
+	}
+	k := 0;
+	for(pl := x.claims; pl != nil; pl = tl pl)
+		if((cl := claim(hd pl)) != nil)
+			lines = sys->sprint("P%d\t-\t%s", ++k, cl.text) :: lines;
+	if(sys->stat(inq->storyfile(dir)).t0 >= 0 && !suffix(" (theses)", x.name)){
+		story := ref Case(Inquiry->STORY, dir + "/cases/" + Inquiry->STORY, Inquiry->Yes, "given", 0, 0);
+		for(sl := situation(story); sl != nil; sl = tl sl){
+			(nil, g) := hd sl;
+			lines = sys->sprint("A%d\t-\t%s", ++k, g) :: lines;
+		}
+	}
+	lines = sys->sprint("C\t-\t%s", f) :: lines;
+	tmp := sys->sprint("%s/.entails.logic", certdir);
+	mkdirs(certdir);
+	inq->writefile(tmp, rev(lines));
+	(check, nil) := inq->run(PROVE, tmp :: nil);
+	sys->remove(tmp);
+	v := 0;
+	for(l := check; l != nil; l = tl l){
+		if(has(hd l, "argue/inconsistent")){
+			v = 0;
+			break;
+		}
+		# a conclusion that is a premise: circular as an argument, and
+		# entailed all the same
+		if(has(hd l, "argue/valid 1") || has(hd l, "argue/circular"))
+			v = 1;
+	}
+	entailed = (x.name, f, v) :: entailed;
+	return v;
 }
 
 # A side's claims, and the story, can all be true: the certificate
@@ -491,6 +608,11 @@ names(l: list of string): string
 	if(l == nil)
 		return "nothing";
 	return inq->join(l, ", ");
+}
+
+suffix(t, s: string): int
+{
+	return len s >= len t && s[len s - len t:] == t;
 }
 
 has(s, t: string): int

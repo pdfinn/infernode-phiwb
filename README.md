@@ -288,7 +288,10 @@ refute, and how:
 - `verdict/case`: in a case judged possible (by a person, by the
   problem for its own story, or by a model and a reader of its text
   alone who agree; the certificate says which), a general claim the
-  side keeps fails.
+  side keeps fails; not a case that is the other side's thesis put as
+  a situation (what the other side's claims settle in every situation,
+  and this side's claims and the story deny), which assumes the answer
+  in dispute (`verdict/begs`).
 
 Each refutation is a certificate under `dir/verdict/A-B/N`: the
 argument (`argument.logic`), each premise with where it came from (a

@@ -21,7 +21,15 @@ of that kind (`phil/verdict`):
   for its own story; or by a model and a reader of its text alone who
   agree: the certificate says which) in which a general claim one side
   holds fails.  Only a person's judgement makes it binding on a side
-  that denies the situation could be.
+  that denies the situation could be.  A case that settles what the
+  other side's claims settle in every situation, and what this side's
+  claims and the story deny, is that side's thesis put as a situation:
+  it assumes the answer in dispute, and counts against no one
+  (`verdict/begs`).  A situation is a test when neither side holds its
+  answer whatever the situation: Frankfurt's agent responsible,
+  Gettier's man not knowing.  A situation in which there is no
+  universal man, though both are men, is not one: it is the
+  nominalist's thesis, which the realist denies.
 
 And one of the other kind:
 
@@ -102,3 +110,13 @@ agent reaches the known positions, its cases are the known moves, the
 verdicts it certifies are ones the literature accepts, and every
 certificate verifies.  A debate is ready for the workbench when the
 benchmark of its kind (problems whose answer is known) passes first.
+`bench/agent/universals` is the first of the other kind: the problem
+of universals, which the literature does not settle.  Its first live
+runs found the gap `verdict/begs` closes: the objector "refuted" the
+realist with cases that simply had no universal in them, judged
+possible by a reader to whom a world of singulars reads as easily as
+any other.  With those set aside the run's verdict is that realism and
+nominalism are undecided, the dispute named (the realist's claim that
+what is predicated of many is one thing common to them, against the
+nominalist's that whatever exists is singular), and the one refutation
+it certifies is within nominalism.
