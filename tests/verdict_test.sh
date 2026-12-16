@@ -67,6 +67,13 @@ cp -r "$here/tests/data/inquiry/reified" re
 "$here/phil" verdict re realist nominalist > reified 2>&1
 want reified 'verdict/begs: case brute settles !universal(man), which nominalist holds as a thesis' 'reified: a case with no universal man is the nominalist'"'"'s thesis put as a situation'
 want reified 'verdict/undecided: realist nominalist' 'reified: realist and nominalist undecided'
+# the sides replaced by one position that reconciles them, as a live
+# run did: no dispute is left to judge, and the agenda says so
+"$here/phil" agenda re > debate 2>&1
+want debate 'agenda/nodebate 0' 'realist and nominalist named: the dispute is there'
+cp -r re one; printf 'position\tscoped\tP1\tthe agent: each thesis narrowed until all agree\n' > one/positions
+"$here/phil" agenda one > nodebate 2>&1
+want nodebate 'agenda/nodebate: value 2' 'the sides replaced by one reconciling position: agenda/nodebate'
 c=v/verdict/naive-frankfurt/1
 want $c/check 'argue/valid 1' 'phil/prove finds the certificate'"'"'s argument valid'
 want $c/proof 'every branch closes' 'the certificate holds a closed tableau'

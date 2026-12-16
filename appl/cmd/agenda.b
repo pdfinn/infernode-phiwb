@@ -36,6 +36,10 @@ implement Agenda;
 #				beside the one a case refutes, the case's lesson
 #				in it) or show a case cannot happen; value: the
 #				positions
+#	agenda/nodebate		no two named positions that cannot both be
+#				true: the dispute is not there to judge (a
+#				position reconciling the sides is one beside
+#				them, not one in their place); value: 2
 #	agenda/nostory		a problem stated in claims.md with no case
 #				cases/story, its own scenario
 #	agenda/unprobed		a position that survives every counted case and
@@ -68,10 +72,10 @@ Item: adt {
 	text:	string;
 };
 
-Kinconsistent, Knoposition, Knostory, Krefuted, Kdisputed, Khinge, Kmisread, Kunread, Kmodelonly, Kunjudged, Kuntested, Kunprobed, Kdecisive, Kunoccupied: con iota;
+Kinconsistent, Knoposition, Knostory, Krefuted, Kdisputed, Khinge, Kmisread, Kunread, Kmodelonly, Kunjudged, Kuntested, Kunprobed, Kdecisive, Kunoccupied, Knodebate: con iota;
 kindname := array[] of {
 	"inconsistent", "noposition", "nostory", "refuted", "disputed", "hinge", "misread", "unread", "model-only", "unjudged",
-	"untested", "unprobed", "decisive", "unoccupied",
+	"untested", "unprobed", "decisive", "unoccupied", "nodebate",
 };
 
 items: list of ref Item;
@@ -101,6 +105,21 @@ init(nil: ref Draw->Context, args: list of string)
 	pl: list of ref Position;
 	cf := inq->claimsfile(dir);
 	all := appendp(a.coherent, a.named);
+
+	# the dispute: two named positions that cannot both be true, so
+	# that a verdict has sides to judge
+	if(a.claims != nil){
+		debate := 0;
+		for(xl := a.named; xl != nil && !debate; xl = tl xl)
+			for(yl := tl xl; yl != nil && !debate; yl = tl yl)
+				for(il := a.impossible; il != nil; il = tl il)
+					if(subset(hd il, union((hd xl).claims, (hd yl).claims)) && !subset(hd il, (hd xl).claims) && !subset(hd il, (hd yl).claims)){
+						debate = 1;
+						break;
+					}
+		if(!debate)
+			add(2, Knodebate, sys->sprint("%s: no two named positions cannot both be true (%d named): the problem's dispute is not there for a verdict to judge.  Name the positions its sides hold, as the problem states them; a position that reconciles them goes beside them, not in their place", dir + "/positions", len a.named));
+	}
 
 	# named positions: inconsistent, refuted
 	for(pl = a.named; pl != nil; pl = tl pl){
@@ -378,6 +397,14 @@ claimtext(a: ref Analysis, name: string): string
 		if((hd cl).name == name)
 			return (hd cl).text;
 	return "";
+}
+
+union(x, y: list of string): list of string
+{
+	for(; y != nil; y = tl y)
+		if(!inq->member(hd y, x))
+			x = hd y :: x;
+	return x;
 }
 
 add(value, kind: int, text: string)

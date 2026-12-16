@@ -54,7 +54,12 @@ judge, and you say it is your judgement.
   yourself, each P line citing the sentence it came from (S3: the third
   sentence of claims.md); phil prove FILE DOC then checks your reading
   against the sentences (a condition turned round, a negation lost).
-- Name the positions people hold in positions, with who holds them.
+- Name the positions people hold in positions, with who holds them:
+  at least the sides the problem states, which cannot both be true
+  (agenda/nodebate says when no two named positions conflict).  Keep
+  them as the problem states them.  A position of your own that
+  narrows or reconciles them goes beside them, never in their place:
+  the verdict judges the sides.
 - Run phil prove -p on claims.logic first: the sets that cannot all be
   true, and the coherent positions.  Fix any argue/syntax finding at
   once.
