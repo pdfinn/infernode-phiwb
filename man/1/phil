@@ -1973,6 +1973,12 @@ count it is valued by:
 .BR agenda/disputed ,
 .B agenda/model-only
 and
+.B agenda/changed
+(a side named in
+.B positions
+is not what it was when two named positions were first in dispute, as
+.IB dir /sides
+records them: a narrowed side goes beside it, under a name of its own),
 .B agenda/unjudged
 (cases, valued by the positions they would refute),
 .B agenda/untested

@@ -40,6 +40,13 @@ implement Agenda;
 #				true: the dispute is not there to judge (a
 #				position reconciling the sides is one beside
 #				them, not one in their place); value: 2
+#	agenda/changed		a side is not what it was when first named: the
+#				first time two named positions are in dispute,
+#				each named position's claims are recorded in
+#				dir/sides; a side since given other claims, or
+#				no longer named, is an item (narrow beside it;
+#				to correct a misreading, change dir/sides and
+#				say why in dir/moves); value: 2
 #	agenda/nostory		a problem stated in claims.md with no case
 #				cases/story, its own scenario
 #	agenda/unprobed		a position that survives every counted case and
@@ -72,10 +79,10 @@ Item: adt {
 	text:	string;
 };
 
-Kinconsistent, Knoposition, Knostory, Krefuted, Kdisputed, Khinge, Kmisread, Kunread, Kmodelonly, Kunjudged, Kuntested, Kunprobed, Kdecisive, Kunoccupied, Knodebate: con iota;
+Kinconsistent, Knoposition, Knostory, Krefuted, Kdisputed, Khinge, Kmisread, Kunread, Kmodelonly, Kunjudged, Kuntested, Kunprobed, Kdecisive, Kunoccupied, Knodebate, Kchanged: con iota;
 kindname := array[] of {
 	"inconsistent", "noposition", "nostory", "refuted", "disputed", "hinge", "misread", "unread", "model-only", "unjudged",
-	"untested", "unprobed", "decisive", "unoccupied", "nodebate",
+	"untested", "unprobed", "decisive", "unoccupied", "nodebate", "changed",
 };
 
 items: list of ref Item;
@@ -119,6 +126,7 @@ init(nil: ref Draw->Context, args: list of string)
 					}
 		if(!debate)
 			add(2, Knodebate, sys->sprint("%s: no two named positions cannot both be true (%d named): the problem's dispute is not there for a verdict to judge.  Name the positions its sides hold, as the problem states them; a position that reconciles them goes beside them, not in their place", dir + "/positions", len a.named));
+		sides(a, debate);
 	}
 
 	# named positions: inconsistent, refuted
@@ -443,6 +451,101 @@ before(x, y: ref Item): int
 	if(x.value != y.value)
 		return x.value > y.value;
 	return x.kind < y.kind;
+}
+
+# The sides as first named, kept in dir/sides (a line each: side, its
+# name, its claims' formulas joined by " ;; "), recorded the first time
+# two named positions are in dispute; a side whose claims have changed
+# since, or that is no longer named, an item.
+sides(a: ref Analysis, debate: int)
+{
+	file := a.dir + "/sides";
+	fd := sys->open(file, Sys->OREAD);
+	if(fd == nil){
+		if(!debate)
+			return;
+		lines: list of string;
+		for(pl := a.named; pl != nil; pl = tl pl)
+			lines = sys->sprint("side\t%s\t%s", (hd pl).name, inq->join(texts(a, (hd pl).claims), " ;; ")) :: lines;
+		inq->writefile(file, rev(lines));
+		return;
+	}
+	text := "";
+	buf := array[8192] of byte;
+	while((n := sys->read(fd, buf, len buf)) > 0)
+		text += string buf[0:n];
+	(nil, ls) := sys->tokenize(text, "\n");
+	for(; ls != nil; ls = tl ls){
+		(nf, fl) := sys->tokenize(hd ls, "\t");
+		if(nf < 2 || hd fl != "side")
+			continue;
+		name := hd tl fl;
+		was: list of string;
+		if(nf > 2)
+			was = splitsemi(hd tl tl fl);
+		p: ref Position;
+		for(pl := a.named; pl != nil; pl = tl pl)
+			if((hd pl).name == name)
+				p = hd pl;
+		if(p == nil){
+			add(2, Kchanged, sys->sprint("%s: the side %s, as first named, is no longer named in positions: keep the problem's sides as it states them", file, name));
+			continue;
+		}
+		now := texts(a, p.claims);
+		dropped, added: list of string;
+		for(wl := was; wl != nil; wl = tl wl)
+			if(!inq->member(hd wl, now))
+				dropped = hd wl :: dropped;
+		for(nl := now; nl != nil; nl = tl nl)
+			if(!inq->member(hd nl, was))
+				added = hd nl :: added;
+		if(dropped == nil && added == nil)
+			continue;
+		what := "";
+		if(dropped != nil)
+			what = "dropped " + inq->join(rev(dropped), "; ");
+		if(added != nil){
+			if(what != "")
+				what += "; ";
+			what += "added " + inq->join(rev(added), "; ");
+		}
+		add(2, Kchanged, sys->sprint("%s:%d: %s's claims are not those it had when first named (%s): a side is kept as the problem states it; name a narrowed or changed position apart, beside it (to correct a misreading of the problem, change %s and say why in moves)", p.file, p.line, name, what, file));
+	}
+}
+
+# The formulas of the claims named, blanks taken out, sorted.
+texts(a: ref Analysis, names: list of string): list of string
+{
+	r: list of string;
+	for(; names != nil; names = tl names)
+		for(cl := a.claims; cl != nil; cl = tl cl)
+			if((hd cl).name == hd names)
+				r = inq->squeeze((hd cl).text) :: r;
+	# sort, so a side's claims compare however they are ordered
+	ra := array[len r] of string;
+	i := 0;
+	for(; r != nil; r = tl r)
+		ra[i++] = hd r;
+	for(i = 1; i < len ra; i++)
+		for(j := i; j > 0 && ra[j] < ra[j-1]; j--)
+			(ra[j], ra[j-1]) = (ra[j-1], ra[j]);
+	for(i = len ra - 1; i >= 0; i--)
+		r = ra[i] :: r;
+	return r;
+}
+
+splitsemi(s: string): list of string
+{
+	r: list of string;
+	start := 0;
+	for(i := 0; i + 4 <= len s; i++)
+		if(s[i:i+4] == " ;; "){
+			r = s[start:i] :: r;
+			start = i + 4;
+			i += 3;
+		}
+	r = s[start:] :: r;
+	return rev(r);
 }
 
 subset(a, b: list of string): int

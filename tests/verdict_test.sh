@@ -96,6 +96,25 @@ if command -v python3 >/dev/null && python3 -c 'import z3' 2>/dev/null; then
 	python3 "$here/tools/verify-certificate" mb/verdict > mbverify 2>&1
 	want mbverify '2 certificate(s): all pass' 'S5: both sides'"'"' certificates checked outside InferNode, one with no modal operator'
 fi
+# a live run's Abelard case: man, a natural kind, wholly in Socrates and
+# wholly in Plato.  The realist's own claims give each part; the
+# nominalist denies them only together, so the parts are taken together
+# and the case begs the question against the nominalist
+cp -r "$here/tests/data/inquiry/wholly" wh
+"$here/phil" cases wh > whcases 2>&1
+want whcases 'cases/begs: case abel settles (natural(man)) & (kindof(man)) & (wholly(man, socrates)) & (wholly(man, plato)), which realist holds as a thesis and nominalist (the nominalist) denies' 'wholly: a case whose parts the realist'"'"'s claims give, denied only together, begs'
+# a side changed after it was first named: the agenda records the sides
+# the first time two named positions are in dispute, and says when one
+# is no longer what it was, or no longer named
+"$here/phil" agenda wh > whagenda 2>&1
+want wh/sides 'side	realist	' 'the sides recorded the first time they are in dispute'
+want whagenda 'agenda/changed 0' 'the sides as first named: nothing changed'
+sed -i.o 's/^position	realist	P1 P3 P9 A1 A2 A3/position	realist	P1 P3 P9 A1 A3/' wh/positions
+"$here/phil" agenda wh > whagenda2 2>&1
+want whagenda2 "realist's claims are not those it had when first named (dropped natural(man))" 'a side narrowed in place: agenda/changed names what it dropped'
+sed -i.o 's/^position	nominalist/position	nomi/' wh/positions
+"$here/phil" agenda wh > whagenda3 2>&1
+want whagenda3 'the side nominalist, as first named, is no longer named in positions' 'a side renamed: agenda/changed'
 # the sides replaced by one position that reconciles them, as a live
 # run did: no dispute is left to judge, and the agenda says so
 "$here/phil" agenda re > debate 2>&1

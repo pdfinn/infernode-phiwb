@@ -95,8 +95,8 @@ checks = [
     # both cases set no evil needed, which is atheism's thesis A2 put as
     # a situation: they beg the question against the theodicy, as
     # phil/verdict would say, and phil/cases does not count them
-    ("cases/begs: case fawn settles !needed, which atheism holds as a thesis and theodicy (the theist with a greater-good theodicy) denies with the story", "phil cases: a case that is atheism's thesis as a situation not counted against the theodicy"),
-    ("cases/begs: case quake settles !needed, which atheism holds as a thesis and theodicy", "phil cases: the agent's case, the same, not counted either"),
+    ("cases/begs: case fawn settles (evil) & (!needed), which atheism holds as a thesis and theodicy (the theist with a greater-good theodicy) denies with the story", "phil cases: a case that is atheism's thesis as a situation not counted against the theodicy"),
+    ("cases/begs: case quake settles (evil) & (!needed), which atheism holds as a thesis and theodicy", "phil cases: the agent's case, the same, not counted either"),
     ("cases/model-only: case quake", "the agent's own verdict marked as a model's"),
     ("A1: in no set that cannot all be true; fails, only by begging the question (not counted), case fawn, quake", "phil ledger: what A1 costs, its begging cases apart"),
     ("error: no command rm", "the agent cannot run what is not the workbench"),

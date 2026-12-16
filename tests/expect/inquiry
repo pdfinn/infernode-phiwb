@@ -83,6 +83,7 @@ evil: agenda/unprobed 8
 evil: agenda/decisive 0
 evil: agenda/unoccupied 4
 evil: agenda/nodebate 0
+evil: agenda/changed 0
 evil: agenda/open 17
 # a person judges the fawn possible, and the soul-making case not
 evil/claims.logic: agenda/unprobed: value 5: the position that gives up A2 survives every counted case: write the case that would refute it, if there is one
@@ -116,6 +117,7 @@ evil: agenda/unprobed 8
 evil: agenda/decisive 0
 evil: agenda/unoccupied 4
 evil: agenda/nodebate 0
+evil: agenda/changed 0
 evil: agenda/open 16
 # judges who disagree
 evil/cases/soulmaking/verdicts:1: cases/disputed: case soulmaking: its human judges differ on whether it could happen; not counted until they agree

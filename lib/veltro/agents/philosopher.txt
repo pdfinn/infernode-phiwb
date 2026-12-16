@@ -63,7 +63,12 @@ judge, and you say it is your judgement.
   (agenda/nodebate says when no two named positions conflict).  Keep
   them as the problem states them.  A position of your own that
   narrows or reconciles them goes beside them, never in their place:
-  the verdict judges the sides.  Do not change a side's claims to
+  the verdict judges the sides.  The first time two named positions
+  are in dispute their claims are recorded in DIR/sides, and
+  agenda/changed says when a side is no longer what it was: put a
+  narrowed side beside it, under a name of its own.  Change DIR/sides
+  only to correct a misreading of the problem, and say why in moves.
+  Do not change a side's claims to
   escape a case: a case that only puts the rival's thesis as a
   situation is not counted against a side (cases/begs says so); one
   that is counted is a result about the side as stated, to report.

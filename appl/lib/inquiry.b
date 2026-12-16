@@ -151,15 +151,46 @@ appendpos(a, b: list of ref Position): list of ref Position
 	return r;
 }
 
+# The case begs the question against x, as y has it, when what it says
+# that y's theses give, taken together, x with the story denies: the
+# case puts y's answer as a situation.  Its parts are taken together
+# because a side may deny only their meeting (that one thing is wholly
+# in Socrates and wholly in Plato) and not either alone.
 begs(a: ref Analysis, x, y: ref Position, c: ref Case): string
 {
 	prepare(a);
+	f := given(a, y, c);
+	if(f != nil && entails(a, x.claims, 1, "!(" + f + ")"))
+		return f;
+	return nil;
+}
+
+# What case c says that y's theses alone give: its parts so given,
+# joined by and; nil if none.
+given(a: ref Analysis, y: ref Position, c: ref Case): string
+{
+	story: list of string;
+	for(sl := situation(storyfile(a.dir)); sl != nil; sl = tl sl)
+		story = squeeze((hd sl).t1) :: story;
+	parts: list of string;
 	for(fl := situation(c.dir + "/logic"); fl != nil; fl = tl fl){
 		(nil, f) := hd fl;
-		if(entails(a, y.claims, 0, f) && entails(a, x.claims, 1, "!(" + f + ")"))
-			return f;
+		# what the story already says is no part of what the case adds
+		if(member(squeeze(f), story) || !entails(a, y.claims, 0, f))
+			continue;
+		parts = f :: parts;
 	}
-	return nil;
+	if(parts == nil)
+		return nil;
+	if(tl parts == nil)
+		return hd parts;
+	r := "";
+	for(parts = reverse(parts); parts != nil; parts = tl parts){
+		if(r != "")
+			r += " & ";
+		r += "(" + hd parts + ")";
+	}
+	return r;
 }
 
 samelist(a, b: list of string): int
@@ -211,27 +242,44 @@ prepare(a: ref Analysis)
 	if(member(key, prepared))
 		return;
 	prepared = key :: prepared;
-	story := situation(storyfile(a.dir));
-	qs: list of (list of string, int, string);	# claims, with the story, formula
+	# the pairs to ask about: a position a counted case refutes, and a
+	# rival named in positions
+	pairs: list of (ref Position, ref Position, ref Case);
 	for(pl := appendpos(a.coherent, a.named); pl != nil; pl = tl pl){
 		p := hd pl;
 		for(cl := a.cases; cl != nil; cl = tl cl){
 			(c, nil) := hd cl;
 			if(c.id == STORY || !counted(c) || refutes(a, p, c) == nil)
 				continue;
-			sit := situation(c.dir + "/logic");
 			for(yl := a.named; yl != nil; yl = tl yl){
 				y := hd yl;
-				if(y.name == p.name || samelist(y.claims, p.claims))
-					continue;
-				for(fl := sit; fl != nil; fl = tl fl){
-					(nil, f) := hd fl;
-					qs = (y.claims, 0, f) :: qs;
-					qs = (p.claims, 1, "!(" + f + ")") :: qs;
-				}
+				if(y.name != p.name && !samelist(y.claims, p.claims))
+					pairs = (p, y, c) :: pairs;
 			}
 		}
 	}
+	# first what each rival's theses give of each case, then whether the
+	# position, with the story, denies that
+	qs: list of (list of string, int, string);
+	for(l := pairs; l != nil; l = tl l){
+		(nil, y, c) := hd l;
+		for(fl := situation(c.dir + "/logic"); fl != nil; fl = tl fl)
+			qs = (y.claims, 0, (hd fl).t1) :: qs;
+	}
+	batch(a, qs);
+	qs = nil;
+	for(l = pairs; l != nil; l = tl l){
+		(p, y, c) := hd l;
+		if((f := given(a, y, c)) != nil)
+			qs = (p.claims, 1, "!(" + f + ")") :: qs;
+	}
+	batch(a, qs);
+}
+
+# Questions of entailment put to prove -Q in one run, the answers kept
+# for entails.
+batch(a: ref Analysis, qs: list of (list of string, int, string))
+{
 	if(qs == nil)
 		return;
 	# the file: the claims' atoms, logic and domain, every claim, the
@@ -241,7 +289,7 @@ prepare(a: ref Analysis)
 		lines = sys->sprint("%s\t-\t%s", (hd cl).name, (hd cl).text) :: lines;
 	k := 0;
 	snames: list of string;
-	for(sl := story; sl != nil; sl = tl sl){
+	for(sl := situation(storyfile(a.dir)); sl != nil; sl = tl sl){
 		nm := sys->sprint("STORY%d", ++k);
 		snames = nm :: snames;
 		lines = sys->sprint("%s\t-\t%s", nm, (hd sl).t1) :: lines;

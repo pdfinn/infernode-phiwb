@@ -11,3 +11,4 @@ agenda/unprobed		= 0
 agenda/nostory		= 0
 agenda/noposition	= 0
 agenda/nodebate		= 0
+agenda/changed		= 0
