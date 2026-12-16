@@ -149,8 +149,22 @@ narrowed both sides to escape it before the verdict set it aside; and
 `phil judge` could not read atoms with places, so the agent rewrote the
 claims as plain atoms, in which Abelard's argument cannot be put.
 `cases` now sets the case aside as `verdict` does (`cases/begs`), and
-`judge` reads atoms with places instance by instance.  With those set
-aside the run's verdict is that realism and
+`judge` reads atoms with places instance by instance.  Two more runs
+found two more: a case whose parts the realist's claims each give, and
+which the nominalist denies only together (the universal wholly in
+Socrates and wholly in Plato), was tested a part at a time and passed
+(the parts are now taken together); and the agent narrowed the realist
+in its own name (`agenda/changed` now says so, from `dir/sides`).  The
+fourth run kept both sides as stated, wrote with properties as things,
+and set three cases aside as begging.  It still "refuted" the realist,
+with cases that put the nominalist's or the conceptualist's answer as
+a situation (man truly said of both with no common nature).  The
+begging test does not catch them, because the agent's nominalist
+states no bare thesis that there are no universals.  All three are
+judged possible only by models, and the agenda says a person should
+judge each.  In metaphysics, whether such a situation could be is the
+question in dispute, and a person's judgement is what decides it.  With
+those set aside the first run's verdict was that realism and
 nominalism are undecided, the dispute named (the realist's claim that
 what is predicated of many is one thing common to them, against the
 nominalist's that whatever exists is singular), and the one refutation

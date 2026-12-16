@@ -140,6 +140,11 @@ way: `drat-trim argument.cnf argument.drat`.
   are not linked back to the argument by the checker; in every other
   logic they are.
 - The independent reader is the same model family as the agent.
+- The test for a case that begs the question sees only what the sides'
+  claims say.  A side formalized without its bare thesis (a nominalist
+  with no claim that there are no universals) lets a case that puts
+  that thesis as a situation through.  In metaphysics, judge
+  model-only cases yourself before taking a verdict that rests on them.
 - A run is a few rounds of a few model sessions; it finds the moves the
   literature knows on the benchmark problems, but it is not a substitute
   for reading the literature.
