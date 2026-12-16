@@ -27,9 +27,9 @@ echo '#' judges who disagree
 echo 'possible	1	hand	another' >> evil/cases/soulmaking/verdicts
 phil/cases evil | grep disputed
 echo '#' a word every inconsistency turns on, until splits says it was weighed
-phil/agenda ../../data/inquiry/pap | grep 'hinge'
-echo '#' a reading by a reader, beside the case: what its text does not say
 cp -r ../../data/inquiry/pap pap
+phil/agenda pap | grep 'hinge'
+echo '#' a reading by a reader, beside the case: what its text does not say
 echo 'possible	1	reader	haiku	coherent' >> pap/cases/jones/verdicts
 echo 'resp	1
 decides	1

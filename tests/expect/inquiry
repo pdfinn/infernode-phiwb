@@ -116,8 +116,8 @@ evil: agenda/open 17
 # judges who disagree
 evil/cases/soulmaking/verdicts:1: cases/disputed: case soulmaking: its human judges differ on whether it could happen; not counted until they agree
 # a word every inconsistency turns on, until splits says it was weighed
-../../data/inquiry/pap/claims.logic:2: agenda/hinge: value 3: could is in every one of the 3 sets that cannot all be true: if it is one word doing two jobs, split it (two atoms, the claims rewritten over them) and see what prove -p says; either way say so in ../../data/inquiry/pap/splits
-../../data/inquiry/pap: agenda/hinge 1
+pap/claims.logic:2: agenda/hinge: value 3: could is in every one of the 3 sets that cannot all be true: if it is one word doing two jobs, split it (two atoms, the claims rewritten over them) and see what prove -p says; either way say so in pap/splits
+pap: agenda/hinge 1
 # a reading by a reader, beside the case: what its text does not say
 pap/cases/jones/logic: agenda/misread: value 1: case jones: its logic says what its text, to a reader, does not: could (the reader leaves it open): say it in the text, or take it out of the logic
 pap: agenda/hinge 0
