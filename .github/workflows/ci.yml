@@ -149,6 +149,4 @@ jobs:
 
     - name: phil/verdict and tools/verify-certificate
       working-directory: infernode-phiwb
-      run: |
-        pip install z3-solver
-        tests/verdict_test.sh
+      run: tests/verdict_test.sh
