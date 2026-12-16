@@ -281,8 +281,10 @@ refute, and how:
 - `verdict/common`: from claims both keep (and the problem's story,
   held fixed), a claim only one keeps is false: binding on both;
 - `verdict/self`: from a side's own claims, one of them is false;
-- `verdict/case`: in a case a reader read and a person (or the
-  problem) accepts as possible, a general claim the side keeps fails.
+- `verdict/case`: in a case judged possible (by a person, by the
+  problem for its own story, or by a model and a reader of its text
+  alone who agree; the certificate says which), a general claim the
+  side keeps fails.
 
 Each refutation is a certificate under `dir/verdict/A-B/N`: the
 argument (`argument.logic`), each premise with where it came from (a

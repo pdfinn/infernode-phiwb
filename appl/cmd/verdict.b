@@ -13,9 +13,10 @@ implement PhilVerdict;
 #			both, since each grants the premises
 #	verdict/self	from the side's own claims (and the story), one of
 #			its claims is false: it cannot hold them all
-#	verdict/case	a case read by a reader and judged possible (a
-#			person's line, or the story's), in which a claim the
-#			side keeps fails
+#	verdict/case	a case judged possible (by a person, by the problem
+#			for its story, or by a model and a reader of its text
+#			alone who agree), in which a general claim the side
+#			keeps fails; the certificate says who judged
 #
 # None decides which side is true.  When neither side is refuted the
 # verdict is verdict/undecided, and the claims they differ on are where
@@ -126,7 +127,7 @@ init(nil: ref Draw->Context, args: list of string)
 pair(pa, pb: ref Position): int
 {
 	ncert = 0;
-	certdir = dir + "/verdict/" + pa.name + "-" + pb.name;
+	certdir = dir + "/verdict/" + safe(pa.name) + "-" + safe(pb.name);
 	mkdirs(certdir);
 	ra := refute(pa, pb);
 	rb := refute(pb, pa);
@@ -455,6 +456,17 @@ mkdirs(path: string)
 		if(sys->stat(p).t0 < 0)
 			sys->create(p, Sys->OREAD, Sys->DMDIR|8r775);
 	}
+}
+
+# a position's name as one word of a path
+safe(s: string): string
+{
+	for(i := 0; i < len s; i++){
+		c := s[i];
+		if(!(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_' || c == '.'))
+			s[i] = '_';
+	}
+	return s;
 }
 
 rev(l: list of string): list of string

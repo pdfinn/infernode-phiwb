@@ -1,0 +1,97 @@
+# From a debate to a certified verdict
+
+The aim: point the workbench at a debate (medieval nominalism against
+realism about universals, say), have an agent work it, and come back
+with a verdict a machine can check, as agents working on open problems
+in mathematics come back with proofs Lean checks.
+
+## What can be certified, and what cannot
+
+A proof in mathematics is checkable because its axioms are fixed and
+granted.  The same holds here, and only here: what a machine can
+certify about a debate is what follows from what.  Three results are
+of that kind (`phil/verdict`):
+
+- **common**: from claims both sides grant (and the problem's story,
+  held fixed), a claim only one side holds is false.  Binding on both:
+  each has granted every premise.
+- **self**: a side cannot hold all it holds; from its own claims one
+  of them is false.
+- **case**: a situation judged possible (by a person; by the problem,
+  for its own story; or by a model and a reader of its text alone who
+  agree: the certificate says which) in which a general claim one side
+  holds fails.  Only a person's judgement makes it binding on a side
+  that denies the situation could be.
+
+What no machine certifies: that a premise is true, that a reading of a
+text is faithful, that a situation could really happen, or that a
+cheaper position (fewer entities: Ockham's razor) is the right one.
+Where a verdict is undecided the workbench says where the dispute
+lies, the claims the sides differ on that nothing both grant decides,
+and that is a finding, not a failure.  The nominalist and the realist
+both take logic for the arbiter, which is what makes the first two
+results binding on them.
+
+## The pipeline as built
+
+| Step | Tool | Checked by |
+|---|---|---|
+| a problem stated in prose | `claims.md` | |
+| its claims written as logic, each pinned to its sentence | the agent (`philosopher` persona) | `prove`'s read-back of each statement beside its sentence |
+| the story held fixed, the coherent positions | `prove -p -k` | `prove` (and Z3: `tests/prove_z3_test.sh`) |
+| what is open, most valuable first | `phil/agenda` | rules only |
+| cases written, attacked by an objector | the agent, the `objector` persona | `prove -k`; `phil/judge`, a reader given only the case's text |
+| when the work is done | `phil/drive` against `lib/phil/done` | `wwb/gate` |
+| the verdict, each refutation a certificate | `phil/verdict -a` | `tools/verify-certificate`: a parser of its own, Z3, the quotes against the source |
+| does it reach known results | `bench/agent` | a person, against `expected` |
+
+## What a debate like nominalism needs that is not built
+
+In the order they would be needed:
+
+1. **Several primary texts, each side's own.**  A side's commitments
+   should come from its own works (Ockham's *Summa Logicae*, Scotus's
+   *Ordinatio*), each premise pinned to a passage, not from one
+   statement of the problem.  `phil/corpus` and `phil/align` read a
+   field's works as one; the driver and the verdict work on one
+   problem directory.  Wanted: a verdict over a corpus's shared atoms,
+   positions as works' commitments (`claims`), citations into each
+   work (`phil/canon` resolves Bekker and Stephanus numbers).
+2. **Readers in the agent's tool calls.**  The workbench's blinded
+   readers (`argue`, `read`, `settle`) are shell scripts, and a tool
+   call's `/prog` is its own process's alone, so sh, which waits for
+   each process it starts through `/prog`, cannot run there.  The
+   agent reads instead, and `phil/judge` (Limbo) reads cases.  For
+   texts at the scale of a corpus, independent readers of the texts
+   themselves are wanted: a `/prog` in a tool call holding the call's
+   own processes (InferNode), or the readers rewritten in Limbo.
+3. **Logic enough for the dispute.**  Universals are a dispute about
+   predication and what things share: relations, quantifiers over
+   individuals and over properties.  `prove` decides propositional,
+   modal and monadic first-order logic, and the rest it proves where it
+   can or calls undecided; it has no second-order logic.  Its TPTP goes
+   to E or Vampire for first-order problems; higher-order needs THF and
+   a prover for it, or Lean.
+4. **Checkers other than Z3.**  `tools/verify-certificate` decides each
+   certificate with Z3, a decision, not a proof object.  A proof object
+   checked by a small kernel (Lean's, or a TSTP proof checked by a
+   proof checker) would be stronger.  Each is a dependency to be put to
+   whoever maintains the tree.
+5. **Readers of more than one kind.**  Every reader is a model of one
+   family today.  Agreement across model families, and the rule-based
+   reader (`phil/skeleton`), counted apart, would make a reading's
+   faithfulness evidence rather than assertion.
+6. **Compute.**  A debate of a few dozen claims across a handful of
+   works means many rounds of an agent, an objector and readers, and
+   many runs to see that a verdict is stable across them.  The tooling
+   runs unattended (`phil/drive`); the cost is the model's.
+
+## How to tell it works
+
+`bench/agent` gives the agent problems whose results are settled
+(Frankfurt, Gettier, Mackie's problem of evil) as prose alone, and
+`expected` says what the literature settles.  A run is good when the
+agent reaches the known positions, its cases are the known moves, the
+verdicts it certifies are ones the literature accepts, and every
+certificate verifies.  A debate is ready for the workbench when the
+benchmark of its kind (problems whose answer is known) passes first.
