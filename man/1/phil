@@ -1923,6 +1923,9 @@ holds as a thesis, and what a position's claims with the story deny,
 puts the rival's thesis as a situation: it is not counted against the
 position
 .RB ( cases/begs ),
+nor against a claim every position holding it denies the case for
+.RB ( cases/begged ;
+the ledger lists such cases apart),
 as
 .I verdict
 does not count it

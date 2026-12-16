@@ -17,6 +17,9 @@ implement Cases;
 #				generality or mode) false in a case: a case that
 #				could be does not refute it, and it is not counted
 #	cases/position-fails	a position fails a case, and which claim
+#	cases/begged		a claim fails a case only by its begging the
+#				question against every position holding it:
+#				not counted
 #	cases/begs		a case a position fails settles what a rival
 #				named in positions holds as a thesis and the
 #				position denies with the story: it assumes the
@@ -92,6 +95,8 @@ init(nil: ref Draw->Context, args: list of string)
 			l := hd ll;
 			if(has(l, "cases/fails: ") && categoricalfail(a, l))
 				print(sub(l, "cases/fails: ", "cases/beside: ") + ": a claim about how things are, false in a situation that could be: the case does not refute it");
+			else if(has(l, "cases/fails: ") && (bf := claimbegs(a, l, c)) != nil)
+				print(sub(l, "cases/fails: ", "cases/begged: ") + ": " + bf);
 			else if(has(l, "cases/fails: ")){
 				nfails++;
 				print(l);
@@ -169,11 +174,31 @@ coherentname(s: string): string
 }
 
 # prove's line for a claim that is categorical: P2 (S2): fails in case x
+# A claim's failure in case c that begs the question for every position
+# holding it: why, or nil.
+claimbegs(a: ref Analysis, l: string, c: ref Case): string
+{
+	i := 0;
+	for(; i + 13 <= len l; i++)
+		if(l[i:i+13] == "cases/fails: ")
+			break;
+	m := l[i+13:];
+	for(j := 0; j < len m; j++)
+		if(m[j] == ' ' || m[j] == ':'){
+			m = m[0:j];
+			break;
+		}
+	(f, by) := inq->claimbegs(a, m, c);
+	if(f == nil)
+		return nil;
+	return sys->sprint("it settles %s, %s's thesis, which every position holding %s denies with the story: the case assumes the answer in dispute, and does not refute %s", f, by, m, m);
+}
+
 categoricalfail(a: ref Analysis, l: string): int
 {
 	i := 0;
-	for(; i + 14 <= len l; i++)
-		if(l[i:i+14] == "cases/fails: ")
+	for(; i + 13 <= len l; i++)
+		if(l[i:i+13] == "cases/fails: ")
 			break;
 	m := l[i+13:];
 	for(j := 0; j < len m; j++)

@@ -74,6 +74,9 @@ want reified 'verdict/undecided: realist nominalist' 'reified: realist and nomin
 # begging case against the realist, and says why
 "$here/phil" cases re > recases 2>&1
 want recases 'cases/begs: case brute settles !universal(man), which nominalist holds as a thesis and realist (the realist) denies with the story' 'reified: phil/cases sets the begging case aside, saying why'
+want recases 'cases/begged: P2 (S2): fails in case brute: it settles !universal(man), nominalist'"'"'s thesis' 'reified: the claim'"'"'s own failure marked as begging too, not counted'
+"$here/phil" ledger re > reledger 2>&1
+want reledger 'fails, only by begging the question (not counted), case brute' 'reified: the ledger sets the begging case apart from the claim'"'"'s failures'
 if grep -q 'cases/position-fails: realist' recases; then echo 'FAIL: the begging case counted against the realist'; fail=1; else echo 'PASS: the begging case not counted against the realist'; fi
 # in S5: the claims' logic line goes with every argument put to prove,
 # so begging is found there and the certificates read in S5 (they were

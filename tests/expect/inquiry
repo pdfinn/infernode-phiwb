@@ -33,11 +33,11 @@ evil/claims.md:1: cases/open: P1 (S1): case fawn does not settle it
 evil/claims.md:2: cases/open: P2 (S2): case fawn does not settle it
 evil/claims.md:3: cases/holds: P3 (S3): holds in case fawn
 evil/claims.md:4: cases/open: P4 (S4): case fawn does not settle it
-evil/claims.md:5: cases/fails: A1 (S5): fails in case fawn
+evil/claims.md:5: cases/beside: A1 (S5): fails in case fawn: a claim about how things are, false in a situation that could be: the case does not refute it
 evil/claims.md:6: cases/holds: A2 (S6): holds in case fawn
 evil/cases/soulmaking/verdicts: cases/unjudged: case soulmaking: nobody has said whether it could happen (possible 1 or 0 in verdicts); not counted
 evil: cases/counted 1
-evil: cases/fails 1
+evil: cases/fails 0
 evil: cases/positions 8
 evil: cases/survives 8
 # ledger

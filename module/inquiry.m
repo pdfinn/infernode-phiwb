@@ -83,6 +83,11 @@ Inquiry: module
 	# begs nothing
 	begs:	fn(a: ref Analysis, x, y: ref Position, c: ref Case): string;
 	begging:	fn(a: ref Analysis, p: ref Position, c: ref Case): (string, string);
+	# the same for a claim: a case it fails begs the question when every
+	# position that holds the claim and fails the case (coherent or
+	# named, one at least) fails it only by begging; what it settles and
+	# whose thesis that is, or nil
+	claimbegs:	fn(a: ref Analysis, claim: string, c: ref Case): (string, string);
 	# whether the claims named, with the story if story, prove f
 	entails:	fn(a: ref Analysis, claims: list of string, story: int, f: string): int;
 	situation:	fn(file: string): list of (int, string);	# a case's or the story's formulas, with their lines

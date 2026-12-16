@@ -56,18 +56,23 @@ init(nil: ref Draw->Context, args: list of string)
 		for(il := a.impossible; il != nil; il = tl il)
 			if(inq->member(c.name, hd il))
 				nsets++;
-		fails, holds, open: list of string;
+		fails, holds, open, begged: list of string;
 		for(vl := a.cases; vl != nil; vl = tl vl){
 			(k, vs) := hd vl;
 			if(!inq->counted(k))
 				continue;
 			case inq->verdict(vs, c.name) {
-			Inquiry->Fails =>	fails = k.id :: fails;
+			Inquiry->Fails =>
+				(bf, nil) := inq->claimbegs(a, c.name, k);
+				if(bf != nil)
+					begged = k.id :: begged;
+				else
+					fails = k.id :: fails;
 			Inquiry->Holds =>	holds = k.id :: holds;
 			Inquiry->Open or Inquiry->Vacuous =>	open = k.id :: open;
 			}
 		}
-		(fails, holds, open) = (rev(fails), rev(holds), rev(open));
+		(fails, holds, open, begged) = (rev(fails), rev(holds), rev(open), rev(begged));
 		kept := 0;
 		for(pl = a.coherent; pl != nil; pl = tl pl)
 			if(inq->member(c.name, (hd pl).claims))
@@ -89,6 +94,8 @@ init(nil: ref Draw->Context, args: list of string)
 			msg += sys->sprint("in %d sets that cannot all be true", nsets);
 		if(fails != nil)
 			msg += "; fails case " + inq->join(fails, ", ");
+		if(begged != nil)
+			msg += "; fails, only by begging the question (not counted), case " + inq->join(begged, ", ");
 		if(holds != nil)
 			msg += "; holds in case " + inq->join(holds, ", ");
 		if(fails == nil && holds == nil)

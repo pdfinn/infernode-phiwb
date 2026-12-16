@@ -126,6 +126,30 @@ begging(a: ref Analysis, p: ref Position, c: ref Case): (string, string)
 	return (f, by);
 }
 
+claimbegs(a: ref Analysis, claim: string, c: ref Case): (string, string)
+{
+	(f, by) := (string nil, string nil);
+	for(pl := appendpos(a.coherent, a.named); pl != nil; pl = tl pl){
+		p := hd pl;
+		if(!member(claim, p.claims) || !member(claim, refutes(a, p, c)))
+			continue;
+		(bf, bby) := begging(a, p, c);
+		if(bf == nil)
+			return (nil, nil);
+		if(f == nil)
+			(f, by) = (bf, bby);
+	}
+	return (f, by);
+}
+
+appendpos(a, b: list of ref Position): list of ref Position
+{
+	r := b;
+	for(l := revp(a); l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
 begs(a: ref Analysis, x, y: ref Position, c: ref Case): string
 {
 	for(fl := situation(c.dir + "/logic"); fl != nil; fl = tl fl){
