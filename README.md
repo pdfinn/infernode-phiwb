@@ -60,6 +60,9 @@ The manual is `man 1 phil`. The logic file is described in
 [docs/ARGUMENT-FORMAT.md](docs/ARGUMENT-FORMAT.md), and what the tools
 showed on real philosophy in [docs/ARGUE-IN-PRACTICE.md](docs/ARGUE-IN-PRACTICE.md).
 
+A guide for working a debate and reading what comes out, with the
+limits stated plainly, is [docs/GUIDE.md](docs/GUIDE.md).
+
 ## What it is for, and what it is not
 
 Validity is the cheap part, and a valid argument is only one whose
