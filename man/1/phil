@@ -1832,7 +1832,10 @@ when it cannot be true there,
 .B cases/holds
 when it cannot be false, and is
 .B cases/open
-when the case leaves it either way.  An atom the claims do not use is
+when the case leaves it either way.  A conditional that cannot be false
+only because the case makes its condition false is
+.BR cases/vacuous :
+true there, and not tested.  An atom the claims do not use is
 .BR cases/syntax ;
 a case that cannot be,
 .BR cases/impossible .
@@ -1893,9 +1896,9 @@ does not record as weighed: one word doing two jobs?),
 .B agenda/misread
 (a case whose logic says what its text, to its reader, does not) and
 .B agenda/unprobed
-(a position that survives every counted case and that
-.IB dir /probes
-does not record as attacked).  After the items it gives each kind's
+(a position that survives every counted case and has passed no test:
+no counted case that a reader has read makes one of its general claims
+true, other than vacuously).  After the items it gives each kind's
 count for the whole problem, as measures, so that
 .I wwb/gate
 can hold an agenda to a policy;

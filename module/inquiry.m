@@ -52,7 +52,7 @@ Inquiry: module
 	};
 
 	# a claim in a case
-	Holds, Fails, Open: con iota;
+	Holds, Fails, Open, Vacuous: con iota;	# Vacuous: true only as its condition is false
 	Verdict: adt {
 		claim:	string;
 		v:	int;

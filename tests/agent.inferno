@@ -19,6 +19,10 @@ w=/usr/philwork
 o=$w/out
 mkdir -p $o
 cp -r $phil/tests/data/inquiry/evil $w
+# a case tests a general claim, not one of how things are: here the
+# theodicy's claim is the general one, where there is evil some of it
+# is needed, so that a case can refute it
+sed 's/^A1	S5	needed$/A1	S5	evil -> needed/' $phil/tests/data/inquiry/evil/claims.logic > $w/evil/claims.logic
 cp $phil/tests/data/argue/sample.md $w/sample.md
 cp $phil/demo/agents.logic $w/sample.logic
 

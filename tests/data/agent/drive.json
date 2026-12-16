@@ -57,14 +57,28 @@
     [
      "write",
      {
-      "path": "/usr/philwork/evil/probes",
-      "content": "probed\tP3 P4 A2\tfawn\tatheism passes the fawn: evil exists, none is needed\n"
+      "path": "/usr/philwork/evil/cases/plague/text",
+      "content": "A plague kills a village. Evil exists, and none of it is needed for any greater good.\n"
+     }
+    ],
+    [
+     "write",
+     {
+      "path": "/usr/philwork/evil/cases/plague/logic",
+      "content": "evil\t1\nneeded\t0\n"
+     }
+    ],
+    [
+     "write",
+     {
+      "path": "/usr/philwork/evil/cases/plague/verdicts",
+      "content": "possible\t1\tmodel\tfake\tan objector's attack on atheism; it passes\n"
      }
     ]
    ]
   },
   {
-   "content": "Probed atheism."
+   "content": "Attacked atheism with case plague; it passes."
   }
  ]
 }

@@ -64,7 +64,7 @@ init(nil: ref Draw->Context, args: list of string)
 			case inq->verdict(vs, c.name) {
 			Inquiry->Fails =>	fails = k.id :: fails;
 			Inquiry->Holds =>	holds = k.id :: holds;
-			Inquiry->Open =>	open = k.id :: open;
+			Inquiry->Open or Inquiry->Vacuous =>	open = k.id :: open;
 			}
 		}
 		(fails, holds, open) = (rev(fails), rev(holds), rev(open));

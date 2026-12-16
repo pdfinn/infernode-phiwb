@@ -81,8 +81,9 @@ it was for and what the tools then said.  You do not decide when the
 work is done: the rules do (phil agenda against the done policy).  Each
 turn, make the moves you can, then end the turn saying what you did;
 you will be told what is still open.  An objector will attack the
-positions still standing, by cases of its own, and record its attacks
-in DIR/probes: never write probes yourself; answer a case that
+positions still standing, by cases of its own; a position counts as
+tested only when one of those cases, read and judged possible, makes a
+general claim of it true and does not refute it.  Answer a case that
 refutes a position by giving up a claim, or by showing the case cannot
 happen (its text says what is impossible, and the reader agrees).
 </loop>

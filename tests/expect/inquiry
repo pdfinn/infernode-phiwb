@@ -1,9 +1,10 @@
 # prove -k: each claim in a case
 jtb/claims.logic:5: cases/fails: P1: fails in case gettier-1
-jtb/claims.logic:6: cases/holds: P2: holds in case gettier-1
-jtb/claims.logic: cases/holds 1
+jtb/claims.logic:6: cases/vacuous: P2: holds in case gettier-1 only because its condition is false there: the case does not test it
+jtb/claims.logic: cases/holds 0
 jtb/claims.logic: cases/fails 1
 jtb/claims.logic: cases/open 0
+jtb/claims.logic: cases/vacuous 1
 evil/claims.md:1: cases/open: P1 (S1): case fawn does not settle it
 evil/claims.md:2: cases/open: P2 (S2): case fawn does not settle it
 evil/claims.md:3: cases/holds: P3 (S3): holds in case fawn
@@ -13,6 +14,7 @@ evil/claims.md:6: cases/holds: A2 (S6): holds in case fawn
 evil/claims.logic: cases/holds 2
 evil/claims.logic: cases/fails 1
 evil/claims.logic: cases/open 3
+evil/claims.logic: cases/vacuous 0
 # a case in other words, and one that cannot be
 ../../data/inquiry/bad/unknown.logic:2: cases/syntax: lucky is not an atom of evil/claims.logic
 ../../data/inquiry/bad/unknown.logic:3: cases/syntax: a line of a case is a claim and 1 or 0, or holds and a formula
@@ -46,7 +48,7 @@ P4	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive,atheism
 A1	sets=0	fails=fawn	holds=	open=	kept=1/5	held=theodicy
 A2	sets=1	fails=	holds=fawn	open=	kept=4/5	held=naive,atheism
 jtb/claims.logic:5: ledger/claim: P1: in no set that cannot all be true; fails case gettier-1; kept by 1 of 1 coherent positions; held by jtb
-jtb/claims.logic:6: ledger/claim: P2: in no set that cannot all be true; holds in case gettier-1; kept by 1 of 1 coherent positions; held by jtb
+jtb/claims.logic:6: ledger/claim: P2: in no set that cannot all be true; no counted case tests it; kept by 1 of 1 coherent positions; held by jtb
 jtb: ledger/claims 2
 # agenda
 evil/claims.logic: agenda/unprobed: value 5: the position that gives up A2 survives every counted case: write the case that would refute it, if there is one

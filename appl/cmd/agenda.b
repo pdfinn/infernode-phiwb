@@ -39,12 +39,11 @@ implement Agenda;
 #	agenda/nostory		a problem stated in claims.md with no case
 #				cases/story, its own scenario
 #	agenda/unprobed		a position that survives every counted case and
-#				that dir/probes does not show was attacked: a line
-#				probed, its claims, the cases tried, why; it counts
-#				only if a case it names is counted, read by a
-#				reader, and settles a claim the position keeps (a
-#				test it passed, not one that missed it); value: the
-#				claims it keeps
+#				has passed no test: no case judged possible and
+#				read makes one of its general claims true, and not
+#				only because a condition is false there (a test it
+#				passed, not one that missed it); value: the claims
+#				it keeps
 #
 # Ties keep that order.  What to do with an item is the inquirer's:
 # a case to write, a verdict to give, a claim to give up or defend.
@@ -165,7 +164,7 @@ init(nil: ref Draw->Context, args: list of string)
 			(k, vs) := hd vl;
 			v := inq->verdict(vs, c.name);
 			if(inq->counted(k) && (v == Inquiry->Fails || v == Inquiry->Holds))
-				tested = 1;
+				tested = 1;	# vacuous is no test
 		}
 		if(tested)
 			continue;
@@ -240,11 +239,10 @@ init(nil: ref Draw->Context, args: list of string)
 		}
 	}
 
-	# positions nothing has tried to refute
-	probed := probes(dir);
+	# positions nothing has tested
 	for(pl = all; pl != nil; pl = tl pl){
 		p := hd pl;
-		if(isprobed(a, p, probed))
+		if(tested(a, p))
 			continue;
 		failed := 0;
 		for(vl = a.cases; vl != nil; vl = tl vl){
@@ -356,51 +354,30 @@ find(l: list of (string, int), name: string): int
 	return -1;
 }
 
-# dir/probes: a position attacked and still standing, by its claims
-# and the cases that attacked it:
-#	probed	P2 P3 P4 P5 P6 A1	quake remover	what was tried
-probes(dir: string): list of (list of string, list of string)
+# Whether a case has tested the position and it passed: a case judged
+# possible and read, that it does not fail, in which a general claim it
+# keeps holds, and not only because its condition is false.
+tested(a: ref Analysis, p: ref Position): int
 {
-	fd := sys->open(dir + "/probes", Sys->OREAD);
-	if(fd == nil)
-		return nil;
-	text := "";
-	buf := array[8192] of byte;
-	while((n := sys->read(fd, buf, len buf)) > 0)
-		text += string buf[0:n];
-	r: list of (list of string, list of string);
-	(nil, lines) := sys->tokenize(text, "\n");
-	for(; lines != nil; lines = tl lines){
-		(nf, fl) := sys->tokenize(hd lines, "\t");
-		if(nf < 3 || hd fl != "probed")
+	for(vl := a.cases; vl != nil; vl = tl vl){
+		(c, vs) := hd vl;
+		if(!inq->counted(c) || !c.read && c.by != "hand")
 			continue;
-		(nil, cl) := sys->tokenize(hd tl fl, " ,");
-		(nil, kl) := sys->tokenize(hd tl tl fl, " ,");
-		r = (cl, kl) :: r;
-	}
-	return r;
-}
-
-# A probe of the position that names a case which tested it: counted,
-# read by a reader, settling a claim it keeps, and survived by it.
-isprobed(a: ref Analysis, p: ref Position, probed: list of (list of string, list of string)): int
-{
-	for(; probed != nil; probed = tl probed){
-		(claims, cases) := hd probed;
-		if(!sameset(claims, p.claims))
+		if(inq->fails(a, p, c) != nil)
 			continue;
-		for(vl := a.cases; vl != nil; vl = tl vl){
-			(c, vs) := hd vl;
-			if(!inq->member(c.id, cases) || !inq->counted(c) || !c.read)
-				continue;
-			if(inq->fails(a, p, c) != nil)
-				continue;
-			for(ql := p.claims; ql != nil; ql = tl ql)
-				if(inq->verdict(vs, hd ql) == Inquiry->Holds)
-					return 1;
-		}
+		for(ql := p.claims; ql != nil; ql = tl ql)
+			if(inq->verdict(vs, hd ql) == Inquiry->Holds && !inq->categorical(claimtext(a, hd ql)))
+				return 1;
 	}
 	return 0;
+}
+
+claimtext(a: ref Analysis, name: string): string
+{
+	for(cl := a.claims; cl != nil; cl = tl cl)
+		if((hd cl).name == name)
+			return (hd cl).text;
+	return "";
 }
 
 add(value, kind: int, text: string)

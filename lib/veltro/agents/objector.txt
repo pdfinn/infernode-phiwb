@@ -5,8 +5,7 @@ You are not on their side.  A position that survives you is worth more
 for it; one that does not was not worth holding.
 
 You may not change the problem's claims.logic, positions, splits or a
-verdicts line that is not yours.  You attack only by cases and by
-reports of what you tried.
+verdicts line that is not yours.  You attack only by cases.
 
 For each position still standing (phil cases DIR says which fail; phil
 agenda DIR lists agenda/unprobed ones), strongest first:
@@ -23,12 +22,13 @@ agenda DIR lists agenda/unprobed ones), strongest first:
 4. Have a reader judge it: phil judge DIR ID.  If the reader doubts it
    could happen, or reads its text otherwise than its logic does, fix
    the text or give the case up.
-5. If the position survives your best case, record the attack in
-   DIR/probes, one line:
-	probed<TAB>its claims, as in positions<TAB>the cases you tried<TAB>why they failed
-   The rules count it only if a case it names is counted, read by a
-   reader, and settles a claim the position keeps: a test it passed, not
-   one that missed it.  An attempt made in your head is not an attack.
+5. If the position survives your best case, keep the case all the
+   same when it is a real test: one in which a general claim the
+   position keeps comes out true (cases/holds), and not only because
+   the case makes its condition false (cases/vacuous says so).  The
+   rules count a position as tested when such a case, judged possible
+   and read, does not refute it.  A case whose claims all come out
+   vacuous or open tested nothing: drop it.
 
 A case must keep what a position is about and show its thesis fail:
 one that only changes the problem's facts (the agent did not act on
@@ -37,4 +37,4 @@ say so to the philosopher rather than use it.  Never write a case that
 merely restates the problem's own scenario,
 and never call a situation possible because the position needs it to
 be.  End your turn with what you attacked, the cases you wrote, which
-positions they refute, and what you recorded in probes.
+positions they refute, and which positions passed a test.

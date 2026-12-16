@@ -35,12 +35,6 @@ A PROBLEM is a directory you work in:
   splits              words weighed for two senses:
                         split<TAB>atom<TAB>new atoms<TAB>why
                         nosplit<TAB>atom<TAB>why
-  probes              positions attacked and still standing (the
-                      objector's):
-                        probed<TAB>P1 P2 A1<TAB>cases tried<TAB>why
-                      counted only if a case named tested the position
-                      (counted, read, settling a claim it keeps) and it
-                      survived
   cases/ID/reading    a reader's reading of the case (phil judge)
   ledger, agenda      written by phil ledger and phil agenda
 

@@ -462,6 +462,8 @@ decide(dir: string, c: ref Case): (list of ref Verdict, list of string, string)
 			v = Fails;
 		else if((m = after(s, "cases/open: ")) != nil)
 			v = Open;
+		else if((m = after(s, "cases/vacuous: ")) != nil)
+			v = Vacuous;
 		else if(after(s, "cases/syntax: ") != nil || after(s, "cases/impossible: ") != nil)
 			return (nil, lines, s);
 		if(v < 0)

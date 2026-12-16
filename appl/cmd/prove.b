@@ -4512,7 +4512,9 @@ positions(prems: list of ref Stmt)
 # A case: a situation, the method of cases made a file.  Each claim of
 # the logic file (its premises and assumptions) is decided in it: it
 # fails when it cannot be true together with the case, holds when it
-# cannot be false, and is open when the case leaves it either way.  The
+# cannot be false, and is open when the case leaves it either way.  A
+# conditional that holds only because the case makes its condition
+# false is vacuous: true there, and not tested.  The
 # case file says what is true and false in the situation, a line each:
 #
 #	atom	known	the proposition is known	(ignored: the claims' file says)
@@ -4586,15 +4588,21 @@ incase(file: string)
 		measure("cases/impossible", 1);
 		return;
 	}
-	(nh, nfl, no) := (0, 0, 0);
+	(nh, nfl, no, nv) := (0, 0, 0, 0);
 	for(l := prems; l != nil; l = tl l){
 		st := hd l;
 		if(!satisfiable(st.f :: cf)){
 			sreport(st, "cases/fails", sys->sprint("fails in case %s", name));
 			nfl++;
 		}else if(!satisfiable(neg(st.f) :: cf)){
-			sreport(st, "cases/holds", sys->sprint("holds in case %s", name));
-			nh++;
+			# a condition the case makes false: true, and tested not at all
+			if(st.f.op == Fimp && !satisfiable(st.f.l :: cf)){
+				sreport(st, "cases/vacuous", sys->sprint("holds in case %s only because its condition is false there: the case does not test it", name));
+				nv++;
+			}else{
+				sreport(st, "cases/holds", sys->sprint("holds in case %s", name));
+				nh++;
+			}
 		}else{
 			sreport(st, "cases/open", sys->sprint("case %s does not settle it", name));
 			no++;
@@ -4603,6 +4611,7 @@ incase(file: string)
 	measure("cases/holds", nh);
 	measure("cases/fails", nfl);
 	measure("cases/open", no);
+	measure("cases/vacuous", nv);
 }
 
 # cases/gettier-1/logic is case gettier-1; any other file, its name

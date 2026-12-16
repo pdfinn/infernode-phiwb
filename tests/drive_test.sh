@@ -5,7 +5,7 @@
 # personas; after each turn the problem's agenda, as the agent sees it
 # through the phil tool, is held to lib/phil/done by wwb/gate and what
 # is open is said, round by round; the objector is given a turn and
-# writes a probe; the philosopher's case is judged by a reader
+# writes a case; the philosopher's case is judged by a reader
 # (phil/judge, a session of its own given only the case's text and the
 # atoms) whose verdict and reading are kept; the driver stops at its
 # rounds, says what is left for a person, and gives the philosopher's
@@ -54,7 +54,7 @@ want drive 'round 2: the objector' 'the objector is given a turn'
 want drive 'phil/drive: 3 rounds: stopping with these open' 'the driver stops at its rounds, not when the model says'
 want drive 'left for a person:' 'what only a person can close is said'
 want drive 'POSITIONS - final report.' 'the philosopher'"'"'s report ends the run'
-want evil_probes 'probed	P3 P4 A2' 'the objector'"'"'s probe is kept'
+want evil_cases_plague_logic 'needed	0' 'the objector'"'"'s case is kept'
 want evil_cases_quake_verdicts 'possible	1	reader	' 'the reader'"'"'s verdict is kept beside the author'"'"'s'
 want evil_cases_quake_reading 'needed	0' 'the reader'"'"'s own reading is kept'
 want noagent 'no problem at /nonesuch' 'a problem that is not there stops it, saying so, before any session'

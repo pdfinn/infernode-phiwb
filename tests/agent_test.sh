@@ -64,7 +64,7 @@ want() {	# file text what
 grep -q '^R done' "$tmp/emu" || { echo 'FAIL: the emulator script did not finish'; tail -20 "$tmp/emu"; exit 1; }
 want tools phil 'tools9p offers the phil tool philns bound in'
 want doc 'phil - the Philosopher' "the tool's documentation is read from /lib/veltro/tools"
-want agenda 'agenda/unjudged: value 6: case soulmaking' "the agenda through the tool"
+want agenda 'agenda/unjudged: value 0: case soulmaking' "the agenda through the tool"
 want agenda 'exit: ok' 'its exit status'
 want provek 'cases/fails: A1 (S5): fails in case fawn' 'prove -k through the tool'
 want map 'exit: ok' 'map, another of the rules, through the tool'
@@ -88,7 +88,7 @@ reqs = [json.loads(l) for l in open(sys.argv[1])]
 last = reqs[-1]["body"]["messages"]
 results = "\n".join(str(m.get("content")) for m in last if m.get("role") == "tool")
 checks = [
-    ("agenda/untested: value 4: P1", "the agent reads the agenda"),
+    ("agenda/untested: value 4: P4", "the agent reads the agenda"),
     ("cases/fails: A1 (S5): fails in case quake", "prove -k decides the agent's new case"),
     ("theodicy (the theist with a greater-good theodicy): fails case fawn (A1 fails there); case quake (A1 fails there)", "phil cases: the theodicy refuted by both cases"),
     ("cases/model-only: case quake", "the agent's own verdict marked as a model's"),

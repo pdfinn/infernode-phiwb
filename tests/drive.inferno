@@ -21,7 +21,7 @@ echo bindpath $w rw > /mnt/toolctl/ctl
 /dis/veltro/veltrosrv.dis -A -p $w
 phil/drive -n 3 -o 2 $w/evil > $o/drive >[2=1]
 echo 'drive status '^$status >> $o/drive
-for(f in evil/probes evil/cases/quake/verdicts evil/cases/quake/reading) {
+for(f in evil/cases/plague/logic evil/cases/quake/verdicts evil/cases/quake/reading) {
 	echo $w/$f > /tool/read/ctl
 	cat /tool/read/ctl > $o/^`{echo $f | sed 's,/,_,g'}
 }

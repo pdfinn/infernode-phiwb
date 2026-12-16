@@ -241,8 +241,11 @@ author has judged, a case whose logic says more than its text, a claim
 in dispute no case tests, a position nothing has tried to refute) it is
 told what and goes on.  Every few rounds, and whenever a position
 stands unattacked, an objector (`lib/veltro/agents/objector.txt`, a
-second session) tries to refute what stands, by cases, and records in
-`probes` what it tried when it cannot.  Each case is read by
+second session) tries to refute what stands, by cases.  A position
+counts as tested once a case read and judged possible makes one of its
+general claims true and leaves it standing; `prove -k` says when a
+claim is true in a case only because the case makes its condition false
+(`cases/vacuous`), and that is no test.  Each case is read by
 `phil/judge`, a model session given the case's text and nothing of the
 argument.  The driver stops when the policy passes, at its rounds, or
 when the agenda stops changing, and says what is left that only a
