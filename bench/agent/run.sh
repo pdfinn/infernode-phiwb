@@ -56,3 +56,5 @@ E
 	fi
 	echo "$p: $(grep -c 'phil/drive: round' "$out/$p/out") rounds; $(grep 'phil/drive: .*\(nothing left\|stopping\)' "$out/$p/out" | head -1); $(grep -c 'verdict/\(common\|self\|case\): ' "$out/$p/out") refutations; $v"
 done
+# what the runs left in the InferNode tree: the files they made are kept under out
+rm -rf "$ROOT/usr/philwork" "$ROOT/tmp/veltro/cow"
