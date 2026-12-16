@@ -1618,6 +1618,26 @@ or denied
 its own world below where it has one
 .RB ( -
 where not).
+With
+.B -Q
+.IR questions ,
+.I prove
+answers questions of entailment about the logic file's statements, all
+in one run (the test of a case that begs the question asks dozens): a
+line of
+.I questions
+is an id, the names of the statements it is about (separated by blanks)
+and a formula, separated by tabs, and is answered
+.BI entails/yes " id"
+when those statements entail the formula,
+.BI entails/no " id"
+when they do not, and
+.BI entails/inconsistent " id"
+when they cannot all be true.
+The file and the questions' formulas are grounded once, over the
+file's individuals and those
+.I prove
+adds for any of them.
 .B "prove -D f | sat -p proof"
 and
 .B drat

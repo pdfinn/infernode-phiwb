@@ -78,6 +78,12 @@ want recases 'cases/begged: P2 (S2): fails in case brute: it settles !universal(
 "$here/phil" ledger re > reledger 2>&1
 want reledger 'fails, only by begging the question (not counted), case brute' 'reified: the ledger sets the begging case apart from the claim'"'"'s failures'
 if grep -q 'cases/position-fails: realist' recases; then echo 'FAIL: the begging case counted against the realist'; fail=1; else echo 'PASS: the begging case not counted against the realist'; fi
+# prove -Q: the begging test's questions of entailment, all in one run
+printf 'a\tP2\tinst(socrates, man) & inst(plato, man) -> universal(man)\nb\tP3\t!universal(man)\nc\tP2\tuniversal(man)\nd\tP1 P2 P3\tuniversal(man)\ne\tP1 P2\tuniversal(man)\n' > qs
+"$here/phil" prove -Q qs re/claims.logic > qans 2>&1
+for x in 'entails/yes a' 'entails/yes b' 'entails/no c' 'entails/inconsistent d' 'entails/yes e'; do
+	want qans "$x" "prove -Q: $x"
+done
 # in S5: the claims' logic line goes with every argument put to prove,
 # so begging is found there and the certificates read in S5 (they were
 # written without it, and the theist's could not be read)

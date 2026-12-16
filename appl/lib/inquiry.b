@@ -114,6 +114,7 @@ begging(a: ref Analysis, p: ref Position, c: ref Case): (string, string)
 	for(bl := begcache; bl != nil; bl = tl bl)
 		if((hd bl).t0 == key)
 			return ((hd bl).t1, (hd bl).t2);
+	prepare(a);
 	(f, by) := (string nil, string nil);
 	for(yl := a.named; yl != nil && f == nil; yl = tl yl){
 		y := hd yl;
@@ -152,6 +153,7 @@ appendpos(a, b: list of ref Position): list of ref Position
 
 begs(a: ref Analysis, x, y: ref Position, c: ref Case): string
 {
+	prepare(a);
 	for(fl := situation(c.dir + "/logic"); fl != nil; fl = tl fl){
 		(nil, f) := hd fl;
 		if(entails(a, y.claims, 0, f) && entails(a, x.claims, 1, "!(" + f + ")"))
@@ -197,18 +199,115 @@ situation(file: string): list of (int, string)
 	return rr;
 }
 
-# Whether the claims named (and the story, if story) prove f: an
-# argument of them, its atoms, logic and domain the claims' file's, put
-# to prove.  Claims that contradict each other prove nothing here.
-entcache: list of (string, int);
-entails(a: ref Analysis, cl: list of string, story: int, f: string): int
+# Every question of entailment the test of begging can ask of a, put
+# to prove -Q in one run, and the answers kept for entails: for each
+# position (coherent or named) a counted case refutes, each rival named
+# in positions and each formula the case gives, whether the rival's
+# claims give it and whether the position's, with the story, deny it.
+prepared: list of string;
+prepare(a: ref Analysis)
 {
-	key := a.dir + "|" + join(cl, " ") + "|" + string story + "|" + f;
+	key := a.dir + "|" + string len a.claims;
+	if(member(key, prepared))
+		return;
+	prepared = key :: prepared;
+	story := situation(storyfile(a.dir));
+	qs: list of (list of string, int, string);	# claims, with the story, formula
+	for(pl := appendpos(a.coherent, a.named); pl != nil; pl = tl pl){
+		p := hd pl;
+		for(cl := a.cases; cl != nil; cl = tl cl){
+			(c, nil) := hd cl;
+			if(c.id == STORY || !counted(c) || refutes(a, p, c) == nil)
+				continue;
+			sit := situation(c.dir + "/logic");
+			for(yl := a.named; yl != nil; yl = tl yl){
+				y := hd yl;
+				if(y.name == p.name || samelist(y.claims, p.claims))
+					continue;
+				for(fl := sit; fl != nil; fl = tl fl){
+					(nil, f) := hd fl;
+					qs = (y.claims, 0, f) :: qs;
+					qs = (p.claims, 1, "!(" + f + ")") :: qs;
+				}
+			}
+		}
+	}
+	if(qs == nil)
+		return;
+	# the file: the claims' atoms, logic and domain, every claim, the
+	# story's formulas as statements of their own
+	lines := headerlines(a.dir);
+	for(cl := a.claims; cl != nil; cl = tl cl)
+		lines = sys->sprint("%s\t-\t%s", (hd cl).name, (hd cl).text) :: lines;
+	k := 0;
+	snames: list of string;
+	for(sl := story; sl != nil; sl = tl sl){
+		nm := sys->sprint("STORY%d", ++k);
+		snames = nm :: snames;
+		lines = sys->sprint("%s\t-\t%s", nm, (hd sl).t1) :: lines;
+	}
+	keys: list of string;
+	qlines: list of string;
+	n := 0;
+	for(ql := qs; ql != nil; ql = tl ql){
+		(claims, st, f) := hd ql;
+		qk := entkey(a, claims, st, f);
+		if(member(qk, keys) || cached(qk) >= 0)
+			continue;
+		keys = qk :: keys;
+		names := join(claims, " ");
+		if(st)
+			names += " " + join(snames, " ");
+		qlines = sys->sprint("%d\t%s\t%s", n++, names, f) :: qlines;
+	}
+	if(qlines == nil)
+		return;
+	pid := sys->pctl(0, nil);
+	(lf, qf) := (sys->sprint("%s/.entails%d.logic", a.dir, pid), sys->sprint("%s/.entails%d.q", a.dir, pid));
+	if(writefile(lf, reverse(lines)) != nil || writefile(qf, reverse(qlines)) != nil){
+		sys->remove(lf);
+		sys->remove(qf);
+		return;
+	}
+	(out, nil) := run(PROVE, "-Q" :: qf :: lf :: nil);
+	sys->remove(lf);
+	sys->remove(qf);
+	ka := array[n] of string;
+	i := n;
+	for(kl := keys; kl != nil; kl = tl kl)
+		ka[--i] = hd kl;
+	for(; out != nil; out = tl out){
+		(nw, w) := sys->tokenize(hd out, " ");
+		if(nw != 2)
+			continue;
+		v := -1;
+		case hd w {
+		"entails/yes" =>	v = 1;
+		"entails/no" or "entails/inconsistent" =>	v = 0;
+		}
+		j := int hd tl w;
+		if(v >= 0 && j >= 0 && j < n)
+			entcache = (ka[j], v) :: entcache;
+	}
+}
+
+entkey(a: ref Analysis, cl: list of string, story: int, f: string): string
+{
+	return a.dir + "|" + join(cl, " ") + "|" + string story + "|" + f;
+}
+
+cached(key: string): int
+{
 	for(el := entcache; el != nil; el = tl el)
 		if((hd el).t0 == key)
 			return (hd el).t1;
+	return -1;
+}
+
+headerlines(dir: string): list of string
+{
 	lines: list of string;
-	b := bufio->open(claimsfile(a.dir), Bufio->OREAD);
+	b := bufio->open(claimsfile(dir), Bufio->OREAD);
 	if(b != nil)
 		while((s := b.gets('\n')) != nil){
 			(nf, fl) := sys->tokenize(s, "\t\n");
@@ -218,6 +317,19 @@ entails(a: ref Analysis, cl: list of string, story: int, f: string): int
 				lines = s :: lines;
 			}
 		}
+	return lines;
+}
+
+# Whether the claims named (and the story, if story) prove f: an
+# argument of them, its atoms, logic and domain the claims' file's, put
+# to prove.  Claims that contradict each other prove nothing here.
+entcache: list of (string, int);
+entails(a: ref Analysis, cl: list of string, story: int, f: string): int
+{
+	key := entkey(a, cl, story, f);
+	if((v := cached(key)) >= 0)
+		return v;
+	lines := headerlines(a.dir);
 	k := 0;
 	for(; cl != nil; cl = tl cl)
 		if((t := claimtext(a, hd cl)) != "")
@@ -231,7 +343,7 @@ entails(a: ref Analysis, cl: list of string, story: int, f: string): int
 		return 0;
 	(check, nil) := run(PROVE, tmp :: nil);
 	sys->remove(tmp);
-	v := 0;
+	v = 0;
 	for(l := check; l != nil; l = tl l){
 		if(after(hd l, "argue/inconsistent") != nil || has(hd l, "argue/inconsistent")){
 			v = 0;

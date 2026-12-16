@@ -127,11 +127,12 @@ init(nil: ref Draw->Context, args: list of string)
 	prose->init();
 	arg := load Arg Arg->PATH;
 	arg->init(args);
-	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove -p -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove -D logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
+	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove -p -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove -D logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile\n\tphil/prove -Q questions logicfile");
 	cflag := 0;
 	tflag := 0;
 	dflag := 0;
 	casefile: string;
+	qfile: string;
 	docname: string;
 	while((o := arg->opt()) != 0)
 		case o {
@@ -150,6 +151,7 @@ init(nil: ref Draw->Context, args: list of string)
 		'S' =>	scopek = -1;
 		'P' =>	proofflag++;
 		'k' =>	casefile = arg->earg();
+		'Q' =>	qfile = arg->earg();
 		* =>	arg->usage();
 		}
 	args = arg->argv();
@@ -204,6 +206,11 @@ init(nil: ref Draw->Context, args: list of string)
 	}
 	if(casefile != nil){
 		incase(casefile);
+		out.flush();
+		return;
+	}
+	if(qfile != nil){
+		questions(qfile);
 		out.flush();
 		return;
 	}
@@ -4299,6 +4306,100 @@ positions(prems: list of ref Stmt)
 #
 # A case file's lines as statements over the claims' atoms, read
 # after them (the claims' statements, to know their atoms).
+# -Q: questions of entailment put to one file's statements at once
+# (inquiry(2)'s test of a case that begs the question asks dozens): a
+# line of the questions file is an id, the statements it is about
+# (their names, separated by blanks) and a formula, and asks whether
+# those statements entail it.  The file is read and grounded once,
+# with the questions' formulas, over its individuals and those prove
+# adds for any formula; each question is a search assuming the
+# statements named and the formula denied.  An answer a line:
+# entails/yes ID, entails/no ID, or entails/inconsistent ID (the
+# statements named cannot all be true, and nothing is taken to follow).
+questions(file: string)
+{
+	(nil, nil, stmts) := readstmts(logic);
+	known: list of string;
+	for(pl := preds; pl != nil; pl = tl pl)
+		known = (hd pl).name :: known;
+	b := bufio->open(file, Bufio->OREAD);
+	if(b == nil)
+		fatal(sys->sprint("cannot open %s: %r", file));
+	qs: list of (string, list of string, ref Stmt);
+	qstmts: list of ref Stmt;
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		if(nf == 0)
+			continue;
+		if(nf != 3){
+			report(nil, "entails/syntax", sys->sprint("%s:%d: a question is an id, the statements it is about and a formula, separated by tabs", file, n));
+			continue;
+		}
+		(q, err) := parse(hd tl tl fl);
+		if(err != nil){
+			report(nil, "entails/syntax", sys->sprint("%s:%d: %s", file, n, err));
+			continue;
+		}
+		for(nl := qpreds(q, nil); nl != nil; nl = tl nl)
+			if(!member(hd nl, known)){
+				report(nil, "entails/syntax", sys->sprint("%s:%d: %s is not an atom of %s", file, n, hd nl, logic));
+				q = nil;
+			}
+		if(q == nil)
+			continue;
+		(nil, names) := sys->tokenize(hd tl fl, " ,");
+		st := ref Stmt("Q" + hd fl, 0, nil, q, n, hd tl tl fl, nil, nil, nil, nil);
+		qs = (hd fl, names, st) :: qs;
+		qstmts = st :: qstmts;
+	}
+	if(errors){
+		out.flush();
+		raise "fail:syntax";
+	}
+	finish(stmts :: qstmts :: nil);
+	all := forms(stmts);
+	for(ql := qstmts; ql != nil; ql = tl ql)
+		all = neg((hd ql).f) :: all;
+	a := asker(all);
+	guards: list of (string, int);
+	for(sl := stmts; sl != nil; sl = tl sl)
+		guards = ((hd sl).name, askadd(a, (hd sl).f, -1)) :: guards;
+	for(qr := rev3(qs); qr != nil; qr = tl qr){
+		(id, names, st) := hd qr;
+		on: list of int;
+		ok := 1;
+		for(; names != nil; names = tl names){
+			g := -1;
+			for(gl := guards; gl != nil; gl = tl gl)
+				if((hd gl).t0 == hd names)
+					g = (hd gl).t1;
+			if(g < 0){
+				report(nil, "entails/syntax", sys->sprint("%s: question %s names %s, which is not a statement of %s", file, id, hd names, logic));
+				ok = 0;
+			}else
+				on = g :: on;
+		}
+		if(!ok)
+			continue;
+		if(!ask(a, on))
+			out.puts(sys->sprint("entails/inconsistent %s\n", id));
+		else if(!ask(a, askadd(a, neg(st.f), -1) :: on))
+			out.puts(sys->sprint("entails/yes %s\n", id));
+		else
+			out.puts(sys->sprint("entails/no %s\n", id));
+	}
+}
+
+rev3(l: list of (string, list of string, ref Stmt)): list of (string, list of string, ref Stmt)
+{
+	r: list of (string, list of string, ref Stmt);
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
 readcase(file: string, nil: list of ref Stmt): list of ref Stmt
 {
 	known: list of string;
