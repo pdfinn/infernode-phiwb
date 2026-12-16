@@ -1,0 +1,567 @@
+implement Inquiry;
+
+#
+# inquiry - a problem's files, and what prove decides of them.  See
+# module/inquiry.m.
+#
+
+include "sys.m";
+	sys: Sys;
+include "draw.m";
+include "bufio.m";
+	bufio: Bufio;
+	Iobuf: import bufio;
+include "sh.m";
+include "inquiry.m";
+
+PROVE: con "/dis/phil/prove.dis";
+
+init(): string
+{
+	sys = load Sys Sys->PATH;
+	bufio = load Bufio Bufio->PATH;
+	if(bufio == nil)
+		return sys->sprint("cannot load %s: %r", Bufio->PATH);
+	return nil;
+}
+
+analyse(dir: string): (ref Analysis, string)
+{
+	(cl, err) := claims(dir);
+	if(err != nil)
+		return (nil, err);
+	if(cl == nil)
+		return (nil, claimsfile(dir) + " has no claims (P and A lines)");
+	a := ref Analysis(dir, cl, nil, nil, nil, nil, nil, nil);
+	names: list of string;
+	for(l := cl; l != nil; l = tl l)
+		names = (hd l).name :: names;
+	(imp, coh, ferr) := family(dir);
+	if(ferr != nil)
+		a.problems = claimsfile(dir) + ": positions/failed: " + ferr :: a.problems;
+	a.impossible = imp;
+	a.coherent = coh;
+	(named, perrs) := positions(dir);
+	for(; perrs != nil; perrs = tl perrs)
+		a.problems = hd perrs :: a.problems;
+	for(pl := named; pl != nil; pl = tl pl){
+		p := hd pl;
+		for(ql := p.claims; ql != nil; ql = tl ql)
+			if(!member(hd ql, names))
+				a.problems = sys->sprint("%s:%d: positions/unknown-claim: %s holds %s, which is not a claim of %s", p.file, p.line, p.name, hd ql, claimsfile(dir)) :: a.problems;
+	}
+	a.named = named;
+	for(csl := cases(dir); csl != nil; csl = tl csl){
+		c := hd csl;
+		if(sys->stat(c.dir + "/logic").t0 < 0){
+			a.problems = sys->sprint("%s: cases/no-logic: case %s has no logic file: what is true and false in it", c.dir, c.id) :: a.problems;
+			continue;
+		}
+		(vs, lines, derr) := decide(dir, c);
+		if(derr != nil){
+			a.problems = derr :: a.problems;
+			continue;
+		}
+		a.cases = (c, vs) :: a.cases;
+		a.proven = (c.id, lines) :: a.proven;
+	}
+	a.cases = revcv(a.cases);
+	a.proven = revpl(a.proven);
+	a.problems = reverse(a.problems);
+	return (a, nil);
+}
+
+counted(c: ref Case): int
+{
+	return c.possible == Yes;
+}
+
+fails(a: ref Analysis, p: ref Position, c: ref Case): list of string
+{
+	for(cl := a.cases; cl != nil; cl = tl cl){
+		(cc, vs) := hd cl;
+		if(cc != c)
+			continue;
+		r: list of string;
+		for(ql := p.claims; ql != nil; ql = tl ql)
+			if(verdict(vs, hd ql) == Fails)
+				r = hd ql :: r;
+		return reverse(r);
+	}
+	return nil;
+}
+
+revcv(l: list of (ref Case, list of ref Verdict)): list of (ref Case, list of ref Verdict)
+{
+	r: list of (ref Case, list of ref Verdict);
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+revpl(l: list of (string, list of string)): list of (string, list of string)
+{
+	r: list of (string, list of string);
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+claimsfile(dir: string): string
+{
+	return dir + "/claims.logic";
+}
+
+document(dir: string): string
+{
+	f := dir + "/claims.md";
+	if(sys->stat(f).t0 < 0)
+		return nil;
+	return f;
+}
+
+# The claims: what prove -p and -k take as the family, its P and A
+# lines (a premise that only reports another's claim is not one).
+claims(dir: string): (list of ref Claim, string)
+{
+	f := claimsfile(dir);
+	b := bufio->open(f, Bufio->OREAD);
+	if(b == nil)
+		return (nil, sys->sprint("cannot open %s: %r", f));
+	r: list of ref Claim;
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		if(s[len s-1] == '\n')
+			s = s[0:len s-1];
+		(nf, fl) := sys->tokenize(s, "\t");
+		if(nf < 3)
+			continue;
+		name := hd fl;
+		if(name == nil || (name[0] != 'P' && name[0] != 'A') || !digits(name[1:]))
+			continue;
+		says := 0;
+		for(xl := tl tl tl fl; xl != nil; xl = tl xl)
+			if(len hd xl > 5 && (hd xl)[0:5] == "says ")
+				says = 1;
+		if(!says)
+			r = ref Claim(name, n, hd tl tl fl) :: r;
+	}
+	return (revc(r), nil);
+}
+
+digits(s: string): int
+{
+	if(s == nil)
+		return 0;
+	for(i := 0; i < len s; i++)
+		if(s[i] < '0' || s[i] > '9')
+			return 0;
+	return 1;
+}
+
+# The cases, in the order of their names, each with whether it is
+# possible: a person's lines (hand) decide when there are any, and
+# disagreeing they make it disputed; otherwise the models' lines, which
+# a person has not checked.
+cases(dir: string): list of ref Case
+{
+	cd := dir + "/cases";
+	fd := sys->open(cd, Sys->OREAD);
+	if(fd == nil)
+		return nil;
+	ids: list of string;
+	for(;;){
+		(n, d) := sys->dirread(fd);
+		if(n <= 0)
+			break;
+		for(i := 0; i < n; i++)
+			if(d[i].mode & Sys->DMDIR)
+				ids = d[i].name :: ids;
+	}
+	r: list of ref Case;
+	for(il := sortstr(ids); il != nil; il = tl il){
+		c := ref Case(hd il, cd + "/" + hd il, Unjudged, nil, 0);
+		judge(c);
+		r = c :: r;
+	}
+	return revcase(r);
+}
+
+judge(c: ref Case)
+{
+	b := bufio->open(c.dir + "/verdicts", Bufio->OREAD);
+	if(b == nil)
+		return;
+	(hv, mv) := (-1, -1);
+	(hline, mline) := (0, 0);
+	(hsplit, msplit) := (0, 0);
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		if(nf < 3 || hd fl != "possible")
+			continue;
+		v := -1;
+		case hd tl fl {
+		"1" =>	v = 1;
+		"0" =>	v = 0;
+		* =>	continue;
+		}
+		if(hd tl tl fl == "hand"){
+			if(hv >= 0 && hv != v)
+				hsplit = 1;
+			if(hv < 0)
+				hline = n;
+			hv = v;
+		}else{
+			if(mv >= 0 && mv != v)
+				msplit = 1;
+			if(mv < 0)
+				mline = n;
+			mv = v;
+		}
+	}
+	if(hv >= 0){
+		c.by = "hand";
+		c.line = hline;
+		if(hsplit)
+			c.possible = Disputed;
+		else if(hv)
+			c.possible = Yes;
+		else
+			c.possible = No;
+	}else if(mv >= 0){
+		c.by = "model";
+		c.line = mline;
+		if(msplit)
+			c.possible = Disputed;
+		else if(mv)
+			c.possible = Yes;
+		else
+			c.possible = No;
+	}
+}
+
+# Named positions: position, its name, the claims it holds (blank or
+# comma separated), and who holds it.
+positions(dir: string): (list of ref Position, list of string)
+{
+	f := dir + "/positions";
+	b := bufio->open(f, Bufio->OREAD);
+	if(b == nil)
+		return (nil, nil);
+	r: list of ref Position;
+	errs: list of string;
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		if(nf == 0 || (hd fl)[0] == '#')
+			continue;
+		if(hd fl != "position" || nf < 3){
+			errs = sys->sprint("%s:%d: positions/syntax: a position is: position, its name, its claims, who holds it", f, n) :: errs;
+			continue;
+		}
+		(nil, cl) := sys->tokenize(hd tl tl fl, " ,");
+		holder := "";
+		if(nf > 3)
+			holder = hd tl tl tl fl;
+		r = ref Position(hd tl fl, cl, holder, f, n) :: r;
+	}
+	return (revp(r), reverse(errs));
+}
+
+family(dir: string): (list of list of string, list of ref Position, string)
+{
+	args := "-p" :: claimsfile(dir) :: nil;
+	(lines, err) := run(PROVE, args);
+	if(err != nil)
+		return (nil, nil, err);
+	(all, cerr) := claims(dir);
+	if(cerr != nil)
+		return (nil, nil, cerr);
+	names: list of string;
+	for(al := all; al != nil; al = tl al)
+		names = (hd al).name :: names;
+	impossible: list of list of string;
+	coherent: list of ref Position;
+	for(; lines != nil; lines = tl lines){
+		l := hd lines;
+		if((m := after(l, "positions/impossible: ")) != nil){
+			# P1 (S1): P1, P2 and P4 cannot all be true
+			m = after(m, ": ");
+			set: list of string;
+			if((x := before(m, " cannot all be true")) != nil)
+				set = namelist(x);
+			else if((x = before(m, " can never be true")) != nil)
+				set = x :: nil;
+			if(set != nil)
+				impossible = set :: impossible;
+		}else if((m = after(l, "positions/coherent: ")) != nil){
+			dropped: list of string;
+			if((x := before(m, ": ")) != nil)
+				m = x;
+			if((x = after(m, "give up ")) != nil)
+				dropped = namelist(x);
+			kept: list of string;
+			for(nl := names; nl != nil; nl = tl nl)
+				if(!member(hd nl, dropped))
+					kept = hd nl :: kept;
+			what := "all";
+			if(dropped != nil)
+				what = "give up " + andlist(dropped);
+			coherent = ref Position(what, kept, nil, claimsfile(dir), 0) :: coherent;
+		}else if((m = after(l, "positions/too-many: ")) != nil)
+			return (nil, nil, m);
+		else if(after(l, "argue/syntax: ") != nil)
+			return (nil, nil, l);
+	}
+	return (reverse2(impossible), revp(coherent), nil);
+}
+
+decide(dir: string, c: ref Case): (list of ref Verdict, list of string, string)
+{
+	args := "-k" :: c.dir + "/logic" :: claimsfile(dir) :: nil;
+	if((d := document(dir)) != nil)
+		args = appends(args, d :: nil);
+	(lines, err) := run(PROVE, args);
+	if(err != nil)
+		return (nil, nil, err);
+	vs: list of ref Verdict;
+	for(l := lines; l != nil; l = tl l){
+		s := hd l;
+		v := -1;
+		m: string;
+		if((m = after(s, "cases/holds: ")) != nil)
+			v = Holds;
+		else if((m = after(s, "cases/fails: ")) != nil)
+			v = Fails;
+		else if((m = after(s, "cases/open: ")) != nil)
+			v = Open;
+		else if(after(s, "cases/syntax: ") != nil || after(s, "cases/impossible: ") != nil)
+			return (nil, lines, s);
+		if(v < 0)
+			continue;
+		# P4 (S4): fails in case x
+		name := m;
+		for(i := 0; i < len m; i++)
+			if(m[i] == ':' || m[i] == ' '){
+				name = m[0:i];
+				break;
+			}
+		vs = ref Verdict(name, v) :: vs;
+	}
+	return (revv(vs), lines, nil);
+}
+
+verdict(l: list of ref Verdict, claim: string): int
+{
+	for(; l != nil; l = tl l)
+		if((hd l).claim == claim)
+			return (hd l).v;
+	return -1;
+}
+
+run(cmd: string, args: list of string): (list of string, string)
+{
+	mod := load Command cmd;
+	if(mod == nil)
+		return (nil, sys->sprint("cannot load %s: %r", cmd));
+	p := array[2] of ref Sys->FD;
+	if(sys->pipe(p) < 0)
+		return (nil, sys->sprint("cannot make a pipe: %r"));
+	done := chan of string;
+	spawn runit(mod, cmd :: args, p[1], done);
+	# the module's data holds its standard output (bufio's Iobuf): the
+	# pipe ends only when nothing holds the module
+	mod = nil;
+	p[1] = nil;
+	b := bufio->fopen(p[0], Bufio->OREAD);
+	lines: list of string;
+	while((s := b.gets('\n')) != nil){
+		if(s[len s-1] == '\n')
+			s = s[0:len s-1];
+		lines = s :: lines;
+	}
+	err := <-done;
+	if(err != nil && lines == nil)
+		return (nil, cmd + ": " + err);
+	return (reverse(lines), nil);
+}
+
+runit(mod: Command, argv: list of string, fd: ref Sys->FD, done: chan of string)
+{
+	sys->pctl(Sys->NEWFD, fd.fd :: 2 :: nil);
+	sys->dup(fd.fd, 1);
+	fd = nil;
+	err: string;
+	{
+		mod->init(nil, argv);
+	} exception e {
+	"fail:findings" or "fail:syntax" =>
+		;
+	"fail:*" =>
+		err = e[5:];
+	"*" =>
+		err = e;
+	}
+	# close the pipe before telling: the reader is waiting for its end,
+	# and the module's own output buffer holds it as long as the module
+	mod = nil;
+	sys->pctl(Sys->NEWFD, 2 :: nil);
+	done <-= err;
+}
+
+# Written in place: an agent's grant is staged (cowfs), where a file
+# cannot be renamed over another.  ledger and agenda are outputs, made
+# again from the rest at every run.
+writefile(path: string, lines: list of string): string
+{
+	fd := sys->create(path, Sys->OWRITE, 8r664);
+	if(fd == nil)
+		return sys->sprint("cannot create %s: %r", path);
+	b := bufio->fopen(fd, Bufio->OWRITE);
+	for(; lines != nil; lines = tl lines)
+		b.puts(hd lines + "\n");
+	if(b.flush() < 0)
+		return sys->sprint("cannot write %s: %r", path);
+	return nil;
+}
+
+after(s, t: string): string
+{
+	for(i := 0; i + len t <= len s; i++)
+		if(s[i:i+len t] == t)
+			return s[i+len t:];
+	return nil;
+}
+
+before(s, t: string): string
+{
+	for(i := 0; i + len t <= len s; i++)
+		if(s[i:i+len t] == t)
+			return s[0:i];
+	return nil;
+}
+
+# "P1, P2 and P4" as a list
+namelist(s: string): list of string
+{
+	(nil, ws) := sys->tokenize(s, " ,");
+	r: list of string;
+	for(; ws != nil; ws = tl ws)
+		if(hd ws != "and")
+			r = hd ws :: r;
+	return reverse(r);
+}
+
+# P1, P2 and P4
+andlist(l: list of string): string
+{
+	s := "";
+	for(; l != nil; l = tl l){
+		if(s != ""){
+			if(tl l == nil)
+				s += " and ";
+			else
+				s += ", ";
+		}
+		s += hd l;
+	}
+	return s;
+}
+
+member(s: string, l: list of string): int
+{
+	for(; l != nil; l = tl l)
+		if(hd l == s)
+			return 1;
+	return 0;
+}
+
+join(l: list of string, sep: string): string
+{
+	s := "";
+	for(; l != nil; l = tl l){
+		if(s != "")
+			s += sep;
+		s += hd l;
+	}
+	return s;
+}
+
+appends(a, b: list of string): list of string
+{
+	return reverse2s(reverse(a), b);
+}
+
+reverse2s(ra, b: list of string): list of string
+{
+	for(; ra != nil; ra = tl ra)
+		b = hd ra :: b;
+	return b;
+}
+
+sortstr(l: list of string): list of string
+{
+	a := array[len l] of string;
+	n := 0;
+	for(; l != nil; l = tl l)
+		a[n++] = hd l;
+	for(i := 1; i < n; i++)
+		for(j := i; j > 0 && a[j] < a[j-1]; j--)
+			(a[j], a[j-1]) = (a[j-1], a[j]);
+	r: list of string;
+	for(i = n-1; i >= 0; i--)
+		r = a[i] :: r;
+	return r;
+}
+
+reverse(l: list of string): list of string
+{
+	r: list of string;
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+reverse2(l: list of list of string): list of list of string
+{
+	r: list of list of string;
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+revc(l: list of ref Claim): list of ref Claim
+{
+	r: list of ref Claim;
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+revcase(l: list of ref Case): list of ref Case
+{
+	r: list of ref Case;
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+revp(l: list of ref Position): list of ref Position
+{
+	r: list of ref Position;
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+revv(l: list of ref Verdict): list of ref Verdict
+{
+	r: list of ref Verdict;
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}

@@ -1,0 +1,55 @@
+#!/dis/sh.dis
+# agent.inferno phildir wwbdir port - the workbench bound into Veltro's
+# name space by philns, for tests/agent_test.sh: the phil tool called
+# through tools9p's files, then the philosopher persona run by veltrosrv
+# against tests/fakeagent.py's scripted model.  Results go to
+# /usr/philwork/out.* for the host test to check.
+load std
+
+phil=$1
+wwb=${hd ${tl $*}}
+port=${hd ${tl ${tl $*}}}
+bind -a '#I' /net
+ndb/cs
+run $phil/philns $phil $wwb
+llmsrv -b openai -u http://127.0.0.1:^$port^/v1 -M fake-model &
+sleep 1
+
+w=/usr/philwork
+o=$w/out
+mkdir -p $o
+cp -r $phil/tests/data/inquiry/evil $w
+cp $phil/tests/data/argue/sample.md $w/sample.md
+cp $phil/demo/agents.logic $w/sample.logic
+
+/dis/veltro/tools9p.dis read list write phil >[2] $o/tools9p.err &
+sleep 2
+echo bindpath $w rw > /mnt/toolctl/ctl
+cat /tool/tools > $o/tools
+
+fn call {
+	echo $2 > /tool/phil/ctl
+	cat /tool/phil/ctl > $o/$1
+}
+call agenda 'agenda '^$w^'/evil'
+call provek 'prove -k '^$w^'/evil/cases/fawn/logic '^$w^'/evil/claims.logic'
+call map 'map '^$w^'/sample.logic'
+call argue 'argue -m fake-model -o '^$w^'/sample.logic '^$w^'/sample.md'
+call nosuch 'nosuch x'
+call notours 'rm -r '^$w
+call path '../../dis/cat /lib/veltro/keys'
+call quote 'agenda '''^$w^'/evil'
+cat /lib/veltro/tools/phil.txt | sed 1q > $o/doc
+
+# the persona, through veltrosrv
+/dis/veltro/veltrosrv.dis -p $w
+id=`{cat /mnt/veltro/new}
+echo persona philosopher > /mnt/veltro/$id/ctl
+cat /mnt/veltro/$id/ctl > $o/ctl
+echo 'Work the problem of evil in '^$w^'/evil.' > /mnt/veltro/$id/input
+cat /mnt/veltro/$id/text > /dev/null
+cat /mnt/veltro/$id/text > $o/answer
+cat /mnt/veltro/$id/log > $o/log
+
+echo R done
+echo halt > /dev/sysctl

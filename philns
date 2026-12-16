@@ -12,6 +12,11 @@
 # InferNode's own (bind -a), so nothing of InferNode's is hidden, and
 # nothing is copied.
 #
+# Where Veltro is, the workbench is an agent's too: the phil tool in
+# /dis/veltro/tools, with its authority manifest and documentation, and
+# the philosopher persona in /lib/veltro/agents.  Run philns before
+# tools9p and veltro start, and veltro -a philosopher works a problem.
+#
 # ϕwb reads prose through the Writer's Workbench: its sentence
 # numbering, its markup removal, its prose library and its way to a
 # model (wwb/ask).  If /dis/wwb is not here already, wwbdir's wwbns is
@@ -49,6 +54,15 @@ if {ftest -d ϕwb} {
 bind -a . /dis
 cd $here
 bind -a $phildir/lib /lib
+# the workbench as an agent's: the phil tool where tools9p(8) finds
+# it, with its authority manifest and documentation, and the
+# philosopher persona; each beside InferNode's own
+if {ftest -d /dis/veltro/tools} {
+	bind -a $phildir/dis/veltro/tools /dis/veltro/tools
+	bind -a $phildir/lib/veltro/nsaudit/authorities /lib/veltro/nsaudit/authorities
+	bind -a $phildir/lib/veltro/tools /lib/veltro/tools
+	bind -a $phildir/lib/veltro/agents /lib/veltro/agents
+}
 if {ftest -d /man} {
 	bind -a $phildir/man/1 /man/1
 } {

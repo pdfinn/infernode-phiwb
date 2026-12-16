@@ -138,3 +138,7 @@ jobs:
     - name: ./phil, the workbench from the host
       working-directory: infernode-phiwb
       run: tests/runner_test.sh
+
+    - name: the phil tool and the philosopher persona under Veltro
+      working-directory: infernode-phiwb
+      run: tests/agent_test.sh

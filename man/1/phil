@@ -262,6 +262,26 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I chain
 ]
 .I file ...
+.br
+.B phil/prove
+.B -k
+.I case
+.I logicfile
+[
+.I document
+]
+.br
+.B phil/cases
+[
+.B -v
+]
+.I dir
+.br
+.B phil/ledger
+.I dir
+.br
+.B phil/agenda
+.I dir
 .SH DESCRIPTION
 These commands read an argument and decide what follows from it.
 A language model writes a document's argument down as a logic file;
@@ -1742,6 +1762,139 @@ package bound in:
 		pic | tbl | eqn /lib/troff/eqnrc - | troff | tr2pdf > arg.pdf
 .EE
 It reads what prove wrote, so a tree is set as it was proved.
+.SS Problems
+A problem is a directory: the claims at issue, the cases that test
+them, and who holds what.
+.TP
+.B claims.logic
+the claims, as
+.B prove -p
+reads a family: atom lines, P and A lines, rivals
+.TP
+.B claims.md
+the problem as stated, when the claims cite its sentences
+.TP
+.BI cases/ id /text
+a case, a situation, in English
+.TP
+.BI cases/ id /logic
+what is true and false in it, a line each:
+.I atom
+and 1 or 0, or
+.B holds
+and a formula
+.TP
+.BI cases/ id /verdicts
+who says it could happen:
+.B possible
+1 or 0,
+.B hand
+(a person) or
+.B model ,
+who, and why.  A person's lines decide when there are any; lines that
+disagree make it disputed.
+.TP
+.B positions
+named positions:
+.BR position ,
+a name, the claims it holds, who holds it
+.PD
+.PP
+.B "prove -k"
+decides each claim of
+.I logicfile
+in a case: it
+.B cases/fails
+when it cannot be true there,
+.B cases/holds
+when it cannot be false, and is
+.B cases/open
+when the case leaves it either way.  An atom the claims do not use is
+.BR cases/syntax ;
+a case that cannot be,
+.BR cases/impossible .
+.PP
+.I Cases
+runs every case someone has judged possible against every claim and
+every position: the coherent ones
+.B prove -p
+finds and the named ones.  A position fails a case when a claim it keeps
+fails there
+.RB ( cases/position-fails ).
+A case nobody has judged
+.RB ( cases/unjudged ),
+or whose judges disagree
+.RB ( cases/disputed ),
+is not counted; one only a model has judged is, and is said
+.RB ( cases/model-only ).
+With
+.BR -v ,
+the claims a case leaves open or holds too.
+.PP
+.I Ledger
+writes
+.IB dir /ledger ,
+a line a claim, and says each as a finding: the sets it is in that
+cannot all be true, the counted cases it fails and holds in, how many
+coherent positions keep it, and who holds it.
+.PP
+.I Agenda
+writes
+.IB dir /agenda ,
+what the problem leaves open, most valuable first, each item with the
+count it is valued by:
+.B agenda/inconsistent
+(a named position holds claims that cannot all be true),
+.B agenda/refuted
+(it fails counted cases),
+.BR agenda/disputed ,
+.B agenda/model-only
+and
+.B agenda/unjudged
+(cases, valued by the positions they would refute),
+.B agenda/untested
+(a claim in dispute that no counted case tests),
+.B agenda/decisive
+(a case some coherent positions fail and others survive) and
+.B agenda/unoccupied
+(a coherent position nobody holds).  It is the frontier an inquirer,
+person or agent, works from.
+.PP
+None of the three decides anything
+.I prove
+has not; they run it, and read what it says.
+.SS An agent
+.I Philns
+binds the workbench into an agent's name space as well: the Veltro
+tool
+.B phil
+in
+.BR /dis/veltro/tools ,
+its authority manifest in
+.B /lib/veltro/nsaudit/authorities
+and its documentation in
+.BR /lib/veltro/tools ,
+where
+.IR tools9p (8)
+finds a tool its table does not name, and the persona
+.B philosopher
+in
+.BR /lib/veltro/agents .
+A tools9p started after it offers
+.BR phil ;
+one started before adds it by
+.B "echo add phil > /mnt/toolctl/ctl" .
+.B "veltro -a philosopher"
+then works a problem as
+.B /lib/veltro/agents/philosopher.txt
+says: it reads the agenda, makes a move (a case, a bridge, a
+distinction, a position), and runs the rules on it, as a coding agent
+writes code and runs the tests.  A call of the tool runs one of the
+workbench's Limbo commands; the readers, which are shell scripts, it
+refuses (a call's
+.B /prog
+is its own process's, and sh waits through /prog for every process it
+starts): in an agent, the agent reads.
 .SH EXAMPLES
 Whether an argument holds, at the sentences it is read from:
 .IP
@@ -1797,7 +1950,10 @@ take a word from one sense to another
 .PD
 .SH SOURCE
 .B appl/cmd/*.b
-and
+(cases, ledger and agenda over
+.BR appl/lib/inquiry.b ),
+.B appl/veltro/phil.b
+(the tool), and
 .B sh/*
 in the workbench's tree, github.com/pdfinn/infernode-phiwb;
 .B appl/lib/prose.b

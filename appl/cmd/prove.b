@@ -120,9 +120,10 @@ init(nil: ref Draw->Context, args: list of string)
 	prose->init();
 	arg := load Arg Arg->PATH;
 	arg->init(args);
-	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
+	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
 	cflag := 0;
 	tflag := 0;
+	casefile: string;
 	docname: string;
 	while((o := arg->opt()) != 0)
 		case o {
@@ -139,6 +140,7 @@ init(nil: ref Draw->Context, args: list of string)
 		's' =>	scopek = int arg->earg();
 		'S' =>	scopek = -1;
 		'P' =>	proofflag++;
+		'k' =>	casefile = arg->earg();
 		* =>	arg->usage();
 		}
 	args = arg->argv();
@@ -169,6 +171,11 @@ init(nil: ref Draw->Context, args: list of string)
 	}
 	if(scopek != 0){
 		scopes(logic, scopek);
+		out.flush();
+		return;
+	}
+	if(casefile != nil){
+		incase(casefile);
 		out.flush();
 		return;
 	}
@@ -4472,6 +4479,115 @@ positions(prems: list of ref Stmt)
 	measure("positions/checked", checked);
 	measure("positions/impossible", len impossible);
 	measure("positions/coherent", len coherent);
+}
+
+#
+# A case: a situation, the method of cases made a file.  Each claim of
+# the logic file (its premises and assumptions) is decided in it: it
+# fails when it cannot be true together with the case, holds when it
+# cannot be false, and is open when the case leaves it either way.  The
+# case file says what is true and false in the situation, a line each:
+#
+#	atom	known	the proposition is known	(ignored: the claims' file says)
+#	justified	1
+#	known	0
+#	holds	∀x (rational(x) → moral(x))	(anything else true there)
+#
+# Every atom it names must be one the claims use or declare: a case in
+# other words is not about these claims.
+#
+incase(file: string)
+{
+	(prems, nil, stmts) := readstmts(logic);
+	known: list of string;
+	for(pl := preds; pl != nil; pl = tl pl)
+		known = (hd pl).name :: known;
+	b := bufio->open(file, Bufio->OREAD);
+	if(b == nil)
+		fatal(sys->sprint("cannot open %s: %r", file));
+	situation: list of ref Stmt;
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		if(s[len s-1] == '\n')
+			s = s[0:len s-1];
+		(nf, fl) := sys->tokenize(s, "\t");
+		if(nf == 0 || (hd fl)[0] == '#' || hd fl == "atom")
+			continue;
+		text: string;
+		if(hd fl == "holds" && nf == 2)
+			text = hd tl fl;
+		else if(nf == 2 && hd tl fl == "1")
+			text = hd fl;
+		else if(nf == 2 && hd tl fl == "0")
+			text = "!(" + hd fl + ")";
+		else{
+			caseerr(file, n, "a line of a case is a claim and 1 or 0, or holds and a formula");
+			continue;
+		}
+		(q, err) := parse(text);
+		if(err != nil){
+			caseerr(file, n, err);
+			continue;
+		}
+		for(nl := qpreds(q, nil); nl != nil; nl = tl nl)
+			if(!member(hd nl, known)){
+				caseerr(file, n, sys->sprint("%s is not an atom of %s", hd nl, logic));
+				q = nil;
+			}
+		if(q == nil)
+			continue;
+		situation = ref Stmt(sys->sprint("V%d", n), 0, nil, q, n, text, nil, nil, nil, nil) :: situation;
+	}
+	if(errors){
+		out.flush();
+		raise "fail:syntax";
+	}
+	finish(stmts :: situation :: nil);
+	name := casename(file);
+	cf := forms(situation);
+	if(!satisfiable(cf)){
+		report(nil, "cases/impossible", sys->sprint("case %s cannot be: what it says is true cannot all be", name));
+		measure("cases/impossible", 1);
+		return;
+	}
+	(nh, nfl, no) := (0, 0, 0);
+	for(l := prems; l != nil; l = tl l){
+		st := hd l;
+		if(!satisfiable(st.f :: cf)){
+			sreport(st, "cases/fails", sys->sprint("fails in case %s", name));
+			nfl++;
+		}else if(!satisfiable(neg(st.f) :: cf)){
+			sreport(st, "cases/holds", sys->sprint("holds in case %s", name));
+			nh++;
+		}else{
+			sreport(st, "cases/open", sys->sprint("case %s does not settle it", name));
+			no++;
+		}
+	}
+	measure("cases/holds", nh);
+	measure("cases/fails", nfl);
+	measure("cases/open", no);
+}
+
+# cases/gettier-1/logic is case gettier-1; any other file, its name
+casename(file: string): string
+{
+	(nil, l) := sys->tokenize(file, "/");
+	parts: list of string;
+	for(; l != nil; l = tl l)
+		parts = hd l :: parts;
+	if(parts == nil)
+		return file;
+	if(hd parts == "logic" && tl parts != nil)
+		return hd tl parts;
+	return hd parts;
+}
+
+caseerr(file: string, line: int, msg: string)
+{
+	out.puts(prose->finding(file, line, -1, -1, "cases/syntax", msg));
+	errors++;
 }
 
 admissible(m: int, rmasks: list of int): int

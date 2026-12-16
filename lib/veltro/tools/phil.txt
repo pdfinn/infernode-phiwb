@@ -1,0 +1,74 @@
+phil - the Philosopher's Workbench
+
+Usage:
+  phil <command> <args>
+
+One command of the workbench, run as at the shell; the result is what
+it prints and its exit status.  Paths are absolute.  Quote an argument
+with a blank in it in single quotes.  Findings are one to a line:
+
+  file:line: rule: message
+
+Rules decide here, not you: prove's verdicts are exact over the logic
+written down, or it says undecided.  You write the logic; the tools say
+what follows from it, what fails, and what is open.  The workbench's
+readers (argue, read, settle, senses, claims) are shell scripts that ask
+a model, and a tool call cannot run them: you are the reader here.
+
+A PROBLEM is a directory you work in:
+
+  claims.logic        the claims, one to a line (see "Logic files")
+  claims.md           the problem as stated, if claims cite sentences
+  cases/ID/text       a case: a situation, in English
+  cases/ID/logic      what is true and false in it, a line each:
+                        atomname<TAB>1    atomname<TAB>0
+                        holds<TAB>formula
+  cases/ID/verdicts   who says it could happen, a line each:
+                        possible<TAB>1<TAB>model<TAB>your-model-name<TAB>why
+                      A person's line says hand; it outweighs yours.
+  positions           named positions:
+                        position<TAB>name<TAB>P1 P2 A1<TAB>who holds it
+  ledger, agenda      written by phil ledger and phil agenda
+
+Commands over a problem:
+
+  phil agenda DIR     what is open, most valuable first: positions that
+                      cannot all be true, positions a case refutes, cases
+                      nobody has judged, disputed claims no case tests,
+                      coherent positions nobody holds.  Start here.
+  phil cases [-v] DIR every case judged possible against every claim and
+                      position: which fail it, which survive
+  phil ledger DIR     what each claim costs: the sets it is in that cannot
+                      all be true, the cases it fails, who keeps it
+  phil prove -p FILE  every smallest set of claims that cannot all be
+                      true, and every coherent position (what to give up)
+  phil prove -k CASE FILE   each claim in one case: holds, fails, or open
+
+Commands over an argument:
+
+  phil prove FILE [DOC]     whether C follows from the P and A lines; if
+                      not, the case that refutes it, the fallacy, the
+                      missing premise
+  phil prove -v FILE [DOC]  a valid one explained: what each premise does
+  phil prove -P FILE  the proof (a tableau), or the open branch
+  phil map FILE       the argument's shape, what rests on what
+
+Logic files (one statement to a line, fields separated by TABs):
+
+  atom<TAB>name<TAB>what it means in English
+  P1<TAB>S1<TAB>formula      a premise; S1 its sentence, or - if none
+  A1<TAB>-<TAB>formula       an assumption the text does not state
+  C<TAB>-<TAB>formula        the conclusion
+  rivals<TAB>A1 A2           two claims no position holds together
+  logic<TAB>s5               first, for necessity and possibility (kd:
+                             ought and permitted)
+
+Formulas: ! & | -> <-> (or ¬ ∧ ∨ → ↔), all x: / some x: (∀ ∃),
+[] and <> (□ ◇), ought and permitted.  Atom names are words, not words
+of the notation (not true, false, and, or, not).  At most 16 claims for
+-p and the problem commands.
+
+Examples:
+  phil agenda /n/work/evil
+  phil prove -k /n/work/evil/cases/fawn/logic /n/work/evil/claims.logic
+  phil prove -p /n/work/evil/claims.logic

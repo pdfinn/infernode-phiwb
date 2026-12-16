@@ -1,0 +1,80 @@
+# prove -k: each claim in a case
+jtb/claims.logic:5: cases/fails: P1: fails in case gettier-1
+jtb/claims.logic:6: cases/holds: P2: holds in case gettier-1
+jtb/claims.logic: cases/holds 1
+jtb/claims.logic: cases/fails 1
+jtb/claims.logic: cases/open 0
+evil/claims.md:1: cases/open: P1 (S1): case fawn does not settle it
+evil/claims.md:2: cases/open: P2 (S2): case fawn does not settle it
+evil/claims.md:3: cases/holds: P3 (S3): holds in case fawn
+evil/claims.md:4: cases/open: P4 (S4): case fawn does not settle it
+evil/claims.md:5: cases/fails: A1 (S5): fails in case fawn
+evil/claims.md:6: cases/holds: A2 (S6): holds in case fawn
+evil/claims.logic: cases/holds 2
+evil/claims.logic: cases/fails 1
+evil/claims.logic: cases/open 3
+# a case in other words, and one that cannot be
+../../data/inquiry/bad/unknown.logic:2: cases/syntax: lucky is not an atom of evil/claims.logic
+../../data/inquiry/bad/unknown.logic:3: cases/syntax: a line of a case is a claim and 1 or 0, or holds and a formula
+evil/claims.logic: cases/impossible: case impossible.logic cannot be: what it says is true cannot all be
+evil/claims.logic: cases/impossible 1
+# cases
+jtb/claims.logic:5: cases/fails: P1: fails in case gettier-1
+jtb/claims.logic: cases/position-fails: the position that keeps every claim: fails case gettier-1 (P1 fails there)
+jtb/positions:1: cases/position-fails: jtb (the tradition Gettier answers): fails case gettier-1 (P1 fails there)
+jtb: cases/counted 1
+jtb: cases/fails 1
+jtb: cases/positions 2
+jtb: cases/survives 0
+evil/cases/fawn/verdicts:1: cases/model-only: case fawn: only a model has said it could happen; counted, until a person's line (hand) in verdicts settles it
+evil/claims.md:1: cases/open: P1 (S1): case fawn does not settle it
+evil/claims.md:2: cases/open: P2 (S2): case fawn does not settle it
+evil/claims.md:3: cases/holds: P3 (S3): holds in case fawn
+evil/claims.md:4: cases/open: P4 (S4): case fawn does not settle it
+evil/claims.md:5: cases/fails: A1 (S5): fails in case fawn
+evil/claims.md:6: cases/holds: A2 (S6): holds in case fawn
+evil/cases/soulmaking/verdicts: cases/unjudged: case soulmaking: nobody has said whether it could happen (possible 1 or 0 in verdicts); not counted
+evil/claims.logic: cases/position-fails: the position that gives up A2: fails case fawn (A1 fails there)
+evil/positions:1: cases/position-fails: theodicy (the theist with a greater-good theodicy): fails case fawn (A1 fails there)
+evil: cases/counted 1
+evil: cases/fails 1
+evil: cases/positions 8
+evil: cases/survives 6
+# ledger
+P1	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive
+P2	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive
+P3	sets=1	fails=	holds=fawn	open=	kept=4/5	held=theodicy,naive,atheism
+P4	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive,atheism
+A1	sets=0	fails=fawn	holds=	open=	kept=1/5	held=theodicy
+A2	sets=1	fails=	holds=fawn	open=	kept=4/5	held=naive,atheism
+jtb/claims.logic:5: ledger/claim: P1: in no set that cannot all be true; fails case gettier-1; kept by 1 of 1 coherent positions; held by jtb
+jtb/claims.logic:6: ledger/claim: P2: in no set that cannot all be true; holds in case gettier-1; kept by 1 of 1 coherent positions; held by jtb
+jtb: ledger/claims 2
+# agenda
+evil/cases/soulmaking/verdicts: agenda/unjudged: value 6: case soulmaking: nobody has said whether it could happen; it would refute 6 position(s)
+evil/claims.logic:5: agenda/untested: value 4: P1: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
+evil/claims.logic:6: agenda/untested: value 4: P2: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
+evil/claims.logic:8: agenda/untested: value 4: P4: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
+evil/cases/fawn/verdicts: agenda/model-only: value 2: case fawn: only a model says it could happen; it refutes 2 position(s): a person should judge it
+evil/positions:2: agenda/inconsistent: value 1: naive holds claims that cannot all be true (P1, P2, P3, P4, A2): which to give up?
+evil/positions:1: agenda/refuted: value 1: theodicy fails case fawn: give up a claim it keeps, or show the case cannot happen
+evil/cases/fawn: agenda/decisive: value 1: case fawn: 1 of 5 coherent positions fail it and the rest survive
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P4 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P3 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P2 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P1 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil: agenda/open 12
+# a person judges the fawn possible, and the soul-making case not
+evil/claims.logic:5: agenda/untested: value 4: P1: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
+evil/claims.logic:6: agenda/untested: value 4: P2: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
+evil/claims.logic:8: agenda/untested: value 4: P4: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
+evil/positions:2: agenda/inconsistent: value 1: naive holds claims that cannot all be true (P1, P2, P3, P4, A2): which to give up?
+evil/positions:1: agenda/refuted: value 1: theodicy fails case fawn: give up a claim it keeps, or show the case cannot happen
+evil/cases/fawn: agenda/decisive: value 1: case fawn: 1 of 5 coherent positions fail it and the rest survive
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P4 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P3 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P2 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P1 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil: agenda/open 10
+# judges who disagree
+evil/cases/soulmaking/verdicts:1: cases/disputed: case soulmaking: its human judges differ on whether it could happen; not counted until they agree

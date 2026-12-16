@@ -48,6 +48,9 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/skeleton` | a reading by rule, with no model: from wwb's parse, the conclusion by its marker, conditionals, disjunctions, denials, necessity and ought, and quantified subjects, an atom to each clause; a reader of another kind to set beside a model's |
 | `phil/shape` | the form of each statement, atoms as letters, and its main connective: two readings whose atoms differ compared by sentence |
 | `phil/align` | which atoms of two readings of one text are one claim, by rule: paired by the form of their statements at each sentence, and by their meanings' words where the form says nothing; `negates` where one meaning denies; proposals in a corpus's `align` lines |
+| `phil/cases` | a problem's cases (situations, each judged possible or not) run against its claims and positions, by `prove -k`: which positions fail which cases |
+| `phil/ledger` | what each claim of a problem costs: the sets it is in that cannot all be true, the cases it fails, the positions that keep it, who holds it |
+| `phil/agenda` | what a problem leaves open, most valuable first: positions that cannot all be true or that a case refutes, cases nobody has judged, claims in dispute no case tests, coherent positions nobody holds |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
 
 The manual is `man 1 phil`. The logic file is described in
@@ -182,6 +185,47 @@ another under a flag. `demo/guide` is the same tour, clicked through in
 Xenith; `bench/` is the tools run on primary texts, with what they found
 in `bench/RESULTS.md`.
 
+## Working a problem, and an agent that does
+
+An argument is checked; a problem is worked.  A problem is a directory:
+its claims (`claims.logic`), the cases that test them (`cases/ID/text`,
+`logic` and `verdicts`: who says the case could happen), and who holds
+what (`positions`).  `phil/prove -k case claims.logic` decides each claim
+in a case; `phil/cases` runs every case against every claim and position;
+`phil/ledger` says what each claim costs; `phil/agenda` says what is open,
+most valuable first.  The rules decide; nothing in the three does but
+`prove`.
+
+```
+; cd tests/data/inquiry; phil/agenda evil
+evil/cases/soulmaking/verdicts: agenda/unjudged: value 6: case soulmaking: nobody has said whether it could happen; it would refute 6 position(s)
+evil/claims.logic:5: agenda/untested: value 4: P1: in dispute and no counted case tests it: ...
+evil/positions:1: agenda/refuted: value 1: theodicy fails case fawn: give up a claim it keeps, or show the case cannot happen
+...
+```
+
+That loop, agenda, a move, the rules on it, is what an agent can run,
+as a coding agent writes code and runs the tests.  `philns` binds the
+workbench into Veltro's name space: the `phil` tool (`appl/veltro/phil.b`)
+with its authority manifest and documentation, where InferNode's tools9p
+finds a tool its table does not name, and the `philosopher` persona
+(`lib/veltro/agents/philosopher.txt`).  With them bound before Veltro
+starts:
+
+```
+veltro -a philosopher 'Work the problem of evil in /n/work/evil'
+```
+
+The agent writes claims, cases, bridges and distinctions as files; the
+tool runs the rules on them and gives back their findings; every verdict
+that is the agent's own (a case it judges possible) is marked a model's,
+and the agenda asks a person to judge it.  A call of the tool runs the
+workbench's Limbo commands, not its readers (`argue`, `read`, `settle`,
+`senses`, `claims`), which are shell scripts: a tool call's `/prog` is
+its own process's, and sh waits through `/prog` for every process it
+starts.  In an agent, the agent reads.  `tests/agent_test.sh` runs the
+whole loop against a scripted model.
+
 ## Arguments
 
 
@@ -307,6 +351,7 @@ ROOT=/path/to/infernode tests/format_test.sh     # every logic file rewritten an
 ROOT=/path/to/infernode tests/prove_z3_test.sh   # prove's verdicts against Z3 (pip install z3-solver)
 ROOT=/path/to/infernode tests/typeset_test.sh    # tableau set by the troff package (infernode-troff beside this tree)
 ROOT=/path/to/infernode tests/runner_test.sh     # ./phil from the host
+ROOT=/path/to/infernode tests/agent_test.sh      # the phil tool and the philosopher persona under Veltro
 EMU=/path/to/sdl/o.emu ROOT=... tests/demo_test.sh  # the guide clicked through in Xenith (SDL emulator)
 ```
 
@@ -317,7 +362,10 @@ the rule a change to `prove` is held to.
 ## Layout
 
 ```
-appl/cmd/          prove, join, map, tableau, corpus, says, kind (Limbo)
+appl/cmd/          prove, join, map, tableau, corpus, says, kind, cases, ledger, agenda (Limbo)
+appl/lib/          inquiry: a problem's files and what prove decides of them
+appl/veltro/       the phil tool, for Veltro
+lib/veltro/        the tool's manifest and documentation, and the philosopher persona
 sh/                argue, read, settle, readable, claims, senses, scope, tree (Inferno shell)
 lib/phil/          the instructions argue gives a model
 man/1/phil         the manual

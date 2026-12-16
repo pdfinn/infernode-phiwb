@@ -1,0 +1,6 @@
+atom	justified	the belief is justified
+atom	truth	what is believed is true
+atom	believed	the proposition is believed
+atom	known	the proposition is known
+P1	-	justified & truth & believed -> known
+P2	-	known -> justified & truth & believed

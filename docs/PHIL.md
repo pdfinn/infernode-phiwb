@@ -167,8 +167,12 @@ This is the shape of the mathematics work, propose and verify, with
 the agenda as the search frontier and the ledger as the score. The
 toolkit is built so that a person at a shell is a sufficient driver,
 which is what makes it buildable now; an autonomous driver is a
-Veltro agent given this loop as its prompt and `phil/` as its tools,
-and `contest` is the first piece of it.
+Veltro agent given this loop as its prompt and `phil/` as its tools.
+That agent is built for a problem (README, "Working a problem"):
+`phil/cases`, `phil/ledger` and `phil/agenda` over a problem's
+directory, the `phil` tool, and the `philosopher` persona, whose loop is
+this one; `contest`, `split` and the corpus-wide forms are still to
+come.
 
 ### The person
 

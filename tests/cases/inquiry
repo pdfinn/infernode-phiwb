@@ -1,0 +1,28 @@
+load std
+rm -rf out/inquiry.d
+mkdir -p out/inquiry.d
+cp -r data/inquiry/evil out/inquiry.d/evil
+cp -r data/inquiry/jtb out/inquiry.d/jtb
+cd out/inquiry.d
+echo '#' prove -k: each claim in a case
+phil/prove -k jtb/cases/gettier-1/logic jtb/claims.logic
+phil/prove -k evil/cases/fawn/logic evil/claims.logic evil/claims.md
+echo '#' a case in other words, and one that cannot be
+phil/prove -k ../../data/inquiry/bad/unknown.logic evil/claims.logic
+phil/prove -k ../../data/inquiry/bad/impossible.logic evil/claims.logic
+echo '#' cases
+phil/cases jtb
+phil/cases -v evil
+echo '#' ledger
+phil/ledger evil > /dev/null
+cat evil/ledger
+phil/ledger jtb
+echo '#' agenda
+phil/agenda evil
+echo '#' a person judges the fawn possible, and the soul-making case not
+echo 'possible	1	hand	pdf' >> evil/cases/fawn/verdicts
+echo 'possible	0	hand	pdf' > evil/cases/soulmaking/verdicts
+phil/agenda evil
+echo '#' judges who disagree
+echo 'possible	1	hand	another' >> evil/cases/soulmaking/verdicts
+phil/cases evil | grep disputed

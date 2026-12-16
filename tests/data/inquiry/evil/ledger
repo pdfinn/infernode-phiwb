@@ -1,0 +1,6 @@
+P1	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive
+P2	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive
+P3	sets=1	fails=	holds=fawn	open=	kept=4/5	held=theodicy,naive,atheism
+P4	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive,atheism
+A1	sets=0	fails=fawn	holds=	open=	kept=1/5	held=theodicy
+A2	sets=1	fails=	holds=fawn	open=	kept=4/5	held=naive,atheism

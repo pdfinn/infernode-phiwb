@@ -39,8 +39,17 @@ tools moved, October 2026; update it as things move.
    step 1 of [the namespace sketch](https://github.com/pdfinn/infernode-phiwb/issues/1),
    with no server. Measured on three commentaries and their sources
    ([bench/RESULTS.md](../bench/RESULTS.md)): a report and its source
-   now turn on the form two readers give one claim. The rest (cases,
-   ledger, agenda, the benchmark of settled debates) is not built.
+   now turn on the form two readers give one claim. Cases, ledger and
+   agenda are built over a problem (one directory: claims, cases,
+   positions) rather than a field's corpus: `prove -k` decides each
+   claim in a case, and `phil/cases`, `phil/ledger` and `phil/agenda`
+   run it and `prove -p` and say what fails, what each claim costs and
+   what is open. They are the driver's loop (PHIL.md), and an agent runs
+   it: the `phil` tool and the `philosopher` persona under Veltro
+   (README, "Working a problem"). Not built: the same over a corpus's
+   shared atoms, `split` and `contest` as tools of their own (the agent
+   makes those moves by writing files), `pending`, and the benchmark of
+   settled debates.
 4. **The bench** ([bench/](../bench/)). The tools on primary texts:
    26 canonical arguments with what the literature says is wrong with
    them, 100 passages from 25 works, three commentaries with their

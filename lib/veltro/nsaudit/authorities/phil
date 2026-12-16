@@ -1,0 +1,6 @@
+tool=phil
+	description='The Philosopher''s Workbench: prove, cases, ledger, agenda, map and its other rules'
+	authorities='reads_fs writes_fs'
+	irreversible='writes_fs'
+	notes='Runs only the Limbo commands of /dis/phil (its rules), with the agent''s grants: they read logic files and a problem''s files, and cases, ledger and agenda write a problem''s ledger and agenda. No model is asked: the workbench''s readers are shell scripts, which a call cannot run. Its calls also read the workbench and the Writer''s Workbench (paths=).'
+	paths='/dis/phil /dis/wwb /lib/phil /lib/wwb'

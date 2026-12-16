@@ -4,6 +4,9 @@ TARG=\
 	align.dis\
 	audit.dis\
 	canon.dis\
+	agenda.dis\
+	cases.dis\
+	ledger.dis\
 	corpus.dis\
 	join.dis\
 	kind.dis\
@@ -17,6 +20,7 @@ TARG=\
 # and tableau its findings parser: WWB is its tree (the top mkfile
 # sets it).
 MODULES=\
+	../../module/inquiry.m\
 	$WWB/module/prose.m\
 	$WWB/appl/cmd/findings.b\
 
@@ -31,4 +35,4 @@ SYSMODULES=\
 DISBIN=../../dis/phil
 
 <$ROOT/mkfiles/mkdis
-LIMBOFLAGS=-I$WWB/module -I$WWB/appl/cmd -I$ROOT/module
+LIMBOFLAGS=-I../../module -I$WWB/module -I$WWB/appl/cmd -I$ROOT/module

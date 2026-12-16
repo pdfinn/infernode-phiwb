@@ -1,0 +1,94 @@
+#
+# inquiry - a problem worked on: its claims, its cases, who holds what,
+# as files in one directory, and what prove decides of them.
+#
+#	dir/claims.logic	the claims, as prove reads a family (-p): atom
+#				lines, P and A lines, rivals
+#	dir/claims.md		the problem as stated, if its claims cite sentences
+#	dir/cases/ID/text	a case, in English
+#	dir/cases/ID/logic	the case as prove -k reads it: what is true and
+#				false in it
+#	dir/cases/ID/verdicts	who says the case is possible, a line each:
+#				possible 1|0 hand|model who [why]
+#	dir/positions		named positions: position name claims... holder
+#
+# Nothing here decides anything: prove does, and this runs it and reads
+# what it says.  phil/cases, phil/ledger and phil/agenda are built on it.
+#
+Inquiry: module
+{
+	PATH:	con "/dis/phil/lib/inquiry.dis";
+
+	Claim: adt {
+		name:	string;	# P1, A2
+		line:	int;	# in claims.logic
+		text:	string;	# its formula, as written
+	};
+
+	# whether a case is possible, as its verdicts have it
+	Yes, No, Unjudged, Disputed: con iota;
+	Case: adt {
+		id:	string;
+		dir:	string;
+		possible:	int;
+		by:	string;	# "hand" when a person's lines decide, else "model"
+		line:	int;	# the verdicts line that decides, or 0
+	};
+
+	Position: adt {
+		name:	string;
+		claims:	list of string;
+		holder:	string;
+		file:	string;
+		line:	int;	# in positions; 0 for one prove -p found
+	};
+
+	# a claim in a case
+	Holds, Fails, Open: con iota;
+	Verdict: adt {
+		claim:	string;
+		v:	int;
+	};
+
+	# everything the commands read, decided once: every case with a
+	# logic file decided (counted or not: counted is the caller's
+	# question), the family's sets and coherent positions, the named
+	# positions, and each problem found as a finding line
+	Analysis: adt {
+		dir:	string;
+		claims:	list of ref Claim;
+		cases:	list of (ref Case, list of ref Verdict);
+		impossible:	list of list of string;
+		coherent:	list of ref Position;
+		named:	list of ref Position;
+		problems:	list of string;
+		proven:	list of (string, list of string);	# a case's id and prove's lines
+	};
+	analyse:	fn(dir: string): (ref Analysis, string);
+	counted:	fn(c: ref Case): int;	# possible, by a person or a model
+	fails:	fn(a: ref Analysis, p: ref Position, c: ref Case): list of string;	# its claims that fail there
+
+	init:	fn(): string;
+
+	claimsfile:	fn(dir: string): string;
+	document:	fn(dir: string): string;	# nil if there is none
+	claims:	fn(dir: string): (list of ref Claim, string);
+	cases:	fn(dir: string): list of ref Case;
+	positions:	fn(dir: string): (list of ref Position, list of string);
+
+	# prove -p: the smallest sets that cannot all be true, and each
+	# coherent position as the claims it keeps
+	family:	fn(dir: string): (list of list of string, list of ref Position, string);
+
+	# prove -k: each claim in a case; and prove's own lines, to pass on
+	decide:	fn(dir: string, c: ref Case): (list of ref Verdict, list of string, string);
+
+	verdict:	fn(l: list of ref Verdict, claim: string): int;	# -1 if none
+
+	# a command of the workbench, run with its standard output read
+	run:	fn(cmd: string, args: list of string): (list of string, string);
+
+	member:	fn(s: string, l: list of string): int;
+	join:	fn(l: list of string, sep: string): string;
+	writefile:	fn(path: string, lines: list of string): string;
+};
