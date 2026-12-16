@@ -16,6 +16,7 @@ TARG=\
 	says.dis\
 	skeleton.dis\
 	tableau.dis\
+	verdict.dis\
 
 # prove and map use the Writer's Workbench's prose library, and map
 # and tableau its findings parser: WWB is its tree (the top mkfile

@@ -8,6 +8,8 @@
 #	dir/cases/ID/text	a case, in English
 #	dir/cases/ID/logic	the case as prove -k reads it: what is true and
 #				false in it
+#	dir/cases/story/	the problem's own scenario, a case: given as
+#				possible, and held fixed for the positions
 #	dir/cases/ID/verdicts	who says the case is possible, a line each:
 #				possible 1|0 hand|model who [why]
 #	dir/positions		named positions: position name claims... holder
@@ -18,6 +20,10 @@
 Inquiry: module
 {
 	PATH:	con "/dis/phil/lib/inquiry.dis";
+
+	# the case that is the problem's own scenario: possible because the
+	# problem says so, and held fixed when the positions are worked out
+	STORY:	con "story";
 
 	Claim: adt {
 		name:	string;	# P1, A2
@@ -68,11 +74,16 @@ Inquiry: module
 	};
 	analyse:	fn(dir: string): (ref Analysis, string);
 	counted:	fn(c: ref Case): int;	# possible, by a person or a model
-	fails:	fn(a: ref Analysis, p: ref Position, c: ref Case): list of string;	# its claims that fail there
+	fails:	fn(a: ref Analysis, p: ref Position, c: ref Case): list of string;	# its claims a case refutes
+	# a claim with no condition, choice, generality or mode: one about
+	# how things actually are, which a merely possible case, false in
+	# it, does not refute
+	categorical:	fn(text: string): int;
 
 	init:	fn(): string;
 
 	claimsfile:	fn(dir: string): string;
+	storyfile:	fn(dir: string): string;
 	document:	fn(dir: string): string;	# nil if there is none
 	claims:	fn(dir: string): (list of ref Claim, string);
 	atoms:	fn(dir: string): list of (string, int);	# declared atoms, with their lines

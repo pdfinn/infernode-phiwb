@@ -20,6 +20,9 @@ A PROBLEM is a directory you work in:
 
   claims.logic        the claims, one to a line (see "Logic files")
   claims.md           the problem as stated, if claims cite sentences
+  cases/story/        the problem's own scenario, a case like the rest:
+                      given as possible, and held fixed when the
+                      positions are worked out (prove -p -k)
   cases/ID/text       a case: a situation, in English
   cases/ID/logic      what is true and false in it, a line each:
                         atomname<TAB>1    atomname<TAB>0
@@ -53,6 +56,7 @@ Commands over a problem:
                       all be true, the cases it fails, who keeps it
   phil prove -p FILE  every smallest set of claims that cannot all be
                       true, and every coherent position (what to give up)
+  phil prove -p -k CASE FILE   the same, in a case held fixed (the story)
   phil prove -k CASE FILE   each claim in one case: holds, fails, or open
   phil judge DIR ID   a reader of its own, given only the case's text
                       and the atoms' meanings, says whether it could

@@ -13,6 +13,9 @@ implement Cases;
 # one only a model has judged is counted, and said.
 #
 #	cases/fails		a claim fails a case (prove's line)
+#	cases/beside		a claim about how things are (no condition,
+#				generality or mode) false in a case: a case that
+#				could be does not refute it, and it is not counted
 #	cases/position-fails	a position fails a case, and which claim
 #	cases/unjudged, cases/disputed, cases/model-only
 #	cases/counted N, cases/fails N, cases/positions N, cases/survives N
@@ -83,7 +86,9 @@ init(nil: ref Draw->Context, args: list of string)
 			print(sys->sprint("%s: cases/model-only: case %s: only a model has said it could happen; counted, until a person's line (hand) in verdicts settles it", where, c.id));
 		for(ll := lines(a, c.id); ll != nil; ll = tl ll){
 			l := hd ll;
-			if(has(l, "cases/fails: ")){
+			if(has(l, "cases/fails: ") && categoricalfail(a, l))
+				print(sub(l, "cases/fails: ", "cases/beside: ") + ": a claim about how things are, false in a situation that could be: the case does not refute it");
+			else if(has(l, "cases/fails: ")){
 				nfails++;
 				print(l);
 			}else if(vflag && (has(l, "cases/holds: ") || has(l, "cases/open: ")))
@@ -153,6 +158,33 @@ coherentname(s: string): string
 	if(s == "all")
 		return "keeps every claim";
 	return "gives up" + s[len "give up":];
+}
+
+# prove's line for a claim that is categorical: P2 (S2): fails in case x
+categoricalfail(a: ref Analysis, l: string): int
+{
+	i := 0;
+	for(; i + 14 <= len l; i++)
+		if(l[i:i+14] == "cases/fails: ")
+			break;
+	m := l[i+13:];
+	for(j := 0; j < len m; j++)
+		if(m[j] == ' ' || m[j] == ':'){
+			m = m[0:j];
+			break;
+		}
+	for(cl := a.claims; cl != nil; cl = tl cl)
+		if((hd cl).name == m)
+			return inq->categorical((hd cl).text);
+	return 0;
+}
+
+sub(s, t, u: string): string
+{
+	for(i := 0; i + len t <= len s; i++)
+		if(s[i:i+len t] == t)
+			return s[0:i] + u + s[i+len t:];
+	return s;
 }
 
 has(s, t: string): int

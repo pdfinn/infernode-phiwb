@@ -34,12 +34,10 @@ evil/claims.md:4: cases/open: P4 (S4): case fawn does not settle it
 evil/claims.md:5: cases/fails: A1 (S5): fails in case fawn
 evil/claims.md:6: cases/holds: A2 (S6): holds in case fawn
 evil/cases/soulmaking/verdicts: cases/unjudged: case soulmaking: nobody has said whether it could happen (possible 1 or 0 in verdicts); not counted
-evil/claims.logic: cases/position-fails: the position that gives up A2: fails case fawn (A1 fails there)
-evil/positions:1: cases/position-fails: theodicy (the theist with a greater-good theodicy): fails case fawn (A1 fails there)
 evil: cases/counted 1
 evil: cases/fails 1
 evil: cases/positions 8
-evil: cases/survives 6
+evil: cases/survives 8
 # ledger
 P1	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive
 P2	sets=1	fails=	holds=	open=fawn	kept=4/5	held=theodicy,naive
@@ -51,68 +49,70 @@ jtb/claims.logic:5: ledger/claim: P1: in no set that cannot all be true; fails c
 jtb/claims.logic:6: ledger/claim: P2: in no set that cannot all be true; holds in case gettier-1; kept by 1 of 1 coherent positions; held by jtb
 jtb: ledger/claims 2
 # agenda
-evil/cases/soulmaking/verdicts: agenda/unjudged: value 6: case soulmaking: nobody has said whether it could happen; it would refute 6 position(s)
+evil/claims.logic: agenda/unprobed: value 5: the position that gives up A2 survives every counted case: write the case that would refute it, if there is one
+evil/positions:1: agenda/unprobed: value 5: theodicy survives every counted case: write the case that would refute it, if there is one
 evil/positions:2: agenda/unprobed: value 5: naive survives every counted case: write the case that would refute it, if there is one
-evil/claims.logic:5: agenda/untested: value 4: P1: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
-evil/claims.logic:6: agenda/untested: value 4: P2: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
 evil/claims.logic:8: agenda/untested: value 4: P4: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P4 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P3 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P2 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P1 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/positions:3: agenda/unprobed: value 3: atheism survives every counted case: write the case that would refute it, if there is one
-evil/cases/fawn/verdicts: agenda/unread: value 2: case fawn: only its author has said it could happen; it refutes 2 position(s): have a reader judge it (phil judge evil fawn)
 evil/positions:2: agenda/inconsistent: value 1: naive holds claims that cannot all be true (P1, P2, P3, P4, A2): which to give up?
-evil/positions:1: agenda/refuted: value 1: theodicy fails case fawn: give up a claim it keeps, or show the case cannot happen
-evil/cases/fawn: agenda/decisive: value 1: case fawn: 1 of 5 coherent positions fail it and the rest survive
+evil/claims.md: agenda/nostory: value 1: the problem has no case of its own scenario: write it as evil/cases/story (text, logic), and the positions are worked out with it held fixed
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P4 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P3 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P2 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P1 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/cases/fawn/verdicts: agenda/unread: value 0: case fawn: only its author has said it could happen; it refutes 0 position(s): have a reader judge it (phil judge evil fawn)
+evil/cases/soulmaking/verdicts: agenda/unjudged: value 0: case soulmaking: nobody has said whether it could happen; it would refute 0 position(s)
 evil: agenda/inconsistent 1
-evil: agenda/refuted 1
+evil: agenda/noposition 0
+evil: agenda/nostory 1
+evil: agenda/refuted 0
 evil: agenda/disputed 0
 evil: agenda/hinge 0
 evil: agenda/misread 0
 evil: agenda/unread 1
 evil: agenda/model-only 0
 evil: agenda/unjudged 1
-evil: agenda/untested 3
-evil: agenda/unprobed 6
-evil: agenda/decisive 1
+evil: agenda/untested 1
+evil: agenda/unprobed 8
+evil: agenda/decisive 0
 evil: agenda/unoccupied 4
-evil: agenda/open 18
+evil: agenda/open 17
 # a person judges the fawn possible, and the soul-making case not
+evil/claims.logic: agenda/unprobed: value 5: the position that gives up A2 survives every counted case: write the case that would refute it, if there is one
+evil/positions:1: agenda/unprobed: value 5: theodicy survives every counted case: write the case that would refute it, if there is one
 evil/positions:2: agenda/unprobed: value 5: naive survives every counted case: write the case that would refute it, if there is one
-evil/claims.logic:5: agenda/untested: value 4: P1: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
-evil/claims.logic:6: agenda/untested: value 4: P2: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
 evil/claims.logic:8: agenda/untested: value 4: P4: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on 4 coherent position(s)
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P4 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P3 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P2 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/claims.logic: agenda/unprobed: value 4: the position that gives up P1 and A1 survives every counted case: write the case that would refute it, if there is one
 evil/positions:3: agenda/unprobed: value 3: atheism survives every counted case: write the case that would refute it, if there is one
-evil/cases/fawn/verdicts: agenda/unread: value 2: case fawn: only its author has said it could happen; it refutes 2 position(s): have a reader judge it (phil judge evil fawn)
 evil/positions:2: agenda/inconsistent: value 1: naive holds claims that cannot all be true (P1, P2, P3, P4, A2): which to give up?
-evil/positions:1: agenda/refuted: value 1: theodicy fails case fawn: give up a claim it keeps, or show the case cannot happen
-evil/cases/fawn: agenda/decisive: value 1: case fawn: 1 of 5 coherent positions fail it and the rest survive
+evil/claims.md: agenda/nostory: value 1: the problem has no case of its own scenario: write it as evil/cases/story (text, logic), and the positions are worked out with it held fixed
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P4 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P3 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P2 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
 evil/claims.logic: agenda/unoccupied: value 1: the position that gives up P1 and A1 is coherent and nobody holds it; it survives 1 of 1 counted case(s)
+evil/cases/fawn/verdicts: agenda/unread: value 0: case fawn: only its author has said it could happen; it refutes 0 position(s): have a reader judge it (phil judge evil fawn)
 evil: agenda/inconsistent 1
-evil: agenda/refuted 1
+evil: agenda/noposition 0
+evil: agenda/nostory 1
+evil: agenda/refuted 0
 evil: agenda/disputed 0
 evil: agenda/hinge 0
 evil: agenda/misread 0
 evil: agenda/unread 1
 evil: agenda/model-only 0
 evil: agenda/unjudged 0
-evil: agenda/untested 3
-evil: agenda/unprobed 6
-evil: agenda/decisive 1
+evil: agenda/untested 1
+evil: agenda/unprobed 8
+evil: agenda/decisive 0
 evil: agenda/unoccupied 4
-evil: agenda/open 17
+evil: agenda/open 16
 # judges who disagree
 evil/cases/soulmaking/verdicts:1: cases/disputed: case soulmaking: its human judges differ on whether it could happen; not counted until they agree
 # a word every inconsistency turns on, until splits says it was weighed
@@ -123,7 +123,7 @@ pap/cases/jones/logic: agenda/misread: value 1: case jones: its logic says what 
 pap: agenda/hinge 0
 pap: agenda/misread 1
 pap: agenda/unprobed 0
-pap: agenda/open 12
+pap: agenda/open 14
 # a reading older than its case is no reading
 pap/cases/jones/verdicts: agenda/unread: value 8: case jones: only its author has said it could happen; it refutes 8 position(s): have a reader judge it (phil judge pap jones)
 pap: agenda/unread 2
@@ -131,3 +131,19 @@ pap: agenda/unread 2
 pap/claims.logic: agenda/unprobed: value 6: the position that gives up P1 and A2 survives every counted case: write the case that would refute it, if there is one
 pap/positions:1: agenda/unprobed: value 6: frankfurt survives every counted case: write the case that would refute it, if there is one
 pap: agenda/unprobed 2
+# the story held fixed: the theses alone are consistent
+story/claims.logic: positions/impossible 0
+story/claims.logic: positions/coherent 1
+story/claims.logic:6: positions/impossible: P1 (S1): P1, A1 and A2 cannot all be true in case story
+story/claims.logic: positions/coherent: give up A2: as when only "the agent is morally responsible for what he did", "the agent could have done otherwise", "the agent decided on his own" and "a device stood ready to make him act had he wavered" are true
+story/claims.logic: positions/coherent: give up A1: as when only "the agent decided on his own" and "a device stood ready to make him act had he wavered" are true
+story/claims.logic: positions/coherent: give up P1: as when only "the agent is morally responsible for what he did", "the agent decided on his own" and "a device stood ready to make him act had he wavered" are true
+story/claims.logic: positions/checked 8
+story/claims.logic: positions/impossible 1
+story/claims.logic: positions/coherent 3
+# the agenda works in the story
+story/cases/story/logic: agenda/unread: value 1: the story: no reader has checked its logic against its text: phil judge story story
+story: agenda/inconsistent 0
+story: agenda/nostory 0
+story: agenda/unread 1
+pap: agenda/nostory 1

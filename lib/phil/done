@@ -8,3 +8,5 @@ agenda/misread		= 0
 agenda/unjudged		= 0
 agenda/untested		= 0
 agenda/unprobed		= 0
+agenda/nostory		= 0
+agenda/noposition	= 0

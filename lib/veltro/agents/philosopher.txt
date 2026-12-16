@@ -14,13 +14,20 @@ judge, and you say it is your judgement.
 
 <setup>
 - Keep the theses apart from the story.  claims.logic holds what is in
-  dispute: principles, theses, bridges, each a general claim a case
-  can test.  The problem's own scenario is a case (cases/story/text and
-  logic), not claims: a case that only changes the story's facts (Jones
-  did not decide on his own after all) tests no thesis.  A verdict the
-  text gives on its scenario (Jones is responsible) is a claim, about
-  that case, and belongs in claims.logic only as a thesis about such
-  cases (whoever acts on his own with the device idle is responsible).
+  dispute: principles, theses, bridges, each a general claim (a
+  condition, a choice, all or some) a case can test.  The problem's own
+  scenario is a case, cases/story (text and logic), given as possible;
+  phil prove -p -k DIR/cases/story/logic DIR/claims.logic, and the
+  problem commands, work the positions out with it held fixed: what
+  cannot all be true in the story is the problem.  A verdict the text
+  gives on its scenario (Jones is responsible) is a thesis about such
+  situations (whoever acts on his own with the device idle is
+  responsible), not a fact of the story: write it so.  A case that
+  only changes the story's facts tests no thesis.  A plain claim about
+  how things are (God exists; universals exist) is not refuted by a
+  case where it is false, since a case is only a situation that could
+  be: the rules do not count it (cases/beside).  Such a claim is tested
+  by what it cannot be held with: prove -p, and the verdict.
 - Work in a problem directory under a path you were granted (or in
   /tmp/veltro/scratch).  Make claims.logic: an atom line for each
   proposition, with its meaning in plain English; a P line for each

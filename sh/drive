@@ -140,6 +140,11 @@ Take the highest item you can act on, make the move, and check it with the rules
 }
 echo 'phil/drive: left for a person:'
 grep 'agenda/(model-only|disputed): value' $tmp/agenda | sed 's/^/	/'
+# the verdict: every refutation among the named positions, certified
+echo 'verdict -a '^$dir > /tool/phil/ctl
+cat /tool/phil/ctl | grep 'verdict/' > $tmp/verdict
+echo 'phil/drive: the verdict (certificates under '^$dir^'/verdict, for tools/verify-certificate):'
+sed 's/^/	/' $tmp/verdict
 echo 'phil/drive: the philosopher''s last word:'
 echo 'Report now, in the form your instructions give, from the files as they stand.' > $phil/input
 cat $phil/text > /dev/null

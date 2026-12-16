@@ -34,4 +34,5 @@ test:V:	install
 	tests/runner_test.sh
 	tests/agent_test.sh
 	tests/drive_test.sh
+	tests/verdict_test.sh
 	tests/demo_test.sh

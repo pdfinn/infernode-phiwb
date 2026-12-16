@@ -31,6 +31,13 @@ implement Agenda;
 #				its text, to the reader, does not (cases/ID/reading
 #				against cases/ID/logic): write the text out, or the
 #				logic down; value: the atoms
+#	agenda/noposition	every coherent position fails a counted case:
+#				nothing stands; refine a thesis (a narrower claim
+#				beside the one a case refutes, the case's lesson
+#				in it) or show a case cannot happen; value: the
+#				positions
+#	agenda/nostory		a problem stated in claims.md with no case
+#				cases/story, its own scenario
 #	agenda/unprobed		a position that survives every counted case and
 #				that dir/probes does not show was attacked: a line
 #				probed, its claims, the cases tried, why; it counts
@@ -62,9 +69,9 @@ Item: adt {
 	text:	string;
 };
 
-Kinconsistent, Krefuted, Kdisputed, Khinge, Kmisread, Kunread, Kmodelonly, Kunjudged, Kuntested, Kunprobed, Kdecisive, Kunoccupied: con iota;
+Kinconsistent, Knoposition, Knostory, Krefuted, Kdisputed, Khinge, Kmisread, Kunread, Kmodelonly, Kunjudged, Kuntested, Kunprobed, Kdecisive, Kunoccupied: con iota;
 kindname := array[] of {
-	"inconsistent", "refuted", "disputed", "hinge", "misread", "unread", "model-only", "unjudged",
+	"inconsistent", "noposition", "nostory", "refuted", "disputed", "hinge", "misread", "unread", "model-only", "unjudged",
 	"untested", "unprobed", "decisive", "unoccupied",
 };
 
@@ -135,7 +142,9 @@ init(nil: ref Draw->Context, args: list of string)
 		Inquiry->Unjudged =>
 			add(would, Kunjudged, sys->sprint("%s: case %s: nobody has said whether it could happen; it would refute %d position(s)", where, c.id, would));
 		Inquiry->Yes =>
-			if(!c.read)
+			if(!c.read && c.id == Inquiry->STORY)
+				add(1, Kunread, sys->sprint("%s/logic: the story: no reader has checked its logic against its text: phil judge %s %s", c.dir, dir, c.id));
+			else if(!c.read)
 				add(would, Kunread, sys->sprint("%s: case %s: only its author has said it could happen; it refutes %d position(s): have a reader judge it (phil judge %s %s)", where, c.id, would, dir, c.id));
 			else if(c.by == "model")
 				add(would, Kmodelonly, sys->sprint("%s: case %s: only models say it could happen; it refutes %d position(s): a person should judge it", where, c.id, would));
@@ -149,8 +158,8 @@ init(nil: ref Draw->Context, args: list of string)
 		for(il := a.impossible; il != nil; il = tl il)
 			if(inq->member(c.name, hd il))
 				insets = 1;
-		if(!insets)
-			continue;
+		if(!insets || inq->categorical(c.text))
+			continue;	# a case does not test a claim about how things are
 		tested := 0;
 		for(vl = a.cases; vl != nil; vl = tl vl){
 			(k, vs) := hd vl;
@@ -166,6 +175,28 @@ init(nil: ref Draw->Context, args: list of string)
 				kept++;
 		add(kept, Kuntested, sys->sprint("%s:%d: %s: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on %d coherent position(s)", cf, c.line, c.name, kept));
 	}
+
+	# nothing standing: every coherent position fails a counted case
+	if(a.coherent != nil){
+		standing := 0;
+		for(pl = a.coherent; pl != nil; pl = tl pl){
+			p := hd pl;
+			fails := 0;
+			for(nv := a.cases; nv != nil; nv = tl nv){
+				(c, nil) := hd nv;
+				if(inq->counted(c) && inq->fails(a, p, c) != nil)
+					fails = 1;
+			}
+			if(!fails)
+				standing++;
+		}
+		if(standing == 0)
+			add(len a.coherent, Knoposition, sys->sprint("%s: every one of the %d coherent positions fails a counted case: nothing stands.  Refine a thesis a case refutes (a narrower claim beside it, the case's lesson in it, then a case against that), or show a case cannot happen", cf, len a.coherent));
+	}
+
+	# the problem's own scenario, as a case
+	if(sys->stat(dir + "/claims.md").t0 >= 0 && sys->stat(inq->storyfile(dir)).t0 < 0)
+		add(1, Knostory, sys->sprint("%s/claims.md: the problem has no case of its own scenario: write it as %s/cases/%s (text, logic), and the positions are worked out with it held fixed", dir, dir, Inquiry->STORY));
 
 	# cases whose logic says more than, or other than, their text
 	for(vl = a.cases; vl != nil; vl = tl vl){

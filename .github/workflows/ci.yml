@@ -146,3 +146,9 @@ jobs:
     - name: phil/drive, the objector and phil/judge over a scripted model
       working-directory: infernode-phiwb
       run: tests/drive_test.sh
+
+    - name: phil/verdict and tools/verify-certificate
+      working-directory: infernode-phiwb
+      run: |
+        pip install z3-solver
+        tests/verdict_test.sh

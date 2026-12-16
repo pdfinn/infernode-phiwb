@@ -1,0 +1,46 @@
+#!/bin/sh
+# tests/verdict_test.sh - phil/verdict and tools/verify-certificate, from
+# the host through ./phil: two coherent positions in the story are
+# undecided, and the verdict names the claims they differ on; a position
+# holding all three theses is refuted from claims the other side also
+# keeps (verdict/common), its certificate written; the certificate
+# checked outside InferNode (argument.logic read and decided by Z3 apart
+# from phil/prove, the TPTP decided too, the premises matched, the
+# quoted sentence found in the source at its characters); and a
+# certificate tampered with (a premise changed, the source changed)
+# refused.  Needs python3 and z3-solver for the checker's half.
+here=$(cd "$(dirname "$0")/.." && pwd)
+[ -n "$ROOT" ] && [ -f "$ROOT/mkconfig" ] || { echo 'tests/verdict_test.sh: set ROOT' >&2; exit 1; }
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp -r "$here/tests/data/inquiry/verdict" "$tmp/v"
+cd "$tmp"
+fail=0
+want() {	# file text what
+	if grep -qF -- "$2" "$1"; then echo "PASS: $3"; else echo "FAIL: $3"; sed 's/^/	/' "$1" | head -20; fail=1; fi
+}
+"$here/phil" verdict v pap frankfurt > undecided 2>&1
+want undecided 'verdict/undecided' 'two coherent positions are undecided'
+want undecided 'they differ on P1 (pap only) and A1 (frankfurt only)' 'the verdict says where the dispute lies'
+"$here/phil" verdict v naive frankfurt > decided 2>&1
+want decided 'verdict/common: naive refuted' 'a position holding all three theses is refuted from what the other side keeps too'
+want decided 'verdict/decided: naive is refuted and frankfurt is not' 'the verdict'
+c=v/verdict/naive-frankfurt/1
+want $c/check 'argue/valid 1' 'phil/prove finds the certificate'"'"'s argument valid'
+want $c/proof 'every branch closes' 'the certificate holds a closed tableau'
+want $c/premises 'A person is morally responsible for what they have done only if they could have done otherwise.' 'the premises quote the sentence the denied claim came from'
+if ! python3 -c 'import z3' 2>/dev/null; then
+	echo 'SKIP: no z3 for python3: the independent check (pip install z3-solver)'
+	exit $fail
+fi
+python3 "$here/tools/verify-certificate" v/verdict > verify 2>&1 || { echo 'FAIL: the certificate does not verify'; cat verify; fail=1; }
+want verify 'all pass' 'the certificate verifies outside InferNode'
+want verify 'read here, decided by Z3: valid' 'the argument read apart from phil/prove and decided by Z3'
+cp -r $c bad1; sed -i.o 's/!acted$/acted/' bad1/argument.logic
+cp -r $c bad2; sed -i.o 's/morally responsible/legally responsible/' bad2/source
+for b in bad1 bad2; do
+	if python3 "$here/tools/verify-certificate" $b > $b.out 2>&1; then echo "FAIL: $b verified"; fail=1; else echo "PASS: $b refused"; fi
+done
+want bad1.out 'decided by Z3: invalid' 'a changed premise makes the argument invalid, and is caught'
+want bad2.out 'FAIL: bad2: C'"'"'s sentence S1' 'a changed source no longer has the quoted sentence'
+exit $fail

@@ -120,7 +120,7 @@ init(nil: ref Draw->Context, args: list of string)
 	prose->init();
 	arg := load Arg Arg->PATH;
 	arg->init(args);
-	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
+	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove -p -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
 	cflag := 0;
 	tflag := 0;
 	casefile: string;
@@ -171,6 +171,25 @@ init(nil: ref Draw->Context, args: list of string)
 	}
 	if(scopek != 0){
 		scopes(logic, scopek);
+		out.flush();
+		return;
+	}
+	if(casefile != nil && pflag){
+		(fprems, nil, fstmts) := readstmts(logic);
+		given := readcase(casefile, fstmts);
+		if(errors){
+			out.flush();
+			raise "fail:syntax";
+		}
+		finish(fstmts :: given :: nil);
+		givenforms = forms(given);
+		givenname = casename(casefile);
+		if(!satisfiable(givenforms)){
+			report(nil, "cases/impossible", sys->sprint("case %s cannot be: what it says is true cannot all be", givenname));
+			out.flush();
+			return;
+		}
+		positions(fprems);
 		out.flush();
 		return;
 	}
@@ -257,6 +276,8 @@ init(nil: ref Draw->Context, args: list of string)
 #
 
 steps: list of ref Stmt;	# the conclusions on the way, in order
+givenforms: list of ref Form;	# -p -k: a case every position is taken in
+givenname: string;
 objections: list of ref Stmt;	# objections and replies, in order
 everything: list of ref Stmt;	# every statement read
 stepping := 0;		# checking a step: no measure of its own
@@ -4387,10 +4408,13 @@ positions(prems: list of ref Stmt)
 	i := 0;
 	for(l := prems; l != nil; l = tl l)
 		pa[i++] = hd l;
-	s := asker(forms(prems));
+	s := asker(appendforms(forms(prems), givenforms));
 	g := array[n] of int;
 	for(i = 0; i < n; i++)
 		g[i] = askadd(s, pa[i].f, -1);
+	# a case given (-k): true in every question asked
+	for(gl := givenforms; gl != nil; gl = tl gl)
+		askfix(s, askadd(s, hd gl, -1));
 	# a set with both of a pair of rivals is left out
 	rmasks: list of int;
 	for(rl := rivals; rl != nil; rl = tl rl){
@@ -4440,10 +4464,13 @@ positions(prems: list of ref Stmt)
 	}
 	for(il := revints(impossible); il != nil; il = tl il){
 		set := members(pa, hd il);
+		within := "";
+		if(givenname != nil)
+			within = " in case " + givenname;
 		if(tl set == nil)
-			sreport(hd set, "positions/impossible", sys->sprint("%s can never be true", (hd set).name));
+			sreport(hd set, "positions/impossible", sys->sprint("%s can never be true%s", (hd set).name, within));
 		else
-			sreport(hd set, "positions/impossible", sys->sprint("%s cannot all be true", names(set)));
+			sreport(hd set, "positions/impossible", sys->sprint("%s cannot all be true%s", names(set), within));
 	}
 	# the coherent positions, largest first, each in the order listed
 	coherent: list of int;
@@ -4469,9 +4496,9 @@ positions(prems: list of ref Stmt)
 			what = "all can be true together";
 		else
 			what = "give up " + names(dropped);
-		a := sat(forms(kept));
+		a := sat(appendforms(forms(kept), givenforms));
 		if(a != nil)
-			what += ": " + plaincase(a, forms(kept));
+			what += ": " + plaincase(a, appendforms(forms(kept), givenforms));
 		report(nil, "positions/coherent", what);
 	}
 	if(!decided)
@@ -4496,9 +4523,10 @@ positions(prems: list of ref Stmt)
 # Every atom it names must be one the claims use or declare: a case in
 # other words is not about these claims.
 #
-incase(file: string)
+# A case file's lines as statements over the claims' atoms, read
+# after them (the claims' statements, to know their atoms).
+readcase(file: string, nil: list of ref Stmt): list of ref Stmt
 {
-	(prems, nil, stmts) := readstmts(logic);
 	known: list of string;
 	for(pl := preds; pl != nil; pl = tl pl)
 		known = (hd pl).name :: known;
@@ -4539,6 +4567,13 @@ incase(file: string)
 			continue;
 		situation = ref Stmt(sys->sprint("V%d", n), 0, nil, q, n, text, nil, nil, nil, nil) :: situation;
 	}
+	return situation;
+}
+
+incase(file: string)
+{
+	(prems, nil, stmts) := readstmts(logic);
+	situation := readcase(file, stmts);
 	if(errors){
 		out.flush();
 		raise "fail:syntax";

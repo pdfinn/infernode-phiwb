@@ -84,11 +84,43 @@ fails(a: ref Analysis, p: ref Position, c: ref Case): list of string
 			continue;
 		r: list of string;
 		for(ql := p.claims; ql != nil; ql = tl ql)
-			if(verdict(vs, hd ql) == Fails)
+			if(verdict(vs, hd ql) == Fails && !categorical(claimtext(a, hd ql)))
 				r = hd ql :: r;
 		return reverse(r);
 	}
 	return nil;
+}
+
+claimtext(a: ref Analysis, name: string): string
+{
+	for(cl := a.claims; cl != nil; cl = tl cl)
+		if((hd cl).name == name)
+			return (hd cl).text;
+	return "";
+}
+
+# A case is a situation that could be, not the one that is: it refutes
+# what is meant to hold in every situation (a condition, a choice, all,
+# some, a necessity or an obligation), not a plain claim about how things
+# are, which is false in many a possible situation and none the worse.
+categorical(t: string): int
+{
+	if(t == "")
+		return 0;
+	(nil, ws) := sys->tokenize(t, " \t()&!∧¬");
+	for(; ws != nil; ws = tl ws){
+		w := hd ws;
+		case w {
+		"all" or "some" or "ought" or "permitted" or "O" or "P" =>
+			return 0;
+		}
+		for(i := 0; i < len w; i++){
+			c := w[i];
+			if(!(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' || c == ',' || c == '.'))
+				return 0;
+		}
+	}
+	return 1;
 }
 
 revcv(l: list of (ref Case, list of ref Verdict)): list of (ref Case, list of ref Verdict)
@@ -105,6 +137,11 @@ revpl(l: list of (string, list of string)): list of (string, list of string)
 	for(; l != nil; l = tl l)
 		r = hd l :: r;
 	return r;
+}
+
+storyfile(dir: string): string
+{
+	return dir + "/cases/" + STORY + "/logic";
 }
 
 claimsfile(dir: string): string
@@ -250,6 +287,11 @@ cases(dir: string): list of ref Case
 	for(il := sortstr(ids); il != nil; il = tl il){
 		c := ref Case(hd il, cd + "/" + hd il, Unjudged, nil, 0, 0);
 		judge(c);
+		# the problem's own scenario could happen: the problem says so
+		if(c.id == STORY && c.possible != No && c.possible != Disputed){
+			c.possible = Yes;
+			c.by = "given";
+		}
 		# a reading of an earlier text, or of earlier logic, is no reading
 		if(c.read){
 			(rok, rd) := sys->stat(c.dir + "/reading");
@@ -351,7 +393,11 @@ positions(dir: string): (list of ref Position, list of string)
 
 family(dir: string): (list of list of string, list of ref Position, string)
 {
+	# the positions are over the theses, the problem's own story held
+	# fixed (prove -p -k): what cannot all be true in it
 	args := "-p" :: claimsfile(dir) :: nil;
+	if(sys->stat(storyfile(dir)).t0 >= 0)
+		args = "-p" :: "-k" :: storyfile(dir) :: claimsfile(dir) :: nil;
 	(lines, err) := run(PROVE, args);
 	if(err != nil)
 		return (nil, nil, err);
@@ -391,7 +437,7 @@ family(dir: string): (list of list of string, list of ref Position, string)
 			coherent = ref Position(what, kept, nil, claimsfile(dir), 0) :: coherent;
 		}else if((m = after(l, "positions/too-many: ")) != nil)
 			return (nil, nil, m);
-		else if(after(l, "argue/syntax: ") != nil)
+		else if(after(l, "argue/syntax: ") != nil || after(l, "cases/syntax: ") != nil || after(l, "cases/impossible: ") != nil)
 			return (nil, nil, l);
 	}
 	return (reverse2(impossible), revp(coherent), nil);

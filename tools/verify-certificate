@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+# tools/verify-certificate dir ... - check phil/verdict's certificates
+# outside InferNode, trusting nothing of phil/prove's.  A directory is a
+# certificate (it has argument.logic) or holds certificates below it.
+# For each:
+#
+#  1. argument.logic is read here, by a parser of its own, and the
+#     argument decided by Z3: the premises with the conclusion denied
+#     must be unsatisfiable.  (Modal and deontic formulas are not read:
+#     said, not passed.)
+#  2. argument.p, the TPTP phil/prove wrote, is decided by Z3 too
+#     (tests/fof2z3.py), and must agree.
+#  3. premises names the same premises as argument.logic, formula for
+#     formula.
+#  4. every sentence premises quotes is in source, the problem's text
+#     kept with it, at the characters it names, word for word.
+#
+# What is checked is that the conclusion follows from the premises as
+# written, and that each is pinned to the sentence it came from; not
+# that a premise is true, or that a reading is faithful.  Exit status 0
+# when every certificate passes every check it can be given.
+import os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FOF2Z3 = os.path.join(HERE, "..", "tests", "fof2z3.py")
+try:
+    import z3
+except ImportError:
+    z3 = None
+
+# --- the logic file's formulas ----------------------------------------
+SYM = {"¬": "!", "∧": "&", "∨": "|", "→": "->", "↔": "<->", "∀": "all ", "∃": "some ",
+       "□": "[]", "◇": "<>"}
+TOK = re.compile(r"\s*(<->|->|\[\]|<>|[!&|(),:]|[A-Za-z_][A-Za-z0-9_]*)")
+
+class Unread(Exception):
+    pass
+
+def tokens(s):
+    for a, b in SYM.items():
+        s = s.replace(a, b)
+    out, i = [], 0
+    while i < len(s):
+        if s[i].isspace():
+            i += 1
+            continue
+        m = TOK.match(s, i)
+        if not m:
+            raise ValueError("cannot read %r" % s[i:])
+        out.append(m.group(1))
+        i = m.end()
+    return out
+
+class Parser:
+    def __init__(self, toks, env):
+        self.t, self.i, self.env = toks, 0, env
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else None
+    def eat(self, x=None):
+        t = self.peek()
+        if t is None or (x is not None and t != x):
+            raise ValueError("expected %s at %r" % (x, t))
+        self.i += 1
+        return t
+    def iff(self, bound):
+        l = self.imp(bound)
+        while self.peek() == "<->":
+            self.eat()
+            l = l == self.imp(bound)
+        return l
+    def imp(self, bound):
+        l = self.orr(bound)
+        if self.peek() == "->":
+            self.eat()
+            return z3.Implies(l, self.imp(bound))
+        return l
+    def orr(self, bound):
+        l = self.andd(bound)
+        while self.peek() == "|":
+            self.eat()
+            l = z3.Or(l, self.andd(bound))
+        return l
+    def andd(self, bound):
+        l = self.un(bound)
+        while self.peek() == "&":
+            self.eat()
+            l = z3.And(l, self.un(bound))
+        return l
+    def un(self, bound):
+        t = self.peek()
+        if t == "!":
+            self.eat()
+            return z3.Not(self.un(bound))
+        if t in ("[]", "<>", "ought", "permitted", "O", "P"):
+            raise Unread("a modal or deontic formula")
+        if t in ("all", "some"):
+            self.eat()
+            v = self.eat()
+            if self.peek() == ":":
+                self.eat()
+            x = z3.Const(v, self.env["U"])
+            body = self.un(dict(bound, **{v: x}))
+            return z3.ForAll([x], body) if t == "all" else z3.Exists([x], body)
+        if t == "(":
+            self.eat("(")
+            f = self.iff(bound)
+            self.eat(")")
+            return f
+        name = self.eat()
+        if self.peek() == "(":
+            self.eat("(")
+            args = [self.term(bound)]
+            while self.peek() == ",":
+                self.eat()
+                args.append(self.term(bound))
+            self.eat(")")
+            key = (name, len(args))
+            if key not in self.env["preds"]:
+                self.env["preds"][key] = z3.Function(name, *([self.env["U"]] * len(args)), z3.BoolSort())
+            return self.env["preds"][key](*args)
+        if name not in self.env["props"]:
+            self.env["props"][name] = z3.Bool(name)
+        return self.env["props"][name]
+    def term(self, bound):
+        n = self.eat()
+        if n in bound:
+            return bound[n]
+        if n not in self.env["consts"]:
+            self.env["consts"][n] = z3.Const(n, self.env["U"])
+        return self.env["consts"][n]
+
+def readlogic(path):
+    prem, concl = [], None
+    for line in open(path, encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if not f or not f[0] or f[0].startswith("#") or f[0] in ("atom", "rivals", "domain", "logic"):
+            continue
+        if len(f) < 3:
+            continue
+        if f[0] == "C":
+            concl = f[2]
+        else:
+            prem.append((f[0], f[2]))
+    return prem, concl
+
+def decide(prem, concl):
+    env = {"U": z3.DeclareSort("U"), "preds": {}, "props": {}, "consts": {}}
+    def form(s):
+        p = Parser(tokens(s), env)
+        f = p.iff({})
+        if p.peek() is not None:
+            raise ValueError("left over: %r" % p.t[p.i:])
+        return f
+    s = z3.Solver()
+    for _, t in prem:
+        s.add(form(t))
+    s.add(z3.Not(form(concl)))
+    r = s.check()
+    if r == z3.unsat:
+        return "valid"
+    if r == z3.sat:
+        return "invalid"
+    return "unknown"
+
+# --- a certificate ----------------------------------------------------
+QUOTE = re.compile(r'\((S\d+), [^,]*:(\d+), characters (\d+)-(\d+): "(.*)"\)')
+
+def check(cd):
+    res = []
+    def say(ok, what):
+        res.append(ok)
+        print(("PASS" if ok else "FAIL") + ": %s: %s" % (cd, what))
+    prem, concl = readlogic(os.path.join(cd, "argument.logic"))
+    if concl is None:
+        say(False, "argument.logic has no conclusion")
+        return False
+    if z3 is None:
+        print("SKIP: %s: no z3 for python3 (pip install z3-solver): validity not checked" % cd)
+    else:
+        try:
+            v = decide(prem, concl)
+            say(v == "valid", "argument.logic, read here, decided by Z3: %s" % v)
+        except Unread as e:
+            print("SKIP: %s: argument.logic has %s, which this checker does not read" % (cd, e))
+        try:
+            out = subprocess.run([sys.executable, "-I", FOF2Z3, os.path.join(cd, "argument.p")],
+                                 capture_output=True, text=True, timeout=120).stdout.strip()
+            say("Theorem" in out, "argument.p, the TPTP, decided by Z3: %s" % (out or "nothing"))
+        except Exception as e:
+            say(False, "argument.p could not be decided: %s" % e)
+    # premises: the same premises, formula for formula
+    plines = [l.rstrip("\n").split("\t") for l in open(os.path.join(cd, "premises"), encoding="utf-8") if l.strip()]
+    pf = {f[0]: f[-1] for f in plines}
+    same = all(pf.get(n) == t for n, t in prem) and pf.get("C") == concl and len(pf) == len(prem) + 1
+    say(same, "premises names argument.logic's premises and conclusion, formula for formula")
+    # the quotes
+    src = os.path.join(cd, "source")
+    text = open(src, encoding="utf-8").read() if os.path.exists(src) else None
+    nq = 0
+    for f in plines:
+        for m in QUOTE.finditer(f[1] if len(f) > 1 else ""):
+            nq += 1
+            sn, line, q0, q1, quoted = m.groups()
+            if text is None:
+                say(False, "%s quotes %s, and there is no source to check it against" % (f[0], sn))
+                continue
+            got = " ".join(text[int(q0):int(q1)].split())
+            say(got == " ".join(quoted.split()), "%s's sentence %s is source's characters %s-%s, word for word" % (f[0], sn, q0, q1))
+    if nq == 0:
+        print("NOTE: %s: no premise quotes a sentence (each is the text's unstated premise or a case's)" % cd)
+    return all(res)
+
+def certificates(paths):
+    for p in paths:
+        if os.path.exists(os.path.join(p, "argument.logic")):
+            yield p
+            continue
+        for root, dirs, files in os.walk(p):
+            dirs.sort()
+            if "argument.logic" in files:
+                yield root
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: tools/verify-certificate dir ...", file=sys.stderr)
+        sys.exit(2)
+    ok, n = True, 0
+    for cd in certificates(sys.argv[1:]):
+        n += 1
+        ok = check(cd) and ok
+    if n == 0:
+        print("FAIL: no certificate under %s" % " ".join(sys.argv[1:]))
+        sys.exit(1)
+    print("%d certificate(s): %s" % (n, "all pass" if ok else "some FAIL"))
+    sys.exit(0 if ok else 1)
+
+main()

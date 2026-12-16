@@ -53,6 +53,7 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/agenda` | what a problem leaves open, most valuable first: positions that cannot all be true or that a case refutes, cases nobody has judged, claims in dispute no case tests, coherent positions nobody holds |
 | `phil/judge` | a reader of a problem's case apart from its author: a model session given only the case's text and the atoms' meanings says whether it could happen and what is true in it, and where the case's logic says more than its text |
 | `phil/drive` | an agent working a problem until the rules, not the model, say it is done: rounds of the philosopher, an objector attacking what stands, the agenda held to a policy (`lib/phil/done`) after each |
+| `phil/verdict` | which of two positions (or, with `-a`, any pair) the rules refute, and a certificate for each refutation: the argument, each premise traced to its sentence, `prove`'s tableau proof, and TPTP; `tools/verify-certificate` checks a certificate outside InferNode, by Z3, trusting nothing of `prove`'s |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
 
 The manual is `man 1 phil`. The logic file is described in
@@ -269,6 +270,41 @@ its own process's, and sh waits through `/prog` for every process it
 starts.  In an agent, the agent reads.  `tests/agent_test.sh` runs the
 whole loop against a scripted model.
 
+## Verdicts, and proofs another prover checks
+
+What a machine can certify about a debate is what follows from what:
+not that a premise is true, but that one side cannot keep all it
+holds, or that what both sides grant decides between them.
+`phil/verdict dir a b` says which of two named positions the rules
+refute, and how:
+
+- `verdict/common`: from claims both keep (and the problem's story,
+  held fixed), a claim only one keeps is false: binding on both;
+- `verdict/self`: from a side's own claims, one of them is false;
+- `verdict/case`: in a case a reader read and a person (or the
+  problem) accepts as possible, a general claim the side keeps fails.
+
+Each refutation is a certificate under `dir/verdict/A-B/N`: the
+argument (`argument.logic`), each premise with where it came from (a
+sentence of the problem, quoted with its file and characters, or a
+case), the problem's text (`source`), `prove -P`'s tableau, and the
+argument in TPTP.  `tools/verify-certificate` checks it on the host:
+it reads `argument.logic` with a parser of its own and decides it with
+Z3, decides the TPTP too, and finds each quoted sentence in `source` at
+its characters; a premise or source changed afterwards fails.  When
+neither side is refuted the verdict is undecided and names the claims
+they differ on: there, and nowhere a rule can reach, the dispute lies.
+`phil/drive` ends with `phil verdict -a`, every pair of named
+positions, and `bench/agent/run.sh` checks the certificates of each
+run.
+
+A case is a situation that could be: it refutes a claim meant to hold
+in every situation (a condition, all, some, a necessity), not a plain
+claim about how things are ("universals exist"), which a case where it
+is false only denies; `phil/cases` reports that as `cases/beside` and
+counts nothing.  Such claims are decided by what they cannot be held
+with, which is what the certificates are.
+
 ## Arguments
 
 
@@ -396,6 +432,7 @@ ROOT=/path/to/infernode tests/typeset_test.sh    # tableau set by the troff pack
 ROOT=/path/to/infernode tests/runner_test.sh     # ./phil from the host
 ROOT=/path/to/infernode tests/agent_test.sh      # the phil tool and the philosopher persona under Veltro
 ROOT=/path/to/infernode tests/drive_test.sh      # phil/drive's rounds, the objector and phil/judge, scripted
+ROOT=/path/to/infernode tests/verdict_test.sh    # phil/verdict, its certificates, and tools/verify-certificate
 EMU=/path/to/sdl/o.emu ROOT=... tests/demo_test.sh  # the guide clicked through in Xenith (SDL emulator)
 ```
 
