@@ -10,7 +10,11 @@
 # certificate tampered with (a premise changed, the source changed)
 # refused; the side no refutation reaches stands, its certificate a
 # model of its claims that the checker finds and checks, and refused
-# once a claim contradicting them is added; a case that settles what the
+# once a claim contradicting them is added; the clauses the argument is
+# decided on (prove -D), sat's answer, its DRAT proof checked by drat and
+# again by the checker, and the clauses linked to the argument by Z3 (a
+# proof cut short refused; clauses saying more than the argument
+# refused, though a proof refutes them); a case that settles what the
 # two sides, each with the story, settle oppositely refutes neither.  Needs python3 and z3-solver for the checker's half.
 here=$(cd "$(dirname "$0")/.." && pwd)
 [ -n "$ROOT" ] && [ -f "$ROOT/mkconfig" ] || { echo 'tests/verdict_test.sh: set ROOT' >&2; exit 1; }
@@ -65,4 +69,19 @@ done
 want bad1.out 'decided by Z3: invalid' 'a changed premise makes the argument invalid, and is caught'
 want bad2.out 'FAIL: bad2: C'"'"'s sentence S1' 'a changed source no longer has the quoted sentence'
 want bad3.out 'no model' 'a standing side given a claim that contradicts it has no model, and is caught'
+# the clauses: a proof cut short, and clauses that say more than the
+# argument (own false: a clause no premise gives), which a proof refutes
+# all the same and only the link to argument.logic catches
+want $c/drat 's VERIFIED' 'drat verifies sat'"'"'s proof of the certificate'"'"'s clauses'
+want verify 'argument.drat, checked here step by step' 'the DRAT proof checked again outside InferNode'
+want verify 'argument.cnf says what argument.logic says' 'the clauses linked to the argument outside InferNode'
+want verify 'makes every premise of argument.logic true' 'the standing side'"'"'s model from sat is a model of its claims'
+cp -r $c bad4; sed -i.o '$d' bad4/argument.drat
+cp -r $c bad5; sed -i.o 's/^p cnf \([0-9]*\) \([0-9]*\)$/p cnf \1 X\2/' bad5/argument.cnf
+n=$(grep -c ' 0$' bad5/argument.cnf); sed -i.o "s/^p cnf \([0-9]*\) X.*/p cnf \1 $((n+1))/" bad5/argument.cnf; printf -- '-3 0\n' >> bad5/argument.cnf
+for b in bad4 bad5; do
+	if python3 "$here/tools/verify-certificate" $b > $b.out 2>&1; then echo "FAIL: $b verified"; fail=1; else echo "PASS: $b refused"; fi
+done
+want bad4.out 'the proof does not reach the empty clause' 'a proof cut short is refused'
+want bad5.out 'a case of it does not extend to its clauses (Z3: sat)' 'clauses saying more than the argument are refused, though a proof refutes them'
 exit $fail

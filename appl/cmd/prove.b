@@ -127,9 +127,10 @@ init(nil: ref Draw->Context, args: list of string)
 	prose->init();
 	arg := load Arg Arg->PATH;
 	arg->init(args);
-	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove -p -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
+	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove -p -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove -D logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
 	cflag := 0;
 	tflag := 0;
+	dflag := 0;
 	casefile: string;
 	docname: string;
 	while((o := arg->opt()) != 0)
@@ -140,6 +141,7 @@ init(nil: ref Draw->Context, args: list of string)
 		'e' =>	eflag = 1;
 		'c' =>	cflag = 1;
 		't' =>	tflag = 1;
+		'D' =>	dflag = 1;
 		'd' =>	docname = arg->earg();
 		'a' =>	answerfile = arg->earg();
 		'A' =>	aflag = 1;
@@ -206,6 +208,15 @@ init(nil: ref Draw->Context, args: list of string)
 		return;
 	}
 	(prems, concl) := readlogic(logic);
+	if(dflag){
+		if(errors){
+			out.flush();
+			raise "fail:syntax";
+		}
+		cnf(prems, concl);
+		out.flush();
+		return;
+	}
 	if(tflag){
 		if(errors){
 			out.flush();
@@ -1447,6 +1458,80 @@ tptp(prems: list of ref Stmt, c: ref Stmt)
 	}
 	if(c != nil)
 		out.puts(sys->sprint("fof(c, conjecture, %s).\n", tform(c.q, nil)));
+}
+
+# -D: the clauses whether the premises hold and the conclusion fails is
+# decided on, as sat(1) reads them (DIMACS CNF): unsatisfiable just when
+# the argument is valid, or with no conclusion, satisfiable just when the
+# premises can all be true.  The atoms are the first variables, named on
+# comment lines, c atom N name; the rest stand for the formulas' parts.
+# Each statement's clauses follow a line c from NAME (C for the
+# conclusion denied), with variables for its parts that no other
+# statement's clauses use, so that each group can be checked against
+# its statement alone.
+cnf(prems: list of ref Stmt, c: ref Stmt)
+{
+	named: list of (string, ref Form);
+	fs: list of ref Form;
+	for(pl := prems; pl != nil; pl = tl pl){
+		named = ((hd pl).name, (hd pl).f) :: named;
+		fs = (hd pl).f :: fs;
+	}
+	if(c != nil){
+		named = ("C", neg(c.f)) :: named;
+		fs = neg(c.f) :: fs;
+	}
+	# as satisfiable puts them, each statement's clauses a group of its
+	# own, with variables of its own for its parts
+	all := appendforms(fs, modaldefs);
+	ua := usedatoms(all);
+	k := len ua;
+	for(i := 0; i < k; i++)
+		cmap[ua[i]] = i;
+	satinit(all, k);
+	(capture, captured) = (1, nil);
+	for(l := modaldefs; l != nil; l = tl l){
+		(curgroup, truelit) = ("modal", -1);
+		top(hd l);
+	}
+	for(; named != nil; named = tl named){
+		(n, f) := hd named;
+		(curgroup, truelit) = (n, -1);
+		top(f);
+	}
+	capture = 0;
+	compact = 0;
+	out.puts("c " + logic + ": the premises");
+	if(c != nil)
+		out.puts(" and the conclusion denied: unsatisfiable just when the argument is valid\n");
+	else
+		out.puts(": satisfiable just when they can all be true\n");
+	if(modal != Mclassical)
+		out.puts(sys->sprint("c logic %s: atom@wN is the atom at world N; modal: what binds the worlds\n", modalnames[modal]));
+	if(nquant > 0)
+		out.puts("c all and some over the individuals the argument names\n");
+	for(i = 0; i < len ua; i++)
+		out.puts(sys->sprint("c atom %d %s\n", i+1, atoms[ua[i]]));
+	n := 0;
+	cl: list of (string, list of int);
+	for(gl := captured; gl != nil; gl = tl gl){
+		cl = hd gl :: cl;
+		n++;
+	}
+	captured = nil;
+	out.puts(sys->sprint("p cnf %d %d\n", S.nvars(), n));
+	group := "";
+	for(; cl != nil; cl = tl cl){
+		(g, lits) := hd cl;
+		if(g != group){
+			out.puts("c from " + g + "\n");
+			group = g;
+		}
+		t := "";
+		for(ll := lits; ll != nil; ll = tl ll)
+			t += string hd ll + " ";
+		out.puts(t + "0\n");
+	}
 }
 
 # In modal logic, by the standard translation: each atom holds at a
@@ -3617,8 +3702,9 @@ appendforms(a, b: list of ref Form): list of ref Form
 
 S: ref Solver;		# the solver the clauses go to
 truelit := -1;
-capture := 0;		# -c: keep the clauses given, for DIMACS
-captured: list of list of int;
+capture := 0;		# -D: keep the clauses given, for DIMACS
+captured: list of (string, list of int);	# the statement each is from, latest first
+curgroup := "";
 
 satinit(nil: list of ref Form, nat: int)
 {
@@ -3661,7 +3747,7 @@ addclause(lits: list of int)
 	for(; d != nil; d = tl d)
 		r = hd d :: r;
 	if(capture)
-		captured = r :: captured;
+		captured = (curgroup, r) :: captured;
 	S.add(r);
 }
 

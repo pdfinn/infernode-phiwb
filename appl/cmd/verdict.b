@@ -44,9 +44,19 @@ implement PhilVerdict;
 #	proof		phil/prove -P's proof (a tableau, every branch closed)
 #	argument.p	the argument in TPTP, for E, Vampire or Z3
 #	check		phil/prove's verdict on it (argue/valid 1)
+#	argument.cnf	the clauses it is decided on (phil/prove -D): the
+#			premises with the conclusion denied, in DIMACS
+#	sat		sat(1)'s answer on them: unsatisfiable
+#	argument.drat	sat(1)'s DRAT proof of that answer
+#	drat		drat's check of the proof (s VERIFIED)
+#
+# A side that stands has argument.cnf of its claims, and sat's answer
+# (satisfiable, and the assignment: a model).
 #
 # tools/verify-certificate checks a certificate outside InferNode:
-# the TPTP by an independent prover, each quoted sentence against its
+# the argument by Z3 from a parser of its own, the TPTP by an
+# independent prover, the DRAT proof by a check of its own, that the
+# clauses say what the argument says, each quoted sentence against its
 # file.  What a certificate certifies: that the conclusion follows from
 # the premises as written, and that each premise is pinned to the
 # sentence it was read from.  Not that a premise is true, nor that the
@@ -74,6 +84,8 @@ PhilVerdict: module
 };
 
 PROVE: con "/dis/phil/prove.dis";
+SAT: con "/dis/sat.dis";
+DRAT: con "/dis/drat.dis";
 
 dir: string;
 a: ref Analysis;
@@ -388,10 +400,49 @@ stands(x: ref Position)
 			print(sys->sprint("%s: verdict/unproved: %s's claims contradict each other after all; see %s/check", cd, x.name, cd));
 			return;
 		}
+	if((why := clausal(cd, 1)) != nil){
+		print(sys->sprint("%s: verdict/unproved: %s's claims: %s", cd, x.name, why));
+		return;
+	}
 	within := "";
 	if(sys->stat(inq->storyfile(dir)).t0 >= 0)
 		within = " in the story";
 	print(sys->sprint("%s: verdict/stands: %s: its claims can all be true together%s, and no refutation reaches it; certificate (a model of them) in %s", certdir, x.name, within, cd));
+}
+
+# The clauses the argument is decided on (prove -D, argument.cnf), and
+# sat(1)'s answer on them (sat): for an argument, unsatisfiable, with
+# its DRAT proof (argument.drat) checked by drat (drat); for a side
+# that stands, satisfiable, its assignment the model.  nil if so, else
+# what is wrong.
+clausal(cd: string, consistent: int): string
+{
+	logic := cd + "/argument.logic";
+	(cnf, err) := inq->run(PROVE, "-D" :: logic :: nil);
+	if(err != nil)
+		return "prove -D: " + err;
+	inq->writefile(cd + "/argument.cnf", cnf);
+	(ans, nil) := inq->run(SAT, "-p" :: cd + "/argument.drat" :: cd + "/argument.cnf" :: nil);
+	inq->writefile(cd + "/sat", ans);
+	if(consistent){
+		sys->remove(cd + "/argument.drat");
+		for(; ans != nil; ans = tl ans)
+			if(hd ans == "s SATISFIABLE")
+				return nil;
+		return sys->sprint("sat(1) finds the clauses unsatisfiable; see %s/sat", cd);
+	}
+	unsat := 0;
+	for(; ans != nil; ans = tl ans)
+		if(hd ans == "s UNSATISFIABLE")
+			unsat = 1;
+	if(!unsat)
+		return sys->sprint("sat(1) finds the clauses satisfiable: the argument is not valid by them; see %s/sat", cd);
+	(chk, nil) := inq->run(DRAT, cd + "/argument.cnf" :: cd + "/argument.drat" :: nil);
+	inq->writefile(cd + "/drat", chk);
+	for(; chk != nil; chk = tl chk)
+		if(hd chk == "s VERIFIED")
+			return nil;
+	return sys->sprint("drat does not verify sat's proof; see %s/drat", cd);
 }
 
 # Write the certificate: premises (claims, and the story's facts or
@@ -464,6 +515,10 @@ certify(x: ref Position, rule: string, premises: list of string, target: string,
 			valid = 1;
 	if(!valid){
 		print(sys->sprint("%s: verdict/unproved: %s's %s: phil/prove does not find the argument valid; see %s/check", cd, x.name, target, cd));
+		return 0;
+	}
+	if((why := clausal(cd, 0)) != nil){
+		print(sys->sprint("%s: verdict/unproved: %s's %s: %s", cd, x.name, target, why));
 		return 0;
 	}
 	what := "";

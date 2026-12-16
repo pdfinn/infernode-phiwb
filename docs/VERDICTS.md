@@ -84,14 +84,23 @@ In the order they would be needed:
    predication and what things share: relations, quantifiers over
    individuals and over properties.  `prove` decides propositional,
    modal and monadic first-order logic, and the rest it proves where it
-   can or calls undecided; it has no second-order logic.  Its TPTP goes
-   to E or Vampire for first-order problems; higher-order needs THF and
-   a prover for it, or Lean.
-4. **Checkers other than Z3.**  `tools/verify-certificate` decides each
-   certificate with Z3, a decision, not a proof object.  A proof object
-   checked by a small kernel (Lean's, or a TSTP proof checked by a
-   proof checker) would be stronger.  Each is a dependency to be put to
-   whoever maintains the tree.
+   can or calls undecided; it has no second-order logic.  Its
+   quantifiers range over the individuals an argument names, so a
+   certificate shows validity over those.  The way to properties
+   without a second-order logic is the one metaphysics already uses:
+   properties as things, with a relation of instantiating, which keeps
+   the dispute in `prove`'s logic.  No outside prover (Lean or another)
+   is needed for that; it would be for arguments about every
+   individual whatever, or mathematics.
+4. **Proofs checked, not decisions repeated.**  Done for the
+   propositional core: `prove`'s search is InferNode's sat(2); a
+   certificate carries the clauses (`prove -D`), sat's DRAT proof, and
+   the check of it by `drat`, which shares no code with the solver;
+   `tools/verify-certificate` checks the proof again itself and checks
+   that each statement's clauses say what the statement says.  What is
+   left: the same link for arguments with quantifiers and worlds (the
+   checker would ground them as `prove` does, from the man page's
+   account, and compare).
 5. **Readers of more than one kind.**  Every reader is a model of one
    family today.  Agreement across model families, and the rule-based
    reader (`phil/skeleton`), counted apart, would make a reading's

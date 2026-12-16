@@ -1559,6 +1559,37 @@ or any prover that reads it.
 uses it to hold
 .IR prove 's
 verdicts to Z3's.
+.IP
+With
+.BR -D ,
+.I prove
+writes the clauses it decides the argument on, as
+.IR sat (1)
+reads them (DIMACS CNF): the premises and assumptions with the
+conclusion denied, unsatisfiable just when the argument is valid (with
+no conclusion, satisfiable just when the premises can all be true).
+Its decision is
+.IR sat (2)'s
+search on these clauses.
+The atoms are the first variables, named on lines
+.BI "c atom " "n name"
+(an atom at a world as
+.IB atom @w nR,
+an instance of a predicate as
+.IB pred ( a , b )R,
+over the individuals the argument names); the rest stand for the
+formulas' parts.
+Each statement's clauses follow a line
+.BI "c from " name
+.RB ( C
+for the conclusion denied), with variables for its parts that no other
+statement's clauses use, so that each group can be checked against its
+statement alone.
+.B "prove -D f | sat -p proof"
+and
+.B drat
+then give the argument's validity with a proof that a checker sharing
+no code with the solver verifies.
 Note that
 .B argue/valid
 is 0 for an argument whose premises contradict each other or whose
