@@ -150,3 +150,7 @@ jobs:
     - name: phil/verdict and tools/verify-certificate
       working-directory: infernode-phiwb
       run: tests/verdict_test.sh
+
+    - name: certificates linked to their clauses, quantified and in S5
+      working-directory: infernode-phiwb
+      run: tests/certlink_test.sh

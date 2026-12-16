@@ -35,4 +35,5 @@ test:V:	install
 	tests/agent_test.sh
 	tests/drive_test.sh
 	tests/verdict_test.sh
+	tests/certlink_test.sh
 	tests/demo_test.sh

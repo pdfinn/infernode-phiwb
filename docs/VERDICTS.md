@@ -97,10 +97,18 @@ In the order they would be needed:
    certificate carries the clauses (`prove -D`), sat's DRAT proof, and
    the check of it by `drat`, which shares no code with the solver;
    `tools/verify-certificate` checks the proof again itself and checks
-   that each statement's clauses say what the statement says.  What is
-   left: the same link for arguments with quantifiers and worlds (the
-   checker would ground them as `prove` does, from the man page's
-   account, and compare).
+   that each statement's clauses say what the statement says, grounding
+   each statement itself: `all` and `some` over the individuals the
+   clauses name (`c domain`, which must hold every individual the
+   argument names), `[]` and `<>` over S5's worlds (`c worlds`, said to
+   be enough for S5 or not), the definitions of S5's necessities checked
+   to fix what they define.  It decides an S5 argument itself, over
+   worlds it counts.  What is left: K, KT and KD, whose worlds `prove`
+   makes as the formulas ask for them, are decided and proved but not
+   linked; and a certificate shows validity over the individuals it
+   names, which is validity outright only where `prove` says the case
+   is decided (`argue/proved`), Z3's decision of the argument being the
+   independent word on the rest.
 5. **Readers of more than one kind.**  Every reader is a model of one
    family today.  Agreement across model families, and the rule-based
    reader (`phil/skeleton`), counted apart, would make a reading's

@@ -1468,7 +1468,9 @@ tptp(prems: list of ref Stmt, c: ref Stmt)
 # Each statement's clauses follow a line c from NAME (C for the
 # conclusion denied), with variables for its parts that no other
 # statement's clauses use, so that each group can be checked against
-# its statement alone.
+# its statement alone; c from modal holds what binds the worlds.  The
+# individuals all and some range over are on a line c domain, and in
+# S5 the worlds' number on c worlds.
 cnf(prems: list of ref Stmt, c: ref Stmt)
 {
 	named: list of (string, ref Form);
@@ -1508,8 +1510,17 @@ cnf(prems: list of ref Stmt, c: ref Stmt)
 		out.puts(": satisfiable just when they can all be true\n");
 	if(modal != Mclassical)
 		out.puts(sys->sprint("c logic %s: atom@wN is the atom at world N; modal: what binds the worlds\n", modalnames[modal]));
-	if(nquant > 0)
-		out.puts("c all and some over the individuals the argument names\n");
+	if(framed && modal == Ms5)
+		out.puts(sys->sprint("c worlds %d\n", len worldkids));
+	else if(framed)
+		out.puts("c worlds made as the formulas ask for them\n");
+	if(nquant > 0){
+		out.puts("c all and some over the individuals the argument names, and those added:\n");
+		d := "c domain";
+		for(cl := consts; cl != nil; cl = tl cl)
+			d += " " + hd cl;
+		out.puts(d + "\n");
+	}
 	for(i = 0; i < len ua; i++)
 		out.puts(sys->sprint("c atom %d %s\n", i+1, atoms[ua[i]]));
 	n := 0;

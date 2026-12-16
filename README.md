@@ -306,8 +306,10 @@ in InferNode: the checker shares no code with the solver).
 `argument.logic` with a parser of its own and decides it with Z3,
 decides the TPTP too, checks the DRAT proof again step by step with a
 unit propagation of its own, checks with Z3 that each statement's
-clauses are true in every case of that statement (so that the clauses
-say what the argument says), and finds each quoted sentence in
+clauses are true in every case of that statement, grounding quantifiers
+over the individuals the clauses name and S5's operators over their
+worlds (so that the clauses say what the argument says; K, KT and KD
+are said not to be linked), and finds each quoted sentence in
 `source` at its characters; a premise, a clause, a step of the proof or
 the source changed afterwards fails.  A side
 no refutation reaches stands (`verdict/stands`), and its certificate is
@@ -455,6 +457,7 @@ ROOT=/path/to/infernode tests/runner_test.sh     # ./phil from the host
 ROOT=/path/to/infernode tests/agent_test.sh      # the phil tool and the philosopher persona under Veltro
 ROOT=/path/to/infernode tests/drive_test.sh      # phil/drive's rounds, the objector and phil/judge, scripted
 ROOT=/path/to/infernode tests/verdict_test.sh    # phil/verdict, its certificates, and tools/verify-certificate
+ROOT=/path/to/infernode tests/certlink_test.sh   # certificates' clauses linked to their arguments, quantified and in S5
 EMU=/path/to/sdl/o.emu ROOT=... tests/demo_test.sh  # the guide clicked through in Xenith (SDL emulator)
 ```
 
