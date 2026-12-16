@@ -1512,8 +1512,11 @@ cnf(prems: list of ref Stmt, c: ref Stmt)
 		out.puts(sys->sprint("c logic %s: atom@wN is the atom at world N; modal: what binds the worlds\n", modalnames[modal]));
 	if(framed && modal == Ms5)
 		out.puts(sys->sprint("c worlds %d\n", len worldkids));
-	else if(framed)
+	else if(framed){
 		out.puts("c worlds made as the formulas ask for them\n");
+		if(modal == Mk || modal == Mkt || modal == Mkd)
+			kframe(prems, c);
+	}
 	if(nquant > 0){
 		out.puts("c all and some over the individuals the argument names, and those added:\n");
 		d := "c domain";
@@ -1543,6 +1546,51 @@ cnf(prems: list of ref Stmt, c: ref Stmt)
 			t += string hd ll + " ";
 		out.puts(t + "0\n");
 	}
+}
+
+# K, KT, KD: the worlds made and what binds them, for a checker to
+# build the same bindings itself.  c world N P: world N is seen from
+# world P.  c entry A W S STMT PATH K: atom A is the possibility or
+# necessity at PATH in statement STMT (l and r its parts from the top,
+# . the top itself), met at world W asserted (S +) or denied (-); K is
+# its own world below, where it has one, else -.
+kframe(prems: list of ref Stmt, c: ref Stmt)
+{
+	for(w := 0; w < nworlds; w++)
+		for(kl := wkids[w]; kl != nil; kl = tl kl)
+			out.puts(sys->sprint("c world %d %d\n", hd kl, w));
+	paths: list of (ref Q, string, string);
+	if(c != nil)
+		paths = qpaths(c.q, "C", ".", paths);
+	for(pl := prems; pl != nil; pl = tl pl)
+		paths = qpaths((hd pl).q, (hd pl).name, ".", paths);
+	for(i := 0; i < nqueue; i++){
+		e := queue[i];
+		(stmt, path) := ("?", "?");
+		for(l := paths; l != nil; l = tl l)
+			if((hd l).t0 == e.q){
+				(stmt, path) = ((hd l).t1, (hd l).t2);
+				break;
+			}
+		s := "+";
+		if(e.pol < 0)
+			s = "-";
+		k := "-";
+		if(e.child >= 0)
+			k = string e.child;
+		out.puts(sys->sprint("c entry %s %d %s %s %s %s\n", atoms[e.a], e.w, s, stmt, path, k));
+	}
+}
+
+qpaths(q: ref Q, stmt, p: string, l: list of (ref Q, string, string)): list of (ref Q, string, string)
+{
+	if(q == nil)
+		return l;
+	l = (q, stmt, p) :: l;
+	if(p == ".")
+		p = "";
+	l = qpaths(q.l, stmt, p + "l", l);
+	return qpaths(q.r, stmt, p + "r", l);
 }
 
 # In modal logic, by the standard translation: each atom holds at a

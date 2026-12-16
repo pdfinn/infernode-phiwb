@@ -134,8 +134,9 @@ way: `drat-trim argument.cnf argument.drat`.
 
 ## Known gaps
 
-- In the modal logics K, KT and KD the proofs are checked but the
-  clauses are not linked back to the argument by the checker.
+- In s5kd (S5 and KD at once) the proofs are checked but the clauses
+  are not linked back to the argument by the checker; in every other
+  logic they are.
 - The independent reader is the same model family as the agent.
 - A run is a few rounds of a few model sessions; it finds the moves the
   literature knows on the benchmark problems, but it is not a substitute

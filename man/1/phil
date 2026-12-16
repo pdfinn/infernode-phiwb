@@ -1584,7 +1584,40 @@ Each statement's clauses follow a line
 .RB ( C
 for the conclusion denied), with variables for its parts that no other
 statement's clauses use, so that each group can be checked against its
-statement alone.
+statement alone;
+.B "c from modal"
+holds what binds the worlds.
+In K, KT and KD, whose worlds are made as the formulas ask for them,
+the worlds and what binds them are listed too, for a checker to build
+the bindings itself:
+.BI "c world " "n p"
+says world
+.I n
+is seen from world
+.IR p ,
+and
+.BI "c entry " "a w s stmt path k"
+that atom
+.I a
+is the possibility or necessity at
+.I path
+in statement
+.I stmt
+.RB ( l
+and
+.B r
+its parts from the top,
+.B .
+the top), met at world
+.I w
+asserted
+.RB ( + )
+or denied
+.RB ( - ),
+.I k
+its own world below where it has one
+.RB ( -
+where not).
 .B "prove -D f | sat -p proof"
 and
 .B drat

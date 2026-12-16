@@ -309,9 +309,11 @@ with `phil/sat`'s answer, its DRAT proof and `phil/drat`'s check of it
 decides the TPTP too, checks the DRAT proof again step by step with a
 unit propagation of its own, checks with Z3 that each statement's
 clauses are true in every case of that statement, grounding quantifiers
-over the individuals the clauses name and S5's operators over their
-worlds (so that the clauses say what the argument says; K, KT and KD
-are said not to be linked), and finds each quoted sentence in
+over the individuals the clauses name, S5's operators over their
+worlds, and in K, KT and KD building the bindings of the worlds `prove`
+made itself, from their shape and its own reading of the formulas (so
+that the clauses say what the argument says; s5kd is said not to be
+linked), and finds each quoted sentence in
 `source` at its characters; a premise, a clause, a step of the proof or
 the source changed afterwards fails.  A side
 no refutation reaches stands (`verdict/stands`), and its certificate is

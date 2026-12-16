@@ -104,9 +104,19 @@ In the order they would be needed:
    argument names), `[]` and `<>` over S5's worlds (`c worlds`, said to
    be enough for S5 or not), the definitions of S5's necessities checked
    to fix what they define.  It decides an S5 argument itself, over
-   worlds it counts.  What is left: K, KT and KD, whose worlds `prove`
-   makes as the formulas ask for them, are decided and proved but not
-   linked; and a certificate shows validity over the individuals it
+   worlds it counts.  In K, KT and KD, whose worlds `prove` makes as the
+   formulas ask for them (Km2SAT), `prove -D` lists the worlds and the
+   atoms that stand for each possibility and necessity at each; the
+   checker takes from those lines only the shape, holds it to a tree,
+   each witness a world of its own below the world it is met at, builds
+   every binding itself from its own reading of the formulas, and
+   checks that each group of clauses follows from what it built.  Over
+   any such shape the bindings are sound, so a proof refuting the
+   clauses refutes the argument; a KD proof passed off as a K argument's
+   is refused.  It decides these arguments itself too, by the standard
+   translation, and reads a consistent set's model from sat's
+   assignment, evaluating every premise in it.  What is left: s5kd,
+   decided and proved but not linked; and a certificate shows validity over the individuals it
    names, which is validity outright only where `prove` says the case
    is decided (`argue/proved`), Z3's decision of the argument being the
    independent word on the rest.
