@@ -1,0 +1,147 @@
+#!/dis/sh.dis
+# phil/drive [-n rounds] [-o every] [-p policy] dir [task ...] - work a
+# problem (inquiry(2)'s files) with an agent until the rules say it is
+# done.  The model does not say when it is done: after each of its turns
+# the problem's agenda is held to a policy (wwb/gate; lib/phil/done by
+# default), and while anything the agent can close is open and rounds
+# are left, it is told what and goes on.  Every -o rounds (3), and
+# whenever a position stands that nothing has tried to refute, an
+# objector (a second session, the objector persona) attacks the
+# positions still standing.  What is left at the end that only a person
+# can close (a case only models have judged; judges who differ) is said.
+#
+# It runs where the agent's services are: veltrosrv(4) at /mnt/veltro,
+# started -A, and tools9p(8) offering the phil tool at /tool, as
+# philns, then tools9p and veltrosrv -A, give them.  -A matters: each
+# session otherwise stages its writes in a view of its own, and the
+# objector would neither see the philosopher's files nor leave its
+# cases where the philosopher, or this, can see them.  Its agenda is the
+# agent's view of the problem: what the agent writes is staged until
+# it is applied, and the phil tool's call sees it.
+load std
+rounds=12
+every=3
+policy=/lib/phil/done
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $opt -n} {rounds=${hd $args}; args=${tl $args}}
+	if {~ $opt -o} {every=${hd $args}; args=${tl $args}}
+	if {~ $opt -p} {policy=${hd $args}; args=${tl $args}}
+	if {! ~ $opt -n -o -p} {
+		echo 'usage: phil/drive [-n rounds] [-o every] [-p policy] dir [task ...]' >[1=2]
+		raise fail:usage
+	}
+}
+if {~ $#args 0} {
+	echo 'usage: phil/drive [-n rounds] [-o every] [-p policy] dir [task ...]' >[1=2]
+	raise fail:usage
+}
+dir=${hd $args}
+task=${tl $args}
+if {~ $#task 0} {
+	task=('Work the problem in '^$dir^'.')
+}
+if {! ftest -f /mnt/veltro/new} {
+	echo 'phil/drive: no agent at /mnt/veltro: start veltrosrv (after tools9p with the phil tool)' >[1=2]
+	raise 'fail:no agent'
+}
+if {! ftest -f /tool/phil/ctl} {
+	echo 'phil/drive: no phil tool at /tool: run philns before tools9p, or echo add phil > /mnt/toolctl/ctl' >[1=2]
+	raise 'fail:no tool'
+}
+tmp=/tmp/phildrive.^${pid}
+mkdir -p $tmp
+
+fn session {
+	id=`{cat /mnt/veltro/new}
+	echo persona $1 > /mnt/veltro/$id/ctl
+	echo maxsteps 60 > /mnt/veltro/$id/ctl
+	echo /mnt/veltro/$id
+}
+# a turn: what is said, then wait for the agent to finish it
+fn turn {
+	echo $2 > $1/input
+	cat $1/text > /dev/null
+}
+# the problem's agenda as the agent sees it, held to the policy
+# (whole-problem counts only: the agenda's measures, at dir).  An
+# agenda that did not run (no claims yet, a file prove cannot read) is
+# open in its own right, and the agent is told why.
+fn judge {
+	echo 'agenda '^$dir > /tool/phil/ctl
+	cat /tool/phil/ctl > $tmp/out
+	grep -v '^exit: ' $tmp/out > $tmp/agenda
+	if {grep -s ': agenda/open ' $tmp/agenda} {
+		wwb/gate $policy $tmp/agenda > $tmp/gate >[2=1]
+		grep '^'^$dir^': gate: ' $tmp/gate | grep -v ': gate: pass' > $tmp/fails
+	} {
+		{echo $dir^': gate: phil agenda did not run:'; cat $tmp/out} > $tmp/fails
+	}
+}
+
+if {! ftest -d $dir} {
+	echo 'phil/drive: no problem at '^$dir^': make the directory, with the problem stated in claims.md' >[1=2]
+	rm -rf $tmp
+	raise 'fail:no problem'
+}
+phil=`{session philosopher}
+objector=`{session objector}
+echo 'phil/drive: '^$dir^': philosopher '^$phil^', objector '^$objector
+turn $phil $"task
+i=1
+same=0
+done=no
+while {! ~ $done yes} {
+	judge
+	if {! ftest -s $tmp/fails} {
+		echo 'phil/drive: round '^$i^': the rules have nothing left the agent can close'
+		done=yes
+	} {
+		echo 'phil/drive: round '^$i^': open:'
+		sed 's/^[^ ]*: gate: /	/' $tmp/fails
+	}
+	if {~ $done no} {
+		if {ftest -f $tmp/agenda.last} {
+			if {cmp -s $tmp/agenda $tmp/agenda.last} {
+				same=`{echo $same + 1 | calc}
+			} {
+				same=0
+			}
+		}
+		cp $tmp/agenda $tmp/agenda.last
+		if {! ~ `{echo $i '<' $rounds | calc} 1} {
+			echo 'phil/drive: '^$rounds^' rounds: stopping with these open'
+			done=yes
+		}
+		if {! ~ $same 0 1} {
+			echo 'phil/drive: the agenda has not changed in '^$same^' rounds: stopping'
+			done=yes
+		}
+	}
+	if {~ $done no} {
+		# the objector: every few rounds, and when a position stands
+		# that nothing has tried to refute
+		unprobed=`{grep agenda/unprobed $tmp/fails}
+		if {~ `{echo $i % $every | calc} 0} {unprobed=(every)}
+		if {! ~ $#unprobed 0} {
+			echo 'phil/drive: round '^$i^': the objector'
+			turn $objector 'Attack the positions still standing in '^$dir^'. The agenda now:
+'^"{grep 'agenda/unprobed|agenda/refuted|cases/position' $tmp/agenda | sed 20q}
+		}
+		turn $phil 'Not done: the rules say these are open (the done policy, '^$policy^'):
+'^"{cat $tmp/fails}^'
+The top of the agenda:
+'^"{sed 12q $tmp/agenda}^'
+Take the highest item you can act on, make the move, and check it with the rules. Round '^$i^' of '^$rounds^'.'
+		i=`{echo $i + 1 | calc}
+	}
+}
+echo 'phil/drive: left for a person:'
+grep 'agenda/(model-only|disputed): value' $tmp/agenda | sed 's/^/	/'
+echo 'phil/drive: the philosopher''s last word:'
+echo 'Report now, in the form your instructions give, from the files as they stand.' > $phil/input
+cat $phil/text > /dev/null
+cat $phil/text | awk '/^== veltro/ {buf = ""; on = 1; next} /^== / {on = 0} on {buf = buf $0 "\n"} END {printf "%s", buf}'
+rm -rf $tmp

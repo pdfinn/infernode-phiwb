@@ -150,6 +150,73 @@ claims(dir: string): (list of ref Claim, string)
 	return (revc(r), nil);
 }
 
+# The atoms the claims declare, a name each (a predicate's without its
+# parameters), with the line of its declaration.
+atoms(dir: string): list of (string, int)
+{
+	b := bufio->open(claimsfile(dir), Bufio->OREAD);
+	if(b == nil)
+		return nil;
+	r: list of (string, int);
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		if(nf < 2 || hd fl != "atom")
+			continue;
+		name := hd tl fl;
+		for(i := 0; i < len name; i++)
+			if(name[i] == '(' || name[i] == ' '){
+				name = name[0:i];
+				break;
+			}
+		r = (name, n) :: r;
+	}
+	rr: list of (string, int);
+	for(; r != nil; r = tl r)
+		rr = hd r :: rr;
+	return rr;
+}
+
+# Whether a claim's formula names the atom (as a word of it).
+mentions(c: ref Claim, atom: string): int
+{
+	t := c.text;
+	for(i := 0; i + len atom <= len t; i++){
+		if(t[i:i+len atom] != atom)
+			continue;
+		if(i > 0 && isword(t[i-1]))
+			continue;
+		if(i + len atom < len t && isword(t[i+len atom]))
+			continue;
+		return 1;
+	}
+	return 0;
+}
+
+isword(c: int): int
+{
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_';
+}
+
+# dir/splits: a line for each atom whose two senses were weighed, split
+# or not:
+#	split	could	could_alt could_choose	why
+#	nosplit	could	why
+splits(dir: string): list of string
+{
+	b := bufio->open(dir + "/splits", Bufio->OREAD);
+	if(b == nil)
+		return nil;
+	r: list of string;
+	while((s := b.gets('\n')) != nil){
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		if(nf >= 2 && (hd fl == "split" || hd fl == "nosplit"))
+			r = hd tl fl :: r;
+	}
+	return r;
+}
+
 digits(s: string): int
 {
 	if(s == nil)
@@ -181,8 +248,16 @@ cases(dir: string): list of ref Case
 	}
 	r: list of ref Case;
 	for(il := sortstr(ids); il != nil; il = tl il){
-		c := ref Case(hd il, cd + "/" + hd il, Unjudged, nil, 0);
+		c := ref Case(hd il, cd + "/" + hd il, Unjudged, nil, 0, 0);
 		judge(c);
+		# a reading of an earlier text, or of earlier logic, is no reading
+		if(c.read){
+			(rok, rd) := sys->stat(c.dir + "/reading");
+			(tok, td) := sys->stat(c.dir + "/text");
+			(lok, ld) := sys->stat(c.dir + "/logic");
+			if(rok < 0 || tok >= 0 && td.mtime > rd.mtime || lok >= 0 && ld.mtime > rd.mtime)
+				c.read = 0;
+		}
 		r = c :: r;
 	}
 	return revcase(r);
@@ -208,6 +283,8 @@ judge(c: ref Case)
 		"0" =>	v = 0;
 		* =>	continue;
 		}
+		if(hd tl tl fl == "reader")
+			c.read = 1;
 		if(hd tl tl fl == "hand"){
 			if(hv >= 0 && hv != v)
 				hsplit = 1;

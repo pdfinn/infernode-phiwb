@@ -26,3 +26,23 @@ phil/agenda evil
 echo '#' judges who disagree
 echo 'possible	1	hand	another' >> evil/cases/soulmaking/verdicts
 phil/cases evil | grep disputed
+echo '#' a word every inconsistency turns on, until splits says it was weighed
+phil/agenda ../../data/inquiry/pap | grep 'hinge'
+echo '#' a reading by a reader, beside the case: what its text does not say
+cp -r ../../data/inquiry/pap pap
+echo 'possible	1	reader	haiku	coherent' >> pap/cases/jones/verdicts
+echo 'resp	1
+decides	1
+device	1
+acted	0' > pap/cases/jones/reading
+echo 'nosplit	could	one ability, read one way' > pap/splits
+echo 'probed	P2 P3 P4 P5 P6 A1	jones	a case it passes' > pap/probes
+echo 'probed	P1 P2 P3 P4 P6 A2	flicker	named, but flicker is not read' >> pap/probes
+phil/agenda pap | grep 'misread|hinge|unprobed|jones.*unread|agenda/open'
+echo '#' a reading older than its case is no reading
+sleep 1
+echo 'Jones decides on his own to shoot Smith; the device never acts; he could not have done otherwise.' > pap/cases/jones/text
+phil/agenda pap | grep 'jones.*unread|agenda/unread '
+echo '#' with flicker gone, frankfurt survives every case: its probe names jones, now unread
+rm -r pap/cases/flicker
+phil/agenda pap | grep 'unprobed'

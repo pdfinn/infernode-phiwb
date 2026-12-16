@@ -1,0 +1,70 @@
+{
+ "philosopher": [
+  {
+   "tools": [
+    [
+     "phil",
+     "agenda /usr/philwork/evil"
+    ]
+   ]
+  },
+  {
+   "content": "Round done: read the agenda."
+  },
+  {
+   "tools": [
+    [
+     "write",
+     {
+      "path": "/usr/philwork/evil/cases/quake/text",
+      "content": "An earthquake kills thousands; no free choice causes it, and no good comes of it that a lesser evil could not bring.\n"
+     }
+    ],
+    [
+     "write",
+     {
+      "path": "/usr/philwork/evil/cases/quake/logic",
+      "content": "evil\t1\nneeded\t0\n"
+     }
+    ],
+    [
+     "write",
+     {
+      "path": "/usr/philwork/evil/cases/quake/verdicts",
+      "content": "possible\t1\tmodel\tfake\tnatural evil\n"
+     }
+    ]
+   ]
+  },
+  {
+   "tools": [
+    [
+     "phil",
+     "judge /usr/philwork/evil quake"
+    ]
+   ]
+  },
+  {
+   "content": "Wrote and judged quake."
+  },
+  {
+   "content": "POSITIONS - final report."
+  }
+ ],
+ "objector": [
+  {
+   "tools": [
+    [
+     "write",
+     {
+      "path": "/usr/philwork/evil/probes",
+      "content": "probed\tP3 P4 A2\tfawn\tatheism passes the fawn: evil exists, none is needed\n"
+     }
+    ]
+   ]
+  },
+  {
+   "content": "Probed atheism."
+  }
+ ]
+}

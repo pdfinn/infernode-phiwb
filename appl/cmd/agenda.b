@@ -21,6 +21,23 @@ implement Agenda;
 #				fail and others survive; value: those it fails
 #	agenda/unoccupied	a coherent position no named one is; value:
 #				the counted cases it survives
+#	agenda/hinge		an atom every set that cannot all be true uses,
+#				two or more of them, that dir/splits does not say
+#				was weighed: one word doing two jobs is the
+#				cheapest way out; value: the sets
+#	agenda/unread		a counted case no reader but its author has
+#				judged (phil/judge); value: the positions it refutes
+#	agenda/misread		a case a reader has judged whose logic says what
+#				its text, to the reader, does not (cases/ID/reading
+#				against cases/ID/logic): write the text out, or the
+#				logic down; value: the atoms
+#	agenda/unprobed		a position that survives every counted case and
+#				that dir/probes does not show was attacked: a line
+#				probed, its claims, the cases tried, why; it counts
+#				only if a case it names is counted, read by a
+#				reader, and settles a claim the position keeps (a
+#				test it passed, not one that missed it); value: the
+#				claims it keeps
 #
 # Ties keep that order.  What to do with an item is the inquirer's:
 # a case to write, a verdict to give, a claim to give up or defend.
@@ -45,10 +62,10 @@ Item: adt {
 	text:	string;
 };
 
-Kinconsistent, Krefuted, Kdisputed, Kmodelonly, Kunjudged, Kuntested, Kdecisive, Kunoccupied: con iota;
+Kinconsistent, Krefuted, Kdisputed, Khinge, Kmisread, Kunread, Kmodelonly, Kunjudged, Kuntested, Kunprobed, Kdecisive, Kunoccupied: con iota;
 kindname := array[] of {
-	"inconsistent", "refuted", "disputed", "model-only", "unjudged",
-	"untested", "decisive", "unoccupied",
+	"inconsistent", "refuted", "disputed", "hinge", "misread", "unread", "model-only", "unjudged",
+	"untested", "unprobed", "decisive", "unoccupied",
 };
 
 items: list of ref Item;
@@ -118,8 +135,10 @@ init(nil: ref Draw->Context, args: list of string)
 		Inquiry->Unjudged =>
 			add(would, Kunjudged, sys->sprint("%s: case %s: nobody has said whether it could happen; it would refute %d position(s)", where, c.id, would));
 		Inquiry->Yes =>
-			if(c.by == "model")
-				add(would, Kmodelonly, sys->sprint("%s: case %s: only a model says it could happen; it refutes %d position(s): a person should judge it", where, c.id, would));
+			if(!c.read)
+				add(would, Kunread, sys->sprint("%s: case %s: only its author has said it could happen; it refutes %d position(s): have a reader judge it (phil judge %s %s)", where, c.id, would, dir, c.id));
+			else if(c.by == "model")
+				add(would, Kmodelonly, sys->sprint("%s: case %s: only models say it could happen; it refutes %d position(s): a person should judge it", where, c.id, would));
 		}
 	}
 
@@ -146,6 +165,72 @@ init(nil: ref Draw->Context, args: list of string)
 			if(inq->member(c.name, (hd pl).claims))
 				kept++;
 		add(kept, Kuntested, sys->sprint("%s:%d: %s: in dispute and no counted case tests it: a case in which it fails, or one in which it holds, would bear on %d coherent position(s)", cf, c.line, c.name, kept));
+	}
+
+	# cases whose logic says more than, or other than, their text
+	for(vl = a.cases; vl != nil; vl = tl vl){
+		(c, nil) := hd vl;
+		if(!c.read)
+			continue;
+		reading := valuation(c.dir + "/reading");
+		logic := valuation(c.dir + "/logic");
+		odd: list of string;
+		for(ll := logic; ll != nil; ll = tl ll){
+			(name, v) := hd ll;
+			rv := find(reading, name);
+			if(rv < 0)
+				odd = sys->sprint("%s (the reader leaves it open)", name) :: odd;
+			else if(rv != v)
+				odd = sys->sprint("%s (the reader says %d)", name, rv) :: odd;
+		}
+		if(odd != nil)
+			add(len odd, Kmisread, sys->sprint("%s/logic: case %s: its logic says what its text, to a reader, does not: %s: say it in the text, or take it out of the logic", c.dir, c.id, inq->join(rev(odd), ", ")));
+	}
+
+	# an atom every set uses: a word doing two jobs?
+	if(len a.impossible >= 2){
+		weighed := inq->splits(dir);
+		for(al := inq->atoms(dir); al != nil; al = tl al){
+			(atom, line) := hd al;
+			if(inq->member(atom, weighed))
+				continue;
+			every := 1;
+			for(il := a.impossible; il != nil && every; il = tl il){
+				some := 0;
+				for(ml := hd il; ml != nil && !some; ml = tl ml)
+					for(cl2 := a.claims; cl2 != nil; cl2 = tl cl2)
+						if((hd cl2).name == hd ml && inq->mentions(hd cl2, atom))
+							some = 1;
+				if(!some)
+					every = 0;
+			}
+			if(every)
+				add(len a.impossible, Khinge, sys->sprint("%s:%d: %s is in every one of the %d sets that cannot all be true: if it is one word doing two jobs, split it (two atoms, the claims rewritten over them) and see what prove -p says; either way say so in %s/splits", cf, line, atom, len a.impossible, dir));
+		}
+	}
+
+	# positions nothing has tried to refute
+	probed := probes(dir);
+	for(pl = all; pl != nil; pl = tl pl){
+		p := hd pl;
+		if(isprobed(a, p, probed))
+			continue;
+		failed := 0;
+		for(vl = a.cases; vl != nil; vl = tl vl){
+			(c, nil) := hd vl;
+			if(inq->counted(c) && inq->fails(a, p, c) != nil)
+				failed = 1;
+		}
+		if(failed)
+			continue;
+		where := cf;
+		what := "the position that keeps every claim";
+		if(p.line > 0){
+			where = sys->sprint("%s:%d", p.file, p.line);
+			what = p.name;
+		}else if(p.name != "all")
+			what = "the position that gives up " + p.name[len "give up ":];
+		add(len p.claims, Kunprobed, sys->sprint("%s: %s survives every counted case: write the case that would refute it, if there is one", where, what));
 	}
 
 	# counted cases that split the coherent positions
@@ -195,9 +280,96 @@ init(nil: ref Draw->Context, args: list of string)
 		print(l);
 		lines = l :: lines;
 	}
+	# each kind counted for the whole problem, as measures, for gate
+	# (lib/phil/done): a policy held to findings would judge each file
+	# they are addressed at apart
+	for(k := 0; k < len kindname; k++){
+		n := 0;
+		for(il = items; il != nil; il = tl il)
+			if((hd il).kind == k)
+				n++;
+		m := sys->sprint("%s: agenda/%s %d", dir, kindname[k], n);
+		print(m);
+		lines = m :: lines;
+	}
 	if((werr := inq->writefile(dir + "/agenda", rev(lines))) != nil)
 		fatal(werr);
 	print(sys->sprint("%s: agenda/open %d", dir, len items));
+}
+
+# a case's lines: atom and 1 or 0
+valuation(path: string): list of (string, int)
+{
+	fd := sys->open(path, Sys->OREAD);
+	if(fd == nil)
+		return nil;
+	text := "";
+	buf := array[8192] of byte;
+	while((n := sys->read(fd, buf, len buf)) > 0)
+		text += string buf[0:n];
+	r: list of (string, int);
+	(nil, lines) := sys->tokenize(text, "\n");
+	for(; lines != nil; lines = tl lines){
+		(nf, fl) := sys->tokenize(hd lines, "\t ");
+		if(nf == 2 && (hd tl fl == "1" || hd tl fl == "0"))
+			r = (hd fl, int hd tl fl) :: r;
+	}
+	return r;
+}
+
+find(l: list of (string, int), name: string): int
+{
+	for(; l != nil; l = tl l)
+		if((hd l).t0 == name)
+			return (hd l).t1;
+	return -1;
+}
+
+# dir/probes: a position attacked and still standing, by its claims
+# and the cases that attacked it:
+#	probed	P2 P3 P4 P5 P6 A1	quake remover	what was tried
+probes(dir: string): list of (list of string, list of string)
+{
+	fd := sys->open(dir + "/probes", Sys->OREAD);
+	if(fd == nil)
+		return nil;
+	text := "";
+	buf := array[8192] of byte;
+	while((n := sys->read(fd, buf, len buf)) > 0)
+		text += string buf[0:n];
+	r: list of (list of string, list of string);
+	(nil, lines) := sys->tokenize(text, "\n");
+	for(; lines != nil; lines = tl lines){
+		(nf, fl) := sys->tokenize(hd lines, "\t");
+		if(nf < 3 || hd fl != "probed")
+			continue;
+		(nil, cl) := sys->tokenize(hd tl fl, " ,");
+		(nil, kl) := sys->tokenize(hd tl tl fl, " ,");
+		r = (cl, kl) :: r;
+	}
+	return r;
+}
+
+# A probe of the position that names a case which tested it: counted,
+# read by a reader, settling a claim it keeps, and survived by it.
+isprobed(a: ref Analysis, p: ref Position, probed: list of (list of string, list of string)): int
+{
+	for(; probed != nil; probed = tl probed){
+		(claims, cases) := hd probed;
+		if(!sameset(claims, p.claims))
+			continue;
+		for(vl := a.cases; vl != nil; vl = tl vl){
+			(c, vs) := hd vl;
+			if(!inq->member(c.id, cases) || !inq->counted(c) || !c.read)
+				continue;
+			if(inq->fails(a, p, c) != nil)
+				continue;
+			for(ql := p.claims; ql != nil; ql = tl ql)
+				if(inq->verdict(vs, hd ql) == Inquiry->Holds)
+					return 1;
+		}
+	}
+	return 0;
 }
 
 add(value, kind: int, text: string)

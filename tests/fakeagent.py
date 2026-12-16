@@ -1,15 +1,29 @@
-# fakeagent.py log script - a scripted model for tests/agent_test.sh:
-# an OpenAI-compatible chat endpoint (llmsrv -b openai) that plays an
-# agent's turns from script, a JSON list, turn n answering a
-# conversation with n assistant messages in it.  A turn is
-# {"tools": [[name, args], ...]} (args a string, sent as {"args": ...},
-# or an object) or {"content": text}.  Every request is a line of log.
-# Prints the port it listens on.
+# fakeagent.py log script [judgereply] - a scripted model for
+# tests/agent_test.sh and tests/drive_test.sh: an OpenAI-compatible
+# chat endpoint (llmsrv -b openai) that plays an agent's turns from
+# script, turn n answering a conversation with n assistant messages in
+# it.  script is a JSON list of turns, or an object of lists keyed by
+# persona ("philosopher", "objector"), chosen by the persona's first
+# words in the system message.  A turn is {"tools": [[name, args], ...]}
+# (args a string, sent as {"args": ...}, or an object) or
+# {"content": text}.  A request from phil/judge's reader (its
+# instructions are its system message) is answered with judgereply.
+# Past its script a persona says its last turn's words again.
+# Every request is a line of log.  Prints the port it listens on.
 import json, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOG = sys.argv[1]
 SCRIPT = json.load(open(sys.argv[2], encoding="utf-8"))
+JUDGE = open(sys.argv[3], encoding="utf-8").read() if len(sys.argv) > 3 else "possible yes: it could"
+PERSONAS = {"philosopher": "You are a philosopher working a problem",
+            "objector": "You are an objector"}
+
+def text(m):
+    c = m.get("content") or ""
+    if isinstance(c, list):
+        c = " ".join(x.get("text", "") for x in c)
+    return c
 open(LOG, "w").close()
 
 class H(BaseHTTPRequestHandler):
@@ -30,17 +44,29 @@ class H(BaseHTTPRequestHandler):
             return self.send(404, b"{}")
         msgs = req.get("messages", [])
         turn = sum(1 for m in msgs if m.get("role") == "assistant")
+        system = " ".join(text(m) for m in msgs if m.get("role") == "system")
+        who = "judge" if "You judge whether a situation could happen" in system else ""
+        script = SCRIPT
+        if isinstance(SCRIPT, dict):
+            script = []
+            for name, words in PERSONAS.items():
+                if words in system:
+                    who, script = name, SCRIPT.get(name, [])
         with open(LOG, "a") as f:
-            f.write(json.dumps({"turn": turn, "body": req}) + "\n")
+            f.write(json.dumps({"who": who, "turn": turn, "body": req}) + "\n")
         calls = []
         content = ""
-        if turn < len(SCRIPT):
-            t = SCRIPT[turn]
+        if who == "judge":
+            content = JUDGE
+        elif turn < len(script):
+            t = script[turn]
             content = t.get("content", "")
             for i, (name, args) in enumerate(t.get("tools", [])):
                 calls.append({"id": "call_%d_%d" % (turn, i), "type": "function",
                               "function": {"name": name, "arguments": json.dumps(
                                   args if isinstance(args, dict) else {"args": args})}})
+        elif script and "content" in script[-1] and not script[-1].get("tools"):
+            content = script[-1]["content"]	# the last word, again
         else:
             content = "Done."
         finish = "tool_calls" if calls else "stop"

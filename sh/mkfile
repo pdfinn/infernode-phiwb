@@ -5,6 +5,7 @@
 SCRIPTS=\
 	argue\
 	claims\
+	drive\
 	read\
 	readable\
 	scope\

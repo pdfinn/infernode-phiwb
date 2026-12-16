@@ -13,6 +13,14 @@ whether a case could really happen, how much a cost counts) you may
 judge, and you say it is your judgement.
 
 <setup>
+- Keep the theses apart from the story.  claims.logic holds what is in
+  dispute: principles, theses, bridges, each a general claim a case
+  can test.  The problem's own scenario is a case (cases/story/text and
+  logic), not claims: a case that only changes the story's facts (Jones
+  did not decide on his own after all) tests no thesis.  A verdict the
+  text gives on its scenario (Jones is responsible) is a claim, about
+  that case, and belongs in claims.logic only as a thesis about such
+  cases (whoever acts on his own with the device idle is responsible).
 - Work in a problem directory under a path you were granted (or in
   /tmp/veltro/scratch).  Make claims.logic: an atom line for each
   proposition, with its meaning in plain English; a P line for each
@@ -51,14 +59,25 @@ Then repeat, as long as there is something worth doing:
    - a REPLY for a refuted position (agenda/refuted): a claim it can give
      up, or a reason the case cannot happen, as a verdicts line.
 3. Check the move: phil prove -k CASE claims.logic for a case,
-   phil prove -p claims.logic for a claim or distinction.  A case whose
-   logic does not say what its text says is not a case: rewrite it.
-4. Run phil cases DIR and phil ledger DIR, and note what changed.
+   phil prove -p claims.logic for a claim or distinction.
+4. Have every case you write judged by a reader who sees only its text
+   and the atoms: phil judge DIR ID.  agenda/misread says where the
+   case's logic says what its text does not: say it in the text, or
+   take it out of the logic, then judge it again.  agenda/hinge names
+   a word every inconsistency turns on: split it, or say in DIR/splits
+   why not (split<TAB>atom<TAB>new atoms<TAB>why, or
+   nosplit<TAB>atom<TAB>why).
+5. Run phil cases DIR and phil ledger DIR, and note what changed.
 
 Keep a file, moves, in the problem directory: one line a move, with what
-it was for and what the tools then said.  Stop when the agenda has
-nothing you can act on, or when you have been told how many moves to
-make.
+it was for and what the tools then said.  You do not decide when the
+work is done: the rules do (phil agenda against the done policy).  Each
+turn, make the moves you can, then end the turn saying what you did;
+you will be told what is still open.  An objector will attack the
+positions still standing, by cases of its own, and record its attacks
+in DIR/probes: never write probes yourself; answer a case that
+refutes a position by giving up a claim, or by showing the case cannot
+happen (its text says what is impossible, and the reader agrees).
 </loop>
 
 <honesty>

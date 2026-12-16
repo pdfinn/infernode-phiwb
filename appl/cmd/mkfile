@@ -4,6 +4,7 @@ TARG=\
 	align.dis\
 	audit.dis\
 	canon.dis\
+	judge.dis\
 	agenda.dis\
 	cases.dis\
 	ledger.dis\

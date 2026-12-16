@@ -46,10 +46,13 @@ tools moved, October 2026; update it as things move.
    run it and `prove -p` and say what fails, what each claim costs and
    what is open. They are the driver's loop (PHIL.md), and an agent runs
    it: the `phil` tool and the `philosopher` persona under Veltro
-   (README, "Working a problem"). Not built: the same over a corpus's
-   shared atoms, `split` and `contest` as tools of their own (the agent
-   makes those moves by writing files), `pending`, and the benchmark of
-   settled debates.
+   (README, "Working a problem"). `phil/drive` makes the rules, not the
+   model, say when the work is done (the agenda held to
+   `lib/phil/done`), with an objector session attacking what stands
+   and `phil/judge` a blinded reader of each case. Not built: the same
+   over a corpus's shared atoms, `split` and `contest` as tools of
+   their own (the agent and the objector make those moves by writing
+   files), `pending`, and the benchmark of settled debates.
 4. **The bench** ([bench/](../bench/)). The tools on primary texts:
    26 canonical arguments with what the literature says is wrong with
    them, 100 passages from 25 works, three commentaries with their

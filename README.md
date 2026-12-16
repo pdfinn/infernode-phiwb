@@ -51,6 +51,8 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/cases` | a problem's cases (situations, each judged possible or not) run against its claims and positions, by `prove -k`: which positions fail which cases |
 | `phil/ledger` | what each claim of a problem costs: the sets it is in that cannot all be true, the cases it fails, the positions that keep it, who holds it |
 | `phil/agenda` | what a problem leaves open, most valuable first: positions that cannot all be true or that a case refutes, cases nobody has judged, claims in dispute no case tests, coherent positions nobody holds |
+| `phil/judge` | a reader of a problem's case apart from its author: a model session given only the case's text and the atoms' meanings says whether it could happen and what is true in it, and where the case's logic says more than its text |
+| `phil/drive` | an agent working a problem until the rules, not the model, say it is done: rounds of the philosopher, an objector attacking what stands, the agenda held to a policy (`lib/phil/done`) after each |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
 
 The manual is `man 1 phil`. The logic file is described in
@@ -216,6 +218,47 @@ starts:
 veltro -a philosopher 'Work the problem of evil in /n/work/evil'
 ```
 
+An agent working alone stops when it thinks it is done.  `phil/drive`
+takes that from it, as tests take it from a coding agent:
+
+```
+run philns                                  # the tool and personas, bound in
+/dis/veltro/tools9p.dis read list write edit phil &
+/dis/veltro/veltrosrv.dis -A -p /n/work      # -A: one view of the files for every session
+phil/drive -n 12 /n/work/pap
+```
+
+(`-A` matters: without it each session stages its writes in a view of
+its own, and the objector would neither see the philosopher's files
+nor leave its cases where the philosopher can.)
+
+After each of the philosopher's turns the problem's agenda, as the
+agent sees it, is held to `lib/phil/done` by the Writer's Workbench's
+`gate`; while anything the agent can close is open (a word every
+inconsistency turns on and nobody has weighed, a case no reader but its
+author has judged, a case whose logic says more than its text, a claim
+in dispute no case tests, a position nothing has tried to refute) it is
+told what and goes on.  Every few rounds, and whenever a position
+stands unattacked, an objector (`lib/veltro/agents/objector.txt`, a
+second session) tries to refute what stands, by cases, and records in
+`probes` what it tried when it cannot.  Each case is read by
+`phil/judge`, a model session given the case's text and nothing of the
+argument.  The driver stops when the policy passes, at its rounds, or
+when the agenda stops changing, and says what is left that only a
+person can close.
+
+The persona is a file, and so are the ways to give it.  An agent opened
+on a folder takes the folder's `AGENTS.md` into its instructions, so
+
+```
+touch /n/work/pap/AGENTS.md
+bind /lib/veltro/agents/philosopher.txt /n/work/pap/AGENTS.md
+```
+
+makes any agent opened there, Xenith's `Agent` window among them, the
+philosopher; `phil/drive` writes `persona philosopher` to its session's
+`ctl` itself.
+
 The agent writes claims, cases, bridges and distinctions as files; the
 tool runs the rules on them and gives back their findings; every verdict
 that is the agent's own (a case it judges possible) is marked a model's,
@@ -352,6 +395,7 @@ ROOT=/path/to/infernode tests/prove_z3_test.sh   # prove's verdicts against Z3 (
 ROOT=/path/to/infernode tests/typeset_test.sh    # tableau set by the troff package (infernode-troff beside this tree)
 ROOT=/path/to/infernode tests/runner_test.sh     # ./phil from the host
 ROOT=/path/to/infernode tests/agent_test.sh      # the phil tool and the philosopher persona under Veltro
+ROOT=/path/to/infernode tests/drive_test.sh      # phil/drive's rounds, the objector and phil/judge, scripted
 EMU=/path/to/sdl/o.emu ROOT=... tests/demo_test.sh  # the guide clicked through in Xenith (SDL emulator)
 ```
 

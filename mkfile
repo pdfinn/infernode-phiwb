@@ -33,4 +33,5 @@ test:V:	install
 	tests/typeset_test.sh
 	tests/runner_test.sh
 	tests/agent_test.sh
+	tests/drive_test.sh
 	tests/demo_test.sh

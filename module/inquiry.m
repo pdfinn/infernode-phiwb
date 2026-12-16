@@ -33,6 +33,8 @@ Inquiry: module
 		possible:	int;
 		by:	string;	# "hand" when a person's lines decide, else "model"
 		line:	int;	# the verdicts line that decides, or 0
+		read:	int;	# a reader (phil/judge) has judged it, apart from its author,
+				# since its text and logic last changed
 	};
 
 	Position: adt {
@@ -73,6 +75,9 @@ Inquiry: module
 	claimsfile:	fn(dir: string): string;
 	document:	fn(dir: string): string;	# nil if there is none
 	claims:	fn(dir: string): (list of ref Claim, string);
+	atoms:	fn(dir: string): list of (string, int);	# declared atoms, with their lines
+	mentions:	fn(c: ref Claim, atom: string): int;
+	splits:	fn(dir: string): list of string;	# atoms dir/splits says were weighed
 	cases:	fn(dir: string): list of ref Case;
 	positions:	fn(dir: string): (list of ref Position, list of string);
 

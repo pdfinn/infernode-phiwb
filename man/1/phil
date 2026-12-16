@@ -282,6 +282,29 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .br
 .B phil/agenda
 .I dir
+.br
+.B phil/judge
+[
+.B -m
+.I model
+]
+.I dir id
+.br
+.B phil/drive
+[
+.B -n
+.I rounds
+] [
+.B -o
+.I every
+] [
+.B -p
+.I policy
+]
+.I dir
+[
+.I task ...
+]
 .SH DESCRIPTION
 These commands read an argument and decide what follows from it.
 A language model writes a document's argument down as a logic file;
@@ -1859,8 +1882,72 @@ and
 .B agenda/unoccupied
 (a coherent position nobody holds).  It is the frontier an inquirer,
 person or agent, works from.
+It also says where the agent should look next:
+.B agenda/hinge
+(an atom every set that cannot all be true uses, two or more of them,
+that
+.IB dir /splits
+does not record as weighed: one word doing two jobs?),
+.B agenda/unread
+(a counted case no reader but its author has judged),
+.B agenda/misread
+(a case whose logic says what its text, to its reader, does not) and
+.B agenda/unprobed
+(a position that survives every counted case and that
+.IB dir /probes
+does not record as attacked).  After the items it gives each kind's
+count for the whole problem, as measures, so that
+.I wwb/gate
+can hold an agenda to a policy;
+.B /lib/phil/done
+is what an agent can close.
 .PP
-None of the three decides anything
+.I Judge
+is a reader of one case, apart from its author.  A session of its own
+at
+.B /mnt/llm
+is given the case's text and the atoms with what each means, and
+nothing else: not the claims, the case's logic or anyone's verdict.
+Its verdict is added to the case's
+.B verdicts
+as a
+.BR reader 's,
+its reading written to
+.BR reading ,
+and the two readings compared:
+.B judge/differs
+and
+.B judge/unsettled
+where the case's logic says otherwise or more,
+.B judge/doubts
+when it says the case could not happen.  A reading older than its
+case's text or logic does not count.
+.PP
+.I Drive
+works a problem with an agent until the rules say it is done.  It
+opens two sessions of
+.IR veltrosrv (4),
+the philosopher and the objector personas, gives the philosopher its
+task, and after each of its turns runs
+.I agenda
+through the
+.B phil
+tool (so as the agent sees the problem, its writes staged) and holds it
+to the policy
+.RB ( -p ,
+.B /lib/phil/done
+by default) with
+.IR wwb/gate .
+While anything is open it tells the philosopher what, and goes on;
+every
+.I every
+rounds (3), and when a position stands unattacked, the objector is
+given a turn first.  It stops when the policy passes, after
+.I rounds
+(12), or when the agenda has not changed in two rounds, says what is
+left for a person, and asks the philosopher for its report.
+.PP
+None of these decides anything
 .I prove
 has not; they run it, and read what it says.
 .SS An agent
