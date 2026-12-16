@@ -33,6 +33,9 @@ include "bufio.m";
 	bufio: Bufio;
 	Iobuf: import bufio;
 include "arg.m";
+include "sat.m";
+	satm: Sat;
+	Solver: import satm;
 include "prose.m";
 	prose: Prose;
 	Sent: import prose;
@@ -114,6 +117,10 @@ init(nil: ref Draw->Context, args: list of string)
 {
 	sys = load Sys Sys->PATH;
 	bufio = load Bufio Bufio->PATH;
+	satm = load Sat Sat->PATH;
+	if(satm == nil)
+		fatal(sys->sprint("cannot load %s: %r", Sat->PATH));
+	satm->init();
 	prose = load Prose Prose->PATH;
 	if(prose == nil)
 		fatal(sys->sprint("cannot load %s: %r", Prose->PATH));
@@ -3445,11 +3452,11 @@ satisfiable(fs: list of ref Form): int
 	for(i := 0; i < k; i++)
 		cmap[ua[i]] = i;
 	satinit(all, k);
-	for(l := modaldefs; l != nil && !unsat; l = tl l)
+	for(l := modaldefs; l != nil && !unsat(); l = tl l)
 		top(hd l);
-	for(l = fs; l != nil && !unsat; l = tl l)
+	for(l = fs; l != nil && !unsat(); l = tl l)
 		top(hd l);
-	r := !unsat && solve();
+	r := !unsat() && S.solve(nil);
 	compact = 0;
 	(sfs, sua) = (fs, ua);
 	return r;
@@ -3511,7 +3518,7 @@ found1(fs: list of ref Form): array of int
 		for(j := 0; j < ua[i]; j++)
 			if(a[j] < 0)
 				a[j] = 1;
-		a[ua[i]] = asg[i];
+		a[ua[i]] = S.value(i+1);
 	}
 	return a;
 }
@@ -3602,58 +3609,27 @@ appendforms(a, b: list of ref Form): list of ref Form
 	return hd a :: appendforms(tl a, b);
 }
 
-# The CDCL search.  A literal is 2v for variable v, 2v+1 for its
-# denial; variables 0 to natoms-1 are the atoms, the rest stand for
-# the formulas' parts.
+# The search is sat(2)'s.  Here a literal is 2v for variable v (from
+# 0), 2v+1 for its denial; the solver's, DIMACS's, v+1 and -(v+1).
+# Variables 0 to natoms-1 are the atoms, the rest stand for the
+# formulas' parts.
 #
 
-Budget: con 10000;
-
-clauses: array of array of int;
-nclauses := 0;
-watches: array of array of int;	# by literal: the clauses watching it
-nwatch: array of int;
-asg: array of int;		# by variable: 1, 0, or -1 unset
-vlevel: array of int;
-reason: array of int;		# the clause that set it, -1 if decided
-phase: array of int;
-activity: array of real;
-actinc := 1.0;
-trail: array of int;
-ntrail := 0;
-qhead := 0;
-lim: array of int;		# by level: where it starts on the trail
-dlevel := 0;
-nvars := 0;
-unsat := 0;
-heur := 0;
-seen: array of int;
+S: ref Solver;		# the solver the clauses go to
 truelit := -1;
-vnext := 0;		# every variable before it is set
+capture := 0;		# -c: keep the clauses given, for DIMACS
+captured: list of list of int;
 
-satinit(fs: list of ref Form, nat: int)
+satinit(nil: list of ref Form, nat: int)
 {
-	n := nat + 1;
-	for(l := fs; l != nil; l = tl l)
-		n += nodes(hd l);
-	asg = array[n] of { * => -1 };
-	vlevel = array[n] of { * => 0 };
-	reason = array[n] of { * => -1 };
-	phase = array[n] of { * => 1 };
-	activity = array[n] of { * => 0.0 };
-	seen = array[n] of { * => 0 };
-	trail = array[n] of int;
-	lim = array[n+1] of { * => 0 };
-	watches = array[2*n] of array of int;
-	nwatch = array[2*n] of { * => 0 };
-	clauses = array[4*n+16] of array of int;
-	nclauses = 0;
-	nvars = nat;
+	S = Solver.new(nat);
 	compact = nat != natoms;
-	ntrail = qhead = dlevel = vnext = 0;
-	unsat = heur = 0;
-	actinc = 1.0;
 	truelit = -1;
+}
+
+unsat(): int
+{
+	return S.unsat;
 }
 
 nodes(f: ref Form): int
@@ -3665,7 +3641,28 @@ nodes(f: ref Form): int
 
 newvar(): int
 {
-	return nvars++;
+	return S.newvar() - 1;
+}
+
+dimacs(l: int): int
+{
+	if(l & 1)
+		return -((l>>1)+1);
+	return (l>>1)+1;
+}
+
+# A clause of the problem, to the solver.
+addclause(lits: list of int)
+{
+	d: list of int;
+	for(; lits != nil; lits = tl lits)
+		d = dimacs(hd lits) :: d;
+	r: list of int;
+	for(; d != nil; d = tl d)
+		r = hd d :: r;
+	if(capture)
+		captured = r :: captured;
+	S.add(r);
 }
 
 # A formula that must hold: a conjunction as its parts, a disjunction
@@ -3679,10 +3676,10 @@ top(f: ref Form)
 	}
 	(ok, lits) := clauseof(f, nil);
 	if(ok){
-		addclause(lits, 0);
+		addclause(lits);
 		return;
 	}
-	addclause(tseitin(f) :: nil, 0);
+	addclause(tseitin(f) :: nil);
 }
 
 clauseof(f: ref Form, l: list of int): (int, list of int)
@@ -3714,7 +3711,7 @@ tseitin(f: ref Form): int
 	Ftrue =>
 		if(truelit < 0){
 			truelit = 2*newvar();
-			addclause(truelit :: nil, 0);
+			addclause(truelit :: nil);
 		}
 		return truelit;
 	Fnot =>
@@ -3725,295 +3722,24 @@ tseitin(f: ref Form): int
 	x := 2*newvar();
 	case f.op {
 	Fand =>
-		addclause(x^1 :: a :: nil, 0);
-		addclause(x^1 :: b :: nil, 0);
-		addclause(x :: a^1 :: b^1 :: nil, 0);
+		addclause(x^1 :: a :: nil);
+		addclause(x^1 :: b :: nil);
+		addclause(x :: a^1 :: b^1 :: nil);
 	For or Fimp =>
 		if(f.op == Fimp)
 			a ^= 1;
-		addclause(x^1 :: a :: b :: nil, 0);
-		addclause(x :: a^1 :: nil, 0);
-		addclause(x :: b^1 :: nil, 0);
+		addclause(x^1 :: a :: b :: nil);
+		addclause(x :: a^1 :: nil);
+		addclause(x :: b^1 :: nil);
 	Fiff =>
-		addclause(x^1 :: a^1 :: b :: nil, 0);
-		addclause(x^1 :: a :: b^1 :: nil, 0);
-		addclause(x :: a :: b :: nil, 0);
-		addclause(x :: a^1 :: b^1 :: nil, 0);
+		addclause(x^1 :: a^1 :: b :: nil);
+		addclause(x^1 :: a :: b^1 :: nil);
+		addclause(x :: a :: b :: nil);
+		addclause(x :: a^1 :: b^1 :: nil);
 	}
 	return x;
 }
 
-litval(l: int): int
-{
-	v := asg[l>>1];
-	if(v < 0)
-		return -1;
-	return v ^ (l & 1);
-}
-
-# A clause of the problem (learnt 0), at level 0; or a learnt one,
-# whose first literal is to be set by it.  The index, -1 if none kept.
-addclause(lits: list of int, learnt: int): int
-{
-	if(unsat)
-		return -1;
-	c: array of int;
-	if(learnt){
-		c = array[len lits] of int;
-		for(i := 0; lits != nil; lits = tl lits)
-			c[i++] = hd lits;
-	}else{
-		# the literals not yet false, and none twice; a clause with
-		# both a literal and its denial always holds
-		keep: list of int;
-		for(; lits != nil; lits = tl lits){
-			x := hd lits;
-			if(litval(x) == 1 || inints(x^1, keep))
-				return -1;
-			if(litval(x) == 0 || inints(x, keep))
-				continue;
-			keep = x :: keep;
-		}
-		if(keep == nil){
-			unsat = 1;
-			return -1;
-		}
-		if(tl keep == nil){
-			enqueue(hd keep, -1);
-			if(propagate() >= 0)
-				unsat = 1;
-			return -1;
-		}
-		c = array[len keep] of int;
-		for(i := 0; keep != nil; keep = tl keep)
-			c[i++] = hd keep;
-	}
-	if(nclauses == len clauses){
-		nc := array[2*len clauses] of array of int;
-		nc[0:] = clauses;
-		clauses = nc;
-	}
-	ci := nclauses++;
-	clauses[ci] = c;
-	if(len c >= 2){
-		watch(c[0], ci);
-		watch(c[1], ci);
-	}
-	return ci;
-}
-
-inints(x: int, l: list of int): int
-{
-	for(; l != nil; l = tl l)
-		if(hd l == x)
-			return 1;
-	return 0;
-}
-
-watch(lit, ci: int)
-{
-	w := watches[lit];
-	n := nwatch[lit];
-	if(w == nil || n == len w){
-		nw := array[2*n+4] of int;
-		if(n > 0)
-			nw[0:] = w[0:n];
-		watches[lit] = w = nw;
-	}
-	w[n] = ci;
-	nwatch[lit] = n+1;
-}
-
-enqueue(lit, why: int)
-{
-	v := lit >> 1;
-	asg[v] = (lit & 1) ^ 1;
-	vlevel[v] = dlevel;
-	reason[v] = why;
-	trail[ntrail++] = lit;
-}
-
-# Set what the clauses force; the index of a clause made false, or -1.
-propagate(): int
-{
-	while(qhead < ntrail){
-		fl := trail[qhead++] ^ 1;	# the literal now false
-		ws := watches[fl];
-		n := nwatch[fl];
-		j := 0;
-		for(i := 0; i < n; i++){
-			ci := ws[i];
-			c := clauses[ci];
-			if(c[0] == fl){
-				c[0] = c[1];
-				c[1] = fl;
-			}
-			if(litval(c[0]) == 1){
-				ws[j++] = ci;
-				continue;
-			}
-			moved := 0;
-			for(k := 2; k < len c; k++)
-				if(litval(c[k]) != 0){
-					c[1] = c[k];
-					c[k] = fl;
-					watch(c[1], ci);
-					moved = 1;
-					break;
-				}
-			if(moved)
-				continue;
-			ws[j++] = ci;
-			if(litval(c[0]) == 0){
-				for(i++; i < n; i++)
-					ws[j++] = ws[i];
-				nwatch[fl] = j;
-				qhead = ntrail;
-				return ci;
-			}
-			enqueue(c[0], ci);
-		}
-		nwatch[fl] = j;
-	}
-	return -1;
-}
-
-# The clause a conflict teaches (its first literal to be set) and the
-# level to go back to: the first unique implication point.
-analyze(confl: int): (list of int, int)
-{
-	learnt: list of int;
-	pathc := 0;
-	p := -1;
-	idx := ntrail - 1;
-	bt := 0;
-	for(;;){
-		c := clauses[confl];
-		for(i := 0; i < len c; i++){
-			q := c[i];
-			v := q >> 1;
-			if(p >= 0 && v == p >> 1)
-				continue;
-			if(seen[v] || vlevel[v] == 0)
-				continue;
-			seen[v] = 1;
-			bump(v);
-			if(vlevel[v] == dlevel)
-				pathc++;
-			else{
-				learnt = q :: learnt;
-				if(vlevel[v] > bt)
-					bt = vlevel[v];
-			}
-		}
-		while(!seen[trail[idx] >> 1])
-			idx--;
-		p = trail[idx--];
-		seen[p >> 1] = 0;
-		pathc--;
-		if(pathc <= 0)
-			break;
-		confl = reason[p >> 1];
-	}
-	for(l := learnt; l != nil; l = tl l)
-		seen[hd l >> 1] = 0;
-	# the literal at the level gone back to second, to be watched
-	second: list of int;
-	rest: list of int;
-	for(l = learnt; l != nil; l = tl l)
-		if(second == nil && vlevel[hd l >> 1] == bt)
-			second = hd l :: nil;
-		else
-			rest = hd l :: rest;
-	if(second != nil)
-		rest = hd second :: rest;
-	return ((p ^ 1) :: rest, bt);
-}
-
-bump(v: int)
-{
-	activity[v] += actinc;
-	if(activity[v] > 1e100){
-		for(i := 0; i < nvars; i++)
-			activity[i] *= 1e-100;
-		actinc *= 1e-100;
-	}
-}
-
-backtrack(level: int)
-{
-	if(dlevel <= level)
-		return;
-	for(i := ntrail - 1; i >= lim[level+1]; i--){
-		v := trail[i] >> 1;
-		phase[v] = asg[v];
-		asg[v] = -1;
-		reason[v] = -1;
-		if(v < vnext)
-			vnext = v;
-	}
-	ntrail = qhead = lim[level+1];
-	dlevel = level;
-}
-
-# The next variable to decide: in order, or once that has been given
-# up, the most active.
-choose(): int
-{
-	if(!heur){
-		for(v := vnext; v < nvars; v++)
-			if(asg[v] < 0){
-				vnext = v;
-				return v;
-			}
-		vnext = nvars;
-		return -1;
-	}
-	best := -1;
-	for(v := 0; v < nvars; v++)
-		if(asg[v] < 0 && (best < 0 || activity[v] > activity[best]))
-			best = v;
-	return best;
-}
-
-solve(): int
-{
-	conflicts := 0;
-	restart := 100;
-	if(propagate() >= 0)
-		return 0;
-	for(;;){
-		confl := propagate();
-		if(confl >= 0){
-			conflicts++;
-			if(dlevel == 0)
-				return 0;
-			(learnt, bt) := analyze(confl);
-			backtrack(bt);
-			if(tl learnt == nil)
-				enqueue(hd learnt, -1);
-			else
-				enqueue(hd learnt, addclause(learnt, 1));
-			actinc *= 1.05;
-			if(!heur && conflicts > Budget)
-				heur = 1;
-			if(heur && conflicts >= restart){
-				backtrack(0);
-				restart += restart/2 + 100;
-			}
-			continue;
-		}
-		v := choose();
-		if(v < 0)
-			return 1;
-		dlevel++;
-		lim[dlevel] = ntrail;
-		lit := 2*v;
-		if(heur && phase[v] == 0)
-			lit++;
-		enqueue(lit, -1);
-	}
-}
 
 # A formula's denial: its own, where the modal logic grounds denials
 # apart (a statement's dual); through and, or and not to those; else
@@ -4055,21 +3781,15 @@ entails(fs: list of ref Form, c: ref Form): int
 # Questions put many times over to one set of formulas, each time to
 # some of them: can they all be true together?  Each formula holds
 # where its guard, a variable of its own, does; a question assumes the
-# guards of the formulas it is about and searches (MiniSat's
+# guards of the formulas it is about and searches (sat(2)'s
 # assumptions), so the formulas go into clauses once and what one
 # question learns serves the rest.  It answers only yes or no, which is
 # a fact of logic and so the same as sat's; the case sat gives, the
-# plainest, is sat's alone.  The solver's state is kept here between
-# questions, and sat may run between them.
+# plainest, is sat's alone.  Each asker has a solver of its own, and
+# sat may run between its questions.
 Asker: adt {
-	clauses: array of array of int;
-	nclauses: int;
-	watches: array of array of int;
-	nwatch: array of int;
-	asg, vlevel, reason, phase, seen, trail, lim: array of int;
-	activity: array of real;
-	actinc: real;
-	ntrail, qhead, dlevel, nvars, unsat, heur, truelit, vnext: int;
+	s:	ref Solver;
+	truelit:	int;
 	ua: array of int;	# the atoms of the formulas it may be given
 };
 
@@ -4079,31 +3799,22 @@ asker(fs: list of ref Form): ref Asker
 	ua := usedatoms(appendforms(fs, modaldefs));
 	satinit(nil, len ua);
 	(compact, cua) = (2, ua);
-	for(l := modaldefs; l != nil && !unsat; l = tl l){
-		grow(nodes(hd l));
+	for(l := modaldefs; l != nil && !unsat(); l = tl l)
 		top(hd l);
-	}
-	s := ref Asker;
-	s.ua = ua;
+	s := ref Asker(S, truelit, ua);
 	stash(s);
 	return s;
 }
 
 stash(s: ref Asker)
 {
-	(s.clauses, s.nclauses, s.watches, s.nwatch) = (clauses, nclauses, watches, nwatch);
-	(s.asg, s.vlevel, s.reason, s.phase, s.seen, s.trail, s.lim) = (asg, vlevel, reason, phase, seen, trail, lim);
-	(s.activity, s.actinc) = (activity, actinc);
-	(s.ntrail, s.qhead, s.dlevel, s.nvars, s.unsat, s.heur, s.truelit, s.vnext) = (ntrail, qhead, dlevel, nvars, unsat, heur, truelit, vnext);
+	(s.s, s.truelit) = (S, truelit);
 	compact = 0;
 }
 
 unstash(s: ref Asker)
 {
-	(clauses, nclauses, watches, nwatch) = (s.clauses, s.nclauses, s.watches, s.nwatch);
-	(asg, vlevel, reason, phase, seen, trail, lim) = (s.asg, s.vlevel, s.reason, s.phase, s.seen, s.trail, s.lim);
-	(activity, actinc) = (s.activity, s.actinc);
-	(ntrail, qhead, dlevel, nvars, unsat, heur, truelit, vnext) = (s.ntrail, s.qhead, s.dlevel, s.nvars, s.unsat, s.heur, s.truelit, s.vnext);
+	(S, truelit) = (s.s, s.truelit);
 	(compact, cua) = (2, s.ua);
 }
 
@@ -4111,7 +3822,6 @@ unstash(s: ref Asker)
 askguard(s: ref Asker): int
 {
 	unstash(s);
-	grow(1);
 	g := 2*newvar();
 	stash(s);
 	return g;
@@ -4121,7 +3831,6 @@ askguard(s: ref Asker): int
 askadd(s: ref Asker, f: ref Form, g: int): int
 {
 	unstash(s);
-	grow(nodes(f) + 1);
 	if(g < 0)
 		g = 2*newvar();
 	gtop(f, g);
@@ -4139,14 +3848,14 @@ gtop(f: ref Form, g: int)
 	(ok, lits) := clauseof(f, nil);
 	if(!ok)
 		lits = tseitin(f) :: nil;
-	addclause((g^1) :: lits, 0);
+	addclause((g^1) :: lits);
 }
 
 # A guard settled for every question to come: on (g) or off (g^1).
 askfix(s: ref Asker, lit: int)
 {
 	unstash(s);
-	addclause(lit :: nil, 0);
+	addclause(lit :: nil);
 	stash(s);
 }
 
@@ -4156,95 +3865,13 @@ ask(s: ref Asker, on: list of int): int
 	unstash(s);
 	a := array[len on] of int;
 	for(i := 0; on != nil; on = tl on)
-		a[i++] = hd on;
-	r := !unsat && solveunder(a);
-	backtrack(0);
+		a[i++] = dimacs(hd on);
+	r := !S.unsat && S.solve(a);
+	S.reset();
 	stash(s);
 	return r;
 }
 
-# solve, the assumptions decided first, one to a level.
-solveunder(assume: array of int): int
-{
-	conflicts := 0;
-	restart := 100;
-	for(;;){
-		confl := propagate();
-		if(confl >= 0){
-			conflicts++;
-			if(dlevel == 0){
-				unsat = 1;
-				return 0;
-			}
-			(learnt, bt) := analyze(confl);
-			backtrack(bt);
-			if(tl learnt == nil)
-				enqueue(hd learnt, -1);
-			else
-				enqueue(hd learnt, addclause(learnt, 1));
-			actinc *= 1.05;
-			if(!heur && conflicts > Budget)
-				heur = 1;
-			if(heur && conflicts >= restart){
-				backtrack(0);
-				restart += restart/2 + 100;
-			}
-			continue;
-		}
-		lit: int;
-		if(dlevel < len assume){
-			lit = assume[dlevel];
-			case litval(lit) {
-			0 =>
-				return 0;
-			1 =>
-				dlevel++;
-				lim[dlevel] = ntrail;
-				continue;
-			}
-		}else{
-			v := choose();
-			if(v < 0)
-				return 1;
-			lit = 2*v;
-			if(heur && phase[v] == 0)
-				lit++;
-		}
-		dlevel++;
-		lim[dlevel] = ntrail;
-		enqueue(lit, -1);
-	}
-}
-
-# Room for k more variables.
-grow(k: int)
-{
-	n := nvars + k;
-	if(n <= len asg)
-		return;
-	m := 2*n;
-	asg = growi(asg, m, -1);
-	vlevel = growi(vlevel, m, 0);
-	reason = growi(reason, m, -1);
-	phase = growi(phase, m, 1);
-	seen = growi(seen, m, 0);
-	trail = growi(trail, m, 0);
-	lim = growi(lim, m+1, 0);
-	nwatch = growi(nwatch, 2*m, 0);
-	na := array[m] of { * => 0.0 };
-	na[0:] = activity;
-	activity = na;
-	nw := array[2*m] of array of int;
-	nw[0:] = watches;
-	watches = nw;
-}
-
-growi(a: array of int, m, z: int): array of int
-{
-	na := array[m] of { * => z };
-	na[0:] = a;
-	return na;
-}
 
 #
 # Checking

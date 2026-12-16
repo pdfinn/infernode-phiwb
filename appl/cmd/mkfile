@@ -28,6 +28,7 @@ MODULES=\
 
 SYSMODULES=\
 	arg.m\
+	sat.m\
 	bufio.m\
 	keyring.m\
 	sh.m\
