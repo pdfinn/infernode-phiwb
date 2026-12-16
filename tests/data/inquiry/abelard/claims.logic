@@ -1,0 +1,9 @@
+domain	socrates, plato, man, rome, athens
+atom	inst(x, f)	x instantiates f
+atom	in(x, p)	x is (wholly) at place p
+atom	wholly(f, x)	f is wholly present in x
+P1	S1	inst(socrates, man) & inst(plato, man) & in(socrates, rome) & in(plato, athens)
+P2	S2	all x: inst(x, man) -> wholly(man, x)
+P3	S3	all f: all x: all p: wholly(f, x) & in(x, p) -> in(f, p)
+P4	S4	all f: !(in(f, rome) & in(f, athens))
+P5	S5	all x: !wholly(man, x)

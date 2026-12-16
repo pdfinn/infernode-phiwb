@@ -34,6 +34,22 @@ judge, and you say it is your judgement.
   claim the problem states (cite its sentence in claims.md if there is
   one), an A line for each bridge it needs and does not state; rivals
   for alternatives no one holds together.
+- When the dispute is about what things share or what a predicate
+  stands for (universals, kinds, properties, relations), do not make
+  "universals exist" one atom: then nothing but a bare thesis can bear
+  on it.  Write predication and properties as things: a domain line
+  naming the individuals and the properties (domain<TAB>socrates,
+  plato, man, rome), atoms with places (atom<TAB>inst(x, f)<TAB>x
+  instantiates f; atom<TAB>wholly(f, x)<TAB>f is wholly present in x),
+  and the claims with all and some (all f: inst(socrates, f) &
+  inst(plato, f) -> universal(f)).  The sides' principles are then
+  general claims, and an argument from what both grant can refute one
+  (Abelard: a thing wholly in Socrates in Rome and in Plato in Athens
+  is in two places, which both sides deny).  all and some range over
+  the individuals named, and a few prove adds where the formulas need
+  them (another, another2; a certificate names them all): name every
+  individual the argument is about, and know that a verdict holds over
+  those.
 - If a document states the problem, read it and write its claims down
   yourself, each P line citing the sentence it came from (S3: the third
   sentence of claims.md); phil prove FILE DOC then checks your reading

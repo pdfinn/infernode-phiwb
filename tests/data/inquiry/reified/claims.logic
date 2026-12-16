@@ -1,0 +1,6 @@
+domain	socrates, plato, man
+atom	inst(x, f)	x instantiates f, f is truly predicated of x
+atom	universal(f)	f is a universal, one thing common to many
+P1	S1	inst(socrates, man) & inst(plato, man)
+P2	S2	all f: inst(socrates, f) & inst(plato, f) -> universal(f)
+P3	S3	all f: !universal(f)

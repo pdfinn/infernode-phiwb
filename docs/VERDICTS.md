@@ -137,3 +137,17 @@ nominalism are undecided, the dispute named (the realist's claim that
 what is predicated of many is one thing common to them, against the
 nominalist's that whatever exists is singular), and the one refutation
 it certifies is within nominalism.
+
+With properties written as things (`inst(x, f)`, a domain naming the
+individuals and the properties, the sides' principles as claims with
+`all` and `some`), the same tools decide the part of the dispute that
+the literature does settle: `tests/data/inquiry/abelard` has William
+of Champeaux's material-essence realism (the universal man one thing,
+wholly present in each man) refuted from what both sides keep, as
+Abelard refuted it (one thing wholly in Socrates in Rome and in Plato
+in Athens is in two places), and the certificate checked outside
+InferNode with its clauses linked over the five individuals.  The
+philosopher persona is told to write disputes about what things share
+this way.  Moderate realism against nominalism stays undecided: the
+dispute there is over parsimony and what grounds resemblance, which no
+argument from shared premises reaches.

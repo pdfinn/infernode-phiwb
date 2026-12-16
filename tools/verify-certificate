@@ -534,10 +534,32 @@ def checkclauses(cd, prem, concl, consistent, say):
                 seen[v] = g
                 own.add(v)
         ex = [aux[v] for v in own | shared if v in aux]
-        body = z3.And(conj(cls), conj(modalcls))
         sv = z3.Solver()
         sv.add(fs[g])
-        sv.add(z3.ForAll(ex, z3.Not(body)) if ex else z3.Not(body))
+        if modalcls:
+            body = z3.And(conj(cls), conj(modalcls))
+            sv.add(z3.ForAll(ex, z3.Not(body)) if ex else z3.Not(body))
+        else:
+            # The variables for the statement's parts given values read
+            # off its clauses, each the case in which a clause holding it
+            # true has every other literal false, from the lowest up: a
+            # witness for each, so that one question with no quantifier
+            # asks whether a case of the statement leaves a clause
+            # false.  A wrong reading fails the check; it never passes
+            # clauses that do not say what the statement says.
+            val = {}
+            for v in sorted(own):
+                ways = []
+                for c in cls:
+                    if v in c and all(abs(l) == v or abs(l) in var or (abs(l) in val and abs(l) < v) for l in c):
+                        ways.append(z3.And([z3.Not(var[abs(l)] if l > 0 else z3.Not(var[abs(l)])) if abs(l) in var
+                                            else z3.Not(val[abs(l)] if l > 0 else z3.Not(val[abs(l)]))
+                                            for l in c if abs(l) != v]))
+                val[v] = z3.Or(ways) if ways else z3.BoolVal(False)
+            def wlit(l):
+                b = var[abs(l)] if abs(l) in var else val.get(abs(l), aux.get(abs(l)))
+                return b if l > 0 else z3.Not(b)
+            sv.add(z3.Not(z3.And([z3.Or([wlit(l) for l in c]) if c else z3.BoolVal(False) for c in cls])))
         r = sv.check()
         if r != z3.unsat:
             bad.append("%s: a case of it does not extend to its clauses (Z3: %s)" % (g, r))

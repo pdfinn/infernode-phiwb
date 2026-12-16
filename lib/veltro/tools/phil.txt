@@ -79,9 +79,16 @@ Logic files (one statement to a line, fields separated by TABs):
   rivals<TAB>A1 A2           two claims no position holds together
   logic<TAB>s5               first, for necessity and possibility (kd:
                              ought and permitted)
+  domain<TAB>a, b, f         the individuals all and some range over
+                             (properties too, when properties are things)
+  atom<TAB>inst(x, f)<TAB>x instantiates f
+                             an atom with places, used as inst(a, f)
 
-Formulas: ! & | -> <-> (or ¬ ∧ ∨ → ↔), all x: / some x: (∀ ∃),
-[] and <> (□ ◇), ought and permitted.  Atom names are words, not words
+Formulas: ! & | -> <-> (or ¬ ∧ ∨ → ↔), all x: / some x: (∀ ∃; the
+body runs to the end: all x: a(x) -> b(x)), [] and <> (□ ◇), ought and
+permitted; not all and some with [] or <>.  all and some range over the
+domain's individuals, the ones the atoms name, and a few prove adds
+where needed (another, another2): a verdict holds over those.  Atom names are words, not words
 of the notation (not true, false, and, or, not).  At most 16 claims for
 -p and the problem commands.
 

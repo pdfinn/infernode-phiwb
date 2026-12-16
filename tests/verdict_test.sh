@@ -48,6 +48,25 @@ printf 'possible\t1\thand\ttester\tFrankfurt\n' > f/cases/lena/verdicts
 "$here/phil" verdict f pap frankfurt > frank 2>&1
 want frank 'verdict/case: pap refuted: in case lena' 'a case settling what neither side holds whatever the situation still refutes'
 if grep -q 'verdict/begs' frank; then echo 'FAIL: Frankfurt'"'"'s case taken for begging'; fail=1; else echo 'PASS: Frankfurt'"'"'s case is not taken for begging'; fi
+# properties as things: instantiates(x, f), quantifiers over the
+# individuals named, properties among them.  Abelard against William of
+# Champeaux's material-essence realism: one thing wholly in Socrates in
+# Rome and Plato in Athens is in two places, which both sides deny; the
+# realist refuted from what both keep, the certificate's clauses linked
+# grounded over the five individuals.  And realist against nominalist,
+# reified: a case with no universal man is the nominalist's thesis.
+cp -r "$here/tests/data/inquiry/abelard" ab
+"$here/phil" verdict ab material-realist nominalist > abelard 2>&1
+want abelard 'verdict/common: material-realist refuted' 'Abelard: material-essence realism refuted from claims both sides keep'
+want abelard 'verdict/decided: material-realist is refuted and nominalist is not' 'Abelard: the verdict'
+if python3 -c 'import z3' 2>/dev/null; then
+	python3 "$here/tools/verify-certificate" ab/verdict > abverify 2>&1 || { echo 'FAIL: Abelard'"'"'s certificates do not verify'; cat abverify; fail=1; }
+	want abverify 'argument.cnf says what argument.logic says (all and some over rome, athens, socrates, man, plato)' 'Abelard'"'"'s certificate linked to its clauses over its individuals, properties among them'
+fi
+cp -r "$here/tests/data/inquiry/reified" re
+"$here/phil" verdict re realist nominalist > reified 2>&1
+want reified 'verdict/begs: case brute settles !universal(man), which nominalist holds as a thesis' 'reified: a case with no universal man is the nominalist'"'"'s thesis put as a situation'
+want reified 'verdict/undecided: realist nominalist' 'reified: realist and nominalist undecided'
 c=v/verdict/naive-frankfurt/1
 want $c/check 'argue/valid 1' 'phil/prove finds the certificate'"'"'s argument valid'
 want $c/proof 'every branch closes' 'the certificate holds a closed tableau'

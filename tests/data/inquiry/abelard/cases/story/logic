@@ -1,0 +1,1 @@
+holds	inst(socrates, man) & inst(plato, man) & in(socrates, rome) & in(plato, athens)
