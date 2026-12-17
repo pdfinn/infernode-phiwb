@@ -3,4 +3,4 @@ tool=phil
 	authorities='reads_fs writes_fs sends_llm'
 	irreversible='writes_fs'
 	notes='Runs only the Limbo commands of /dis/phil, with the agent''s grants: they read logic files and a problem''s files, and cases, ledger, agenda and judge write a problem''s files. judge sends a case''s text and the problem''s atom meanings, and nothing else, to a model session of its own at /mnt/llm: a reader blinded to the claims and to the agent. The readers that are shell scripts (argue, read, settle, senses, claims) a call cannot run. Its calls also read the workbench (its sat and drat among it, which verdict runs on a certificate''s clauses) and the Writer''s Workbench (paths=).'
-	paths='/dis/phil /dis/wwb /lib/phil /lib/wwb /mnt/llm'
+	paths='/dis/phil /dis/wwb /lib/phil /lib/wwb /mnt/llm /mnt/reader'

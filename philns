@@ -63,6 +63,12 @@ if {ftest -d /dis/veltro/tools} {
 	bind -a $phildir/lib/veltro/tools /lib/veltro/tools
 	bind -a $phildir/lib/veltro/agents /lib/veltro/agents
 }
+# a mount point for the reader's model service (phil/judge reads cases
+# with the one mounted at /mnt/reader, if any): another family's model,
+# so that a case's author and its reader are not one model
+if {! ftest -d /mnt/reader} {
+	bind -a $phildir/mnt /mnt
+}
 if {ftest -d /man} {
 	bind -a $phildir/man/1 /man/1
 } {

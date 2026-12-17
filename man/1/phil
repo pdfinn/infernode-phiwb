@@ -2015,7 +2015,9 @@ is what an agent can close.
 .I Judge
 is a reader of one case, apart from its author.  A session of its own
 at
-.B /mnt/llm
+.BR /mnt/reader ,
+if a model service is mounted there, else at
+.BR /mnt/llm ,
 is given the case's text and the atoms with what each means, and
 nothing else: not the claims, the case's logic or anyone's verdict.
 An atom with places is given as written, with the individuals of the
@@ -2038,7 +2040,14 @@ and
 .B judge/unsettled
 where the case's logic says otherwise or more,
 .B judge/doubts
-when it says the case could not happen.  A reading older than its
+when it says the case could not happen.
+A model of another family at
+.B /mnt/reader
+.RB ( "llmsrv -m /mnt/reader" ,
+on codex-gate for instance;
+.I philns
+adds the mount point) keeps a case's author and its reader from being
+one model; the verdicts line names the reader's model.  A reading older than its
 case's text or logic does not count.
 .PP
 .I Drive
@@ -2060,10 +2069,17 @@ While anything is open it tells the philosopher what, and goes on;
 every
 .I every
 rounds (3), and when a position stands unattacked, the objector is
-given a turn first.  It stops when the policy passes, after
+given a turn first.  It stops when the policy passes, or when the
+agenda has not changed for three rounds (the agent is making no
+progress), or after
 .I rounds
-(12), or when the agenda has not changed in two rounds, says what is
-left for a person, and asks the philosopher for its report.
+if
+.B -n
+sets a cap (there is none by default); says what is left for a
+person, and asks the philosopher for its report.  A problem's work is
+its files, so
+.I drive
+run again on the same directory goes on from where it stopped.
 .PP
 None of these decides anything
 .I prove

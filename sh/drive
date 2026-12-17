@@ -3,8 +3,12 @@
 # problem (inquiry(2)'s files) with an agent until the rules say it is
 # done.  The model does not say when it is done: after each of its turns
 # the problem's agenda is held to a policy (wwb/gate; lib/phil/done by
-# default), and while anything the agent can close is open and rounds
-# are left, it is told what and goes on.  Every -o rounds (3), and
+# default), and while anything the agent can close is open, it is told
+# what and goes on.  It stops when the rules are met, or when the agenda
+# has not changed for three rounds (the agent is making no progress);
+# -n sets a cap on the rounds as well (none by default).  A problem's
+# work is its files: drive run again on the same directory goes on from
+# where the last left it.  Every -o rounds (3), and
 # whenever a position stands that no case has tested, an objector (a
 # second session, the objector persona) attacks the positions still
 # standing; and when the rules have nothing left, it attacks once more,
@@ -20,7 +24,7 @@
 # agent's view of the problem: what the agent writes is staged until
 # it is applied, and the phil tool's call sees it.
 load std
-rounds=12
+rounds=0
 every=3
 policy=/lib/phil/done
 args=$*
@@ -92,6 +96,12 @@ if {! ftest -d $dir} {
 	rm -rf $tmp
 	raise 'fail:no problem'
 }
+# cap: yes once the cap -n sets, if any, is reached
+cap=no
+fn checkcap {
+	cap=no
+	if {! ~ $rounds 0} {if {! ~ `{echo $i '<' $rounds | calc} 1} {cap=yes}}
+}
 phil=`{session philosopher}
 objector=`{session objector}
 echo 'phil/drive: '^$dir^': philosopher '^$phil^', objector '^$objector
@@ -111,7 +121,8 @@ while {! ~ $done yes} {
 			echo 'phil/drive: round '^$i^': the rules have nothing left the agent can close, and the objector''s attack changed nothing'
 			done=yes
 		} {
-			if {! ~ `{echo $i '<' $rounds | calc} 1} {
+			checkcap
+			if {~ $cap yes} {
 				echo 'phil/drive: '^$rounds^' rounds: stopping before the objector has attacked what stands'
 				done=yes
 			} {
@@ -137,7 +148,8 @@ while {! ~ $done yes} {
 			}
 		}
 		cp $tmp/agenda $tmp/agenda.last
-		if {! ~ `{echo $i '<' $rounds | calc} 1} {
+		checkcap
+		if {~ $cap yes} {
 			echo 'phil/drive: '^$rounds^' rounds: stopping with these open'
 			done=yes
 		}
@@ -160,7 +172,7 @@ while {! ~ $done yes} {
 '^"{cat $tmp/fails}^'
 The top of the agenda:
 '^"{sed 12q $tmp/agenda}^'
-Take the highest item you can act on, make the move, and check it with the rules. Round '^$i^' of '^$rounds^'.'
+Take the highest item you can act on, make the move, and check it with the rules. Round '^$i^'.'
 		i=`{echo $i + 1 | calc}
 	}
 }

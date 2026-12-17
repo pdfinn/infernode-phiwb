@@ -1,0 +1,3 @@
+The mount point for the reader's model service: phil/judge reads cases with
+the model mounted here (llmsrv -m /mnt/reader ...), if any, else /mnt/llm.
+philns adds this directory to /mnt.

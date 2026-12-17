@@ -3,7 +3,9 @@ implement Judge;
 #
 # phil/judge [-m model] dir id - a reader for a problem's case, apart
 # from its author (inquiry(2)'s files): a session of its own at
-# /mnt/llm is given the case's text and the problem's atoms with what
+# /mnt/reader, if a model service is mounted there (another family's
+# model, so that the case's author and its reader do not share one
+# model's habits), else at /mnt/llm, is given the case's text and the problem's atoms with what
 # each means, and nothing else: not the claims, not the case's logic,
 # not who wrote it or what they said of it (the instructions are
 # /lib/phil/judge).  It says whether the situation could happen, and
@@ -39,6 +41,7 @@ Judge: module
 };
 
 LLM: con "/mnt/llm";
+READER: con "/mnt/reader";
 INSTRUCTIONS: con "/lib/phil/judge";
 
 init(nil: ref Draw->Context, args: list of string)
@@ -99,11 +102,15 @@ init(nil: ref Draw->Context, args: list of string)
 		what += "\nThe individuals (a proposition with places is about these, its places filled with their names): " + ds + "\n";
 	}
 
-	# a session of its own
-	sid := strip(readfile(LLM + "/new"));
+	# a session of its own, on the reader's model service if one is
+	# mounted for it
+	llm := LLM;
+	if(sys->stat(READER + "/new").t0 >= 0)
+		llm = READER;
+	sid := strip(readfile(llm + "/new"));
 	if(sid == "")
-		fatal(sys->sprint("no model at %s: %r", LLM));
-	s := LLM + "/" + sid;
+		fatal(sys->sprint("no model at %s: %r", llm));
+	s := llm + "/" + sid;
 	writefile(s + "/system", instructions);
 	if(model != "")
 		writefile(s + "/model", model);

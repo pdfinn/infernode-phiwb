@@ -139,7 +139,11 @@ way: `drat-trim argument.cnf argument.drat`.
 - In s5kd (S5 and KD at once) the proofs are checked but the clauses
   are not linked back to the argument by the checker; in every other
   logic they are.
-- The independent reader is the same model family as the agent.
+- The independent reader is the agent's model unless another is mounted
+  at `/mnt/reader` (`llmsrv -m /mnt/reader -b openai -u
+  http://127.0.0.1:11436/v1` on codex-gate; `bench/agent/run.sh` does
+  it with `READERURL`). Mount one: a model that judges its own cases
+  shares its own blind spots.
 - The test for a case that begs the question sees only what the sides'
   claims say.  A side formalized without its bare thesis (a nominalist
   with no claim that there are no universals) lets a case that puts
