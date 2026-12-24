@@ -1,0 +1,17 @@
+atom	late	the guest came late
+atom	small	the meal was small
+atom	owed	the guest owes thanks
+atom	late_2	the guest came late
+atom	small_2	the meal was small
+atom	owed_2	the guest owes thanks
+atom	kept(x)	the host waited for x
+atom	paid(x)	x has made up for it
+atom	debt(x)	x is in the host's debt
+atom	first(x)	x is the guest of the first question
+# name: debts of waiting
+P1	-	all x: (debt(x) <-> (kept(x) & !paid(x)))
+P2	-	all x: (first(x) -> ((kept(x) <-> late) & !paid(x) & (owed <-> debt(x))))
+P3	-	all x: (!first(x) -> ((kept(x) <-> late_2) & !paid(x) & (owed_2 <-> debt(x))))
+P4	-	some x: first(x)
+P5	-	some x: !first(x)
+# why P1: one who kept a host waiting owes for it until it is made up.

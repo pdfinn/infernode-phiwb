@@ -1,0 +1,17 @@
+# one theory of all 2 questions
+# name: debts of waiting
+/tmp/wd/whole.theory.1: theory/law: P1: it does work in questions 1 2
+/tmp/wd/whole.theory.1: theory/postulates 5
+/tmp/wd/whole.theory.1: theory/laws 1
+/tmp/wd/whole.theory.1: theory/right 12
+/tmp/wd/whole.theory.1: theory/wrong 0
+/tmp/wd/whole.theory.1: theory/silent 0
+# the law P1 of /tmp/wd/whole.theory.1
+all x: (debt(x) <-> (kept(x) & !paid(x)))
+one who kept a host waiting owes for it until it is made up.
+c201	late_2 & small_2	owed_2
+c202	late_2 & !small_2	owed_2
+c203	!late_2 & small_2	!owed_2
+c204	late_2 & small_2	owed_2
+c205	late_2 & !small_2	owed_2
+c206	!late_2 & small_2	!owed_2

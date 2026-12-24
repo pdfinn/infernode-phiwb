@@ -24,7 +24,7 @@ like any other.
 | `phil/merge` | no | several questions and their rulings as one, for a theory of them all |
 | `phil/rules` | no | the shortest rules, of all of four facts or fewer, that give a set of rulings; `-d` the cases that would tell most between them, `-t` the shortest as a theory, to weigh beside the rest |
 | `phil/trial` | by the others | cases written where theories part and where the short rules do, judged, and the theories weighed on them |
-| `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, a trial and the theories built again, then a puzzle in what is left unsettled |
+| `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, a trial and the theories built again, then a puzzle in what is left; at the end one theory of all its questions unsettled |
 
 `phil/read` does the asking in all of them: a builder is a reader, in a
 name space of its own, and what checks its work is a command (`-c`).
@@ -151,6 +151,20 @@ The builders are then given the new rulings with the old. What is left at the
 end is short and is the point of it: the combinations on which theories that fit
 every ruling still part, and the judges do as well (`N.left`).
 `phil/wander` puts it to whoever finds the next puzzle.
+
+**One theory or several.** A theory right of its own question's rulings does no more than the shortest
+rule there is, which has no reasons (`phil/rules -t`). Two things it can do that a rule
+cannot. It can speak of a question it was not made for (`phil/carry`), and it can join questions by a
+law (`phil/merge`, then `phil/weigh` with a `-r` for each):
+
+    phil/merge -o all q1.logic q1.rulings q2.logic q2.rulings
+    phil/theorize -r all.1.rulings -r all.2.rulings -o t all.md all.logic
+    phil/weigh -r all.1.rulings -r all.2.rulings all.logic t
+
+A law is a postulate in the theory's own notions alone, three or more, that rulings of more than one
+question hang on: the prover takes it away and sees which are lost. One name for what each question settles for itself is
+not a law, and theories asked only to cover several questions had just that
+([results](../bench/RESULTS.md#what-carries-over-24-december-2026)). `phil/wander` ends so with two rounds or more.
 
 What a theory gets right of cases chosen because theories part there says
 nothing of how often it is right. The cases kept from the builders

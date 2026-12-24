@@ -1261,7 +1261,7 @@ source (19 of the 35).
 **Theories of many questions were patchworks.** `phil/merge` makes several questions one. Asked for a theory of seven of eight
 questions at a time, builders gave sixteen, right of every ruling (78 to 92), in 8 to 16
 postulates, and with a notion of their own, a claim or a bond, used in several questions. That looks like unity and was not: in
-the two looked at, no postulate did any work in more than one question. The notion was a name for what each settled separately. Carried to the
+none of the sixteen is there a postulate in the theory's own terms that rulings of two questions hang on. The notion was a name for what each settled separately. Carried to the
 eighth question they were right of 6 rulings, wrong of 1 and silent of 195, and turned round 11, 4 and 187.
 
 So `phil/weigh` now looks for a law: a postulate that speaks only of the theory's own notions, three or
