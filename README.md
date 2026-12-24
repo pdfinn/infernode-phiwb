@@ -57,6 +57,8 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/drive` | an agent working a problem until the rules, not the model, say it is done: rounds of the philosopher, an objector attacking what stands, the agenda held to a policy (`lib/phil/done`) after each |
 | `phil/verdict` | which of two positions (or, with `-a`, any pair) the rules refute, and a certificate for each refutation: the argument, each premise traced to its sentence, `prove`'s tableau proof, TPTP, and the clauses with `phil/sat`'s DRAT proof checked by `phil/drat`; `tools/verify-certificate` checks a certificate outside InferNode, by Z3 and a proof check of its own, trusting nothing of `prove`'s |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
+| `phil/quote` | a document's quotations held word by word to the edition quoted (`-e`, plain text): words left out with no ellipsis, put in or changed, parts out of order, nothing like it there; no model, no network |
+| `phil/cite` | references, free text or BibTeX, looked up in library catalogues (`lib/phil/sources`: Crossref, Open Library, OpenAlex) and compared by rule: found, a field wrong and the record's value, retracted, a DOI that is another work's; *not indexed* kept apart from *made up* |
 
 The manual is `man 1 phil`. The logic file is described in
 [docs/ARGUMENT-FORMAT.md](docs/ARGUMENT-FORMAT.md), and what the tools

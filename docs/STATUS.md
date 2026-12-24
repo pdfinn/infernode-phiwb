@@ -84,11 +84,12 @@ tools moved, October 2026; update it as things move.
    ontological-argument benchmark (294 theorems and 45 non-theorems in
    TPTP) for the fragment `prove` covers, and the Microtext corpus for
    `argue/missing`. See bench/README.md, "Next".
-7. **Sources.** Nothing here says whether a reference is on record, a
-   canonical citation names a passage that exists, or a quotation
-   matches its edition; `claims/attributed-unread` says which work
-   would let a check run and stops there. [SOURCES.md](SOURCES.md) is
-   the design, and [THREATS.md](THREATS.md) what the whole collection
+7. **Sources.** `phil/canon`, `phil/quote` and `phil/cite` say whether
+   a canonical citation names a passage that exists, a quotation
+   matches its edition and a reference is on record. Not yet: editions
+   mounted by URN, so that `quote` finds its own; a corpus's `works`
+   and `claims/attributed-unread` looked up with them; PhilPapers.
+   [SOURCES.md](SOURCES.md) is the design and what of it is built, and [THREATS.md](THREATS.md) what the whole collection
    must defend against.
 
 ## What the research says

@@ -93,6 +93,8 @@ the order each closes the most (STATUS.md, items 5 and 6).
    - [x] the tools and prompts frozen (RESULTS.md, "Frozen for a judge")
    - [x] the packet made: `judge/packet/`, beside `judge/kind.tsv`
    - [ ] the judge
+   - [x] each reference in a gold file looked up in catalogues
+     (RESULTS.md, "Quotations and references"): six are left to a person
    - [ ] each reference in a gold file looked up in the book it names; the
      judge is not shown them, and answers whether each fault is fair
 

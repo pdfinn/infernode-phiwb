@@ -100,6 +100,10 @@ if {ftest -f $t/setup} {
 	if {~ $serve 1} {
 		llmsrv $serveargs
 	}
+	# the web as files, for cite
+	if {~ $webs 1} {
+		webfs
+	}
 	# the readers' models, a directory of them
 	if {ftest -f $t/readers.run} {
 		bind $t/readers /mnt/reader
@@ -116,7 +120,17 @@ if [ -n "$PHILAUDIT" ]; then
 fi
 # rc's quoting: in quotes, a quote is doubled
 q() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/''/g")"; }
+proxies() {
+	for v in https_proxy HTTPS_PROXY no_proxy NO_PROXY; do
+		eval "val=\${$v:-}"
+		if [ -n "$val" ]; then echo "$v=$(q "$val")" >> "$tmp/setup"; fi
+	done
+}
 case $cmd in
+cite)
+	echo 'webs=1' > "$tmp/setup"
+	proxies
+	;;
 argue|senses|claims|read|settle)
 	(
 	umask 077
@@ -139,10 +153,7 @@ argue|senses|claims|read|settle)
 	'openai '*)	printf 'serve=1\nserveargs=(-b openai -u %s)\n' "$(q "${model#openai }")" >> "$tmp/setup";;
 	*)		echo "phil: LLM is anthropic, anthropic url or openai url, not $model" >&2; exit 2;;
 	esac
-	for v in https_proxy HTTPS_PROXY no_proxy NO_PROXY; do
-		eval "val=\${$v:-}"
-		if [ -n "$val" ]; then echo "$v=$(q "$val")" >> "$tmp/setup"; fi
-	done
+	proxies
 	n=0
 	printf '%s\n' "${READERS:-}" | while read -r kind url name; do
 		[ -n "$kind" ] || continue

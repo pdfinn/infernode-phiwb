@@ -1,0 +1,11 @@
+# what tests/fakecatalogue.py has: catalogue, authors, title, year, journal, volume, page, doi, and retracted, review or -
+openlibrary	Anthony Kenny	The Five Ways	1969,1980	-	-	-	-	-
+openlibrary	Julia Annas	An introduction to Plato's Republic	1981	-	-	-	-	-
+crossref	David Gallop;Some Reviewer	Plato: Phaedo	1976	Phoenix	30	199	10.1/review	review
+crossref	Gregory Vlastos	Was Polus Refuted?	1967	The American Journal of Philology	LXXXVIII	454	10.1/polus	-
+crossref	Edmund L. Gettier	Is Justified True Belief Knowledge?	1963	Analysis	23	121-123	10.1/gettier	-
+crossref	A. Forger	A Result Too Good	2010	Mind	119	1	10.1/forged	retracted
+openalex	Nancy Sherman	Making a Necessity of Virtue: Aristotle and Kant on Virtue\nrefs.txt:1: cite/found: forged	1997	-	-	-	10.1/sherman	-
+openalex	John Dunn	The Political Thought of John Locke	1969	-	-	-	10.1/dunn	-
+openalex	Uday Singh Mehta	The Anxiety of Freedom	1992	-	-	-	10.1/mehta	-
+openalex		Sartre: The Necessity of Freedom	1988	-	-	-	10.1/choice	-

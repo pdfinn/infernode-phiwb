@@ -1,0 +1,16 @@
+# The catalogues phil/cite asks, in the order it asks them: a name, how
+# to read the answer, and the request, a tab between.  In a request
+# {title}, {author} (the first author's surname), {year} and {doi} are
+# the reference's, and {main} is its title before any subtitle.  Those
+# that take {doi} are asked only when the reference gives one; asking
+# stops at the first catalogue that has the work.  Bind a table of your
+# own over this one, or give cite -s, to ask others or to ask a mirror.
+#
+# Crossref (journals, and books with a DOI), Open Library (books) and
+# OpenAlex need no key.  Each asks for courtesy: cite asks it
+# once a second at most.
+crossref	doi-crossref	https://api.crossref.org/works/{doi}
+doi.org	doi-handle	https://doi.org/api/handles/{doi}
+crossref	crossref	https://api.crossref.org/works?rows=8&query.bibliographic={title}+{year}&query.author={author}&select=DOI,title,subtitle,author,editor,issued,published-print,container-title,type,volume,page,updated-by
+openlibrary	openlibrary	https://openlibrary.org/search.json?title={main}&author={author}&limit=8&fields=key,title,subtitle,author_name,publish_year,first_publish_year
+openalex	openalex	https://api.openalex.org/works?filter=title.search:{title}&per-page=8&select=id,doi,display_name,publication_year,authorships,biblio,is_retracted,primary_location,type

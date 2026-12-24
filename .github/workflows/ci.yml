@@ -166,3 +166,7 @@ jobs:
     - name: a judge's packet, blind and whole, and judges' agreement
       working-directory: infernode-phiwb
       run: tests/packet_test.sh
+
+    - name: phil/cite against fake catalogues
+      working-directory: infernode-phiwb
+      run: tests/cite_test.sh

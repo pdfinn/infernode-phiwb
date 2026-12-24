@@ -1,6 +1,6 @@
 .TH PHIL 1
 .SH NAME
-phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon, mend \- the Philosopher's Workbench, \(*fwb
+phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon, quote, cite, mend \- the Philosopher's Workbench, \(*fwb
 .SH SYNOPSIS
 .B run philns
 [
@@ -260,6 +260,35 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 [
 .B -t
 .I table
+] [
+.I file ...
+]
+.br
+.B phil/quote
+[
+.B -x
+] [
+.B -n
+.I words
+]
+.B -e
+.I edition
+[
+.B -e
+.I edition ...
+] [
+.I file ...
+]
+.br
+.B phil/cite
+[
+.B -px
+] [
+.B -s
+.I sources
+] [
+.B -w
+.I web
 ] [
 .I file ...
 ]
@@ -1173,6 +1202,89 @@ with where the work runs, or
 for an abbreviation the table lacks before what reads as a page.
 A Bekker citation is checked by page and column; a title with no
 passage after it is not a citation.
+.TP
+.B phil/quote
+A document's quotations held to the text they are quoted from, word by
+word.
+A quotation is what stands between double quotation marks, between
+curly single ones, or in a Markdown block quote; one of fewer than
+.B -n
+words (5) is passed over.
+Capitals, punctuation, emphasis and line ends are not compared, and
+what a quoter marks is no difference: an ellipsis, words in brackets,
+a letter changed in brackets
+.RI ( [t]he ),
+.IR [sic] ,
+a note's mark.
+Each
+.I edition
+is a file of plain text; a quotation is told by the one it is nearest
+to.
+A finding at the line the quotation begins on:
+.B quote/found
+with the edition's line,
+.B quote/differs
+with each difference (leaves out, adds, has one thing for another),
+.B quote/out-of-order
+where the edition has the parts in another order, or
+.BR quote/not-found ,
+which is no charge: the words may be another work's or another
+translation's.
+.B -x
+raises a status if anything but found is said.
+.TP
+.B phil/cite
+References looked up in library catalogues and compared with the
+record by rule.
+A file is BibTeX, or free text: a reference to a line, or several with
+semicolons between, in the common styles; \(en\(en\(en is the author
+before.
+The catalogues are
+.BR /lib/phil/sources 's
+.RB ( -s
+another), asked in its order through
+.IR webfs (4)
+at
+.B /mnt/web
+.RB ( -w
+elsewhere), each once a second at most, until one has the work; one
+that does not answer three times running is asked no more.
+.IP
+.B cite/found
+gives the record.
+The record is there but for one thing in
+.BR cite/year-differs ,
+.BR title-differs ,
+.BR author-differs ,
+.BR journal-differs ,
+.B volume-differs
+and
+.BR page-differs ,
+with what it has; a book's years are those of the editions a catalogue
+lists.
+.B cite/author-unnamed
+is a record with the title and year and no author in it.
+.B cite/retracted
+is a paper its publisher took back,
+.B cite/doi-mismatch
+a DOI that is another work's,
+.B cite/no-such-doi
+one registered nowhere.
+.B cite/not-indexed
+says which catalogues lack the work and what is nearest in them; it is
+no finding that the work was made up, as many old and small-press books
+are in none.
+.B cite/unanswered
+is the same where one did not answer, and
+.B cite/unparsed
+a line with no author and title in it.
+Whether a cited page or chapter says what it is cited for is not
+checked.
+.B -p
+prints how each reference was read, and asks nothing;
+.B -x
+is as for
+.BR quote .
 .TP
 .B phil/prove
 Decides whether an argument's conclusion follows from its premises.

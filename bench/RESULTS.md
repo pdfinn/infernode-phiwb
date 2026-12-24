@@ -769,6 +769,63 @@ one fault on record unfair (locke-labour: it finds the premise said, with
 a qualification, in S4) and was unsure of another (gorgias-polus). Those
 are for the judge.
 
+## Quotations and references (24 December 2026)
+
+`phil/quote` and `phil/cite` call no model, and nothing here touches the
+tools frozen above.
+
+**Quotations** (`bench/quote.sh`): sentences of the 15 Project Gutenberg
+texts the gold set is cut from, 1,200 to a sample, some as they are and
+some changed in one known way. Three samples drawn after the rules were
+settled: 1,200, 1,196 and 1,195 right. The third:
+
+| Quotation | of | right | |
+|---|---|---|---|
+| as it is; with [words] put in; cut with an ellipsis | 360 | 360 | found |
+| a *not* dropped | 120 | 120 | and named |
+| another word dropped, put in or changed | 360 | 360 | and named |
+| two or three words cut and not marked | 120 | 117 | the rest not-found |
+| its halves turned about | 120 | 118 | the rest found |
+| another book's | 120 | 120 | not-found |
+
+The changes are a machine's. A misquotation from memory changes more,
+and past three words in ten it is `quote/not-found`. The gold set's own
+26 passages, held to their books: all as printed, but for one letter
+(hume-induction has *à priori* where the ebook has *a priori*).
+
+**References** (`bench/tools/refs.py`): books and articles from the
+bibliographies of the Stanford Encyclopedia of Philosophy, 48 to a
+sample as they stand, and 48 changed in one known way or made up of
+parts that do not belong together. The fourth sample, from entries not
+looked at before, with the rules as the first three had left them:
+
+| Reference | of | found | |
+|---|---|---|---|
+| as it stands | 48 | 42 | the rest told with what the record has, or its nearest |
+| changed or made up | 48 | 3 | 45 stopped; none of the 8 made up was found |
+
+- Of the six not found as they stood, two at least are the
+  bibliography's own slips (Nozick's *State, Anarchy, and Utopia*).
+- Of the three found though changed, two were matched to a record that
+  names no author, which is now `cite/author-unnamed`, and one was
+  given a year that some record of the title has. The second and third
+  samples, unseen when first scored, gave 36 and 37 of 48 found, and 1
+  and 3 of 48 found though changed.
+- A changed year that is a reprint's is found, and should be.
+- Crossref refused many requests from the machine this was run on. A
+  reference it was needed for is `cite/unanswered`, not `not-indexed`.
+- The samples are of works in English that an encyclopedia cites. Older
+  books, other languages and small presses will be found less often.
+
+**The answer key's own references**: 21 works found on record, each
+once however often cited. For a person to look up: Gallop's *Phaedo*
+(1975) and Paley's *Evidences* (1794), where the catalogues have only
+later editions; Nagel (1972), where they have a reprint; Geach's
+"History of a Fallacy" (1958), in none of them; and Arnauld's and
+Gassendi's *Objections*, which are parts of the *Meditations*. Whether a
+cited chapter says what the key says it does is still for someone with
+the book.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

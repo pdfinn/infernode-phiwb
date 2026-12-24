@@ -1,17 +1,27 @@
 # Sources: references resolved, citations by canon, texts by name
 
-A design sketch, before code. Status: `phil/canon` is built, by rule,
-over a table of works built from PerseusDL (`lib/phil/canon`,
-`bench/tools/canon.py`): every Plato dialogue and the seven works of
-Aristotle in canonical-greekLit; Aristotle's logical works, *Physics* and
-*De Anima* are not there and wait for Open Greek and Latin. The rest is
-proposed. What
-ϕwb does not yet do, and what the rest of the field does worst: say
-whether a reference is on record, whether a canonical citation names a
-passage that exists, and whether a quotation matches its edition. This
-is the layer `claims/attributed-unread` points at when it says "which
-work would let it", and the one the bench's `pairs` want when a
-commentary cites its source by Bekker page.
+A design sketch, and what of it is built (December 2026):
+
+- `phil/canon`, by rule, over a table of works built from PerseusDL
+  (`lib/phil/canon`, `bench/tools/canon.py`): every Plato dialogue and
+  the seven works of Aristotle in canonical-greekLit; Aristotle's
+  logical works, *Physics* and *De Anima* are not there and wait for
+  Open Greek and Latin.
+- `phil/quote`, by rule, over an edition given as a file (`-e`).
+  `/mnt/canon`, which would find the edition itself, is not built.
+- `phil/cite`, by rule, over the catalogues `lib/phil/sources` lists,
+  asked through webfs(4). No `/mnt/sources` was needed: webfs is
+  already the web as files, the table says who is asked, and a table
+  bound over it asks others. The rules differ from the sketch's below in
+  two: there is no `cite/fabricated`, as nothing a catalogue can say
+  shows that, only `cite/no-such-doi`; and `cite/unanswered` is kept
+  from `cite/not-indexed`, as a catalogue that refuses has said nothing.
+
+How well they do is in [bench/RESULTS.md](../bench/RESULTS.md),
+"Quotations and references". The rest is proposed. This is the layer
+`claims/attributed-unread` points at when it says "which work would let
+it", and the one the bench's `pairs` want when a commentary cites its
+source by Bekker page.
 
 ## Why
 

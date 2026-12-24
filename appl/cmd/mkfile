@@ -7,11 +7,13 @@ TARG=\
 	judge.dis\
 	agenda.dis\
 	cases.dis\
+	cite.dis\
 	ledger.dis\
 	corpus.dis\
 	join.dis\
 	kind.dis\
 	map.dis\
+	quote.dis\
 	prove.dis\
 	says.dis\
 	skeleton.dis\
@@ -32,6 +34,7 @@ MODULES=\
 SYSMODULES=\
 	arg.m\
 	bufio.m\
+	json.m\
 	keyring.m\
 	sh.m\
 	draw.m\

@@ -1,0 +1,14 @@
+data/quote/essay.md:1: quote/found: "the unexamined life is not worth living": data/quote/edition.txt:8
+data/quote/essay.md:2: quote/found: "there is great reason to hope that ...": data/quote/edition.txt:1
+data/quote/essay.md:4: quote/differs: "the unexamined life is worth living": data/quote/edition.txt:8: leaves out "not"
+data/quote/essay.md:7: quote/differs: "Let us reflect in another way and ...": data/quote/edition.txt:1: has "good" for "great"
+data/quote/essay.md:10: quote/found: "every art and every inquiry ...": data/quote/edition.txt:11
+data/quote/essay.md:11: quote/found: "[r]ightly been declared to be that at ...": data/quote/edition.txt:12
+data/quote/essay.md:12: quote/found: "thought[2] to aim [as they say] at some good ...": data/quote/edition.txt:12
+data/quote/essay.md:15: quote/out-of-order: "for this reason the good has rightly ...": data/quote/edition.txt:12: "every art and every inquiry" (line 11) comes before what is quoted before it (line 12)
+data/quote/essay.md:16: quote/not-found: "I do not know that I know ...": nothing near it in data/quote/edition.txt
+data/quote/essay.md:17: quote/differs: "every inquiry and similarly every action and ...": data/quote/edition.txt:11: adds "every"; has "seek" for "aim at"
+-:1: quote/differs: "the unexamined life is worth living": data/quote/edition.txt:8: leaves out "not"
+status |findings
+-:1: quote/found: "the unexamined life is not worth living": data/quote/edition.txt:8
+status 

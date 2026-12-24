@@ -1,0 +1,8 @@
+# phil/quote: an essay's quotations held to the edition: found, words
+# left out, put in and changed, turned about, not there
+load std
+phil/quote -e data/quote/edition.txt data/quote/essay.md
+echo '“the unexamined life is worth living”' | phil/quote -x -e data/quote/edition.txt
+echo status $status
+echo '“the unexamined life is not worth living”' | phil/quote -x -e data/quote/edition.txt
+echo status $status
