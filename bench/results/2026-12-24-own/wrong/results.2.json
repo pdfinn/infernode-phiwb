@@ -1,0 +1,120 @@
+[
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "P1"
+  ],
+  "formula": "all x: all y: (agreed(y,x) -> !wrongs(x,y))",
+  "says": "If a person said yes to an act before it was done, that act does not wrong them, where wronging someone means reaching their body or belongings without their yes, or telling them a known falsehood.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: ((act(x) & person(y)) -> ((agreed(y,x) -> !wrongs(x,y)) & (wrongs(x,y) <-> ((touched(x,y) & !agreed(y,x)) | deceived(x,y)))))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D1",
+   "D2",
+   "P4"
+  ],
+  "claims": [
+   "all x: all y: (wrongs(x,y) -> harms(x,y))"
+  ],
+  "says": "It cannot be that every act done against a person, rather than merely being bad for them, leaves that person worse off than they were just before it.",
+  "formula": "!((all x: all y: (wrongs(x,y) -> harms(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & wrongs(x,y)) -> worse(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "P3"
+  ],
+  "claims": [
+   "all x: all y: ((act(x) & person(y) & worse(x,y) & !agreed(y,x)) -> wrongs(x,y))"
+  ],
+  "says": "It cannot be that every act a person did not say yes to that leaves them worse off than just before it is done against them, rather than merely being bad for them.",
+  "formula": "!((all x: all y: ((act(x) & person(y) & worse(x,y) & !agreed(y,x)) -> wrongs(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & !agreed(y,x) & worse(x,y)) -> wrongs(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2"
+  ],
+  "claims": [
+   "some x: some y: (wrongs(x,y) & !touched(x,y) & !deceived(x,y))"
+  ],
+  "says": "It cannot be that some act is done against a person, rather than merely being bad for them, without either physically reaching their body or belongings or telling them something the doer knew to be false.",
+  "formula": "!((some x: some y: (wrongs(x,y) & !touched(x,y) & !deceived(x,y))))",
+  "definitions_alone": true,
+  "back": "!(some x: some y: (act(x) & person(y) & wrongs(x,y) & !(touched(x,y) | deceived(x,y))))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "P4"
+  ],
+  "claims": [
+   "all x: all y: ((wrongs(x,y) & touched(x,y)) -> worse(x,y))"
+  ],
+  "says": "It cannot be that every act that is done against a person and physically reaches their body or takes or uses their things leaves that person worse off than just before it.",
+  "formula": "!((all x: all y: ((wrongs(x,y) & touched(x,y)) -> worse(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & wrongs(x,y) & touched(x,y)) -> worse(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "P2"
+  ],
+  "claims": [
+   "all x: all y: ((wrongs(x,y) & deceived(x,y)) -> worse(x,y))"
+  ],
+  "says": "It cannot be that every act that is done against a person and tells them something the doer knew to be false leaves that person worse off than just before it.",
+  "formula": "!((all x: all y: ((wrongs(x,y) & deceived(x,y)) -> worse(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & wrongs(x,y) & deceived(x,y)) -> worse(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D1",
+   "P4"
+  ],
+  "claims": [
+   "all x: all y: ((act(x) & person(y) & touched(x,y) & !agreed(y,x)) -> harms(x,y))"
+  ],
+  "says": "It cannot be that every act that physically reaches a person's body, or takes or uses something of theirs, without their prior yes harms them, where harming them means leaving them worse off than they were just before it.",
+  "formula": "!((all x: all y: ((act(x) & person(y) & touched(x,y) & !agreed(y,x)) -> harms(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & touched(x,y) & !agreed(y,x)) -> harms(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D2",
+   "P1",
+   "P2"
+  ],
+  "formula": "some x: some y: (wrongs(x,y) & deceived(x,y) & !harms(x,y) & !agreed(y,x))",
+  "says": "There is an act that wrongs a person by telling them a known falsehood, leaves them no worse off than before, and was never said yes to by them.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "some x: (act(x) & (some y: (person(y) & wrongs(x,y) & deceived(x,y) & !worse(x,y) & !agreed(y,x))))",
+  "clear": true
+ }
+]

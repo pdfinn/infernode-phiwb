@@ -1,0 +1,33 @@
+[
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "D3",
+   "P2",
+   "P3"
+  ],
+  "claims": [
+   "all x: all y: (coerced(x,y) -> !owned(x,y))"
+  ],
+  "says": "It cannot be that no act a person does under someone's threat is ever one they did while wanting to do it.",
+  "formula": "!((all x: all y: (coerced(x,y) -> !owned(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: (coerced(x,y) -> !(does(x,y) & wants(x,y))))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "D3",
+   "P2"
+  ],
+  "formula": "all x: all y: (coerced(x,y) -> owned(x,y))",
+  "says": "Whenever someone does an act under another person's threat, they wanted to do that act in the circumstances as they stood.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: all w: ((does(x,y) & threat(w,y) & !(w = x)) -> wants(x,y))",
+  "clear": false
+ }
+]

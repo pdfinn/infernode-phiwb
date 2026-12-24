@@ -1,0 +1,156 @@
+[
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "D3",
+   "P3"
+  ],
+  "claims": [
+   "all x: all y: (continues(x,y) -> persists_as(x,y))"
+  ],
+  "says": "It cannot be that whenever a later state is caused by an earlier one and closely resembles it, the thing in the later state is one and the same as the thing in the earlier state.",
+  "formula": "!((all x: all y: (continues(x,y) -> persists_as(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((earlier(x,y) & caused(x,y) & alike(x,y)) -> persists_as(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D3",
+   "P1"
+  ],
+  "formula": "all x: all y: all z: ((persists_as(x,y) & persists_as(y,z)) -> persists_as(x,z))",
+  "says": "If the thing in one state is the same as the thing in a second state, and that is the same as the thing in a third state, then the thing in the first state is the same as the thing in the third.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: all z: ((persists_as(x,y) & persists_as(y,z)) -> persists_as(x,z))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D1",
+   "D3",
+   "P2"
+  ],
+  "claims": [
+   "all x: persists_as(x,x)"
+  ],
+  "says": "It cannot be that the thing present in any state is one and the same as the thing present in that very state.",
+  "formula": "!((all x: persists_as(x,x)))",
+  "definitions_alone": false,
+  "back": "!(some x: persists_as(x,x))",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "P2"
+  ],
+  "formula": "all x: !continues(x,x)",
+  "says": "No state is a causally connected, closely resembling later successor of itself.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: !continues(x,x)",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "P1",
+   "P2"
+  ],
+  "formula": "all x: all y: (continues(x,y) -> !continues(y,x))",
+  "says": "If one state is a later, causally produced, closely resembling successor of another, then the other is never in turn such a successor of it.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: (continues(x,y) -> !continues(y,x))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D3",
+   "P3"
+  ],
+  "formula": "some x: all z: !persists_as(z,x)",
+  "says": "There is some momentary state such that nothing in any state is one and the same thing as what is present in it.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "some x: all y: !persists_as(y,x)",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "D3"
+  ],
+  "formula": "all x: all y: (rival(x,y) -> (some z: (continues(z,x) & !persists_as(z,x))))",
+  "says": "Whenever a state has a competing successor, the state it came from continues into it but is not one and the same thing as what is present in it.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all y: ((some z: rival(y,z)) -> (some x: (continues(x,y) & !persists_as(x,y))))",
+  "clear": false
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "D3"
+  ],
+  "claims": [
+   "some x: some y: some z: (continues(z,x) & continues(z,y) & apart(x,y) & !continues(x,y) & !continues(y,x) & persists_as(z,x))"
+  ],
+  "says": "It cannot be that one state has two successors in separate places, neither continuing the other, and yet the thing in that state is one and the same thing as what is present in one of them.",
+  "formula": "!((some x: some y: some z: (continues(z,x) & continues(z,y) & apart(x,y) & !continues(x,y) & !continues(y,x) & persists_as(z,x))))",
+  "definitions_alone": true,
+  "back": "!(some x: some y: some z: (continues(x,y) & continues(x,z) & apart(y,z) & !continues(y,z) & !continues(z,y) & (persists_as(x,y) | persists_as(x,z))))",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D3",
+   "P1"
+  ],
+  "formula": "all w: all x: all y: ((continues(w,x) & persists_as(x,y)) -> persists_as(w,y))",
+  "says": "Suppose a later state is caused by an earlier state and closely resembles it, and the thing in that later state is one and the same as the thing in a third state. Then the thing in the earliest state is also one and the same as the thing in the third state, even if the first link alone did not preserve sameness.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: all z: ((earlier(x,y) & caused(x,y) & alike(x,y) & persists_as(y,z)) -> persists_as(x,z))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D2"
+  ],
+  "formula": "all x: all y: (rival(x,y) -> (some z: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y))))",
+  "says": "Whenever two states are competing successors (in separate places, both coming from one common earlier state, neither a successor of the other), there is a single state that occurs before both and that helps bring about each of them.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: (rival(x,y) -> (some z: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y))))",
+  "clear": false
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "P3"
+  ],
+  "claims": [
+   "all x: all y: all z: ((continues(z,x) & continues(z,y) & apart(x,y)) -> (continues(x,y) | continues(y,x)))"
+  ],
+  "says": "It cannot be that whenever two states in separate places are both caused by, later than and closely like one common earlier state, one of them is in turn a caused, later, closely resembling successor of the other.",
+  "formula": "!((all x: all y: all z: ((continues(z,x) & continues(z,y) & apart(x,y)) -> (continues(x,y) | continues(y,x)))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: all z: ((apart(y,z) & continues(x,y) & continues(x,z)) -> (continues(y,z) | continues(z,y))))",
+  "clear": true
+ }
+]

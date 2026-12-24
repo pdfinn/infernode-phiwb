@@ -1,0 +1,14 @@
+An agent that makes a system of its own from a bare subject and goes on with it. No philosopher and no theory is supplied.
+	python3 bench/tools/own/own.py dir "subject" generations hunts      (a model at localhost:11435)
+It writes basic terms, definitions and principles. phil/entails and rules refuse one that is circular, idle, always or never true, has
+two terms that come to the same thing, or cannot be true. Another reader, shown the basic terms alone, looks for the dispute hidden
+in one of them. Then it hunts for theorems and impossibilities; one is kept if it follows, needs every line it names, is no repeat,
+and (a theorem) is not had from the definitions alone. Its sentence is put back into logic by a reader who has not seen the formula, and marked if
+the two do not agree. Then the agent writes its system again in the light of what was found, saying what it changed and what price it pays.
+	wrong/	harming people and wronging them: systems 1 to 4 (log, and log.4 from system 3 on)
+	same/	what makes something one and the same as time passes
+	told/	knowing something because someone told you
+	free/	what makes a choice free
+"The prover showed", in the agent's own remarks, is sometimes the other reader and not the prover. phil/entails could not settle the
+main result of free/system.1, which has a some inside an all; Z3 proves it, and that every line is needed (check-z3.py). Nobody has checked
+any of this against the literature.

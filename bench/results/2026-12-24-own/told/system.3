@@ -1,0 +1,30 @@
+# title: Knowledge passed along by being told, through trust and short chains
+atom	believes(x,y)	person x believes claim y
+atom	true(y)	claim y is so
+atom	saw(x,y)	person x observed firsthand that y, by looking, measuring or checking it personally
+atom	hears(x,z)	person x listened to person z speaking to them
+atom	asserts(z,y)	person z said, as a plain statement and not as a joke or guess, that y
+atom	trusts(x,z)	person x takes person z at their word, by accepting what z says without asking for proof
+atom	hearsay(x,y)	x has been told y by someone they listened to, and has not checked y personally
+D1	-	all x: all y: (hearsay(x,y) <-> (!saw(x,y) & some z: (hears(x,z) & asserts(z,y))))
+atom	good_source(z,y)	z says that y, and either saw it or was told it by someone they listened to who said it and saw it
+D2	-	all z: all y: (good_source(z,y) <-> (asserts(z,y) & (saw(z,y) | some w: (hears(z,w) & asserts(w,y) & saw(w,y)))))
+# keeps: good_source stops at two links, so a third-hand report can never pass on knowledge, however reliable the chain. The definitions cannot express a chain of any length. The result that whatever a good source says is true shows the cut is a safe place to stop. It is worth keeping one step that is grounded over a longer reach that cannot be stated.
+atom	knows(x,y)	x believes y, y is true, and x either saw it or heard it from a source who saw it or relayed an eyewitness
+D3	-	all x: all y: (knows(x,y) <-> (believes(x,y) & true(y) & (saw(x,y) | some z: (hears(x,z) & good_source(z,y)))))
+atom	misled(x,y)	x believes y and y is not so
+D4	-	all x: all y: (misled(x,y) <-> (believes(x,y) & !true(y)))
+# changed: added misled. The theorem that whoever trusts a teller and is told a falsehood believes it, but does not know it, named a state the system kept reaching without a name. Naming it lets the system state where false belief comes from (see P5).
+P1	-	all x: all y: (saw(x,y) -> true(y))
+# why P1: Observation as used here is a success term, so you cannot have seen what is not so; a skeptic who thinks every observation might be illusion would deny it.
+# keeps: no eyewitness or relay of an eyewitness ever passes on a falsehood. This rules honest misperception out, and it forces the result that people do not say only what they observed. It is worth it because mistakes are modeled as failures to see. Falsehood must then enter through speech that is not grounded, and that is where this system places it.
+P2	-	all x: all z: all y: ((hears(x,z) & asserts(z,y) & trusts(x,z)) -> believes(x,y))
+# why P2: People believe what they are plainly told by those they take at their word; reductionists, who say even trusted tellers must have their record checked first, would deny it.
+# keeps: whoever trusts a teller who says something false is misled. Trusting everyone they hear cannot be combined with never believing a falsehood, and it cannot be combined with treating all belief from being told as knowledge. This is the cost of trust as a basic term. It is the right cost, because it puts the risk of testimony in the hearer's choice of whom to trust.
+P3	-	some x: some z: some y: (hears(x,z) & trusts(x,z) & asserts(z,y) & saw(z,y) & !saw(x,y))
+# why P3: Someone has at some point trustingly heard an eyewitness report a thing the hearer never checked; only a solipsist about speech would deny it.
+P4	-	some x: some z: some y: (hears(x,z) & asserts(z,y) & !true(y))
+# why P4: Someone has heard a plain falsehood; only someone who thinks all sincere speech is true would deny it.
+P5	-	all x: all y: (believes(x,y) -> (saw(x,y) | some z: (hears(x,z) & trusts(x,z) & asserts(z,y))))
+# why P5: Belief in this domain comes only from checking a thing yourself or from taking someone at their word; those who allow beliefs from inference, memory or wishful thinking would deny it.
+# changed: added P5, that seeing and trusted telling are the only ways belief arises. The results showed how trust leads to false belief, but nothing ruled out false belief arising some other way. With P1, P5 lets it be proved that anyone misled trusted someone they heard who asserted the falsehood, and that this teller was not a good source for it. Every error is then traced to misplaced trust. With P2 and P5 together, trusted telling and believing on someone's word become the same thing for anyone who has not checked for themselves.

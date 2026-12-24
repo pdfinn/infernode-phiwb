@@ -1,0 +1,115 @@
+[
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D2"
+  ],
+  "formula": "all x: all y: (rival(x,y) -> (some z: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y) & alike(z,x) & alike(z,y))))",
+  "says": "Whenever two states are competing successors (separate states that both causally descend from, and closely resemble, one common earlier state, with neither descending from the other), there is a single state that occurs before both, helps bring both about, and closely resembles both.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: (rival(x,y) -> (some z: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y) & alike(z,x) & alike(z,y))))",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D2",
+   "P3"
+  ],
+  "formula": "some z: some x: some y: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y) & apart(x,y) & !continues(x,y))",
+  "says": "Some state helps bring about two later states that sit in separate places, where the first of these two is not an earlier, causing and closely resembling predecessor of the second.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "some x: some y: some z: (earlier(x,y) & earlier(x,z) & caused(x,y) & caused(x,z) & apart(y,z) & !(earlier(y,z) & caused(y,z) & alike(y,z)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D3",
+   "P2"
+  ],
+  "formula": "all x: !persists_into(x,x)",
+  "says": "Nothing in a state survives into that very same state, where surviving means passing to a later state it brings about and closely resembles, with no split in between.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: !persists_into(x,x)",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D3"
+  ],
+  "claims": [
+   "some x: some y: some z: (persists_into(x,y) & persists_into(x,z) & rival(y,z))"
+  ],
+  "says": "It cannot be that one thing survives, with its line unbroken, into each of two states that are separate competing successors of a common earlier state, neither of which is a successor of the other.",
+  "formula": "!((some x: some y: some z: (persists_into(x,y) & persists_into(x,z) & rival(y,z))))",
+  "definitions_alone": true,
+  "back": "!(some s: some y: some z: (rival(y,z) & persists_into(s,y) & persists_into(s,z)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D1",
+   "P1",
+   "P2"
+  ],
+  "claims": [
+   "some x: some y: some z: (continues(x,y) & continues(y,z) & continues(z,x))"
+  ],
+  "says": "It cannot be that three states are arranged in a circle so that each is a causally connected, closely resembling later successor of the one before it.",
+  "formula": "!((some x: some y: some z: (continues(x,y) & continues(y,z) & continues(z,x))))",
+  "definitions_alone": false,
+  "back": "!(some x: some y: some z: (continues(x,y) & continues(y,z) & continues(z,x)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D3",
+   "P1",
+   "P2"
+  ],
+  "formula": "all x: all y: !(persists_into(x,y) & persists_into(y,x))",
+  "says": "No two states are such that the thing in each survives, with its line unbroken by any split, into the other.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "!(some x: some y: (persists_into(x,y) & persists_into(y,x)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "P1"
+  ],
+  "formula": "all x: all y: (rival(x,y) -> !(some w: (continues(x,w) & continues(w,y))))",
+  "says": "If two states are competing successors, then no third state can be a causally connected, closely resembling successor of the first while also being a predecessor in that same sense of the second.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: (rival(x,y) -> !(some z: (continues(x,z) & continues(z,y))))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D3"
+  ],
+  "claims": [
+   "some a: some x: some w: (persists_into(a,w) & continues(a,x) & continues(x,w) & (some z: rival(x,z)))"
+  ],
+  "says": "It cannot be that something survives unbroken from one state to a later state while passing through an intermediate state that is a causally connected, closely resembling successor of the first and predecessor of the later one, yet has a competing successor-state of its own.",
+  "formula": "!((some a: some x: some w: (persists_into(a,w) & continues(a,x) & continues(x,w) & (some z: rival(x,z)))))",
+  "definitions_alone": true,
+  "back": "!(some x: some y: some z: some w: persists_into(x,z) & continues(x,y) & continues(y,z) & rival(y,w))",
+  "clear": false
+ }
+]

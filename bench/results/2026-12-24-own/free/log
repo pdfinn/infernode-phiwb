@@ -1,0 +1,67 @@
+=== system 1 of free sound
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	threat(w,y)	person w threatened the doer of act y with harm unless y was done
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	open(x,y)	x did y while able to do otherwise
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: threat(w,y)))
+atom	coerced(x,y)	x did y under someone's threat
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & wants(x,y)))
+atom	owned(x,y)	x did y and wanted to, so the act is x's own
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & owned(x,y) & !coerced(x,y)))
+atom	free(x,y)	x chose y freely: it was x's own, x could have done otherwise, and no one forced it
+P1	-	all w: all y: (threat(w,y) -> some z: alt(y,z))
+# why P1: a threat works only by making the refusal costly, so refusing must still be possible; someone who thinks coercion removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the victim who hands over the wallet at gunpoint does want, given the gun, to hand it over; someone who thinks the coerced never want what they do would deny it.
+P3	-	some x: some y: coerced(x,y)
+# why P3: coercion happens in the world; only someone who denies that any threat ever moves anyone would deny it.
+# title: Coercion leaves the will and the alternatives intact
+
+The point that is not obvious is this. By P1 and D2, every coerced act is open. By P2 and D3, every coerced act is owned. By P3, some such act exists. So, by D4, some act is open and owned and yet not free. Neither the ability to do otherwise nor wanting what one does, nor both together, makes a choice free. What coercion takes away is something else: the absence of another person's hand in shaping the circumstances one's wanting answers to.
+ SMUGGLED threat	harm	Whether a consequence counts as "harm" or merely as withholding a benefit depends on a baseline of what the doer was entitled to, which is the disputed line between coercion and a hard offer; for example, an employer saying "work unpaid overtime or you're fired" is a threat of harm to one theorist and only a refused benefit to another.
+--- hunt 1: {'proposed': 17, 'not proved': 11, 'padded': 0, 'trivial': 1, 'repeats': 3}, kept 2
+ I says what is proved [D2+D3+P2+P3]
+     It cannot be that no act a person does under someone's threat is ever one they did while wanting to do it.
+     !((all x: all y: (coerced(x,y) -> !owned(x,y))))
+ T WORDS DO NOT MATCH [D2+D3+P2]
+     Whenever someone does an act under another person's threat, they wanted to do that act in the circumstances as they stood.
+     all x: all y: (coerced(x,y) -> owned(x,y))
+=== system 2 of free sound
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	warned(w,y)	person w told the doer of act y that w would do something unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+# changed: "threat" is replaced by the basic term "warned", and coercion is now defined from it. The prover showed that "harm" carries a baseline of entitlement, the disputed line between a threat and a hard offer. "Warned" uses only what was said and what the doer would sincerely say they did not want, so both sides of that dispute can agree whether it holds. The employer who says "work unpaid overtime or you're fired" now warns. That is a substantive choice, and it is stated openly below.
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone said they would do what x did not want unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: warned(w,y)))
+# changed: D2 now rests on "warned" rather than "threat". Its content is now a conditional announcement of something the doer does not want, not a "harm". Whether such pressure is also wrongful is left as a separate question.
+atom	owned(x,y)	x did y and wanted to, so the act is x's own
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & wants(x,y)))
+atom	free(x,y)	x chose y freely: it was x's own, x could have done otherwise, and no one pressed it on x by announcing an unwanted alternative
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & owned(x,y) & !coerced(x,y)))
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach; someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the person who hands over the wallet at gunpoint does want, given the gun, to hand it over; someone who thinks the coerced never want what they do would deny it.
+# keeps: P2 commits the system to (T), that everyone acting under a warning wants, in the circumstances, what they do, and so to (I). That rules out the view that coercion works by overriding the will. The price is worth paying, because that very claim is what lets the theorem locate coercion outside both the will and the alternatives. Without P2, the theorem would collapse into "coercion removes wanting", which is the familiar view the system exists to test.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise; only someone who denies that any such announcement ever moves anyone would deny it.
+# keeps: with "warned" in place of "threat", the hard offer and the threat fall on the same side. The employer's ultimatum, a landlord's "pay more or leave", and a mugger's gun all make the act unfree in the sense of D4. That costs the system the moral distinction between permissible and wrongful pressure. That distinction rests on entitlement, which nobody agrees on. Keeping it out lets the system say plainly what all these cases share. A later term for entitlement could mark which unfree acts are also wronged, without disturbing this result.
+# title: Pressure leaves the will and the alternatives intact
+
+The result is this. By P1 and D2, every coerced act is open. By P2 and D3, every coerced act is owned. By P3, some such act exists. So, by D4, some act is open and owned and yet not free. What unfreedom tracks is neither a lost alternative nor a lost want, but another person's conditional announcement shaping the circumstances one's wanting answers to. Because "warned" makes no reference to harm or rights, this holds even of offers commonly called fair. Unfreedom and wrongful coercion come apart: the first is fixed by what was said and unwanted, the second needs a baseline the system does not assume.
+--- hunt 1: {'proposed': 16, 'not proved': 10, 'padded': 0, 'trivial': 1, 'repeats': 2}, kept 3
+ I says what is proved [D2+P2]
+     It cannot be that someone does an act after being told that something they did not want would happen unless they did it, and yet, asked sincerely at the time, they would say they did not want to do that act.
+     !((some x: some y: some w: (does(x,y) & warned(w,y) & !wants(x,y))))
+ T WORDS DO NOT MATCH [D2+D4]
+     If someone does an act that they want to do, while a different act is within their reach, and still does not do it freely, then someone told them that something they did not want would happen unless they did it.
+     all x: all y: ((open(x,y) & owned(x,y) & !free(x,y)) -> some w: warned(w,y))
+ I says what is proved [D2+D3+P2]
+     It cannot be that someone did an act because another said they would do something unwanted unless it was done, and yet that act was not one the person did and wanted to do in the circumstances.
+     !((some x: some y: (coerced(x,y) & !owned(x,y))))
+END

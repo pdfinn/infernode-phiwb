@@ -1,0 +1,61 @@
+[
+ {
+  "kind": "I",
+  "uses": [
+   "D1",
+   "D2",
+   "P1",
+   "P3"
+  ],
+  "claims": [
+   "all x: all y: (harms(x,y) -> wrongs(x,y))"
+  ],
+  "says": "It cannot be that every act that leaves a person worse off than just before it is an act done against that person.",
+  "formula": "!((all x: all y: (harms(x,y) -> wrongs(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & worse(x,y)) -> wrongs(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "P2"
+  ],
+  "claims": [
+   "all x: all y: (wrongs(x,y) -> worse(x,y))"
+  ],
+  "says": "It cannot be that every act done against a person leaves that person worse off than they were just before it.",
+  "formula": "!((all x: all y: (wrongs(x,y) -> worse(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & wrongs(x,y)) -> worse(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "P1",
+   "P2"
+  ],
+  "formula": "some x: some y: (wrongs(x,y) & !worse(x,y) & !agreed(y,x))",
+  "says": "There is an act done against a person that left that person no worse off and that the person did not say yes to beforehand.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "some x: some y: (act(x) & person(y) & wrongs(x,y) & !worse(x,y) & !agreed(y,x))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "P1"
+  ],
+  "formula": "all x: all y: (wrongs(x,y) <-> (act(x) & person(y) & !agreed(y,x) & (worse(x,y) | deceived(x,y))))",
+  "says": "Something a person did is done against a person exactly when the person did not say yes to it beforehand and either it left them worse off than just before it or the doer told them something the doer knew to be false in doing it.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: ((act(x) & person(y)) -> (wrongs(x,y) <-> (!agreed(y,x) & (worse(x,y) | deceived(x,y)))))",
+  "clear": true
+ }
+]

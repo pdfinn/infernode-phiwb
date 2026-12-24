@@ -1,0 +1,17 @@
+atom	earlier(x,y)	x is a momentary state of affairs that occurs before the momentary state of affairs y
+atom	caused(x,y)	the momentary state x brings about, wholly or partly, the momentary state y
+atom	alike(x,y)	x and y closely resemble one another in make-up and arrangement
+atom	apart(x,y)	x and y are momentary states located in separate, non-overlapping places
+atom	continues(x,y)	y is a causally connected, closely resembling later successor of x
+D1	-	all x: all y: (continues(x,y) <-> (earlier(x,y) & caused(x,y) & alike(x,y)))
+atom	rival(x,y)	x and y are competing successors: separate states that both continue one common earlier state, yet neither continues the other
+D2	-	all x: all y: (rival(x,y) <-> ((some z: (continues(z,x) & continues(z,y))) & apart(x,y) & !continues(x,y) & !continues(y,x)))
+atom	persists_as(x,y)	the thing present in state x is one and the same thing as the thing present in the later state y
+D3	-	all x: all y: (persists_as(x,y) <-> (continues(x,y) & !(some z: rival(y,z))))
+P1	-	all x: all y: all z: ((continues(x,y) & continues(y,z)) -> continues(x,z))
+# why P1: a chain of causally linked, closely resembling successors is itself one line of succession; someone moved by the ship of Theseus or the sorites, who holds that small resemblances do not add up, would deny it.
+P2	-	all x: !earlier(x,x)
+# why P2: nothing happens before itself; only someone who allows closed time loops would deny it.
+P3	-	some x: some y: rival(x,y)
+# why P3: things do split, as when an amoeba divides or a cutting grows into a second plant; someone who thinks every apparent split is really one survivor and one newcomer would deny that such cases count.
+# title: Persistence as unrivalled continuation

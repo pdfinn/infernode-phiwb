@@ -1,0 +1,37 @@
+atom	act(x)	x is something a person did
+atom	person(x)	x is a person
+atom	lost(x,y)	because of act x, person y felt pain, or came to lack a bodily power or a thing y was holding or kept just before it
+# changed: replaced worse(x,y) with lost(x,y). The finding that "worse off" carries a disputed account of well-being, where a hedonist and an objective-list theorist split over an undiscovered betrayal, made me do it. Pain and the loss of a held thing or bodily power can be checked by anyone. The well-being dispute is no longer settled inside a basic term. It now sits openly in what "harms" is taken to mean, as a narrow reading.
+atom	agreed(x,y)	person x said yes to act y before it was done
+atom	deceived(x,y)	in doing act x, the doer told person y something the doer knew to be false
+atom	reached(x,y)	act x physically reached person y's body, or a thing y was holding or kept
+# changed: replaced touched(x,y) with reached(x,y). The finding that "a thing that was y's" relies on a disputed theory of ownership made me do it: the tenant's fence and taxed wages divide theorists. Holding and keeping are facts about possession, not title, and both sides agree on them.
+atom	threatened(x,y)	in doing act x, the doer told person y that the doer would reach y's body or things y holds or keeps unless y did or did not do something
+# changed: reworded to match reached, for the same ownership reason.
+atom	harms(x,y)	act x harms person y, in the narrow sense of costing y pain, a power, or a held thing
+atom	wrongs(x,y)	act x wrongs person y, meaning it is done against y and not merely bad for y
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & person(y) & lost(x,y)))
+# changed: D1 now rests on lost. The word "harms" is now narrower than the ordinary word, and the atom line says so.
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & person(y) & ((reached(x,y) & !agreed(y,x)) | deceived(x,y) | threatened(x,y))))
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	all x: all y: (deceived(x,y) -> !agreed(y,x))
+# why P1: a yes won by lies is not the person's own yes; those who count any spoken assent as consent, whatever produced it, would deny it.
+P2	-	some x: some y: (act(x) & person(y) & deceived(x,y) & !lost(x,y))
+# why P2: some lies cost the person no pain and nothing held, as when the liar is found out at once; those who think a lie always takes something from the deceived would deny it.
+P3	-	some x: some y: (act(x) & person(y) & lost(x,y) & !agreed(y,x) & !reached(x,y) & !deceived(x,y) & !threatened(x,y))
+# why P3: a rival who wins the customers can leave a shopkeeper without the money they kept, while never reaching them, lying to them, or threatening them; those who think any unwelcome loss is an injury would deny it.
+P4	-	some x: some y: (act(x) & person(y) & reached(x,y) & !agreed(y,x) & !lost(x,y))
+# why P4: a bicycle borrowed and returned unnoticed costs its keeper nothing; those who hold that only damage can be a violation would deny it.
+P5	-	some x: some y: (act(x) & person(y) & threatened(x,y) & !reached(x,y) & !deceived(x,y))
+# why P5: some threats are sincere and are never carried out; those who think every threat is a bluff, or that only what happens to the body counts, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> (reached(x,y) | deceived(x,y) | threatened(x,y))), from D2.
+# T2: some x: some y: (wrongs(x,y) & !reached(x,y) & !deceived(x,y)), from P5 and D2.
+# T3: some x: some y: (wrongs(x,y) & !harms(x,y)), from P2 or P4 with D1 and D2.
+# T4: some x: some y: (mere_harm(x,y) & !agreed(y,x)), from P3 and D1 to D3.
+# T5: all x: all y: (agreed(y,x) -> (wrongs(x,y) <-> (act(x) & person(y) & threatened(x,y)))), from P1 and D2.
+# keeps: an undiscovered betrayal, or a painless killing of someone holding nothing, is not a harm in the defined sense. That is a large cost, and it is chosen. The prover showed that any wider notion brings a contested theory of well-being into a basic term. The narrow reading also shows something: the painless killing still wrongs through reached, so wronging covers what the narrow harm misses. T3 says this in general.
+# keeps: wrongs of title without possession are lost. A landlord's removing a fence the tenant built counts only if the tenant kept it, and taxing wages not yet held reaches nothing. I accept this because the ownership dispute then appears as a dispute over whether reached holds. It is no longer hidden in the analysis of wronging.
+# keeps: a threat wrongs even when agreed to, for example in a consensual game. The prover's fifth impossibility shows this rules out "nothing agreed to and costless wrongs". I keep it for T5: consent cleans away only trespass.
+# keeps: slander told to third parties does not wrong the slandered person, since it neither reaches nor addresses them. Counting it would bring loss back into wronging.
+# title: wronging as unconsented reaching, deceit, or threat

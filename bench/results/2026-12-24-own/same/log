@@ -1,0 +1,135 @@
+=== system 1 of same sound
+atom	earlier(x,y)	x is a momentary state of affairs that occurs before the momentary state of affairs y
+atom	caused(x,y)	the momentary state x brings about, wholly or partly, the momentary state y
+atom	alike(x,y)	x and y closely resemble one another in make-up and arrangement
+atom	apart(x,y)	x and y are momentary states located in separate, non-overlapping places
+atom	continues(x,y)	y is a causally connected, closely resembling later successor of x
+D1	-	all x: all y: (continues(x,y) <-> (earlier(x,y) & caused(x,y) & alike(x,y)))
+atom	rival(x,y)	x and y are competing successors: separate states that both continue one common earlier state, yet neither continues the other
+D2	-	all x: all y: (rival(x,y) <-> ((some z: (continues(z,x) & continues(z,y))) & apart(x,y) & !continues(x,y) & !continues(y,x)))
+atom	persists_as(x,y)	the thing present in state x is one and the same thing as the thing present in the later state y
+D3	-	all x: all y: (persists_as(x,y) <-> (continues(x,y) & !(some z: rival(y,z))))
+P1	-	all x: all y: all z: ((continues(x,y) & continues(y,z)) -> continues(x,z))
+# why P1: a chain of causally linked, closely resembling successors is itself one line of succession; someone moved by the ship of Theseus or the sorites, who holds that small resemblances do not add up, would deny it.
+P2	-	all x: !earlier(x,x)
+# why P2: nothing happens before itself; only someone who allows closed time loops would deny it.
+P3	-	some x: some y: rival(x,y)
+# why P3: things do split, as when an amoeba divides or a cutting grows into a second plant; someone who thinks every apparent split is really one survivor and one newcomer would deny that such cases count.
+# title: Persistence as unrivalled continuation
+--- hunt 1: {'proposed': 15, 'not proved': 3, 'padded': 0, 'trivial': 0, 'repeats': 4}, kept 8
+ I says what is proved [D2+D3+P3]
+     It cannot be that whenever a later state is caused by an earlier one and closely resembles it, the thing in the later state is one and the same as the thing in the earlier state.
+     !((all x: all y: (continues(x,y) -> persists_as(x,y))))
+ T says what is proved [D3+P1]
+     If the thing in one state is the same as the thing in a second state, and that is the same as the thing in a third state, then the thing in the first state is the same as the thing in the third.
+     all x: all y: all z: ((persists_as(x,y) & persists_as(y,z)) -> persists_as(x,z))
+ I WORDS DO NOT MATCH [D1+D3+P2]
+     It cannot be that the thing present in any state is one and the same as the thing present in that very state.
+     !((all x: persists_as(x,x)))
+ T says what is proved [D1+P2]
+     No state is a causally connected, closely resembling later successor of itself.
+     all x: !continues(x,x)
+ T says what is proved [D1+P1+P2]
+     If one state is a later, causally produced, closely resembling successor of another, then the other is never in turn such a successor of it.
+     all x: all y: (continues(x,y) -> !continues(y,x))
+ T WORDS DO NOT MATCH [D3+P3]
+     There is some momentary state such that nothing in any state is one and the same thing as what is present in it.
+     some x: all z: !persists_as(z,x)
+ T WORDS DO NOT MATCH [D2+D3]
+     Whenever a state has a competing successor, the state it came from continues into it but is not one and the same thing as what is present in it.
+     all x: all y: (rival(x,y) -> (some z: (continues(z,x) & !persists_as(z,x))))
+ I WORDS DO NOT MATCH [D2+D3] by definition alone
+     It cannot be that one state has two successors in separate places, neither continuing the other, and yet the thing in that state is one and the same thing as what is present in one of them.
+     !((some x: some y: some z: (continues(z,x) & continues(z,y) & apart(x,y) & !continues(x,y) & !continues(y,x) & persists_as(z,x))))
+--- hunt 2: {'proposed': 13, 'not proved': 4, 'padded': 3, 'trivial': 2, 'repeats': 1}, kept 3
+ T says what is proved [D3+P1]
+     Suppose a later state is caused by an earlier state and closely resembles it, and the thing in that later state is one and the same as the thing in a third state. Then the thing in the earliest state is also one and the same as the thing in the third state, even if the first link alone did not preserve sameness.
+     all w: all x: all y: ((continues(w,x) & persists_as(x,y)) -> persists_as(w,y))
+ T WORDS DO NOT MATCH [D1+D2]
+     Whenever two states are competing successors (in separate places, both coming from one common earlier state, neither a successor of the other), there is a single state that occurs before both and that helps bring about each of them.
+     all x: all y: (rival(x,y) -> (some z: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y))))
+ I says what is proved [D2+P3]
+     It cannot be that whenever two states in separate places are both caused by, later than and closely like one common earlier state, one of them is in turn a caused, later, closely resembling successor of the other.
+     !((all x: all y: all z: ((continues(z,x) & continues(z,y) & apart(x,y)) -> (continues(x,y) | continues(y,x)))))
+=== system 2 of same sound
+# changed: persists_as now also excludes any rival-bearing state lying between the two states, not just a rival at the later state. The result that made me change it: x persisted as z even when the first link x→y did not preserve sameness. That made identity across a split depend on which later branch one happens to look at. Under the old definition, the thing before a fission was the same as a remote descendant of one branch, though not the same as that branch's own first state. A split anywhere along the line should break sameness.
+# changed: persists_as is now described as holding only toward a later state, and renamed persists_into. The impossibility that nothing persists as itself showed that "one and the same" was the wrong gloss: the relation is irreflexive by construction. It now captures survival into a later time, not identity as such.
+# keeps: transitivity of persistence is no longer guaranteed. Take a chain x→y→z where each link is clean. A rival-bearing state that continues x and is continued by z, but is unrelated to y, would block x→z. Branching lines of succession are exactly where survival should be in doubt, so that cost is worth paying.
+# keeps: P1 still yields that bare causal resemblance cannot be sameness once splits exist (the first impossibility). That consequence is the intended discovery, not a defect.
+# keeps: P3 still forces at least one state into which nothing persists, namely a rival branch's state. Fission really does end the strict survival of what split, so this follows by design.
+
+atom	earlier(x,y)	x is a momentary state of affairs that occurs before the momentary state of affairs y
+atom	caused(x,y)	the momentary state x brings about, wholly or partly, the momentary state y
+atom	alike(x,y)	x and y closely resemble one another in make-up and arrangement
+atom	apart(x,y)	x and y are momentary states located in separate, non-overlapping places
+atom	continues(x,y)	y is a causally connected, closely resembling later successor of x
+D1	-	all x: all y: (continues(x,y) <-> (earlier(x,y) & caused(x,y) & alike(x,y)))
+atom	rival(x,y)	x and y are competing successors: separate states that both continue one common earlier state, yet neither continues the other
+D2	-	all x: all y: (rival(x,y) <-> ((some z: (continues(z,x) & continues(z,y))) & apart(x,y) & !continues(x,y) & !continues(y,x)))
+atom	persists_into(x,y)	the thing present in state x survives into the later state y, its line of succession unbroken by any split up to and including y
+D3	-	all x: all y: (persists_into(x,y) <-> (continues(x,y) & !(some z: rival(y,z)) & !(some w: some z: (continues(x,w) & continues(w,y) & rival(w,z)))))
+P1	-	all x: all y: all z: ((continues(x,y) & continues(y,z)) -> continues(x,z))
+# why P1: a chain of causally linked, closely resembling successors is itself one line of succession; someone moved by the ship of Theseus or the sorites, who holds that small resemblances do not add up, would deny it.
+P2	-	all x: !earlier(x,x)
+# why P2: nothing happens before itself; only someone who allows closed time loops would deny it.
+P3	-	some x: some y: rival(x,y)
+# why P3: things do split, as when an amoeba divides or a cutting grows into a second plant; someone who thinks every apparent split is really one survivor and one newcomer would deny that such cases count.
+# title: Survival as unsplit continuation
+--- hunt 1: {'proposed': 16, 'not proved': 7, 'padded': 2, 'trivial': 1, 'repeats': 4}, kept 2
+ T says what is proved [D1+P1+P2]
+     No two states can each be a causally connected, closely resembling later successor of the other.
+     all x: all y: !(continues(x,y) & continues(y,x))
+ T WORDS DO NOT MATCH [D2+P1]
+     If two states are competing successors of a common earlier state, then no successor of one of them can in turn have the other as its own successor.
+     all x: all y: all u: ((rival(x,y) & continues(y,u)) -> !continues(u,x))
+--- hunt 2: {'proposed': 14, 'not proved': 9, 'padded': 2, 'trivial': 0, 'repeats': 3}, kept 0
+=== system 3 of same sound
+# keeps: continues is asymmetric: no two states each continue the other. This follows from D1, P1 and P2. If x continued y and y continued x, then P1 gives continues(x,x), so earlier(x,x), which P2 forbids. The cost is that closed time loops cannot hold lines of succession. That is worth it: survival is meant to run forward, and asymmetry is what lets "later successor" carry weight without a separate ordering principle.
+# keeps: if x and y are rivals, no state continues x and is continued by y. Such a chain would, by P1, make y continue x, which D2 forbids. The cost is that a split is permanent: one branch can never later flow back into the other's line. I keep this because it is what makes the third clause of D3 effective. A rival-bearing intermediate state blocks survival for good, and no detour through the other branch can repair it.
+# keeps: transitivity of persists_into is not guaranteed. Branching lines of succession are exactly where survival should be in doubt, so I accept this.
+# keeps: P1 together with fission still shows that bare causal resemblance (continues) cannot be survival. That is the intended discovery.
+# keeps: P3 still forces at least one state into which nothing persists, namely a state that has a rival. Fission ends the strict survival of what split, by design.
+atom	earlier(x,y)	x is a momentary state of affairs that occurs before the momentary state of affairs y
+atom	caused(x,y)	the momentary state x brings about, wholly or partly, the momentary state y
+atom	alike(x,y)	x and y closely resemble one another in make-up and arrangement
+atom	apart(x,y)	x and y are momentary states located in separate, non-overlapping places
+atom	continues(x,y)	y is a causally connected, closely resembling later successor of x
+D1	-	all x: all y: (continues(x,y) <-> (earlier(x,y) & caused(x,y) & alike(x,y)))
+atom	rival(x,y)	x and y are competing successors: separate states that both continue one common earlier state, yet neither continues the other
+D2	-	all x: all y: (rival(x,y) <-> ((some z: (continues(z,x) & continues(z,y))) & apart(x,y) & !continues(x,y) & !continues(y,x)))
+atom	persists_into(x,y)	the thing present in state x survives into the later state y, its line of succession unbroken by any split up to and including y
+D3	-	all x: all y: (persists_into(x,y) <-> (continues(x,y) & !(some z: rival(y,z)) & !(some w: some z: (continues(x,w) & continues(w,y) & rival(w,z)))))
+P1	-	all x: all y: all z: ((continues(x,y) & continues(y,z)) -> continues(x,z))
+# why P1: a chain of causally linked, closely resembling successors is itself one line of succession; someone moved by the ship of Theseus or the sorites, who holds that small resemblances do not add up, would deny it.
+P2	-	all x: !earlier(x,x)
+# why P2: nothing happens before itself; only someone who allows closed time loops would deny it.
+P3	-	some x: some y: rival(x,y)
+# why P3: things do split, as when an amoeba divides or a cutting grows into a second plant; someone who thinks every apparent split is really one survivor and one newcomer would deny that such cases count.
+# title: Survival as unsplit continuation
+--- hunt 1: {'proposed': 15, 'not proved': 7, 'padded': 0, 'trivial': 1, 'repeats': 2}, kept 5
+ T WORDS DO NOT MATCH [D1+D2]
+     Whenever two states are competing successors (separate states that both causally descend from, and closely resemble, one common earlier state, with neither descending from the other), there is a single state that occurs before both, helps bring both about, and closely resembles both.
+     all x: all y: (rival(x,y) -> (some z: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y) & alike(z,x) & alike(z,y))))
+ T says what is proved [D1+D2+P3]
+     Some state helps bring about two later states that sit in separate places, where the first of these two is not an earlier, causing and closely resembling predecessor of the second.
+     some z: some x: some y: (earlier(z,x) & earlier(z,y) & caused(z,x) & caused(z,y) & apart(x,y) & !continues(x,y))
+ T says what is proved [D1+D3+P2]
+     Nothing in a state survives into that very same state, where surviving means passing to a later state it brings about and closely resembles, with no split in between.
+     all x: !persists_into(x,x)
+ I says what is proved [D3] by definition alone
+     It cannot be that one thing survives, with its line unbroken, into each of two states that are separate competing successors of a common earlier state, neither of which is a successor of the other.
+     !((some x: some y: some z: (persists_into(x,y) & persists_into(x,z) & rival(y,z))))
+ I says what is proved [D1+P1+P2]
+     It cannot be that three states are arranged in a circle so that each is a causally connected, closely resembling later successor of the one before it.
+     !((some x: some y: some z: (continues(x,y) & continues(y,z) & continues(z,x))))
+--- hunt 2: {'proposed': 15, 'not proved': 5, 'padded': 1, 'trivial': 4, 'repeats': 2}, kept 3
+ T says what is proved [D1+D3+P1+P2]
+     No two states are such that the thing in each survives, with its line unbroken by any split, into the other.
+     all x: all y: !(persists_into(x,y) & persists_into(y,x))
+ T says what is proved [D2+P1]
+     If two states are competing successors, then no third state can be a causally connected, closely resembling successor of the first while also being a predecessor in that same sense of the second.
+     all x: all y: (rival(x,y) -> !(some w: (continues(x,w) & continues(w,y))))
+ I WORDS DO NOT MATCH [D3] by definition alone
+     It cannot be that something survives unbroken from one state to a later state while passing through an intermediate state that is a causally connected, closely resembling successor of the first and predecessor of the later one, yet has a competing successor-state of its own.
+     !((some a: some x: some w: (persists_into(a,w) & continues(a,x) & continues(x,w) & (some z: rival(x,z)))))
+END
