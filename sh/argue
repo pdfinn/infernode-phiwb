@@ -236,10 +236,22 @@ m=()
 if {! ~ $#model 0} {
 	m=(-m $model)
 }
-llmopen $m
-who=`{llmname}
-who=$"who
-echo close > $session/ctl
+# who reads: the models at /mnt/reader in turn, if there are any, else
+# /mnt/llm's.  The parts of a long work are joined, and what readers
+# differ on is settled, by the model at /mnt/llm.
+llmreaders $m
+if {~ $#w 1 || ~ $#readers 0} {
+	llmopen $m
+	who=`{llmname}
+	who=$"who
+	echo close > $session/ctl
+} {
+	who=`{llmwho 1}
+	who=$"who
+}
+if {~ $who ''} {
+	raise 'fail:no model'
+}
 r=()
 if {! ~ $#range 0} {
 	r=(-r $range)
@@ -355,12 +367,14 @@ if {~ $#w 1} {
 	steps=`{grep '^# steps:' $parts/joined | sed 's/^# steps://'}
 	na=`{grep '^A[0-9]+	' $parts/joined | wc -l}
 	nc=`{grep '^C[0-9]+	' $parts/joined | wc -l}
-	first=`{echo ${hd $pl} | sed 's/^S([0-9]+) S([0-9]+).*/\1-\2/'}
+	# (a number is matched to its end: here sed gives a group followed
+	# by .* as little as it can, 1 of S12)
+	first=`{echo ${hd $pl} | sed 's/^S([0-9]+) S([0-9]+)( .*)?$/\1-\2/'}
 	# the last part (a regular expression here matches the first)
 	for p in $pl {
 		lp=$p
 	}
-	last=`{echo $lp | sed 's/^S([0-9]+) S([0-9]+).*/\1-\2/'}
+	last=`{echo $lp | sed 's/^S([0-9]+) S([0-9]+)( .*)?$/\1-\2/'}
 	if {! ~ $#rs 0} {
 		first=${hd $rs}^-^`{echo ${hd $rs} + $psize | calc}
 		last=`{echo ${hd ${tl $rs}} - $psize | calc}^-^${hd ${tl $rs}}
@@ -377,7 +391,7 @@ if {~ $#w 1} {
 		for c in $steps {
 			line=`{grep '^'^$c^'	' $parts/joined}
 			echo $line
-			sn=`{grep '^'^$c^'	' $parts/joined | sed 's/^[^	]*	S([0-9]+).*/\1/'}
+			sn=`{grep '^'^$c^'	' $parts/joined | sed 's/^[^	]*	S([0-9]+)(	.*)?$/\1/'}
 			wwb/sentences -m -t -r $sn-$sn $f
 		}
 		echo
@@ -571,16 +585,32 @@ if {! ~ $k 1} {
 		cat $logic^.vocab
 	} > $logic^.question
 	files=$logic
+	whos=$who
 	for i in `{seq 2 $k} {
-		phil/read $m $pre -c phil/readable -d $f -r $logic^.sents -H 'reading '^$i^' of '^$f^' by '^$who -o $logic^.$i /lib/phil/argue $logic^.question
+		# the ith reader, in a name space with its model at /mnt/llm
+		iwho=$who
+		if {! ~ $#readers 0 1} {
+			iwho=`{llmwho $i}
+			iwho=$"iwho
+		}
+		@{pctl forkns; llmseat $i; phil/read $rm $pre -c phil/readable -d $f -r $logic^.sents -H 'reading '^$i^' of '^$f^' by '^$iwho -o $logic^.$i /lib/phil/argue $logic^.question}
 		# one reading the prover cannot read would stop the comparison
 		if {~ $status ''} {
 			files=($files $logic^.$i)
+			if {! ~ $iwho $whos} {
+				whos=($whos $iwho)
+			}
 		} {
 			echo '#' reading $i is left out: the prover still cannot read it
 		}
 	}
+	# the readings' models, named: agreement between two of one model
+	# is not agreement between two
+	who=${join ', ' $whos}
 	echo '#' $#files readings by $who, compared
+	if {! ~ $#whos 1} {
+		phil/agree -d $f $files
+	}
 	cp $logic $logic^.read1
 	phil/settle $q $x $m -p $logic^.sents -d $f $files
 	rm -f $logic^.vocab
