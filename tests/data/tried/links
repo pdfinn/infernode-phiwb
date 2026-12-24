@@ -1,0 +1,5 @@
+atom	late	x
+atom	small	x
+atom	owed	x
+A1	-	all x: (kept(x) <-> late)
+A2	-	all x: (debt(x) <-> owed)

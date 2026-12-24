@@ -1,4 +1,4 @@
-# one theory of all 2 questions
+# one theory of 2 questions
 # name: debts of waiting
 /tmp/wd/whole.theory.1: theory/law: P1: it does work in questions 1 2
 /tmp/wd/whole.theory.1: theory/postulates 5
@@ -9,9 +9,36 @@
 # the law P1 of /tmp/wd/whole.theory.1
 all x: (debt(x) <-> (kept(x) & !paid(x)))
 one who kept a host waiting owes for it until it is made up.
+== the last of three kept
+# one theory of 2 questions
+# name: debts of waiting
+/tmp/wd/whole.theory.1: theory/law: P1: it does work in questions 1 2
+/tmp/wd/whole.theory.1: theory/postulates 5
+/tmp/wd/whole.theory.1: theory/laws 1
+/tmp/wd/whole.theory.1: theory/right 12
+/tmp/wd/whole.theory.1: theory/wrong 0
+/tmp/wd/whole.theory.1: theory/silent 0
+# the law P1 of /tmp/wd/whole.theory.1
+all x: (debt(x) <-> (kept(x) & !paid(x)))
+one who kept a host waiting owes for it until it is made up.
+# what it says of the question kept from it
+when does a guest owe thanks?
+/tmp/wd/whole.theory.1.carried: theory/right 6
+/tmp/wd/whole.theory.1.carried: theory/wrong 0
+/tmp/wd/whole.theory.1.carried: theory/excludes 0
+/tmp/wd/whole.theory.1.carried: theory/silent 0
+/tmp/wd/whole.theory.1.turned: theory/right 0
+/tmp/wd/whole.theory.1.turned: theory/wrong 6
+/tmp/wd/whole.theory.1.turned: theory/excludes 0
+/tmp/wd/whole.theory.1.turned: theory/silent 0
 c201	late_2 & small_2	owed_2
 c202	late_2 & !small_2	owed_2
 c203	!late_2 & small_2	!owed_2
 c204	late_2 & small_2	owed_2
 c205	late_2 & !small_2	owed_2
 c206	!late_2 & small_2	!owed_2
+P1	-	all x: ((!debt(x)) <-> (kept(x) & !paid(x)))
+P2	-	all x: (first(x) -> ((kept(x) <-> late_t) & !paid(x) & (owed_t <-> (!debt(x)))))
+P3	-	all x: (!first(x) -> ((kept(x) <-> late_2) & !paid(x) & (owed_2 <-> (!debt(x)))))
+P4	-	some x: first(x)
+P5	-	some x: !first(x)

@@ -1,5 +1,7 @@
 # phil/wander over two puzzles, with no model: stand-ins as in cases/tried.  It
-# ends with one theory of both questions, and the law that rulings of both hang on
+# ends with one theory of both questions, and the law that rulings of both hang on;
+# over three, the last is kept, and the theory of the first two carried to it, as it is
+# and turned round
 load std
 mkdir -p /tmp/stand /tmp/given
 cp data/tried/* /tmp/given
@@ -15,7 +17,7 @@ fn stand {
 }
 d=/tmp/given
 out='a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; o=${hd ${tl $a}}; '
-stand read $out^'cp '^$d^'/puzzle.logic $o'
+stand read $out^'if {~ $o *links} {cp '^$d^'/links $o} {cp '^$d^'/puzzle.logic $o}'
 stand vary $out^'cp '^$d^'/question.logic $o'
 stand theorize 'x=$*; '^$out^'if {~ $o *whole*} {cp '^$d^'/whole $o} {~ -a $x} {cp '^$d^'/two $o} {cp '^$d^'/one $o}'
 stand poll 'cat '^$d^'/verdicts'
@@ -24,6 +26,9 @@ echo thanks > /tmp/subject
 	pctl forkns
 	bind -b /tmp/stand /dis/phil
 	phil/wander -r 2 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/one theory of/,$p'
+	echo '== the last of three kept'
+	phil/wander -r 3 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/one theory of/,$p'
 }
 cat /tmp/wd/whole.2.rulings
+grep '^P' /tmp/wd/whole.theory.1.turned
 rm -rf /tmp/wd /tmp/stand /tmp/given /tmp/subject

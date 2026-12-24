@@ -28,7 +28,11 @@
 #
 # With two rounds or more it ends by asking for one theory of all its questions
 # (phil/merge), which must have a law that rulings of more than one hang on, and says
-# whether there is one.
+# whether there is one.  Any questions can be given a law by one who sees their
+# rulings; so with three rounds or more the last question is kept from the
+# builders, and what the theory says of it is tried by its rulings
+# (phil/carry), as it is and turned round, which is the control: only a theory that does
+# much better than itself turned round has said anything of a question it was not made for.
 #
 # Everything is kept in dir: N.puzzle.logic, N.question.logic, N.verdicts,
 # N.rulings (and N.told, N.held), N.puzzle.md (what a builder is given),
@@ -312,6 +316,17 @@ for i in `{seq 1 $rounds} {
 }
 if {! ~ $#parts 0 2} {
 	whole=$dir^/whole
+	kept=()
+	if {! ~ $#parts 4} {
+		# the last question, and its rulings, kept
+		all=$parts
+		parts=()
+		while {! ~ $#all 2} {
+			parts=($parts ${hd $all})
+			all=${tl $all}
+		}
+		kept=$all
+	}
 	phil/merge -o $whole $parts
 	with=()
 	k=0
@@ -330,7 +345,7 @@ if {! ~ $#parts 0 2} {
 		theories=($theories $whole^.theory.^$j)
 	}
 	phil/weigh $with $whole^.logic $theories > $whole^.weighed
-	echo '#' one theory of all $k questions
+	echo '#' one theory of $k questions
 	grep '^# (name|gives up)' $theories
 	grep '(law|patchwork|incoherent|wrong|silent|excludes|undecided): |(laws|postulates|right|wrong|silent) [0-9]+$' $whole^.weighed
 	for t in $theories {
@@ -338,6 +353,33 @@ if {! ~ $#parts 0 2} {
 			echo '#' the law $p of $t
 			sed -n 's/^'^$p^'	-	//p' $t
 			sed -n 's/^# why '^$p^': //p' $t
+		}
+	}
+	if {! ~ $#kept 0} {
+		(q r) := $kept
+		echo '#' what it says of the question kept from it
+		sed -n 's/^# question: //p' $q
+		for t in $theories {
+			# what the theory's questions judge and its laws decide, to be turned
+			turn=()
+			for j in `{
+				sed -n 's/^# judged: *([a-zA-Z0-9_]+).*/\1/p' $whole^.logic
+				for p in `{sed -n 's|^'^$t^': theory/law: (P[0-9]+): .*|\1|p' $whole^.weighed} {
+					sed -n 's/^'^$p^'	-	(all [a-z0-9]+: *)*\(*([a-zA-Z0-9_]+)(\([^)]*\))? <->.*/\2/p' $t
+				}
+			} {
+				if {grep -s '^P[0-9]+	.*[^a-zA-Z0-9_]'^$j^'([^a-zA-Z0-9_]|$)' $t} {
+					turn=($turn -x $j)
+				}
+			}
+			phil/carry $m -o $t^.carried $t $q
+			phil/carry $m $turn -o $t^.turned $t $q
+			for c in carried turned {
+				if {ftest -s $t^.^$c} {
+					phil/weigh -r $r $q $t^.^$c > $t^.^$c^.weighed
+					grep '(right|wrong|excludes|silent) [0-9]+$' $t^.^$c^.weighed
+				}
+			}
 		}
 	}
 }

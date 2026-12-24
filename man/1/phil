@@ -1236,7 +1236,10 @@ puzzle in what they leave unsettled,
 times.
 With two rounds or more it ends with a theory of all the questions together
 .RI ( merge )
-and says whether that has a law.
+and says whether that has a law;
+with three or more the last question is kept from its builders, and the theory carried to it
+.RI ( carry ),
+as it is and turned round.
 Everything is kept in
 .IR dir .
 It is a script of the commands above.
