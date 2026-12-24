@@ -62,6 +62,8 @@ bench/pairs.sh bench/pairs results/pairs        # then results/pairs/*/corpus.ou
 are rebuilt from the Gutenberg texts by `tools/` (`fetch.sh`, then
 `build.py`, `breadth.py`, `pairs.py`, with `PG` naming the texts'
 directory); `tools/gold.py` is the gold set's specification.
+`tools/recover.py` sets the theory-building loop hidden rules to find, which have a right answer
+([results](RESULTS.md#finding-a-hidden-rule-24-december-2026)).
 
 Results, with the model, the prompt's hash and the date, are in
 [RESULTS.md](RESULTS.md).

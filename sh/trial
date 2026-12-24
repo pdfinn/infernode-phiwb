@@ -1,22 +1,26 @@
 #!/dis/sh.dis
 # phil/trial [-m model] [-s combinations] -o new question rulings theory theory ...
-# - theories of a question tried on cases made to decide between them.
-# Where the theories part (phil/crucial) cases are written (phil/vary -x) by a
-# model that is not told why, judged by judges who are not either (phil/poll),
-# and the theories weighed on what was ruled.  What it leaves:
+# - theories of a question tried on cases made to decide between them, and on
+# cases that would show them wrong together.  Theories built from the same
+# rulings share their mistakes, so half the cases are of where the theories
+# part (phil/crucial), and half of what would tell most between all the short
+# rules that give the rulings (phil/rules -d), whoever holds them.
+# They are written (phil/vary -x) by a model that is not told why, judged by
+# judges who are not either (phil/poll), and the theories weighed on what was
+# ruled.  What it leaves:
 #
-#	new.crux	the combinations of facts the theories part on
+#	new.crux	the combinations of facts asked, those the theories part on first
 #	new.logic	the question with the new cases after its own
 #	new.verdicts	what the judges said of the new cases
 #	new.rulings	the rulings on them; new.settled, what was disputed
 #	new.weighed	the theories weighed on those
 #	new.open	combinations that cases were written of and no ruling came:
-#			where the theories part and the judges do too
+#			and where the theories part, the judges do too
 #
 # -s leaves out the combinations a file lists, such as an earlier new.open.
 # It fails, saying so, when there is nothing to decide between the
-# theories.  What they say of cases chosen because they part there
-# is no measure of how often they are right.
+# theories nor between the short rules.  What theories say of cases chosen
+# because they part there is no measure of how often they are right.
 load std
 m=()
 out=()
@@ -52,13 +56,29 @@ theories=${tl ${tl $args}}
 for x in logic verdicts rulings settled weighed open {
 	rm -f $out^.$x
 }
-phil/crucial -r $rulings $question $theories > $out^.all
+# eight combinations at most: phil/vary asks two cases of each, and a
+# judge has only so many in them
+phil/crucial -r $rulings $question $theories > $out^.part
+phil/rules -d -n 16 $question $rulings > $out^.tell
 if {~ $#skip 0} {
-	cp $out^.all $out^.crux
+	> $out^.no
 } {
-	awk -F '	' 'FILENAME == ARGV[1] { no[$1] = 1; next } !($1 in no)' $skip $out^.all > $out^.crux
+	cp $skip $out^.no
 }
-rm -f $out^.all
+awk -F '	' '
+	FILENAME == ARGV[1] { no[$1] = 1; next }
+	($1 in no) || ($1 in has) { next }
+	{ has[$1] = 1 }
+	FILENAME == ARGV[2] { a[++na] = $0; next }
+	{ b[++nb] = $0 }
+	END {
+		most = 8
+		x = na; y = nb
+		if(x + y > most) { if(x > 4) x = nb < 4 ? most - nb : 4; if(x > na) x = na; y = most - x; if(y > nb) y = nb }
+		for(i = 1; i <= x; i++) print a[i]
+		for(i = 1; i <= y; i++) print b[i]
+	}' $out^.no $out^.part $out^.tell > $out^.crux
+rm -f $out^.part $out^.tell $out^.no
 if {! ftest -s $out^.crux} {
 	echo 'phil/trial: nothing is left to decide between the theories' >[1=2]
 	raise 'fail:nothing to decide'

@@ -28,7 +28,7 @@ for asked in refined.verdicts parts.nothing {
 	{
 		pctl forkns
 		bind -b /tmp/stand /dis/phil
-		phil/wander -r 1 -n 1 -o /tmp/wd /tmp/subject | grep '^# (the question|a fact)|rulings/(rulings|torn) '
+		phil/wander -r 1 -n 1 -t 0 -o /tmp/wd /tmp/subject | grep '^# (the question|a fact)|rulings/(rulings|torn) '
 	}
 	sed -n 's/^atom	([^	]*)	.*/\1/p' /tmp/wd/1.question.logic
 	wc -l < /tmp/wd/1.rulings
@@ -39,7 +39,7 @@ stand read 'echo nothing found'
 {
 	pctl forkns
 	bind -b /tmp/stand /dis/phil
-	phil/wander -r 1 -n 1 -o /tmp/wd /tmp/subject >[2=1]
+	phil/wander -r 1 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2=1]
 }
 ls /tmp/wd | sed 's,.*/,,'
 rm -rf /tmp/wd /tmp/stand /tmp/given /tmp/subject

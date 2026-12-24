@@ -14,6 +14,7 @@ TARG=\
 	kind.dis\
 	map.dis\
 	quote.dis\
+	rules.dis\
 	prove.dis\
 	says.dis\
 	skeleton.dis\
@@ -37,6 +38,7 @@ SYSMODULES=\
 	bufio.m\
 	json.m\
 	keyring.m\
+	math.m\
 	readdir.m\
 	sh.m\
 	draw.m\

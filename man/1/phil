@@ -235,6 +235,9 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 ]
 .br
 .B phil/brief
+[
+.B -s
+]
 .I question rulings
 .br
 .B phil/entails
@@ -284,6 +287,15 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I rulings
 ]
 .I question theory theory ...
+.br
+.B phil/rules
+[
+.B -d
+] [
+.B -n
+.I count
+]
+.I question rulings
 .br
 .B phil/trial
 [
@@ -972,7 +984,9 @@ reads one back as lines for
 .TP
 .B phil/brief
 A question and its rulings in words, for
-.IR theorize .
+.IR theorize ;
+.B -s
+adds the shortest rules that give the rulings, as rivals to be better than.
 .TP
 .B phil/entails
 Questions and answers as
@@ -1060,10 +1074,24 @@ Those that have a ruling in
 .I rulings
 are left out.
 .TP
+.B phil/rules
+The shortest rules that give a question's rulings, of all that speak of four
+facts or fewer joined by and and or: the number that fit, then the
+.I count
+shortest (10), how many facts each speaks of and the rule. Where none gives every ruling, those that
+miss fewest.
+With
+.BR -d ,
+the combinations of facts without a ruling that would tell most between those rules, and what
+share of them says yes and no, a rule counting for a quarter of one shorter by a fact.
+.TP
 .B phil/trial
-Tries theories on cases made to decide between them: has cases written of what
+Tries theories on cases made to decide between them, and to show them wrong
+together: has cases written of four combinations that
 .I crucial
-finds
+finds and four that
+.I "rules -d"
+does
 .RB ( "phil/vary -x" ),
 judged
 .RI ( poll ,

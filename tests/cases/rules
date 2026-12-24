@@ -1,0 +1,28 @@
+# phil/rules: the shortest rules that give a set of rulings, or miss fewest, and
+# the cases that would tell most between them; with roles, a question's facts are
+# what it asks, and what is given of every case is said with them
+load std
+q=data/tried/question.logic
+phil/rules $q data/rules/fit
+phil/rules -d $q data/rules/fit
+echo '== a ruling twice, both ways, and one that leaves a fact out'
+phil/rules -n 2 $q data/rules/torn
+phil/rules -d -n 1 $q data/rules/torn
+echo '== roles'
+phil/rulings -o /tmp/ruled data/roles/question.logic data/roles/verdicts > /dev/null
+phil/rules data/roles/question.logic /tmp/ruled
+phil/rules -d data/roles/question.logic /tmp/ruled
+sed 4q /tmp/ruled > /tmp/ruled4
+phil/rules -n 3 data/roles/question.logic /tmp/ruled4
+phil/rules -d -n 2 data/roles/question.logic /tmp/ruled4
+echo '== refused'
+phil/rules data/roles/question.logic data/rules/fit >[2=1]
+phil/rules data/roles/holder.logic /tmp/ruled >[2=1]
+rm -f /tmp/ruled /tmp/ruled4
+echo '== brief'
+phil/brief $q data/rules/fit > /tmp/brief.0
+phil/brief -s $q data/rules/fit > /tmp/brief.s
+cmp /tmp/brief.0 /tmp/brief.s >[2=1] | sed 's/ .*//'
+grep '^- owed|^Of all|^No short' /tmp/brief.s
+phil/brief -s $q data/rules/torn | grep '^- [a-z!]+ <->|^Of all|^No short'
+rm -f /tmp/brief.0 /tmp/brief.s

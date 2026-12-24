@@ -1,29 +1,40 @@
 #!/usr/bin/env python3
-"""recover.py dir [seed [worlds [rounds [more]]]] - whether building theories,
+"""recover.py dir [seed [worlds [rounds [more [arm ...]]]]] - whether building theories,
 trying them and building again finds a rule that is there to be found.
 
 A world is a custom of an invented people: whether a thing is honoured
 turns on five marks by a hidden rule of three or four parts, and the judge
 is a program that goes by it, so every answer is known.  Theories
 are built (phil/theorize, two and a dissenter) from eight rulings; then, rounds
-times, `more' rulings are added (default 4) and theories are built again.  In one
-arm the new cases are where the theories part (phil/crucial), in the
-other they are drawn at random; both begin from the same theories and
-have the same number.  Each theory is held to all 32 cases
+times, `more' rulings are added (default 4) and theories are built again.  The arms
+differ in how the new cases are chosen: crucial, where the theories part
+(phil/crucial); rules, what would tell most between the short rules that fit
+(phil/rules -d); both, two of each; random; shown, as both, and the builders are
+shown the shortest rules that give the rulings (phil/brief -s).  All begin from the same theories and
+have the same number, any short made up at random.  Theories a dir has already are
+not built again, so an arm can be added later.  Each theory is held to all 32 cases
 (phil/weigh).  A line an arm and round of each world, then the sums:
 right, the share of the cases not told that a theory gets right; exact, theories right of
-all 32.  LLM and READERS as for ./phil."""
+all 32.  LLM and READERS as for ./phil.  ODD=1 hides rules that phil/rules has no short
+form of: most of three marks, or just one of two marks, with a fourth that
+overrides."""
 import collections, itertools, os, random, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 phil = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'phil')
 arg = lambda i, d: int(sys.argv[i]) if len(sys.argv) > i else d
 out, seed, count, rounds, more = os.path.abspath(sys.argv[1]), arg(2, 1), arg(3, 4), arg(4, 2), arg(5, 4)
+ARMS = sys.argv[6:] or ['crucial', 'rules', 'random']
 MARKS = [('made', 'the thing was made by hand'), ('given', 'the thing was given away'), ('crossed', 'the thing has crossed water'), ('broken', 'the thing has been broken'),
     ('won', 'the thing was won in a game'), ('night', 'the thing was finished at night'), ('burnt', 'the thing has been in a fire'),
     ('promised', 'the thing was promised twice'), ('worn', 'the thing has been worn at a burial'), ('borrowed', 'the thing was borrowed')]
 ROWS = list(itertools.product([0, 1], repeat=5))
 def rule(r):
     """three or four different marks, joined two and two or one and two"""
+    if os.environ.get('ODD'):
+        a, b, c, e = r.sample(range(5), 4); v = r.randint(0, 1); w = r.randint(0, 1)
+        if r.randint(0, 1): f = lambda x: w if x[e] == v else x[a] + x[b] + x[c] >= 2; t = 'most of %s %s %s'
+        else: f = lambda x: w if x[e] == v else x[a] != x[b]; t = 'just one of %s %s'
+        return (lambda x: bool(f(x))), lambda n: (t % tuple(n[i] for i in ((a, b, c) if 'most' in t else (a, b)))) + ', but %s if %s%s' % ('always' if w else 'never', '' if v else '!', n[e])
     n = r.choice([3, 4]); ix = r.sample(range(5), n); v = [r.randint(0, 1) for _ in ix]
     lit = lambda k: lambda x: x[ix[k]] == v[k]
     inner, outer = r.choice([(any, all), (all, any)])
@@ -53,13 +64,15 @@ def world(w):
         # two sayings that cannot both be right, so that it is a puzzle
         o.write('P1\t-\t%s -> honoured\nP2\t-\thonoured -> !%s\nP3\t-\t%s\n' % (first, first, first))
         for k in range(32): o.write('# case c%d: %s.\n' % (k + 1, case(k)))
-    def build(name, ks):
+    def build(name, ks, shown=()):
         open('%s/%s.told' % (d, name), 'w').writelines(map(line, sorted(ks)))
-        open('%s/%s.md' % (d, name), 'w').write(run(d, 'brief', 'q.logic', name + '.told'))
-        run(d, 'theorize', '-n', '2', '-r', name + '.told', '-o', name, name + '.md', 'q.logic')
+        kept = os.path.exists('%s/%s.weighed' % (d, name))
+        if not kept:
+            open('%s/%s.md' % (d, name), 'w').write(run(d, 'brief', *shown, 'q.logic', name + '.told'))
+            run(d, 'theorize', '-n', '2', '-r', name + '.told', '-o', name, name + '.md', 'q.logic')
         ts = [t for t in (name + '.1', name + '.2') if os.path.getsize(d + '/' + t) > 0] if os.path.exists(d + '/' + name + '.1') else []
         if ts:
-            run(d, 'theorize', '-a', ts[0], '-r', name + '.told', '-o', name + '.other', name + '.md', 'q.logic')
+            if not kept: run(d, 'theorize', '-a', ts[0], '-r', name + '.told', '-o', name + '.other', name + '.md', 'q.logic')
             if os.path.exists(d + '/' + name + '.other') and os.path.getsize(d + '/' + name + '.other') > 0: ts.append(name + '.other')
         s = run(d, 'weigh', '-r', 'all', 'q.logic', *ts) if ts else ''
         open('%s/%s.weighed' % (d, name), 'w').write(s)
@@ -74,24 +87,25 @@ def world(w):
         ks, ts, rr, o = list(told), start[0], random.Random('%d.%d.%s' % (seed, w, a)), []
         for i in range(1, rounds + 1):
             new = []
-            if a == 'crucial' and len(ts) > 1:
-                open('%s/%s%d.ruled' % (d, a, i), 'w').writelines(map(line, sorted(ks)))
-                c = run(d, 'crucial', '-r', '%s%d.ruled' % (a, i), 'q.logic', *ts)
-                open('%s/%s%d.crux' % (d, a, i), 'w').write(c)
-                new = [of[l.split('\t')[0]] for l in c.splitlines() if '\t' in l][:more]
+            ruled = '%s%d.ruled' % (a, i); open(d + '/' + ruled, 'w').writelines(map(line, sorted(ks)))
+            asked = lambda s: [of[l.split('\t')[0]] for l in s.splitlines() if '\t' in l]
+            if a in ('crucial', 'both', 'shown') and len(ts) > 1:
+                new = asked(run(d, 'crucial', '-r', ruled, 'q.logic', *ts))[:more if a == 'crucial' else more // 2]
+            if a in ('rules', 'both', 'shown'):
+                new += [k for k in asked(run(d, 'rules', '-d', '-n', str(2 * more), 'q.logic', ruled)) if k not in new][:more - len(new)]
             chosen = len(new); left = [k for k in range(32) if k not in ks and k not in new]
             new += rr.sample(left, min(len(left), more - len(new)))
-            ks += new; ts, got = build('%s%d' % (a, i), ks); o.append((a, i, len(ks), chosen, got))
+            ks += new; ts, got = build('%s%d' % (a, i), ks, ('-s',) if a == 'shown' else ()); o.append((a, i, len(ks), chosen, got))
         return o
-    with ThreadPoolExecutor(2) as ex:
-        for o in ex.map(arm, ('crucial', 'random')): res += o
+    with ThreadPoolExecutor(len(ARMS)) as ex:
+        for o in ex.map(arm, ARMS): res += o
     return w, text(names), res
 sums = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
 with ThreadPoolExecutor(6) as ex:
     for w, key, res in ex.map(world, range(1, count + 1)):
         print('w%02d\thonoured <-> %s' % (w, key))
         for a, i, n, chosen, got in res:
-            print('w%02d\t%s %d\ttold %d (%d where they part)\tright of 32: %s' % (w, a, i, n, chosen, ' '.join(str(g[0]) for g in got) or 'none'), flush=True)
+            print('w%02d\t%s %d\ttold %d (%d chosen)\tright of 32: %s' % (w, a, i, n, chosen, ' '.join(str(g[0]) for g in got) or 'none'), flush=True)
             s = sums[a, i]
             for g in got:
                 s[0] += 1; s[1] += g[0] - n if g[1] is None else g[1]; s[2] += 32 - n; s[3] += g[0] == 32

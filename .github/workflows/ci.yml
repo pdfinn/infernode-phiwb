@@ -162,6 +162,10 @@ jobs:
       working-directory: infernode-phiwb
       run: tests/entails_z3_test.sh
 
+    - name: phil/rules against the same rules found another way
+      working-directory: infernode-phiwb
+      run: tests/rules_test.sh
+
     - name: Logic files rewritten, countermodels checked, tableaux closed
       working-directory: infernode-phiwb
       run: tests/format_test.sh

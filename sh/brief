@@ -1,15 +1,24 @@
 #!/dis/sh.dis
-# phil/brief question rulings - what the builders of a theory are given:
+# phil/brief [-s] question rulings - what the builders of a theory are given:
 # the question, its claims and the cases ruled on (phil/rulings), in
 # words, on the standard output, for phil/theorize.  A case not in
 # rulings is not mentioned.
+#
+# With -s it ends with the shortest rules that give all those rulings
+# (phil/rules): rivals that a theory has to be better than.
 load std
-if {! ~ $#* 2} {
-	echo 'usage: phil/brief question rulings' >[1=2]
+short=0
+args=$*
+if {~ ${hd $args} -s} {
+	short=1
+	args=${tl $args}
+}
+if {! ~ $#args 2} {
+	echo 'usage: phil/brief [-s] question rulings' >[1=2]
 	raise fail:usage
 }
-question=$1
-rulings=$2
+question=${hd $args}
+rulings=${hd ${tl $args}}
 for f in $question $rulings {
 	if {! ftest -f $f} {
 		echo 'phil/brief: no file '^$f >[1=2]
@@ -43,4 +52,16 @@ echo
 awk -F '	' '
 	FILENAME == ARGV[1] && /^# case / { s = $0; sub(/^# case [^:]*: */, "", s); split($0, w, " "); id = w[3]; sub(/:$/, "", id); text[id] = s }
 	FILENAME == ARGV[2] && NF >= 3 && $1 !~ /^#/ { print "- " $1 ": " text[$1] "\n  The facts: " $2 ". The judgement: " $3 "." }' $question $rulings
+if {~ $short 1} {
+	phil/rules -n 3 $question $rulings | awk -F '	' '
+		/^#/ { miss = $0; if(!sub(/^.* but /, "", miss)) miss = 0; next }
+		{ r[++n] = $2 }
+		END {
+			if(n == 0) exit
+			if(miss) print "\nNo short rule gives all of these judgements. The shortest that miss fewest (" miss ") are:\n"
+			else print "\nOf all short rules over these facts, the shortest that give every one of these judgements are:\n"
+			for(i = 1; i <= n; i++) print "- " r[i]
+			print "\nA rule is not a theory: it does not say why. But a theory that answers some case otherwise than the shortest of them has more to answer for, and should have a reason to."
+		}'
+}
 exit

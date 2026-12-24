@@ -30,6 +30,10 @@ anyone.logic: theory/silent 2
 made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
 made_to(p,a) & made_by(p,b) & released(p,a) & !released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
 made_to(p,a) & made_by(p,b) & released(p,a) & released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
+made_to(p,a) & made_by(p,b) & !released(p,a) & !released(p,b) & !clear(a)	yes: 50%; no: 50%
+made_to(p,a) & made_by(p,b) & released(p,a) & !released(p,b) & clear(a)	yes: 50%; no: 50%
+made_to(p,a) & made_by(p,b) & !released(p,a) & !released(p,b) & clear(a)	yes: 50%; no: 50%
+made_to(p,a) & made_by(p,b) & released(p,a) & released(p,b) & clear(a)	yes: 50%; no: 50%
 == those left out
 == nothing to decide
 phil/trial: nothing is left to decide between the theories

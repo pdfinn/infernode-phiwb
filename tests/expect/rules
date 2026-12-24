@@ -1,0 +1,30 @@
+# 2 rules fit 3 rulings
+1	owed <-> late
+2	owed <-> late | !small
+!late & !small	yes: 20%; no: 80%
+== a ruling twice, both ways, and one that leaves a fact out
+# 4 rules fit 4 rulings but 1
+1	owed <-> !late
+1	owed <-> !small
+late & !small	yes: 50%; no: 50%
+== roles
+# 1 rule fits 8 rulings
+2	binds(p) <-> !released(p,a) | !clear(a)
+# 7 rules fit 4 rulings
+2	binds(p) <-> !released(p,a) | !clear(a)
+3	binds(p) <-> (!released(p,a) & released(p,b)) | !clear(a)
+3	binds(p) <-> (!released(p,b) & !clear(a)) | !released(p,a)
+made_to(p,a) & made_by(p,b) & released(p,a) & released(p,b) & !clear(a)	yes: 79%; no: 21%
+made_to(p,a) & made_by(p,b) & !released(p,a) & !released(p,b) & clear(a)	yes: 79%; no: 21%
+== refused
+phil/rules: data/rules/fit: no rulings of binds(p)
+phil/rules: data/roles/holder.logic: no # judged: line: it is not a question
+== brief
+EOF
+Of all short rules over these facts, the shortest that give every one of these judgements are:
+- owed <-> late
+- owed <-> late | !small
+No short rule gives all of these judgements. The shortest that miss fewest (1) are:
+- owed <-> !late
+- owed <-> !small
+- owed <-> !late & !small

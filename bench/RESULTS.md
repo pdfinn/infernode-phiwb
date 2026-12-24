@@ -1160,6 +1160,43 @@ under "Judged cases" with that many, it says so of three: `trivial_gain`, `loser
 verdict renamed; its meaning has to be read. The instructions for writing questions now ask for the
 gain and the cost each as a fact.
 
+## Finding a hidden rule (24 December 2026)
+
+Of a real question nobody can say whether a theory is right, so nothing above says whether
+the loop finds the truth or only agreement. `tools/recover.py` sets it questions
+that have an answer: an invented word, "honoured", used of things by the marks they
+have (five of them, 32 combinations), after a rule of three or four marks that the
+builders are not told. They are told eight rulings, then four more, then four more, building
+again each time: two builders and a dissenter. A theory is scored on the combinations its
+builder was not told of (`results/2026-12-24-hidden/`). Only how the eight new cases are chosen differs. Eighteen rules, 54 theories
+to a row, one model:
+
+| new cases chosen | right of the cases not told | theories exactly right | rules that some theory had exactly |
+|---|---|---|---|
+| none yet (8 rulings) | 924 of 1296 (71%) | 3 | 3 of 18 |
+| where the theories part (`phil/crucial`) | 685 of 864 (79%) | 13 | 8 of 18 |
+| at random | 752 of 864 (87%) | 17 | 12 of 18 |
+| what divides the short rules most (`phil/rules -d`) | 796 of 864 (92%) | 26 | 14 of 18 |
+| two of each: where they part, and what divides the short rules | 812 of 864 (94%) | 29 | 16 of 18 |
+
+**Trying theories only where they disagree does no better than chance.** Rule by rule, random
+cases did better on ten and worse on eight, which is no difference. That is what
+`phil/trial` did, and what the trials above were. In 90 of the 112 cases so chosen the two builders
+stood together and only the dissenter parted from them, and they were wrong together in 43. So builders
+do share mistakes, and a disagreement shows only those that the dissenter happens not to share.
+
+**Dividing the short rules as well does better.** `phil/rules` tries every rule of up to four facts,
+some thousands, and asks the cases that divide those that still fit most evenly. With two of
+each kind the theories did better than with random cases on 15 rules, worse on one and alike on two (sign test,
+p = 0.001), and better than with disagreements alone on 13, worse on two. `phil/trial` now
+takes half its cases from each. Whether the disagreements add anything to the short
+rules is not shown (7 better, 5 worse).
+
+The first six rules were run before `phil/rules` was written and suggested it. On
+the twelve run after, the rows from the second are 80%, 88%, 91% and 93%, and two of each did better than random
+on nine, worse on one (p = 0.02). These rules are of the kind `phil/rules` looks
+through, and the rulings have no mistakes in them, both kinder than philosophy is.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

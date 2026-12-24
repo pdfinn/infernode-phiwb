@@ -14,13 +14,14 @@ like any other.
 | `phil/rulings` | no | rulings, by rule, from what the judges said; what they dispute; and cases torn: alike in every fact and judged differently |
 | `phil/refine` | yes | where cases are torn, the fact the question wants |
 | `phil/ballot` | no | a blind sheet for people to judge the cases on, and the sheet read back: people go before models |
-| `phil/brief` | no | the question and its rulings in words, for a builder |
+| `phil/brief` | no | the question and its rulings in words, for a builder; `-s` with the shortest rules that give them |
 | `phil/entails` | no | whether statements entail a formula, all and some among them: yes, no, contradictory, or undecided |
 | `phil/theorize` | yes | theories of a puzzle, each builder blind to the others; `-a` one that must differ from a theory held |
 | `phil/weigh` | no | what a theory does to a puzzle and to judged cases: derives, takes for granted, denies, leaves open; parts that do no work; a theory that only drops a claim |
 | `phil/rival` | no | two theories set against each other whatever their terms, and the case that parts them |
 | `phil/crucial` | no | the combinations of a question's facts of which theories do not all say the same |
-| `phil/trial` | by the others | cases written where theories part, judged, and the theories weighed on them |
+| `phil/rules` | no | the shortest rules, of all of four facts or fewer, that give a set of rulings; `-d` the cases that would tell most between them |
+| `phil/trial` | by the others | cases written where theories part and where the short rules do, judged, and the theories weighed on them |
 | `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, a trial and the theories built again, then a puzzle in what is left unsettled |
 
 `phil/read` does the asking in all of them: a builder is a reader, in a
@@ -131,7 +132,16 @@ stands where that one does.
 Cases written before there are theories mostly do not tell the theories apart: several
 fit every ruling. `phil/crucial` finds, with no model, each combination
 of facts of which one theory says yes and another no, or has nothing to say, or
-holds impossible. `phil/trial` has cases written of those and judged. Neither the
+holds impossible.
+
+That is not enough. Theories built from the same rulings are often wrong
+together, and a mistake that the dissenter shares is never tried. On hidden rules,
+where the right answer is known, such cases did no better than cases drawn at random
+([results](../bench/RESULTS.md#finding-a-hidden-rule-24-december-2026)). So `phil/rules -d` tries every short
+rule that gives the rulings, whoever may hold it, and finds the cases that divide
+those most evenly.
+
+`phil/trial` has cases written of four of each and judged. Neither the
 writer nor the judges are told what they are for, or that there are
 theories.
 

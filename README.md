@@ -63,13 +63,14 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/rulings` | rulings, by rule, from what the judges said; what they dispute; and cases alike in every fact and judged differently, which show a concept is wanting |
 | `phil/refine` | the fact such cases show the question wants |
 | `phil/ballot` | a blind sheet for people to judge the cases on, and the sheet read back: people go before models ([bench/review](bench/review/README.md) has two ready) |
-| `phil/brief` | a question and its rulings in words, for a builder |
+| `phil/brief` | a question and its rulings in words, for a builder; `-s` with the shortest rules that give them |
 | `phil/entails` | many questions of entailment put to a file's statements at once, all and some among them; it says when one was not settled |
 | `phil/theorize` | theories of a puzzle, each by a builder blind to the others, sent back until the prover finds no fault; `-a` one that must differ from a theory held |
 | `phil/weigh` | what a theory does to a puzzle and to judged cases: what it derives, takes for granted, denies and leaves open, the parts that do no work, and whether it only drops a claim |
 | `phil/rival` | theories in different terms set against each other: which the puzzle cannot tell apart, and the case that parts the rest |
 | `phil/crucial` | the combinations of a question's facts on which theories part, by rule |
-| `phil/trial` | cases written where theories part, by a model not told why, and judged blind: what decides between theories that fit all that was ruled before |
+| `phil/rules` | the shortest rules that give a set of rulings, by trying them all: what a theory has to do better than; `-d` the cases that would tell most between them |
+| `phil/trial` | cases written where theories part, and where the short rules do, by a model not told why, and judged blind: what decides between theories that fit all that was ruled before, and shows them wrong together |
 | `phil/wander` | philosophy with nobody asking the questions: a puzzle, cases judged, theories held to them, a dissenter, a trial of them on cases where they part, and the next puzzle in what they leave unsettled |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
 | `phil/quote` | a document's quotations held word by word to the edition quoted (`-e`, plain text) or, with none given, to the passage it is cited to (*Republic* 514a) in every edition of that work in `lib/phil/editions`: words left out with no ellipsis, put in or changed, parts out of order, words that are the work's but at another page, nothing like it there; no model, no network |
@@ -501,6 +502,7 @@ ROOT=/path/to/infernode tests/argue_test.sh      # phil/argue calling a fake mod
 ROOT=/path/to/infernode tests/read_test.sh       # phil/read's readers blinded: what they cannot see, by name or device
 ROOT=/path/to/infernode tests/theorize_test.sh   # phil/theorize over a scripted model: theories sent back, and one that must differ
 ROOT=/path/to/infernode tests/entails_z3_test.sh # phil/entails against Z3, on random theories of all and some
+ROOT=/path/to/infernode tests/rules_test.sh      # phil/rules against the same rules found another way
 ROOT=/path/to/infernode tests/poll_test.sh       # phil/poll: what a judge is told and is not, and a model that never answers
 ROOT=/path/to/infernode tests/refine_test.sh     # phil/refine over a scripted model
 ROOT=/path/to/infernode tests/format_test.sh     # every logic file rewritten and proved the same; countermodels checked; tableaux close
