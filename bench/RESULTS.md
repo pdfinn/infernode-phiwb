@@ -678,6 +678,59 @@ What it showed:
   had answered. It is replaced by `judge/kind.tsv`, 100 claims in words,
   drawn afresh, with those in a key.
 
+## Two model families (24 December 2026)
+
+Claude (`claude-opus-5-5`, through claude-gate) and Codex
+(`gpt-6.3-astra`, through codex-gate), each an llmsrv at `/mnt/reader`,
+reading in turn: `argue -n 3 -k 4`, two readings by each to a run, prompt
+`48e3990c5a0a`, the prover as of `1b318ff`. The control is the same day's,
+the same but for `/mnt/reader`: four readings by Claude. 78 runs each on
+the gold set and 27 on the held-out passages, none failed. Output in
+[results/2026-12-24-two/](results/2026-12-24-two/).
+
+Pairs of readings of a passage, over the sentences both read, and the
+interval by drawing passages again:
+
+| Gold set | Alike |
+|---|---|
+| two readings by one family (152 pairs) | 65% (58 to 72) |
+| two by different families (304 pairs) | 49% (40 to 58) |
+| all four, both families reading | 36% (27 to 47) |
+| all four, Claude alone | 53% (44 to 62) |
+
+On the held-out passages 74% (222 of 298) within a family, 54% (349 of
+651) across. Agreement by one model with itself overstates what is agreed.
+
+By `score.py`, the disputed passages out:
+
+| Gold set | Runs | Claude alone | Both |
+|---|---|---|---|
+| inference: located / detected / missed | 33 | 24 / 5 / 4 | 29 / 2 / 2 |
+| equivocation: located / detected / missed | 15 | 7 / 7 / 1 | 9 / 6 / 0 |
+| faulty, and called invalid | 48 | 15 | 25 |
+| valid, and called invalid | 24 | 0 | 4 |
+
+The last two rows are the plain ones, and both differences stand clear of
+none when passages are drawn again: 21 points more of the faulty called
+invalid (4 to 37), and 17 points more of the valid (4 to 33). So the
+second family makes the tool readier to say an argument fails, rightly
+more often than not. "Located" is any finding at the gold sentence,
+whatever it says: whether it is the fault is the judge's to say.
+
+Of the four false alarms, two are Codex's readings of Hume on induction,
+which leave the step to "circular" without what it needs. Two are a slip
+of the pen: the reading states the assumption a step needs and leaves it
+out of the step's `from`, and the prover says so ("add it to its from").
+Readings by both arms slip so, 10 runs in 78 by Claude alone and 6 by
+both; on the valid passages it cost a verdict only here.
+
+What this does not show. Claude read first in every run, so the others
+wrote with its atoms, and Claude settled what they differed on: how the
+two would divide a text each on its own is not measured. Codex alone was
+not run. The gate gives Codex its default effort (low) and no
+temperature. Held-out passages have no gold sentence, and the Claude runs
+of them (results/2026-12-24-heldout/) are three readings, not four.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

@@ -1,0 +1,10 @@
+# reading 2 of spinoza-god.md by claude-opus-5-5
+logic	s5
+atom	exists	God exists
+atom	essence_involves_existence	God's essence involves existence
+# S4: if God does not exist (conceivably), his essence does not involve existence; read as necessary conditional
+P1	S4	□(¬exists → ¬essence_involves_existence)
+# S5 via Prop. vii: it is absurd that God's essence does not involve existence; read as necessarily his essence involves existence
+P2	S5	□essence_involves_existence
+C	S6	□exists	from P1 P2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

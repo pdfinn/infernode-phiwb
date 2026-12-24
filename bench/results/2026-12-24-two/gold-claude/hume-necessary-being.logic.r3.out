@@ -1,0 +1,17 @@
+# 4 readings by claude-opus-5-5, compared
+hume-necessary-being.md:1: argue/negation: hume-necessary-being.logic.r3 P1 (S1): the sentence says "nothing", but P1 denies nothing it speaks of: it reads "for every x, if the existence of x is demonstrable, then the non-existence of x implies a contradiction"
+hume-necessary-being.md:1: argue/negation: hume-necessary-being.logic.r3.2 P1 (S1): the sentence says "nothing", but P1 denies nothing it speaks of: it reads "for every x, if the existence of x is demonstrable, then the non-existence of x implies a contradiction"
+hume-necessary-being.md:1: argue/negation: hume-necessary-being.logic.r3.3 P1 (S1): the sentence says "nothing", but P1 denies nothing it speaks of: it reads "for every x, if the existence of x is demonstrable, then the non-existence of x implies a contradiction"
+hume-necessary-being.md:1: argue/negation: hume-necessary-being.logic.r3.4 P1 (S1): the sentence says "nothing", but P1 denies nothing it speaks of: it reads "for every x, if the existence of x is demonstrable, then the non-existence of x implies a contradiction"
+hume-necessary-being.logic.r3: argue/readings-agree 5
+hume-necessary-being.logic.r3: argue/readings-differ 0
+hume-necessary-being.logic.r3: argue/verdicts-agree 1
+hume-necessary-being.logic.r3: argue/mismatches 1
+hume-necessary-being.logic.r3.2: argue/mismatches 1
+hume-necessary-being.logic.r3.3: argue/mismatches 1
+hume-necessary-being.logic.r3.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: hume-necessary-being.logic.r3
+# argument written to hume-necessary-being.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+hume-necessary-being.md:1: argue/negation: P1 (S1): the sentence says "nothing", but P1 denies nothing it speaks of: it reads "for every x, if the existence of x is demonstrable, then the non-existence of x implies a contradiction"
+hume-necessary-being.md:1: argue/assumed: C1 (S4): follows only by A1, which the text never states: state it, or argue for it
+hume-necessary-being.logic.r3: argue/valid 1

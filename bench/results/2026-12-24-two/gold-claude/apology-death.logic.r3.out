@@ -1,0 +1,20 @@
+# 4 readings by claude-opus-5-5, compared
+apology-death.logic.r3: argue/readings: what the text leaves unstated is read 2 ways: apology-death.logic.r3 and apology-death.logic.r3.4 have "single_night ∧ dreamless_best → gain"; apology-death.logic.r3.2 and apology-death.logic.r3.3 have "single_night ∧ dreamless_best → (nothing → gain)"; they differ when only "a night of sleep undisturbed even by dreams is better and more pleasant than most days and nights of life" and "eternity is then only a single night" are true, which the second allows
+apology-death.md:1: argue/or: apology-death.logic.r3 P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either death is a state of nothingness and utter unconsciousness, like dreamless sleep or death is a change and migration of the soul from this world to another"; if not both, say so with & !(... & ...)
+apology-death.md:1: argue/or: apology-death.logic.r3.2 P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either death is a state of nothingness and utter unconsciousness, like dreamless sleep or death is a change and migration of the soul from this world to another"; if not both, say so with & !(... & ...)
+apology-death.md:1: argue/or: apology-death.logic.r3.3 P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either death is a state of nothingness and utter unconsciousness, like dreamless sleep or death is a change and migration of the soul from this world to another"; if not both, say so with & !(... & ...)
+apology-death.md:1: argue/or: apology-death.logic.r3.4 P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either death is a state of nothingness and utter unconsciousness, like dreamless sleep or death is a change and migration of the soul from this world to another"; if not both, say so with & !(... & ...)
+apology-death.logic.r3: argue/readings-agree 5
+apology-death.logic.r3: argue/readings-differ 1
+apology-death.logic.r3: argue/verdicts-agree 1
+apology-death.logic.r3: argue/mismatches 1
+apology-death.logic.r3.2: argue/mismatches 1
+apology-death.logic.r3.3: argue/mismatches 1
+apology-death.logic.r3.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: apology-death.logic.r3
+# argument written to apology-death.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+apology-death.md:1: argue/or: P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either death is a state of nothingness and utter unconsciousness, like dreamless sleep or death is a change and migration of the soul from this world to another"; if not both, say so with & !(... & ...)
+apology-death.md:1: argue/assumed: C1 (S4): follows only by A1, which the text never states: state it, or argue for it
+apology-death.md:1: argue/own-sentence: C1 (S4): needs P3, read from the conclusion's own sentence: check that S4 gives it as its reason and does not conclude it
+apology-death.md:1: argue/own-sentence: C (S1): needs P1, read from the conclusion's own sentence: check that S1 gives it as its reason and does not conclude it
+apology-death.logic.r3: argue/valid 1

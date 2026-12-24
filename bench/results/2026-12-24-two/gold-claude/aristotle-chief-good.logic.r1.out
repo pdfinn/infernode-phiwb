@@ -1,0 +1,21 @@
+# 4 readings by claude-opus-5-5, compared
+aristotle-chief-good.md:1: argue/reported-as-premise: C (S1): C rests on P1, which reports what common says: a work's account of another's claim is not its premise; if the work holds it, it says so on a line of its own
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1 P2 (S1): the sentence says "some", but P2 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1.2 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1.3 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1.4 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.logic.r1: argue/readings-agree 2
+aristotle-chief-good.logic.r1: argue/readings-differ 0
+aristotle-chief-good.logic.r1: argue/verdicts-agree 1
+aristotle-chief-good.logic.r1: argue/mismatches 1
+aristotle-chief-good.logic.r1.2: argue/mismatches 1
+aristotle-chief-good.logic.r1.3: argue/mismatches 1
+aristotle-chief-good.logic.r1.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: aristotle-chief-good.logic.r1
+# argument written to aristotle-chief-good.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+aristotle-chief-good.md:1: argue/reported-as-premise: C (S1): C rests on P1, which reports what common says: a work's account of another's claim is not its premise; if the work holds it, it says so on a line of its own
+aristotle-chief-good.md:1: argue/quantifier: P2 (S1): the sentence says "some", but P2 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/unlinked: C (S1): the conclusion speaks of ""that which all things aim at" is a by no means bad description of the Chief Good", which no premise mentions: nothing links it to them
+aristotle-chief-good.md:1: argue/invalid: C (S1): does not follow: when nothing is true, the conclusion fails, and there are no premises
+aristotle-chief-good.md:1: argue/countermodel: C (S1): D = {another}; good_description = F
+aristotle-chief-good.logic.r1: argue/valid 0

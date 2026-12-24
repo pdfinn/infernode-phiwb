@@ -1,0 +1,18 @@
+# 4 readings by claude-opus-5-5, compared
+aquinas-ontological-objection.logic.r1: argue/readings: what the text leaves unstated is read 3 ways: aquinas-ontological-objection.logic.r1 and aquinas-ontological-objection.logic.r1.3 have "god_signifies_greatest ∧ actual_greater ∧ god_mental → god_actual" and "god_actual → known_on_terms(god_exists_prop)"; aquinas-ontological-objection.logic.r1.2 has "god_signifies_greatest ∧ actual_greater ∧ god_mental → god_actual" and "god_mental ∧ god_actual → known_on_terms(god_exists_prop)"; they differ when only "by the word "God" is signified that thing than which nothing greater can be conceived", "that which exists actually and mentally is greater than that which exists only mentally" and "God exists actually" are true, which the second allows; aquinas-ontological-objection.logic.r1.4 has "god_actual → known_on_terms(god_exists_prop)"
+aquinas-ontological-objection.logic.r1: argue/readings: U1: aquinas-ontological-objection.logic.r1, aquinas-ontological-objection.logic.r1.2 and aquinas-ontological-objection.logic.r1.3 take for granted "if (by the word "God" is signified that thing than which nothing greater can be conceived and that which exists actually and mentally is greater than that which exists only mentally and as soon as the word "God" is understood, God exists mentally), then God exists actually"; aquinas-ontological-objection.logic.r1.4 does not
+aquinas-ontological-objection.logic.r1: argue/answered: U1: answered yes, which keeps aquinas-ontological-objection.logic.r1, aquinas-ontological-objection.logic.r1.2 and aquinas-ontological-objection.logic.r1.3, to: Does the text's argument take this for granted, whether or not it says so: "if (by the word "God" is signified that thing than which nothing greater can be conceived and that which exists actually and mentally is greater than that which exists only mentally and as soon as the word "God" is understood, God exists mentally), then God exists actually"? Answer yes if the author would accept it as part of the argument.
+aquinas-ontological-objection.logic.r1: argue/verdicts: valid as aquinas-ontological-objection.logic.r1, aquinas-ontological-objection.logic.r1.2, aquinas-ontological-objection.logic.r1.3 read it, not as the others do: which reading is right decides the verdict
+aquinas-ontological-objection.logic.r1: argue/readings-agree 5
+aquinas-ontological-objection.logic.r1: argue/readings-differ 1
+aquinas-ontological-objection.logic.r1: argue/verdicts-agree 0
+aquinas-ontological-objection.logic.r1: argue/mismatches 0
+aquinas-ontological-objection.logic.r1.2: argue/mismatches 0
+aquinas-ontological-objection.logic.r1.3: argue/mismatches 0
+aquinas-ontological-objection.logic.r1.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aquinas-ontological-objection.logic.r1
+# argument written to aquinas-ontological-objection.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+aquinas-ontological-objection.md:1: argue/assumed: C1 (S7): follows only by A1, which the text never states: state it, or argue for it
+aquinas-ontological-objection.md:1: argue/own-sentence: C1 (S7): needs P5, read from the conclusion's own sentence: check that S7 gives it as its reason and does not conclude it
+aquinas-ontological-objection.md:1: argue/assumed: C2 (S4): follows only by A2, which the text never states: state it, or argue for it
+aquinas-ontological-objection.logic.r1: argue/valid 1

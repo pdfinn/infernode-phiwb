@@ -1,0 +1,27 @@
+# 4 readings by claude-opus-5-5, compared
+republic-function.md:5: argue/readings: S4 is read 2 ways: republic-function.logic.r2, republic-function.logic.r2.2 and republic-function.logic.r2.4 have "fulfils_ends ↔ lives_well"; republic-function.logic.r2.3 has nothing from it; they differ when only "the soul fulfils its own ends (ruling, superintending, living)" is true, which the second allows
+republic-function.md:5: argue/answered: S4: answered yes, which keeps republic-function.logic.r2.3, to: Suppose "the soul fulfils its own ends (ruling, superintending, living)" is true and "he lives well" is false. Is S4, "And is not life to be reckoned among the ends of the soul?", true then?
+republic-function.md:17: argue/readings: S10 is read 2 ways: republic-function.logic.r2, republic-function.logic.r2.3 and republic-function.logic.r2.4 have nothing from it; republic-function.logic.r2.2 has "soul_excellent → fulfils_ends"; they differ when only "the soul has its excellence" is true, which the first allows
+republic-function.md:17: argue/answered: S10: answered no, which keeps republic-function.logic.r2.2, to: Suppose "the soul has its excellence" is true and "the soul fulfils its own ends (ruling, superintending, living)" is false. Is S10, "Then an evil soul must necessarily be an evil ruler and superintendent, and the good soul a good ruler?", true then?
+republic-function.logic.r2: argue/readings: what the text leaves unstated is read 3 ways: republic-function.logic.r2 and republic-function.logic.r2.4 have "soul_excellent → fulfils_ends"; republic-function.logic.r2.2 has nothing from it; they differ when only "the soul has its excellence" is true, which the second allows; republic-function.logic.r2.3 has "soul_excellent → fulfils_ends" and "fulfils_ends ↔ lives_well"
+republic-function.md:5: argue/unfaithful: republic-function.logic.r2 P3 (S4): the sentence has no word of "he lives well": is it the sentence P3 came from?
+republic-function.md:41: argue/unfaithful: republic-function.logic.r2 C (S22): the sentence has no word of "the soul (man) is just": is it the sentence C came from?
+republic-function.md:5: argue/unfaithful: republic-function.logic.r2.2 P4 (S4): the sentence has no word of "he lives well": is it the sentence P4 came from?
+republic-function.md:41: argue/unfaithful: republic-function.logic.r2.2 C (S22): the sentence has no word of "the soul (man) is just": is it the sentence C came from?
+republic-function.md:41: argue/unfaithful: republic-function.logic.r2.3 C (S22): the sentence has no word of "the soul (man) is just": is it the sentence C came from?
+republic-function.md:5: argue/unfaithful: republic-function.logic.r2.4 P3 (S4): the sentence has no word of "he lives well": is it the sentence P3 came from?
+republic-function.md:41: argue/unfaithful: republic-function.logic.r2.4 C (S22): the sentence has no word of "the soul (man) is just": is it the sentence C came from?
+republic-function.logic.r2: argue/readings-agree 5
+republic-function.logic.r2: argue/readings-differ 3
+republic-function.logic.r2: argue/verdicts-agree 1
+republic-function.logic.r2: argue/answers-split: no reading agrees with all 2 answers (republic-function.logic.r2 0, republic-function.logic.r2.2 1, republic-function.logic.r2.3 1, republic-function.logic.r2.4 0 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+republic-function.logic.r2: argue/mismatches 2
+republic-function.logic.r2.2: argue/mismatches 2
+republic-function.logic.r2.3: argue/mismatches 1
+republic-function.logic.r2.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: republic-function.logic.r2.3
+# argument written to republic-function.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+republic-function.md:33: argue/unfaithful: C2 (S18): the sentence has no word of "the soul (man) is just": is it the sentence C2 came from?
+republic-function.md:41: argue/unfaithful: C (S22): the sentence has no word of "the soul (man) is just": is it the sentence C came from?
+republic-function.md:25: argue/assumed: C1 (S14): follows only by A1 and A2, which the text never states: state it, or argue for it
+republic-function.logic.r2: argue/valid 1

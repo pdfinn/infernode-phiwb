@@ -1,0 +1,23 @@
+# 4 readings by claude-opus-5-5, compared
+spinoza-god.md:3: argue/readings: S4 is read 2 ways: spinoza-god.logic.r1 and spinoza-god.logic.r1.3 have "¬exists → ¬essence_involves_existence"; spinoza-god.logic.r1.2 and spinoza-god.logic.r1.4 have "□(¬exists → ¬essence_involves_existence)"; they differ when only "God exists" and "God's essence involves existence" are true, which the first allows
+spinoza-god.md:3: argue/modal-ambiguous: S4 is read spinoza-god.logic.r1 and spinoza-god.logic.r1.3 with no modality; spinoza-god.logic.r1.2 and spinoza-god.logic.r1.4 as what is necessary or possible: the text does not say which it means
+spinoza-god.md:3: argue/answered: S4: answered no, which keeps spinoza-god.logic.r1.2 and spinoza-god.logic.r1.4, to: Suppose "God exists" and "God's essence involves existence" are true and "necessarily, (if it is not so that God exists, then it is not so that God's essence involves existence)" and "necessarily, (if it is not so that God exists, then it is not so that God's essence involves existence)" are false. Is S4, "Proof.--If this be denied, conceive, if possible, that God does not exist: then his essence does not involve existence.", true then?
+spinoza-god.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: spinoza-god.logic.r1 has "□(¬exists → ¬essence_involves_existence)"; spinoza-god.logic.r1.2, spinoza-god.logic.r1.3 and spinoza-god.logic.r1.4 have nothing from it; they differ when nothing is true, which the second allows
+spinoza-god.logic.r1: argue/readings: U1: spinoza-god.logic.r1, spinoza-god.logic.r1.2 and spinoza-god.logic.r1.4 take for granted "necessarily, (if it is not so that God exists, then it is not so that God's essence involves existence)"; spinoza-god.logic.r1.3 does not
+spinoza-god.logic.r1: argue/answered: U1: answered yes, which keeps spinoza-god.logic.r1, spinoza-god.logic.r1.2 and spinoza-god.logic.r1.4, to: Does the text's argument take this for granted, whether or not it says so: "necessarily, (if it is not so that God exists, then it is not so that God's essence involves existence)"? Answer yes if the author would accept it as part of the argument.
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r1 P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r1.2 P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r1.3 P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r1.4 P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.logic.r1: argue/verdicts: valid as spinoza-god.logic.r1, spinoza-god.logic.r1.2, spinoza-god.logic.r1.4 read it, not as the others do: which reading is right decides the verdict
+spinoza-god.logic.r1: argue/readings-agree 2
+spinoza-god.logic.r1: argue/readings-differ 2
+spinoza-god.logic.r1: argue/verdicts-agree 0
+spinoza-god.logic.r1: argue/mismatches 1
+spinoza-god.logic.r1.2: argue/mismatches 1
+spinoza-god.logic.r1.3: argue/mismatches 1
+spinoza-god.logic.r1.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: spinoza-god.logic.r1.2
+# argument written to spinoza-god.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+spinoza-god.md:3: argue/unfaithful: P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.logic.r1: argue/valid 1

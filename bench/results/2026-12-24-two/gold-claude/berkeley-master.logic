@@ -1,0 +1,19 @@
+# the argument of berkeley-master.md as claude-opus-5-5 read it: check that it says what the text says
+atom	imagine_unperceived	one can imagine trees or books existing with nobody by to perceive them
+atom	conceive_possible_unperceived	one can conceive it possible that the objects of thought exist without the mind
+atom	only_framing_ideas	imagining them is only framing ideas of books and trees while omitting to frame the idea of a perceiver
+atom	perceive_while	you yourself perceive or think of them all the while
+atom	conceive_unconceived	one conceives the objects existing unconceived or unthought of
+atom	repugnant	conceiving things existing unconceived is a manifest repugnancy
+atom	only_ideas	when we try to conceive external bodies we are only contemplating our own ideas
+O1	S1	imagine_unperceived → conceive_possible_unperceived	against C
+R1	S2	imagine_unperceived → only_framing_ideas	against O1
+P1	S2	only_framing_ideas
+P2	S3	perceive_while
+P3	S5	conceive_possible_unperceived → conceive_unconceived	kind conceptual
+P4	S5	repugnant	kind conceptual
+P5	S5	repugnant → ¬conceive_unconceived	kind conceptual
+P6	S6	only_ideas
+C1	S4	only_framing_ideas ∧ perceive_while	from P1 P2
+C	S4	¬conceive_possible_unperceived	from P3 P4 P5
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

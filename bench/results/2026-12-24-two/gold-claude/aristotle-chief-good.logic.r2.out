@@ -1,0 +1,15 @@
+# 4 readings by claude-opus-5-5, compared
+aristotle-chief-good.logic.r2: argue/readings-agree 2
+aristotle-chief-good.logic.r2: argue/readings-differ 0
+aristotle-chief-good.logic.r2: argue/verdicts-agree 1
+aristotle-chief-good.logic.r2: argue/mismatches 0
+aristotle-chief-good.logic.r2.2: argue/mismatches 0
+aristotle-chief-good.logic.r2.3: argue/mismatches 0
+aristotle-chief-good.logic.r2.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aristotle-chief-good.logic.r2
+# argument written to aristotle-chief-good.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+aristotle-chief-good.md:1: argue/unlinked: C (S1): the conclusion speaks of ""that which all things aim at" is a good description of the Chief Good", which no premise mentions: nothing links it to them
+aristotle-chief-good.md:1: argue/invalid: C (S1): does not follow: when nothing is true, every premise holds and the conclusion fails
+aristotle-chief-good.md:1: argue/countermodel: C (S1): D = {another}; desc_chief_good = F, aims = ∅, good = ∅, pursuit = ∅
+aristotle-chief-good.md:1: argue/unlinked: P2 (S1): P2 is the only statement about "x is an art, a science reduced to a teachable form, an action or a moral choice", "y is a good" and "x aims at y": as written it cannot bear on the conclusion; was the same thing named two ways?
+aristotle-chief-good.logic.r2: argue/valid 0

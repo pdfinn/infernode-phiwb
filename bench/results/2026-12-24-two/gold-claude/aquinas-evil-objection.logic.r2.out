@@ -1,0 +1,18 @@
+# 4 readings by claude-opus-5-5, compared
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2.2 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2.3 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2.4 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.logic.r2: argue/readings-agree 5
+aquinas-evil-objection.logic.r2: argue/readings-differ 0
+aquinas-evil-objection.logic.r2: argue/verdicts-agree 1
+aquinas-evil-objection.logic.r2: argue/mismatches 1
+aquinas-evil-objection.logic.r2.2: argue/mismatches 1
+aquinas-evil-objection.logic.r2.3: argue/mismatches 1
+aquinas-evil-objection.logic.r2.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: aquinas-evil-objection.logic.r2
+# argument written to aquinas-evil-objection.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+aquinas-evil-objection.md:1: argue/negation: P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: C1 (S3): the sentence says "no", but C1 denies nothing it speaks of: it reads "if God exists, then evil would be altogether destroyed (no evil discoverable)"
+aquinas-evil-objection.md:1: argue/assumed: C (S4): follows only by A1, which the text never states: state it, or argue for it
+aquinas-evil-objection.logic.r2: argue/valid 1

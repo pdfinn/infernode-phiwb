@@ -1,0 +1,19 @@
+# reading 4 of locke-labour.md by claude-opus-5-5
+atom	common	the earth and all inferior creatures are common to all men
+atom	own_person	every man has a property in his own person
+atom	labour_his	the labour of his body and the work of his hands are properly his
+atom	removes	he removes a thing out of the state that nature hath provided
+atom	mixed	he hath mixed his labour with it and joined to it something that is his own
+atom	property	he thereby makes it his property
+atom	excludes	the labour annexed to it excludes the common right of other men
+atom	enough	there is enough, and as good, left in common for others
+A1	-	excludes → property
+P1	S1	common ∧ own_person
+P2	S2	labour_his
+P3	S3	removes → mixed
+C1	S3	removes → property	from P3 P4 A1
+P4	S3	mixed ∧ labour_his → property
+P5	S4	removes → mixed
+P6	S4	labour_his ∧ mixed ∧ enough → excludes
+C	S4	removes ∧ enough → excludes	from P2 P5 P6
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

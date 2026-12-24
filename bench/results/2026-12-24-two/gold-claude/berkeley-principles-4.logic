@@ -1,0 +1,14 @@
+# the argument of berkeley-principles-4.md as claude-opus-5-5 read it: check that it says what the text says
+# the argument of berkeley-principles-4.md as claude-opus-5-5 read it: check that it says what the text says
+# The logic s5 line is dropped: quantified formulas take no modal operators, and "manifest contradiction" / "plainly repugnant" are written non-modally
+atom	sensible(x)	x is a sensible object (house, mountain, river)
+atom	perceived_by_sense(x)	x is a thing we perceive by sense
+atom	idea(x)	x is one of our own ideas or sensations
+atom	exists_unperceived(x)	x exists unperceived (has an existence distinct from being perceived by the understanding)
+P1	S1	∃x (sensible(x) ∧ exists_unperceived(x))	says men	kind empirical
+P2	S3	∀x (sensible(x) → perceived_by_sense(x))	kind conceptual
+P3	S3	∀x (perceived_by_sense(x) → idea(x))
+P4	S3	∀x (idea(x) → ¬exists_unperceived(x))	kind conceptual
+# "plainly repugnant" read as a conceptual impossibility, written here as a plain universal denial
+C	S2	¬∃x (sensible(x) ∧ exists_unperceived(x))	from P2 P3 P4
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

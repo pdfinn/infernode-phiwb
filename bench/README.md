@@ -89,8 +89,10 @@ the order each closes the most (STATUS.md, items 5 and 6).
    - [x] the gold the runs showed to be wrong set aside (`disputed`)
    - [x] the prover's counterexample to "every ... some", which was a
      world with nothing in it and told a reader nothing, has individuals
-   - [ ] a run by readers of two families (item 2), with the tools and
-     prompts as they are to be judged, and neither changed after
+   - [x] a run by readers of two families (item 2)
+   - [ ] the tools and prompts frozen: whether a step's `from` that leaves
+     out an assumption the reading states is mended (RESULTS.md, "Two
+     model families"), decided and the run scored again first
    - [ ] each reference in a gold file looked up in the book it names
    - [ ] the packet made, and the judge
 
@@ -104,8 +106,9 @@ the order each closes the most (STATUS.md, items 5 and 6).
            n[$2] += p[2]; s[$2] += a[2]; t[$2] += d[2] }
            END { for(k in n) print k, n[k], "pairs", s[k], "of", s[k] + t[k], "sentences alike" }'
 
-   Still to do: a gold run made so, those two numbers in RESULTS.md,
-   and a fault found by one family only listed by `score.py`.
+   Done on the gold and held-out sets, with Claude alone as control
+   (RESULTS.md, "Two model families"). Still to do: a fault found by
+   one family only listed by `score.py`.
 3. **Canon and held-out scored apart.** Each `gold/<id>.gold` says
    whether its fault is in the standard literature (Kenny, Geach,
    Moore, the commentaries named) or planted here; RESULTS.md gives

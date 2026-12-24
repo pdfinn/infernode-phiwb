@@ -1,0 +1,13 @@
+# 4 readings by claude-opus-5-5, compared
+hume-motivation.logic.r3: argue/readings: what the text leaves unstated is read 2 ways: hume-motivation.logic.r3 has "from_reason → reason_influence"; hume-motivation.logic.r3.2, hume-motivation.logic.r3.3 and hume-motivation.logic.r3.4 have "from_reason ∧ influence → reason_influence"; they differ when only "morals are derived from reason" is true, which the second allows
+hume-motivation.logic.r3: argue/readings-agree 3
+hume-motivation.logic.r3: argue/readings-differ 1
+hume-motivation.logic.r3: argue/verdicts-agree 1
+hume-motivation.logic.r3: argue/mismatches 0
+hume-motivation.logic.r3.2: argue/mismatches 0
+hume-motivation.logic.r3.3: argue/mismatches 0
+hume-motivation.logic.r3.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hume-motivation.logic.r3.2
+# argument written to hume-motivation.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+hume-motivation.md:1: argue/assumed: C (S4): follows only by A1, which the text never states: state it, or argue for it
+hume-motivation.logic.r3: argue/valid 1
