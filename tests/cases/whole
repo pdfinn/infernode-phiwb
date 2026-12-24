@@ -1,7 +1,6 @@
-# phil/wander over two puzzles, with no model: stand-ins as in cases/tried.  It
-# ends with one theory of both questions, and the law that rulings of both hang on;
-# over three, the last is kept, and the theory of the first two carried to it, as it is
-# and turned round
+# phil/wander over three puzzles, with no model: stand-ins as in cases/tried.  It
+# keeps an account of its questions: the one held is tried on each new question, as it is
+# and turned round, and then one is built of all, with the law that rulings of several hang on
 load std
 mkdir -p /tmp/stand /tmp/given
 cp data/tried/* /tmp/given
@@ -19,18 +18,18 @@ d=/tmp/given
 out='a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; o=${hd ${tl $a}}; '
 stand read $out^'if {~ $o *links} {cp '^$d^'/links $o} {cp '^$d^'/puzzle.logic $o}'
 stand vary $out^'cp '^$d^'/question.logic $o'
-stand theorize 'x=$*; '^$out^'if {~ $o *whole*} {cp '^$d^'/whole $o} {~ -a $x} {cp '^$d^'/two $o} {cp '^$d^'/one $o}'
+stand theorize 'x=$*; '^$out^'if {~ $o *account*} {cp '^$d^'/whole $o} {~ -a $x} {cp '^$d^'/two $o} {cp '^$d^'/one $o}'
 stand poll 'cat '^$d^'/verdicts'
 echo thanks > /tmp/subject
 {
 	pctl forkns
 	bind -b /tmp/stand /dis/phil
-	phil/wander -r 2 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/one theory of/,$p'
-	echo '== the last of three kept'
-	phil/wander -b -r 3 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/one theory of/,$p'
+	phil/wander -b -r 3 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/^# (what the account|an account)/,/^# (puzzle|what the th)/p'
 }
-cat /tmp/wd/whole.2.rulings
-grep '^P' /tmp/wd/whole.theory.1.turned
-echo '== asked for the third, with -b'
-sed -n '/^These puzzles/,$p' /tmp/wd/3.asked
+echo '== the second of two merged'
+cat /tmp/wd/account.2.2.rulings
+echo '== turned round'
+grep '^P' /tmp/wd/account.2.theory.1.turned
+echo '== asked for the third'
+sed -n '/^The account held/,$p' /tmp/wd/3.asked
 rm -rf /tmp/wd /tmp/stand /tmp/given /tmp/subject

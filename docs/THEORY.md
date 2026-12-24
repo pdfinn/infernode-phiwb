@@ -24,7 +24,7 @@ like any other.
 | `phil/merge` | no | several questions and their rulings as one, for a theory of them all |
 | `phil/rules` | no | the shortest rules, of all of four facts or fewer, that give a set of rulings; `-d` the cases that would tell most between them, `-t` the shortest as a theory, to weigh beside the rest |
 | `phil/trial` | by the others | cases written where theories part and where the short rules do, judged, and the theories weighed on them |
-| `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, a trial and the theories built again, then a puzzle in what is left; at the end one theory of all its questions unsettled |
+| `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, a trial and the theories built again, then a puzzle in what is left; beside them an account of all its questions, tried on each new one unsettled |
 
 `phil/read` does the asking in all of them: a builder is a reader, in a
 name space of its own, and what checks its work is a command (`-c`).
@@ -164,13 +164,16 @@ law (`phil/merge`, then `phil/weigh` with a `-r` for each):
 A law is a postulate in the theory's own notions alone, three or more, that rulings of more than one
 question hang on: the prover takes it away and sees which are lost. One name for what each question settles for itself is
 not a law, and theories asked only to cover several questions had just that
-([results](../bench/RESULTS.md#what-carries-over-24-december-2026)). `phil/wander` ends so with two rounds or more.
+([results](../bench/RESULTS.md#what-carries-over-24-december-2026)).
 
 Having a law is needed and is not enough. Builders gave one just as readily for three invented rules that
 have nothing to do with each other: where there is a ground and nothing defeats it is a form that holds
 whatever is poured in, when whoever says what counts as a ground can see the rulings. What
-tells is a question whose rulings neither the builder nor whoever makes the links has seen (`phil/carry`). With three rounds or more `phil/wander`
-keeps its last question for that, and carries the theory to it as it is and turned round.
+tells is a question whose rulings neither the builder nor whoever makes the links has seen (`phil/carry`).
+
+`phil/wander` therefore keeps an account of its questions. Each new question first tries the account held, which has
+not seen it, as it is and turned round; then the account is built again with that question in it. What each account
+said of the next question is its record (`account.N.tried`). With `-b` the puzzles are asked for where the account may be wrong.
 
 What a theory gets right of cases chosen because theories part there says
 nothing of how often it is right. The cases kept from the builders

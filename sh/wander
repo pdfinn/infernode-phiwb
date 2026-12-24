@@ -26,13 +26,15 @@
 # theories of the puzzle alone, which need explain nothing.  -w has the
 # question put with roles (phil/vary -w).
 #
-# With two rounds or more it ends by asking for one theory of all its questions
-# (phil/merge), which must have a law that rulings of more than one hang on, and says
-# whether there is one.  Any questions can be given a law by one who sees their
-# rulings; so with three rounds or more the last question is kept from the
-# builders, and what the theory says of it is tried by its rulings
-# (phil/carry), as it is and turned round, which is the control: only a theory that does
-# much better than itself turned round has said anything of a question it was not made for.
+# Beside the theories of each question it keeps an account of all the questions so far
+# (phil/merge), which must have a law that rulings of more than one hang on.  Any
+# questions can be given a law by one who sees their rulings.  So each question, before
+# it is taken into the account, tries the account that was held: what that says of it is
+# found by phil/carry and set against its rulings, as it is and turned round, which is
+# the control: only an account that does much better than itself turned round has said
+# anything.  Then one is built of all the questions, that one among them; so the last
+# account answers for every question, and what those before it did with a question they
+# had not seen is its record.
 #
 # With -b each puzzle after the first is to come from another part of the subject, where the
 # theories held would have to say something if they are right and might say it
@@ -43,7 +45,8 @@
 # N.rulings (and N.told, N.held), N.puzzle.md (what a builder is given),
 # N.theory.1 ..., N.weighed, N.tested, N.rivals, N.rule; of trial K, N.trial.K.* and
 # the theories after it N.again.K.*, N.all.K.* the question and all that was judged by
-# then; and N.left; of all together, whole.*.  Nothing here says that a
+# then; and N.left; account.N.* the account of questions 1 to N, with account.N.tried
+# what it said of the next.  Nothing here says that a
 # theory is true.  The judges are models: a person who judges otherwise
 # adds a line to N.verdicts (phil/rulings), and the steps after it can
 # be run again.
@@ -176,9 +179,85 @@ fn judge {
 	}
 }
 
+# turned theory at: sets turn, the atoms of it to turn (phil/carry -x): what its questions
+# judge, in at.logic, and what its laws decide, by at.weighed
+fn turned {
+	th := $1
+	at := $2
+	turn=()
+	for j in `{
+		sed -n 's/^# judged: *([a-zA-Z0-9_]+).*/\1/p' $at^.logic
+		if {ftest -f $at^.weighed} {
+			for p in `{sed -n 's|^'^$th^': theory/law: (P[0-9]+): .*|\1|p' $at^.weighed} {
+				sed -n 's/^'^$p^'	-	(all [a-z0-9]+: *)*\(*([a-zA-Z0-9_]+)(\([^)]*\))? <->.*/\2/p' $th
+			}
+		}
+	} {
+		if {grep -s '^P[0-9]+	.*[^a-zA-Z0-9_]'^$j^'([^a-zA-Z0-9_]|$)' $th} {
+			turn=($turn -x $j)
+		}
+	}
+}
+
+# try question rulings: what the account held says of a question it has not seen
+fn try {
+	q := $1
+	r := $2
+	> $account^.tried
+	for th in $accounts {
+		turned $th $account
+		rm -f $th^.carried $th^.turned
+		phil/carry $m -o $th^.carried $th $q
+		phil/carry $m $turn -o $th^.turned $th $q
+		for c in carried turned {
+			if {ftest -s $th^.^$c} {
+				phil/weigh -r $r $q $th^.^$c >> $account^.tried
+			}
+		}
+	}
+	grep '(right|wrong|excludes|silent) [0-9]+$' $account^.tried
+}
+
+# take at: an account of all the questions in parts
+fn take {
+	at := $1
+	with := ()
+	k := 0
+	phil/merge -o $at $parts
+	for f in $parts {
+		if {~ $f *.ruled} {
+			k=`{echo $k^' + 1' | calc}
+			with=($with -r $at^.^$k^.rulings)
+		}
+	}
+	phil/theorize -n $n $m $with -o $at^.theory $at^.md $at^.logic
+	if {~ $n 1} {
+		mv $at^.theory $at^.theory.1
+	}
+	accounts=()
+	for j in `{seq 1 $n} {
+		accounts=($accounts $at^.theory.^$j)
+	}
+	account=$at
+	phil/weigh $with $at^.logic $accounts > $at^.weighed
+	echo '#' an account of $k questions
+	grep '^# (name|gives up)' $accounts
+	grep '(law|patchwork|incoherent|wrong|silent|excludes|undecided): |(laws|postulates|right|wrong|silent) [0-9]+$' $at^.weighed
+	for th in $accounts {
+		for p in `{sed -n 's|^'^$th^': theory/law: (P[0-9]+): .*|\1|p' $at^.weighed} {
+			echo '#' the law $p of $th
+			sed -n 's/^'^$p^'	-	//p' $th
+			sed -n 's/^# why '^$p^': //p' $th
+		}
+	}
+}
+
 mkdir -p $dir
 theories=()
 parts=()
+accounts=()
+account=()
+lastaccount=()
 last=()
 lastof=()
 lasttest=()
@@ -216,7 +295,21 @@ for i in `{seq 1 $rounds} {
 				grep '^(#|atom|P[0-9])' $t | grep -v '^# read '
 			}
 			echo
-			echo 'What the prover says of them:'
+			if {! ~ $#parts 0 2} {
+				echo 'The account held of all the questions so far:'
+				for t in $accounts {
+					echo
+					grep '^(#|atom|P[0-9])' $t | grep -v '^# read '
+				}
+				if {grep -s 'carried: theory/(wrong|excludes): ' $lastaccount^.tried} {
+					echo
+					echo 'Where the account before it was wrong of the last question:'
+					echo
+					grep 'carried: theory/(wrong|excludes): ' $lastaccount^.tried | sed 's/^[^ ]* //'
+				}
+				echo
+			}
+			echo 'What the prover says of the theories of the last question:'
 			echo
 			grep '(denies|open|takes|bare|wrong):|rival/(alike|stronger|weaker|contrary|differs):' $last^.weighed $last^.rivals $lasttest | sed 's/^[^ ]*: ([^ ]*: )?(theory|rival)/\2/'
 		}
@@ -325,80 +418,25 @@ for i in `{seq 1 $rounds} {
 		}
 		if {ftest -s $d^.ruled} {
 			parts=($parts $of $d^.ruled)
+			if {! ~ $#accounts 0} {
+				echo '#' what the account held says of question $i, which it has not seen
+				try $of $d^.ruled
+			}
+			if {~ $#parts 2} {
+				# of one question the account is the first theory of it
+				account=$dir^/account.^$i
+				cp $of $account^.logic
+				cp ${hd $theories} $account^.theory.1
+				accounts=$account^.theory.1
+			} {
+				lastaccount=$account
+				take $dir^/account.^$i
+			}
 		}
 		phil/crucial -r $d^.ruled $of $theories > $d^.left
 		if {ftest -s $d^.left} {
 			echo '#' what the theories of puzzle $i still part on
 			cat $d^.left
-		}
-	}
-}
-if {! ~ $#parts 0 2} {
-	whole=$dir^/whole
-	kept=()
-	if {! ~ $#parts 4} {
-		# the last question, and its rulings, kept
-		all=$parts
-		parts=()
-		while {! ~ $#all 2} {
-			parts=($parts ${hd $all})
-			all=${tl $all}
-		}
-		kept=$all
-	}
-	phil/merge -o $whole $parts
-	with=()
-	k=0
-	for q in $parts {
-		if {~ $q *.ruled} {
-			k=`{echo $k^' + 1' | calc}
-			with=($with -r $whole^.^$k^.rulings)
-		}
-	}
-	phil/theorize -n $n $m $with -o $whole^.theory $whole^.md $whole^.logic
-	if {~ $n 1} {
-		mv $whole^.theory $whole^.theory.1
-	}
-	theories=()
-	for j in `{seq 1 $n} {
-		theories=($theories $whole^.theory.^$j)
-	}
-	phil/weigh $with $whole^.logic $theories > $whole^.weighed
-	echo '#' one theory of $k questions
-	grep '^# (name|gives up)' $theories
-	grep '(law|patchwork|incoherent|wrong|silent|excludes|undecided): |(laws|postulates|right|wrong|silent) [0-9]+$' $whole^.weighed
-	for t in $theories {
-		for p in `{sed -n 's|^'^$t^': theory/law: (P[0-9]+): .*|\1|p' $whole^.weighed} {
-			echo '#' the law $p of $t
-			sed -n 's/^'^$p^'	-	//p' $t
-			sed -n 's/^# why '^$p^': //p' $t
-		}
-	}
-	if {! ~ $#kept 0} {
-		(q r) := $kept
-		echo '#' what it says of the question kept from it
-		sed -n 's/^# question: //p' $q
-		for t in $theories {
-			# what the theory's questions judge and its laws decide, to be turned
-			turn=()
-			for j in `{
-				sed -n 's/^# judged: *([a-zA-Z0-9_]+).*/\1/p' $whole^.logic
-				for p in `{sed -n 's|^'^$t^': theory/law: (P[0-9]+): .*|\1|p' $whole^.weighed} {
-					sed -n 's/^'^$p^'	-	(all [a-z0-9]+: *)*\(*([a-zA-Z0-9_]+)(\([^)]*\))? <->.*/\2/p' $t
-				}
-			} {
-				if {grep -s '^P[0-9]+	.*[^a-zA-Z0-9_]'^$j^'([^a-zA-Z0-9_]|$)' $t} {
-					turn=($turn -x $j)
-				}
-			}
-			phil/carry $m -o $t^.carried $t $q
-			phil/carry $m $turn -o $t^.turned $t $q
-			for c in carried turned {
-				if {ftest -s $t^.^$c} {
-					phil/weigh -r $r $q $t^.^$c > $t^.^$c^.weighed
-					grep '(right|wrong|excludes|silent) [0-9]+$' $t^.^$c^.weighed
-				}
-			}
 		}
 	}
 }

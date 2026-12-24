@@ -1238,12 +1238,14 @@ times) and has them built again with what was ruled, and looks for the next
 puzzle in what they leave unsettled,
 .I rounds
 times.
-With two rounds or more it ends with a theory of all the questions together
-.RI ( merge )
-and says whether that has a law;
-with three or more the last question is kept from its builders, and the theory carried to it
+Beside the theories of each question it keeps an account of all of them so far
+.RI ( merge ),
+which has to have a law. The account held is tried on each new question before it is
+built again with that question in it
 .RI ( carry ),
-as it is and turned round.
+as it is and turned round, and
+.IR dir /account.\fIN\fP.tried
+says how it did.
 Everything is kept in
 .IR dir .
 It is a script of the commands above.
