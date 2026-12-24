@@ -21,6 +21,10 @@ phil/rules -t data/roles/question.logic /tmp/ruled > /tmp/rule
 grep '^P1' /tmp/rule
 phil/weigh -r /tmp/ruled data/roles/question.logic /tmp/rule | grep 'incoherent|wrong|right|names|undecided'
 rm -f /tmp/rule
+echo '== a given with nothing in it gives nothing'
+{cat $q; echo '# given:'} > /tmp/ruleq
+phil/rules -t /tmp/ruleq data/rules/fit | grep '^P1'
+rm -f /tmp/ruleq
 echo '== refused'
 phil/rules data/roles/question.logic data/rules/fit >[2=1]
 phil/rules data/roles/holder.logic /tmp/ruled >[2=1]

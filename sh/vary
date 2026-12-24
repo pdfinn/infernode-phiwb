@@ -67,7 +67,7 @@ phil/cast $args > $out^.cast
 	if {! ~ $#rulings 0} {
 		awk -F '	' '
 			FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j) }
-			FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); given = given g " & " }
+			FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); if(g != "") given = given g " & " }
 			FILENAME == ARGV[1] && $1 == "atom" { a[++n] = $2 }
 			FILENAME == ARGV[2] && NF >= 3 && $1 !~ /^#/ { had[$2]++ }
 			END {
@@ -82,7 +82,7 @@ phil/cast $args > $out^.cast
 	}
 	if {! ~ $#combos 0} {
 		awk -F '	' '
-			FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); given = given g " & " }
+			FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); if(g != "") given = given g " & " }
 			FILENAME == ARGV[2] && $1 != "" && $1 !~ /^#/ && n < 8 { s = $1; if(index(s, given) == 1) s = substr(s, length(given)+1); f[++n] = s }
 			END {
 				each = n < 3 ? 4 : n < 4 ? 3 : 2

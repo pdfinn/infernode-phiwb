@@ -34,5 +34,9 @@ for l in good none postulate unread answers excludes incoherent {
 	echo '..' $l
 	phil/carried /tmp/ca.out.theory $d/question.logic $d/$l
 }
+echo '== a given with nothing in it gives nothing'
+{cat $d/question.logic; echo '# given:'} > /tmp/ca.q
+phil/carried /tmp/ca.out.theory /tmp/ca.q $d/good
+phil/carried /tmp/ca.out.theory /tmp/ca.q $d/incoherent
 rm -rf /tmp/stand
 rm -f /tmp/ca.*

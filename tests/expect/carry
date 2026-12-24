@@ -70,3 +70,5 @@ data/carry/answers: carry/answers: in the case fed(h,g) & asked(g) & came(g) the
 data/carry/excludes: carry/excludes: the links alone say there is no case fed(h,g) & asked(g) & !came(g)
 .. incoherent
 data/carry/incoherent: carry/incoherent: the theory and the links cannot all be true
+== a given with nothing in it gives nothing
+data/carry/incoherent: carry/incoherent: the theory and the links cannot all be true

@@ -114,7 +114,7 @@ if {! grep -s '^P[0-9]+	' $out^.theory} {
 	echo 'Its atoms:'
 	echo
 	grep '^atom' $question
-	if {grep -s '^# given' $question} {
+	if {grep -s '^# given: *[^ ]' $question} {
 		echo
 		echo 'True in every case of it:'
 		echo

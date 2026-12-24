@@ -44,7 +44,7 @@ for t in ${tl $args} {
 	n=`{echo $n^' + 1' | calc}
 	awk -F '	' '
 		FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j); next }
-		FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); given = given g " & "; next }
+		FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); if(g != "") given = given g " & "; next }
 		FILENAME == ARGV[1] && $1 == "atom" { a[++na] = $2; next }
 		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p = p (p == "" ? "" : " ") $1 }
 		END {
