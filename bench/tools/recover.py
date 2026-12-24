@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""recover.py dir [seed [worlds [rounds [more]]]] - whether building theories,
+trying them and building again finds a rule that is there to be found.
+
+A world is a custom of an invented people: whether a thing is honoured
+turns on five marks by a hidden rule of three or four parts, and the judge
+is a program that goes by it, so every answer is known.  Theories
+are built (phil/theorize, two and a dissenter) from eight rulings; then, rounds
+times, `more' rulings are added (default 4) and theories are built again.  In one
+arm the new cases are where the theories part (phil/crucial), in the
+other they are drawn at random; both begin from the same theories and
+have the same number.  Each theory is held to all 32 cases
+(phil/weigh).  A line an arm and round of each world, then the sums:
+right, the share of the cases not told that a theory gets right; exact, theories right of
+all 32.  LLM and READERS as for ./phil."""
+import collections, itertools, os, random, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+phil = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'phil')
+arg = lambda i, d: int(sys.argv[i]) if len(sys.argv) > i else d
+out, seed, count, rounds, more = os.path.abspath(sys.argv[1]), arg(2, 1), arg(3, 4), arg(4, 2), arg(5, 4)
+MARKS = [('made', 'the thing was made by hand'), ('given', 'the thing was given away'), ('crossed', 'the thing has crossed water'), ('broken', 'the thing has been broken'),
+    ('won', 'the thing was won in a game'), ('night', 'the thing was finished at night'), ('burnt', 'the thing has been in a fire'),
+    ('promised', 'the thing was promised twice'), ('worn', 'the thing has been worn at a burial'), ('borrowed', 'the thing was borrowed')]
+ROWS = list(itertools.product([0, 1], repeat=5))
+def rule(r):
+    """three or four different marks, joined two and two or one and two"""
+    n = r.choice([3, 4]); ix = r.sample(range(5), n); v = [r.randint(0, 1) for _ in ix]
+    lit = lambda k: lambda x: x[ix[k]] == v[k]
+    inner, outer = r.choice([(any, all), (all, any)])
+    parts = [[0, 1], [2]] if n == 3 else [[0, 1], [2, 3]]
+    f = lambda x: outer([inner([lit(k)(x) for k in p]) for p in parts])
+    j = {any: ' | ', all: ' & '}
+    return f, lambda names: j[outer].join('(' + j[inner].join(('' if v[k] else '!') + names[ix[k]] for k in p) + ')' for p in parts)
+def run(d, *a):
+    return subprocess.run([phil, *a], cwd=d, capture_output=True, text=True, timeout=900).stdout
+def world(w):
+    r = random.Random('%d.%d' % (seed, w)); d = '%s/w%02d' % (out, w); os.makedirs(d, exist_ok=True)
+    while 1:
+        f, text = rule(r); marks = r.sample(MARKS, 5); told = r.sample(range(32), 8)
+        if 8 <= sum(map(f, ROWS)) <= 24 and 2 <= sum(f(ROWS[k]) for k in told) <= 6: break
+    names = [m[0] for m in marks]
+    fact = lambda k: ' & '.join(('' if b else '!') + n for b, n in zip(ROWS[k], names))
+    of = {fact(k): k for k in range(32)}
+    line = lambda k: 'c%d\t%s\t%shonoured\n' % (k + 1, fact(k), '' if f(ROWS[k]) else '!')
+    case = lambda k: '; '.join(m[1] if b else m[1].replace('was ', 'was not ', 1).replace('has ', 'has not ', 1) for b, m in zip(ROWS[k], marks))
+    open(d + '/key', 'w').write(text(names) + '\n')
+    open(d + '/all', 'w').writelines(map(line, range(32)))
+    first = names[0]
+    with open(d + '/q.logic', 'w') as o:
+        o.write('# question: When do the Oskelu honour a thing? Whatever they do they do by a rule, and nobody will say what it is.\n')
+        for m in marks: o.write('atom\t%s\t%s\n' % m)
+        o.write('atom\thonoured\tthe Oskelu honour the thing\n# judged: honoured\n')
+        # two sayings that cannot both be right, so that it is a puzzle
+        o.write('P1\t-\t%s -> honoured\nP2\t-\thonoured -> !%s\nP3\t-\t%s\n' % (first, first, first))
+        for k in range(32): o.write('# case c%d: %s.\n' % (k + 1, case(k)))
+    def build(name, ks):
+        open('%s/%s.told' % (d, name), 'w').writelines(map(line, sorted(ks)))
+        open('%s/%s.md' % (d, name), 'w').write(run(d, 'brief', 'q.logic', name + '.told'))
+        run(d, 'theorize', '-n', '2', '-r', name + '.told', '-o', name, name + '.md', 'q.logic')
+        ts = [t for t in (name + '.1', name + '.2') if os.path.getsize(d + '/' + t) > 0] if os.path.exists(d + '/' + name + '.1') else []
+        if ts:
+            run(d, 'theorize', '-a', ts[0], '-r', name + '.told', '-o', name + '.other', name + '.md', 'q.logic')
+            if os.path.exists(d + '/' + name + '.other') and os.path.getsize(d + '/' + name + '.other') > 0: ts.append(name + '.other')
+        s = run(d, 'weigh', '-r', 'all', 'q.logic', *ts) if ts else ''
+        open('%s/%s.weighed' % (d, name), 'w').write(s)
+        got = []
+        for t in ts:
+            m = re.search(r'%s: theory/answers \S*?([1.0x?-]{32})$' % re.escape(t), s, re.M)
+            n = int((re.search(r'%s: theory/right (\d+)' % re.escape(t), s) or [0, 0])[1])
+            got.append((n, m and sum(m[1][k] == '1' for k in range(32) if k not in ks)))
+        return ts, got
+    start = build('t0', told); res = [('start', 0, 8, 0, start[1])]
+    def arm(a):
+        ks, ts, rr, o = list(told), start[0], random.Random('%d.%d.%s' % (seed, w, a)), []
+        for i in range(1, rounds + 1):
+            new = []
+            if a == 'crucial' and len(ts) > 1:
+                open('%s/%s%d.ruled' % (d, a, i), 'w').writelines(map(line, sorted(ks)))
+                c = run(d, 'crucial', '-r', '%s%d.ruled' % (a, i), 'q.logic', *ts)
+                open('%s/%s%d.crux' % (d, a, i), 'w').write(c)
+                new = [of[l.split('\t')[0]] for l in c.splitlines() if '\t' in l][:more]
+            chosen = len(new); left = [k for k in range(32) if k not in ks and k not in new]
+            new += rr.sample(left, min(len(left), more - len(new)))
+            ks += new; ts, got = build('%s%d' % (a, i), ks); o.append((a, i, len(ks), chosen, got))
+        return o
+    with ThreadPoolExecutor(2) as ex:
+        for o in ex.map(arm, ('crucial', 'random')): res += o
+    return w, text(names), res
+sums = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+with ThreadPoolExecutor(6) as ex:
+    for w, key, res in ex.map(world, range(1, count + 1)):
+        print('w%02d\thonoured <-> %s' % (w, key))
+        for a, i, n, chosen, got in res:
+            print('w%02d\t%s %d\ttold %d (%d where they part)\tright of 32: %s' % (w, a, i, n, chosen, ' '.join(str(g[0]) for g in got) or 'none'), flush=True)
+            s = sums[a, i]
+            for g in got:
+                s[0] += 1; s[1] += g[0] - n if g[1] is None else g[1]; s[2] += 32 - n; s[3] += g[0] == 32
+            s[4] += any(g[0] == 32 for g in got)
+for (a, i), s in sums.items():
+    print('sum\t%s %d\ttheories %d\tright of cases not told %d of %d (%.0f%%)\texact %d\tworlds with one exact %d of %d' % (a, i, s[0], s[1], s[2], 100 * s[1] / max(1, s[2]), s[3], s[4], count))

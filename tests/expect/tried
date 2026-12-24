@@ -1,0 +1,28 @@
+/tmp/wd/1.verdicts: rulings/torn 0
+# theories 1
+# trial 1 of puzzle 1, on cases made where the theories part
+/tmp/wd/1.trial.1.verdicts: rulings/torn 2
+# the question wanted a fact, and has it: asked
+# theories 1 again, after trial 1
+question.logic
+late
+small
+owed
+all.1.question.logic
+late
+small
+owed
+asked
+told
+c1	late & small & asked	owed
+c2	late & !small & !asked	owed
+c4	late & small & !asked	owed
+c5	late & !small & !asked	owed
+c7	!late & !small & asked	owed
+c8	!late & !small & !asked	!owed
+held
+c3	!late & small & !asked	!owed
+c6	!late & small & !asked	!owed
+held.first
+c3	!late & small	!owed
+c6	!late & small	!owed

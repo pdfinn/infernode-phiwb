@@ -1,0 +1,41 @@
+# phil/wander after a trial, with no model: stand-ins as in cases/wander.
+# The theories part over a guest neither late nor served little; two such cases
+# come back judged differently, so the question takes in the fact
+# that parts them, the judges are asked it of every case, and the theories
+# are built again of the question with it.  What was kept from the builders is
+# kept still.
+load std
+mkdir -p /tmp/stand /tmp/given
+cp data/tried/* /tmp/given
+fn stand {
+	does := $2
+	{
+		echo '#!/dis/sh.dis'
+		echo load std
+		echo $does
+		echo exit
+	} > /tmp/stand/^$1
+	chmod 755 /tmp/stand/^$1
+}
+d=/tmp/given
+out='a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; o=${hd ${tl $a}}; '
+stand read $out^'cp '^$d^'/puzzle.logic $o'
+stand vary 'x=$*; '^$out^'if {~ -x $x} {cp '^$d^'/more.logic $o} {cp '^$d^'/question.logic $o}'
+stand refine $out^'q=${hd ${tl ${tl $a}}}; {sed -n ''1,/^atom	owed/p'' $q; cat '^$d^'/fact; sed ''1,/^atom	owed/d'' $q} > $o'
+stand theorize 'x=$*; '^$out^'if {~ -a $x} {cp '^$d^'/two $o} {cp '^$d^'/one $o}'
+stand poll 'a=$*; if {~ ${hd $a} -a} {cat '^$d^'/asked.verdicts} {~ $a *.asked} {cat '^$d^'/trial.verdicts} {cat '^$d^'/verdicts}'
+echo thanks > /tmp/subject
+{
+	pctl forkns
+	bind -b /tmp/stand /dis/phil
+	phil/wander -r 1 -n 1 -t 1 -o /tmp/wd /tmp/subject >[2] /dev/null | grep '^# (trial|the question|a fact|theories|what)|torn '
+}
+for f in question.logic all.1.question.logic {
+	echo '--' $f
+	sed -n 's/^atom	([^	]*)	.*/\1/p' /tmp/wd/1.^$f
+}
+for f in told held held.first {
+	echo '--' $f
+	cat /tmp/wd/1.^$f
+}
+rm -rf /tmp/wd /tmp/stand /tmp/given /tmp/subject

@@ -1,0 +1,12 @@
+c1	x	late small owed	
+c1	y	late small owed	
+c2	x	late !small owed	
+c2	y	late !small owed	
+c3	x	!late small !owed	
+c3	y	!late small !owed	
+c4	x	late small owed	
+c4	y	late small owed	
+c5	x	late !small owed	
+c5	y	late !small owed	
+c6	x	!late small !owed	
+c6	y	!late small !owed	
