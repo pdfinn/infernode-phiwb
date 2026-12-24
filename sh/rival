@@ -110,6 +110,12 @@ awk -F '	' -v 'about='^$"about -v 'people='^$people '
 		if(m == 0) for(i = 1; i <= na; i++) add(a[i], arity[i], "")
 		for(j = 1; j <= m; j++) for(i = 1; i <= na; i++) if(a[i] == w[j]) add(a[i], arity[i], "")
 	}' $puzzle > $tmp/atoms
+facts=`{grep '^atom' $tmp/atoms | wc -l}
+if {! ~ `{echo $facts^' > 10' | calc} 0} {
+	rm -rf $tmp
+	echo 'phil/rival: '^$facts^' facts to a case, and more than ten cannot be tried: choose the atoms (-a)' >[1=2]
+	raise 'fail:too many facts'
+}
 # the theories' postulates that are in the puzzle's atoms
 > $tmp/plain
 i=0
@@ -135,7 +141,6 @@ for t in ${tl $args} {
 		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p = p (p == "" ? "" : " ") $1 }
 		FILENAME == ARGV[3] { say[++ns] = $1; what[ns] = $2 }
 		END {
-			if(na > 10) { print "phil/rival: more than ten facts to a case: choose the atoms (-a)" > "/fd/2"; exit 1 }
 			for(k = 0; k < 2^na; k++) {
 				x = k; row = ""; f = ""
 				for(i = 1; i <= na; i++) {

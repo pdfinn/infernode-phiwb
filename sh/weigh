@@ -254,7 +254,8 @@ for t in ${tl $args} {
 			}
 		}' $tmp/terms $tmp/a $puzzle $t $rulings
 		on=()
-		if {! ~ $#held 0 && ! ~ $#rulings 0} {
+		# (a question with roles says what its cases are made of)
+		if {! ~ $#held 0 && ! ~ $#rulings 0 && ! grep -s '^# ask:' $puzzle} {
 			on="{awk -F '	' '
 				FILENAME == ARGV[1] { if($1 == "atom") { a[++n] = $2; sub(/\(.*/, "", a[n]) }; next }
 				{ g = " " $2 " " $3 " "; gsub(/[^a-z0-9_]/, " ", g); all = all g }

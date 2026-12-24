@@ -1289,6 +1289,12 @@ seen the rulings, which is what `phil/carry` does.
 giving a thing back to x. Two of the questions above (`forgive`, `later`) had claims put to builders so, beside the
 right atoms and cases. `phil/worded` now does it for builders without that fault.
 
+Until this date a dissenter to a question with roles could be told that its theory judged every case as
+the one held already when it did not: `phil/weigh -n` had `phil/rival` try every atom of every pair of individuals, and past ten
+facts it compared nothing and found them alike. A dissenter so refused was asked again, twice at most,
+and the last kept. The dissenters above of questions with roles were built so; the other theories were not
+touched, and no count of what a theory has right is.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

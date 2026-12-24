@@ -72,3 +72,9 @@ rival/stronger 0
 rival/weaker 0
 rival/contrary 0
 rival/differs 1
+anyone.logic: theory/silent: c2: in the case made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & clear(a) the ruling is binds(p)
+anyone.logic: theory/silent: c3: in the case made_to(p,a) & made_by(p,b) & released(p,a) & !released(p,b) & !clear(a) the ruling is binds(p)
+anyone.logic: theory/silent: c6: in the case made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & !clear(a) the ruling is binds(p)
+anyone.logic: theory/silent: c8: in the case made_to(p,a) & made_by(p,b) & released(p,a) & released(p,b) & !clear(a) the ruling is binds(p)
+holder.logic: theory/not-new: holder.logic: it judges every case as this theory does
+phil/rival: 14 facts to a case, and more than ten cannot be tried: choose the atoms (-a)
