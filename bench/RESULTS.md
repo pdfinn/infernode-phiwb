@@ -1310,6 +1310,23 @@ and say nothing of owing for a kindness, of forgiveness, of those who come later
 answers from five theories are not fifteen independent trials. And the rulings are of models, as the
 builder and the translator are.
 
+**The same again, and an instruction that did not help.** The run with a law was made a second time (`together-2`). Beside it, twice
+(`general-1`, `general-2`), builders were told that a ground which nothing defeats is a form that fits anything, and to say what in general makes a ground and
+what defeats it (`general.patch`), in the hope of fewer silent theories:
+
+| | right | wrong | nothing to say | turned round |
+|---|---|---|---|---|
+| a law asked for, first run | 13 | 2 | 187 | 4 right, 35 wrong |
+| second run | 46 | 6 | 150 | 5 right, 38 wrong |
+| and grounds in general, first run | 24 | 9 | 169 | 11 right, 19 wrong |
+| second run | 19 | 12 | 171 | 4 right, 18 wrong |
+
+What was found the first time is found again: over both runs 59 right and 8 wrong, and turned round 9 and 73. The numbers move a great deal from run to
+run, because a theory speaks of nearly all of a question or of none of it: 36 of the 46 are of one question, `promise`, and in
+neither run did a theory speak of any question but `off`, `decide` and `promise`. The instruction brought theories to speak of `self`, `absent` and `forgive`, and to
+be wrong more often, 43 right and 21 wrong. It is not used. (`general-2` prints 172, counting among the silent a claim of the question that was not
+settled; and one of its theories was undecided of all 23 rulings of `promise`.)
+
 **An agent's own theory, refuted by its own next question.** `phil/wander -w -r 3`, on what we owe those who cannot answer us
 (`wander/`). It put three puzzles; at the second its judges split on cases alike in every fact, and it found the one they wanted,
 whether the one promised was deceived. The first two questions were then given one theory, twice. Both have a law, and are right of all
