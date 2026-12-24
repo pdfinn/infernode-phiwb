@@ -85,8 +85,8 @@ the order each closes the most (STATUS.md, items 5 and 6).
    - [x] instructions two readers can follow alike, tried on passages
      they were not worded on (RESULTS.md, "Before a judge")
    - [x] the gold the runs showed to be wrong set aside (`disputed`)
-   - [ ] the prover's counterexample to "every ... some" is a world with
-     nothing in it, which tells a reader nothing: one with individuals
+   - [x] the prover's counterexample to "every ... some", which was a
+     world with nothing in it and told a reader nothing, has individuals
    - [ ] a run by readers of two families (item 2), with the tools and
      prompts as they are to be judged, and neither changed after
    - [ ] each reference in a gold file looked up in the book it names

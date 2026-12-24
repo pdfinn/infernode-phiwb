@@ -9,3 +9,13 @@ data/argue/hasty.logic:5: argue/countermodel: C (S2): D = {another, web1, web2};
 data/argue/hasty.logic: argue/valid 0
 data/argue/arity.logic:2: argue/syntax: P1: safe takes 1 individual, not 2
 data/argue/arity.logic:3: argue/syntax: C: safe takes 1 individual, not 0
+data/argue/guides.logic:7: argue/unlinked: C (S2): the conclusion speaks of "safety is owed to x", which no premise mentions: nothing links it to them
+data/argue/guides.logic:7: argue/invalid: C (S2): does not follow: when "another is a guide", "another is a traveller", "safety is owed to another", "another2 trusts another", "another2 is a traveller", "another trusts another2", "safety is owed to another2" and "another2 is a guide" are true, "another trusts another" and "another2 trusts another2" are false, every premise holds and the conclusion fails
+data/argue/guides.logic:7: argue/countermodel: C (S2): D = {another, another2}; guide = {another, another2}, owed = {another, another2}, traveller = {another, another2}, trusts = {(another, another2), (another2, another)}
+data/argue/guides.logic: argue/valid 0
+data/argue/ghosts.logic:6: argue/invalid: C (S2): does not follow: when nothing is true, every premise holds and the conclusion fails
+data/argue/ghosts.logic:6: argue/countermodel: C (S2): D = {another}; ghost = ∅, seen = ∅
+data/argue/ghosts.logic: argue/valid 0
+../bench/results/2026-10-19-48e3990c5a0a/gold/aquinas-third-way.logic.r3:20: argue/countermodel: C1 (S4): D = {another, another2, another3}; contingent = {another}, exists_at = {(another, another), (another, another2), (another3, another3)}
+../bench/results/2026-10-19-48e3990c5a0a/gold/aquinas-third-way.logic.r3:26: argue/countermodel: C3 (S7): D = {another, another2, another3}; now_nothing = F, contingent = {another, another2, another3}, exists_at = {(another, another), (another2, another), (another3, another)}
+../bench/results/2026-10-19-48e3990c5a0a/gold/aquinas-third-way.logic.r3:34: argue/countermodel: C5 (S10): D = {another, another2, another3}; infinite_regress = F, caused_nec = {another}, necessary = {another}

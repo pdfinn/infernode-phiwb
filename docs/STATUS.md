@@ -73,10 +73,10 @@ tools moved, October 2026; update it as things move.
    skeleton by rule, MECHANICAL.md) counted as more than a third
    sample; and the bench scoring canon passages, whose faults a model
    may have read in the literature, apart from held-out ones.
-6. **A second judge.** Every gold run was judged by the one person who
-   wrote the gold (RESULTS.md says so: "a development result, not a
-   test"). What is wanted: a second annotator over
-   `results/gold-judged.tsv` and the `kind` sample, agreement reported
+6. **A judge.** No person has judged a run. Claude wrote the gold and
+   judged the runs against it (RESULTS.md: "a development result, not a
+   test"). What is wanted: a person over a packet (`bench/judge/`) and
+   the `kind` sample, then a second, agreement reported
    (Krippendorff's alpha, with the bands named and their arbitrariness
    admitted), and keyed sets from outside the project beside the gold:
    forall x's exercises with its solutions booklet (CC BY 4.0), the

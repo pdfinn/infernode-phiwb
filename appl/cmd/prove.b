@@ -4135,8 +4135,23 @@ check(prems: list of ref Stmt, c: ref Stmt): int
 	used: list of string;
 	for(ul := c :: prems; ul != nil; ul = tl ul)
 		used = qpreds((hd ul).q, used);
-	model := countermodel(cxall, used);
-	msg := "does not follow: " + caseof(cx, pf, c.f);
+	model: string;
+	told: string;
+	saved := consts;
+	(fcx, fpf, fc) := peopled(prems, c, cxall);
+	if(fcx != nil){
+		m := array[len fcx] of int;
+		m[0:] = fcx;
+		model = countermodel(smallest(m, neg(fc) :: fpf), used);
+		told = caseof(cx = fcx, fpf, fc);
+	}else{
+		# looking for one may have made atoms the first case lacks
+		(cx, cxall) = (lengthened(cx), lengthened(cxall));
+		model = countermodel(cxall, used);
+		told = caseof(cx, pf, c.f);
+	}
+	consts = saved;
+	msg := "does not follow: " + told;
 	fall := fallacy(prems, c.f);
 	if(fall == nil)
 		fall = qfallacy(prems, c, cx);
@@ -4694,6 +4709,122 @@ caseof(a: array of int, pf: list of ref Form, c: ref Form): string
 }
 
 #
+# A case with something in it.  The first case found that refutes "for
+# every ... there is, so there is one that for every ..." is the one in
+# which there is nothing the argument speaks of: a refutation, but one
+# that says nothing of what is wrong.  Where a conclusion that something
+# is so fails with every claim in it false, a case is looked for, among
+# up to MAXPEOPLE individuals the argument does not name, in which each
+# predicate is true of something.  One only the conclusion uses, already
+# told as unlinked, is granted of everything, so that the case shows
+# what else is wrong; and a relation does not hold of a thing and
+# itself, which reads oddly.  Each of these gives way if no case has it.
+# The case, with the premises and the conclusion over its individuals,
+# which consts is left as; or nil, and the first case stands.
+#
+
+MAXPEOPLE: con 3;
+
+peopled(prems: list of ref Stmt, c: ref Stmt, a: array of int): (array of int, list of ref Form, ref Form)
+{
+	if(modal != Mclassical || prems == nil || !asserts(c.q, 1))
+		return (nil, nil, nil);
+	inc := array[natoms] of { * => 0 };
+	mark(c.f, inc);
+	for(i := 0; i < natoms; i++)
+		if(inc[i] && a[i] == 1)
+			return (nil, nil, nil);
+	inprems: list of string;
+	for(l := prems; l != nil; l = tl l)
+		inprems = qpreds((hd l).q, inprems);
+	all := qpreds(c.q, inprems);
+	base: list of string;
+	for(cl := consts; cl != nil; cl = tl cl)
+		if(!isanother(hd cl))
+			base = hd cl :: base;
+	base = revs(base);
+	saved := consts;
+	for(try := 0; try < 3; try++){
+		consts = base;
+		for(n := 1; n <= MAXPEOPLE && natoms <= HATOMS; n++){
+			name := "another";
+			if(n > 1)
+				name += string n;
+			consts = appendstr(consts, name);
+			fc := ground(c.q, nil);
+			pf: list of ref Form;
+			for(l = prems; l != nil; l = tl l)
+				pf = ground((hd l).q, nil) :: pf;
+			for(pl := all; pl != nil; pl = tl pl)
+				for(w := wishes(hd pl, try < 2 && !member(hd pl, inprems), try == 0); w != nil; w = tl w)
+					pf = ground(hd w, nil) :: pf;
+			cx := sat(neg(fc) :: pf);
+			if(cx != nil)
+				return (cx, pf, fc);
+		}
+	}
+	consts = saved;
+	return (nil, nil, nil);
+}
+
+# A case with a value for every atom there now is, the new ones false.
+lengthened(a: array of int): array of int
+{
+	if(len a >= natoms)
+		return a;
+	b := array[natoms] of { * => 0 };
+	b[0:] = a;
+	return b;
+}
+
+# Does the formula say that something is so: a some asserted, or an
+# all denied?
+asserts(q: ref Q, pol: int): int
+{
+	if(q == nil)
+		return 0;
+	case q.op {
+	Fnot =>
+		return asserts(q.l, -pol);
+	Fimp =>
+		return asserts(q.l, -pol) || asserts(q.r, pol);
+	Fiff =>
+		return asserts(q.l, 1) || asserts(q.l, -1) || asserts(q.r, 1) || asserts(q.r, -1);
+	Fall =>
+		return pol < 0 || asserts(q.l, pol);
+	Fsome =>
+		return pol > 0 || asserts(q.l, pol);
+	}
+	return asserts(q.l, pol) || asserts(q.r, pol);
+}
+
+# What is wished of a predicate in a case with something in it: that it
+# is true of something, or if granted of everything; and, if apart and
+# it relates two, of nothing and itself.
+wishes(name: string, granted, apart: int): list of ref Q
+{
+	pr := predof(name);
+	n := pr.arity;
+	if(pr.line != 0)
+		n = len pr.params;
+	if(n <= 0)
+		return nil;
+	args: list of string;
+	for(i := n; i > 0; i--)
+		args = "_w" + string i :: args;
+	q := ref Q(Fatom, name, args, nil, nil);
+	op := Fsome;
+	if(granted)
+		op = Fall;
+	for(; args != nil; args = tl args)
+		q = ref Q(op, hd args, nil, q, nil);
+	r := q :: nil;
+	if(apart && n == 2 && !granted)
+		r = ref Q(Fall, "_w1", nil, qnot(ref Q(Fatom, name, "_w1" :: "_w1" :: nil, nil, nil)), nil) :: r;
+	return r;
+}
+
+#
 # The case as a logician writes a model: each claim's truth value (T or
 # F), each predicate's extension over the domain D, and in a modal
 # logic the worlds W, what each sees (R) and what holds at each.  In S5
@@ -4733,7 +4864,13 @@ countermodel(a: array of int, used: list of string): string
 		(pn, args) := splitatom(n);
 		if(!member(pn, used))
 			continue;
+		# one over individuals of another case, or of a proof
 		for(l := args; l != nil; l = tl l)
+			if(!member(hd l, consts))
+				break;
+		if(l != nil)
+			continue;
+		for(l = args; l != nil; l = tl l)
 			if(!member(hd l, dom))
 				dom = hd l :: dom;
 		if(args == nil){

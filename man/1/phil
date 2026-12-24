@@ -1446,7 +1446,10 @@ each claim's truth value, T or F, each predicate's extension over the
 domain D, and in a modal logic the worlds W, what each sees (R: W × W
 in S5; in s5kd □ ranges over W and O over R) and what holds at each,
 made as small as it will go, as in
-.LR "W = {w0, w1}; R = {(w0, w1), (w1, w1)}; w0: pay = F; w1: pay = T" ;
+.LR "W = {w0, w1}; R = {(w0, w1), (w1, w1)}; w0: pay = F; w1: pay = T" ,
+but where a conclusion that something is so would fail
+only because there is nothing the argument speaks of,
+one in which there is, if up to three individuals more will make it;
 up to three premises of the form
 .IB x " -> " y
 any of which would make it follow

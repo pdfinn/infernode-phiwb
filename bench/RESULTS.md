@@ -1,5 +1,12 @@
 # Results
 
+**No person has judged any run here.** Where these results say a run was
+judged, it was Claude's judgement: the assistant that built the tools and
+wrote the gold, reading each run against it, and a model of the same
+family as the reader. Until 24 December 2026 this file said "by hand",
+which was wrong. The counts by rule (`score.py`) are not affected. What a
+person needs to judge the runs is in [judge/](judge/).
+
 ## The run of 19 October 2026
 
 Claude Opus 5.5 (`claude-opus-5-5`) through the Anthropic API, reading
@@ -8,8 +15,8 @@ commit `0491dbe`. The gold set read with `argue -n 3 -k 3` (three runs,
 three readings each), the breadth sample with `-n 2 -k 3`, the pairs
 with `-k 3`. 1,397 calls, 2.53 million tokens in and 0.99 million out
 (about $30 at list price); none failed. The readings and the tools'
-output are in [results/2026-10-19/](results/2026-10-19/); what a person
-judged is in [results/](results/).
+output are in [results/2026-10-19/](results/2026-10-19/); Claude's
+judgements are in [results/](results/).
 
 In short: the tools find a fault that is a missing step, a bridge the
 text needs and never states, nearly every time, and say a valid
@@ -47,7 +54,7 @@ sentence of eight passages of thirteen, so "located" there is free.
 The verdict is the only automatic measure that tells the classes apart
 (9 in 39 against 1 in 24).
 
-So every run was judged by hand: did it put in front of its reader the
+So Claude judged every run: did it put in front of its reader the
 step the gold names, as an assumption that is that step, a failure
 whose case is that step, or a question about it?
 [results/gold-judged.tsv](results/gold-judged.tsv) has each call and
@@ -256,7 +263,7 @@ literature names in texts the bench had not used, none of them seen
 while the step was written. 389 calls, 0.77 million tokens in and 0.15
 million out (about $6); none failed. Output in
 [results/2026-10-19-senses/](results/2026-10-19-senses/); every run
-judged by hand in [results/senses-judged.tsv](results/senses-judged.tsv).
+judged by Claude in [results/senses-judged.tsv](results/senses-judged.tsv).
 
 | Set | Runs | Found | Named | Related | Missed |
 |---|---|---|---|---|---|
@@ -294,8 +301,8 @@ findings, each a defensible statement of the gold's own fault (the
 second way's "first", the third way's "could have been", Mill's
 "desirable"). On the breadth sample, 194 readings had a claim used
 twice, 1,112 claims in all: every one was answered one sense, and no
-finding was made. Every finding, read against its passage, is one I judged
-defensible; none names a shift the text does not make.
+finding was made. Every finding, read against its passage, is one Claude
+judged defensible; none names a shift the text does not make.
 
 So the gap is mostly closed: from none to about two runs in three
 naming the shift, held out as well as on the gold, with no false alarm
@@ -528,10 +535,10 @@ the gold run's rate). Rescored, the 19 October gold run is all canon:
 | canon | valid | 8 | 24 | 0 | 0 | 0 | 24 | 0 |
 
 These are `score.py`'s counts, which take any finding of a fault at
-the gold sentence as located, whatever it says. The hand judgement of
+the gold sentence as located, whatever it says. Claude's judgement of
 the same run ([above](#the-prompt-changed-48e3990c5a0a)) is the
 measure: 21 of the 39 inference runs found the fault and none of the
-15 equivocation runs did. A planted run will be judged by hand too.
+15 equivocation runs did. A planted run is below.
 
 ## A reader by rule: phil/skeleton
 
@@ -649,7 +656,7 @@ reader was, so nothing below says the tool is right.
 What it showed:
 
 - **"Partly" had meant two things**, and the fault on record was prose in
-  which a judge had to find the step. The counts judged by hand in
+  which a judge had to find the step. Claude's counts in
   October (above) used that rule. They are not to be compared with a
   judge's by the new one.
 - **The planted set is too easy.** Run for the first time (`argue -n 3 -k
@@ -659,10 +666,14 @@ What it showed:
   passages were false alarms, both `common-library`. Nothing is left for a
   second family to add, and a person would learn nothing by judging it.
   Harder ones are wanted: faults inside a page of argument.
-- **The counterexample to "every ... some" is empty.** With no name in
+- **The counterexample to "every ... some" was empty.** With no name in
   the argument the prover tries one individual, and with one the
   conclusion can fail only where there is nothing at all. Both trial
-  judges marked it, six runs of six, as a poor reason.
+  judges marked it, six runs of six, as a poor reason. `phil/prove` now
+  looks for a case with something in it: two travellers and two guides,
+  each traveller trusting another guide. Over the 278 readings of October
+  no verdict and no other finding changed; three cases that were empty
+  are not.
 - The first sample of claims showed the judge what the reader and the rule
   had answered. It is replaced by `judge/kind.tsv`, 100 claims in words,
   drawn afresh, with those in a key.

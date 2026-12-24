@@ -3,3 +3,7 @@ phil/prove data/argue/middle.logic
 phil/prove data/argue/some.logic
 phil/prove data/argue/hasty.logic
 phil/prove data/argue/arity.logic >[2=1]
+phil/prove data/argue/guides.logic
+phil/prove data/argue/ghosts.logic
+# a case names the argument's individuals, none left from a proof tried before it
+phil/prove ../bench/results/2026-10-19-48e3990c5a0a/gold/aquinas-third-way.logic.r3 | grep countermodel

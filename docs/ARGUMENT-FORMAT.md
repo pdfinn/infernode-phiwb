@@ -142,7 +142,7 @@ these commands, never hold the only copy of anything.
 | Rule | Meaning |
 |---|---|
 | `argue/invalid` (and the rest) | as for a whole argument, at the step's sentence |
-| `argue/countermodel` | the refuting case as a model: truth values, extensions over D, and worlds W with R where the logic is modal |
+| `argue/countermodel` | the refuting case as a model: truth values, extensions over D, and worlds W with R where the logic is modal; one with something in it, where a small one refutes a conclusion that something is so |
 | `argue/unused-step` | a conclusion nothing later rests on, and not the main one |
 | `argue/misses` | an objection or reply that does not contradict what it is aimed at |
 | `argue/defeated` | a statement an unanswered objection defeats |

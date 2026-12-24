@@ -70,6 +70,10 @@ loves some port" to "there is one port every sailor loves".
 | Sentence 1 is not needed for the conclusion. | no |
 | Nothing wrong: the argument holds as read. | no |
 
+A report may show a case in which the argument fails. Things in it that
+have no name are called "another", "another2" and so on: read "another
+trusts another2" as "one of them trusts the other".
+
 ## Task 2: what kind of claim is it? (`kind.tsv`)
 
 Each line is one claim someone makes, with the sentence it was taken
