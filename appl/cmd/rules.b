@@ -13,6 +13,11 @@ implement Rules;
 # Where none gives every ruling, those that miss the fewest are meant, and the
 # first line says how many that is.  With no rulings every rule does.
 #
+# phil/rules -t question rulings - the first of them as a theory (phil/weigh),
+# in the question's atoms, of everyone its cases are about.  A theory
+# that does no better than this on cases neither was given has only its reasons to
+# commend it.
+#
 # phil/rules -d [-n count] question rulings - the cases that would tell most
 # between those rules: combinations of the question's facts that have no
 # ruling, each a line, with how the rules divide on it, a rule counting for a
@@ -60,6 +65,8 @@ Rule: adt {
 };
 
 stderr: ref Sys->FD;
+who: list of string;		# whom its cases are about
+atoms: list of string;		# its atom lines, the last first
 facts: array of string;		# as the question has them
 nrow: int;
 full: Set;
@@ -76,12 +83,14 @@ init(nil: ref Draw->Context, args: list of string)
 	arg := load Arg Arg->PATH;
 	stderr = sys->fildes(2);
 	divide := 0;
+	theory := 0;
 	count := 0;
 	arg->init(args);
-	arg->setusage("phil/rules [-d] [-n count] question rulings");
+	arg->setusage("phil/rules [-d | -t] [-n count] question rulings");
 	while((c := arg->opt()) != 0)
 		case c {
 		'd' =>	divide = 1;
+		't' =>	theory = 1;
 		'n' =>	count = int arg->earg();
 		* =>	arg->usage();
 		}
@@ -117,6 +126,8 @@ init(nil: ref Draw->Context, args: list of string)
 	out := bufio->fopen(sys->fildes(1), Bufio->OWRITE);
 	if(divide)
 		cases(out, fit, row, given, count);
+	else if(theory)
+		astheory(out, judged, given, fit[0].text);
 	else {
 		out.puts(sys->sprint("# %d rule%s %d ruling%s", n, verb(n), len row, plural(len row)));
 		if(least > 0)
@@ -126,6 +137,23 @@ init(nil: ref Draw->Context, args: list of string)
 			out.puts(sys->sprint("%d\t%s <-> %s\n", fit[i].size, judged, fit[i].text));
 	}
 	out.flush();
+}
+
+astheory(out: ref Iobuf, judged, given, rule: string)
+{
+	l: list of string;
+	for(; atoms != nil; atoms = tl atoms)
+		l = hd atoms :: l;
+	for(; l != nil; l = tl l)
+		out.puts(hd l);
+	f := judged + " <-> " + rule;
+	if(given != nil)
+		f = given[0:len given - len " & "] + " -> (" + f + ")";
+	if(who != nil)
+		f = "(" + f + ")";
+	for(; who != nil; who = tl who)
+		f = "all " + hd who + ": " + f;
+	out.puts("# name: the shortest rule that gives the rulings\nP1\t-\t" + f + "\n");
 }
 
 verb(n: int): string
@@ -155,7 +183,7 @@ question(f: string): (string, string)
 	b := bufio->open(f, Bufio->OREAD);
 	if(b == nil)
 		fail(sys->sprint("%s: %r", f));
-	atoms, ask: list of string;
+	names, ask: list of string;
 	judged, given: string;
 	while((s := b.gets('\n')) != nil){
 		if((t := after(s, "# judged:")) != nil)
@@ -164,20 +192,26 @@ question(f: string): (string, string)
 			ask = t :: ask;
 		else if((t = after(s, "# given:")) != nil)
 			given += t + " & ";
+		else if((t = after(s, "# who ")) != nil){
+			(nil, w) := sys->tokenize(t, ":");
+			who = hd w :: who;
+		}
 		else {
 			(nil, fl) := sys->tokenize(s, "\t\n");
-			if(len fl >= 2 && hd fl == "atom")
-				atoms = squeeze(hd tl fl) :: atoms;
+			if(len fl >= 2 && hd fl == "atom"){
+				names = squeeze(hd tl fl) :: names;
+				atoms = s :: atoms;
+			}
 		}
 	}
 	if(judged == nil)
 		fail(f + ": no # judged: line: it is not a question");
 	if(ask != nil)
-		atoms = ask;
+		names = ask;
 	l: list of string;
-	for(; atoms != nil; atoms = tl atoms)
-		if(hd atoms != judged)
-			l = hd atoms :: l;
+	for(; names != nil; names = tl names)
+		if(hd names != judged)
+			l = hd names :: l;
 	if(l == nil || len l > Maxfacts)
 		fail(sys->sprint("%s: %d facts: from 1 to %d can be tried", f, len l, Maxfacts));
 	facts = array[len l] of string;

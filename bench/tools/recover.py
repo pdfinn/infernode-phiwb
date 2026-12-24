@@ -17,7 +17,9 @@ not built again, so an arm can be added later.  Each theory is held to all 32 ca
 right, the share of the cases not told that a theory gets right; exact, theories right of
 all 32.  LLM and READERS as for ./phil.  ODD=1 hides rules that phil/rules has no short
 form of: most of three marks, or just one of two marks, with a fourth that
-overrides."""
+overrides.  WRONG=n has the rulings on n combinations in a hundred wrong, the same ones in every arm;
+theories are still scored by the rule.  The last words of a line are what the shortest rule
+(phil/rules -t) scores on the same rulings, with no model."""
 import collections, itertools, os, random, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 phil = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'phil')
@@ -52,10 +54,11 @@ def world(w):
     names = [m[0] for m in marks]
     fact = lambda k: ' & '.join(('' if b else '!') + n for b, n in zip(ROWS[k], names))
     of = {fact(k): k for k in range(32)}
-    line = lambda k: 'c%d\t%s\t%shonoured\n' % (k + 1, fact(k), '' if f(ROWS[k]) else '!')
+    wrong = random.Random('%d.%d.wrong' % (seed, w)); wrong = {k for k in range(32) if wrong.random() < int(os.environ.get('WRONG', 0)) / 100}
+    line = lambda k, true=False: 'c%d\t%s\t%shonoured\n' % (k + 1, fact(k), '' if f(ROWS[k]) ^ (k in wrong and not true) else '!')
     case = lambda k: '; '.join(m[1] if b else m[1].replace('was ', 'was not ', 1).replace('has ', 'has not ', 1) for b, m in zip(ROWS[k], marks))
     open(d + '/key', 'w').write(text(names) + '\n')
-    open(d + '/all', 'w').writelines(map(line, range(32)))
+    open(d + '/all', 'w').writelines(line(k, True) for k in range(32))
     first = names[0]
     with open(d + '/q.logic', 'w') as o:
         o.write('# question: When do the Oskelu honour a thing? Whatever they do they do by a rule, and nobody will say what it is.\n')
@@ -74,15 +77,16 @@ def world(w):
         if ts:
             if not kept: run(d, 'theorize', '-a', ts[0], '-r', name + '.told', '-o', name + '.other', name + '.md', 'q.logic')
             if os.path.exists(d + '/' + name + '.other') and os.path.getsize(d + '/' + name + '.other') > 0: ts.append(name + '.other')
-        s = run(d, 'weigh', '-r', 'all', 'q.logic', *ts) if ts else ''
+        open('%s/%s.rule' % (d, name), 'w').write(run(d, 'rules', '-t', 'q.logic', name + '.told'))
+        s = run(d, 'weigh', '-r', 'all', 'q.logic', *ts, name + '.rule')
         open('%s/%s.weighed' % (d, name), 'w').write(s)
         got = []
-        for t in ts:
+        for t in ts + [name + '.rule']:
             m = re.search(r'%s: theory/answers \S*?([1.0x?-]{32})$' % re.escape(t), s, re.M)
             n = int((re.search(r'%s: theory/right (\d+)' % re.escape(t), s) or [0, 0])[1])
             got.append((n, m and sum(m[1][k] == '1' for k in range(32) if k not in ks)))
-        return ts, got
-    start = build('t0', told); res = [('start', 0, 8, 0, start[1])]
+        return ts, got[:-1], got[-1]
+    start = build('t0', told); res = [('start', 0, 8, 0) + start[1:]]
     def arm(a):
         ks, ts, rr, o = list(told), start[0], random.Random('%d.%d.%s' % (seed, w, a)), []
         for i in range(1, rounds + 1):
@@ -95,20 +99,20 @@ def world(w):
                 new += [k for k in asked(run(d, 'rules', '-d', '-n', str(2 * more), 'q.logic', ruled)) if k not in new][:more - len(new)]
             chosen = len(new); left = [k for k in range(32) if k not in ks and k not in new]
             new += rr.sample(left, min(len(left), more - len(new)))
-            ks += new; ts, got = build('%s%d' % (a, i), ks, ('-s',) if a == 'shown' else ()); o.append((a, i, len(ks), chosen, got))
+            ks += new; ts, got, short = build('%s%d' % (a, i), ks, ('-s',) if a == 'shown' else ()); o.append((a, i, len(ks), chosen, got, short))
         return o
     with ThreadPoolExecutor(len(ARMS)) as ex:
         for o in ex.map(arm, ARMS): res += o
     return w, text(names), res
-sums = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+sums = collections.defaultdict(lambda: [0] * 8)
 with ThreadPoolExecutor(6) as ex:
     for w, key, res in ex.map(world, range(1, count + 1)):
         print('w%02d\thonoured <-> %s' % (w, key))
-        for a, i, n, chosen, got in res:
-            print('w%02d\t%s %d\ttold %d (%d chosen)\tright of 32: %s' % (w, a, i, n, chosen, ' '.join(str(g[0]) for g in got) or 'none'), flush=True)
+        for a, i, n, chosen, got, short in res:
+            print('w%02d\t%s %d\ttold %d (%d chosen)\tright of 32: %s; the shortest rule %d' % (w, a, i, n, chosen, ' '.join(str(g[0]) for g in got) or 'none', short[0]), flush=True)
             s = sums[a, i]
             for g in got:
                 s[0] += 1; s[1] += g[0] - n if g[1] is None else g[1]; s[2] += 32 - n; s[3] += g[0] == 32
-            s[4] += any(g[0] == 32 for g in got)
+            s[4] += any(g[0] == 32 for g in got); s[5] += short[0] - n if short[1] is None else short[1]; s[6] += short[0] == 32; s[7] += 32 - n
 for (a, i), s in sums.items():
-    print('sum\t%s %d\ttheories %d\tright of cases not told %d of %d (%.0f%%)\texact %d\tworlds with one exact %d of %d' % (a, i, s[0], s[1], s[2], 100 * s[1] / max(1, s[2]), s[3], s[4], count))
+    print('sum\t%s %d\ttheories %d\tright of cases not told %d of %d (%.0f%%)\texact %d\tworlds with one exact %d of %d\tthe shortest rule %.0f%%, exact %d' % (a, i, s[0], s[1], s[2], 100 * s[1] / max(1, s[2]), s[3], s[4], count, 100 * s[5] / max(1, s[7]), s[6]))

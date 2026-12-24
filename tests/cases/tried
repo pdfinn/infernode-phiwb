@@ -28,7 +28,7 @@ echo thanks > /tmp/subject
 {
 	pctl forkns
 	bind -b /tmp/stand /dis/phil
-	phil/wander -r 1 -n 1 -t 1 -o /tmp/wd /tmp/subject >[2] /dev/null | grep '^# (trial|the question|a fact|theories|what)|torn '
+	phil/wander -r 1 -n 1 -t 1 -o /tmp/wd /tmp/subject >[2] /dev/null | grep '^# (trial|the question|a fact|theories|what|the shortest)|torn |^owed|rule: '
 }
 for f in question.logic all.1.question.logic {
 	echo '--' $f

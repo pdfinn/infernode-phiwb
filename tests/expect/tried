@@ -1,9 +1,21 @@
 /tmp/wd/1.verdicts: rulings/torn 0
 # theories 1
+# the shortest rule that gives the same rulings, on those cases
+owed <-> late
+/tmp/wd/1.rule: theory/right 2
+/tmp/wd/1.rule: theory/wrong 0
+/tmp/wd/1.rule: theory/excludes 0
+/tmp/wd/1.rule: theory/silent 0
 # trial 1 of puzzle 1, on cases made where the theories part
 /tmp/wd/1.trial.1.verdicts: rulings/torn 2
 # the question wanted a fact, and has it: asked
 # theories 1 again, after trial 1
+# the shortest rule that gives the same rulings, on those cases
+owed <-> late | asked
+/tmp/wd/1.again.1.rule: theory/right 2
+/tmp/wd/1.again.1.rule: theory/wrong 0
+/tmp/wd/1.again.1.rule: theory/excludes 0
+/tmp/wd/1.again.1.rule: theory/silent 0
 question.logic
 late
 small

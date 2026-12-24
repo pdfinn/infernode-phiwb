@@ -1197,6 +1197,36 @@ the twelve run after, the rows from the second are 80%, 88%, 91% and 93%, and tw
 on nine, worse on one (p = 0.02). These rules are of the kind `phil/rules` looks
 through, and the rulings have no mistakes in them, both kinder than philosophy is.
 
+**With no model at all, the shortest rule beats the builders here.** `phil/rules -t` writes the shortest rule that gives
+the rulings as a theory. Scored on the same cases:
+
+| sixteen rulings, chosen | theories | the shortest rule | rules that some theory had exactly | that the shortest rule was |
+|---|---|---|---|---|
+| where the theories part | 79% | 84% | 8 of 18 | 10 of 18 |
+| at random | 87% | 95% | 12 of 18 | 15 of 18 |
+| two of each | 94% | 100% | 16 of 18 | 18 of 18 |
+
+When what is wanted is a short rule over given facts, a search finds it. Shown the three
+shortest rules (`phil/brief -s`), builders had 95% on the twelve later rules and some theory was exact in
+all twelve, but that is not shown to be better than the 93% without (5 better, 2 worse), and it may only be copying. It is
+not used unless asked for.
+
+**Where the rule has no short form, none of this helps.** Eight rules such as "most of these three
+marks" or "just one of these two", with a fourth mark that overrides (`ODD=1`): with sixteen rulings the theories were right of 77% whether half
+the cases were chosen by `phil/rules` or all at random, and the shortest rule of 76% and 77%. But some theory had three
+of the eight exactly (two with random cases), and the shortest rule can have none.
+
+**On real questions the theories have not yet beaten the shortest rule.** On the seven questions so
+far with rulings held out, 24 rulings: the shortest rule gives 20, and the theories 20.1 on average
+(`real` in the results: held out, the rule's, each theory's). On the three put with roles it is 8 of 10 against 9.75, and on the
+earlier four 12 of 14 against 10.3. That a theory is right of rulings it was not
+shown is therefore no evidence for its reasons. `phil/wander` now says what the shortest rule
+does beside what the theories do.
+
+**Choosing cases by rules that may miss a ruling is not worth having.** In a simulation with no model, 200 rules and 20 rulings, it
+gained under half a case in 32 at any rate of wrong rulings. The wrong rulings themselves
+cost far more: with none the shortest rule was the hidden one 99 times in 100, with one ruling in ten wrong 35.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

@@ -28,7 +28,7 @@
 #
 # Everything is kept in dir: N.puzzle.logic, N.question.logic, N.verdicts,
 # N.rulings (and N.told, N.held), N.puzzle.md (what a builder is given),
-# N.theory.1 ..., N.weighed, N.tested, N.rivals; of trial K, N.trial.K.* and
+# N.theory.1 ..., N.weighed, N.tested, N.rivals, N.rule; of trial K, N.trial.K.* and
 # the theories after it N.again.K.*, N.all.K.* the question and all that was judged by
 # then; and N.left.  Nothing here says that a
 # theory is true.  The judges are models: a person who judges otherwise
@@ -134,7 +134,7 @@ fn build {
 }
 
 # judge at question [-r rulings]: what is found of the theories, at.weighed,
-# at.rivals and at.tested, and said
+# at.rivals and at.tested, with at.rule, the shortest rule there is, and said
 fn judge {
 	at := $1
 	q := $2
@@ -148,6 +148,14 @@ fn judge {
 		phil/weigh -r $d^.held $q $theories | grep '/(right|wrong|excludes|silent)' > $at^.tested
 		echo '#' cases the builders were not shown
 		grep '(right|wrong|excludes|silent) [0-9]+$' $at^.tested
+		# what a search does with the same rulings and no reasons: a theory
+		# has to be better than that, or be worth having for its reasons
+		{phil/rules -t $q $d^.told > $at^.rule} >[2] /dev/null
+		if {ftest -s $at^.rule} {
+			echo '#' the shortest rule that gives the same rulings, on those cases
+			sed -n 's/^P1	-	//p' $at^.rule
+			phil/weigh -r $d^.held $q $at^.rule | grep '/(right|wrong|excludes|silent) [0-9]+$'
+		}
 	}
 }
 

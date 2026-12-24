@@ -20,7 +20,7 @@ like any other.
 | `phil/weigh` | no | what a theory does to a puzzle and to judged cases: derives, takes for granted, denies, leaves open; parts that do no work; a theory that only drops a claim |
 | `phil/rival` | no | two theories set against each other whatever their terms, and the case that parts them |
 | `phil/crucial` | no | the combinations of a question's facts of which theories do not all say the same |
-| `phil/rules` | no | the shortest rules, of all of four facts or fewer, that give a set of rulings; `-d` the cases that would tell most between them |
+| `phil/rules` | no | the shortest rules, of all of four facts or fewer, that give a set of rulings; `-d` the cases that would tell most between them, `-t` the shortest as a theory, to weigh beside the rest |
 | `phil/trial` | by the others | cases written where theories part and where the short rules do, judged, and the theories weighed on them |
 | `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, a trial and the theories built again, then a puzzle in what is left unsettled |
 

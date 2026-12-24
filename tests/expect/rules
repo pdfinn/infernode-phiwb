@@ -16,6 +16,15 @@ late & !small	yes: 50%; no: 50%
 3	binds(p) <-> (!released(p,b) & !clear(a)) | !released(p,a)
 made_to(p,a) & made_by(p,b) & released(p,a) & released(p,b) & !clear(a)	yes: 79%; no: 21%
 made_to(p,a) & made_by(p,b) & !released(p,a) & !released(p,b) & clear(a)	yes: 79%; no: 21%
+== as a theory
+atom	late	the guest came late
+atom	small	the meal was small
+atom	owed	the guest owes thanks
+# name: the shortest rule that gives the rulings
+P1	-	owed <-> late
+P1	-	all p: all a: all b: (made_to(p,a) & made_by(p,b) -> (binds(p) <-> !released(p,a) | !clear(a)))
+/tmp/rule: theory/right 8
+/tmp/rule: theory/wrong 0
 == refused
 phil/rules: data/rules/fit: no rulings of binds(p)
 phil/rules: data/roles/holder.logic: no # judged: line: it is not a question

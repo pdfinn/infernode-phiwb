@@ -291,6 +291,8 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .B phil/rules
 [
 .B -d
+|
+.B -t
 ] [
 .B -n
 .I count
@@ -1084,6 +1086,11 @@ With
 .BR -d ,
 the combinations of facts without a ruling that would tell most between those rules, and what
 share of them says yes and no, a rule counting for a quarter of one shorter by a fact.
+With
+.BR -t ,
+the first of them as a theory, for
+.I weigh
+to judge as it does any other.
 .TP
 .B phil/trial
 Tries theories on cases made to decide between them, and to show them wrong

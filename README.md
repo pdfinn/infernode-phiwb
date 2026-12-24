@@ -69,7 +69,7 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/weigh` | what a theory does to a puzzle and to judged cases: what it derives, takes for granted, denies and leaves open, the parts that do no work, and whether it only drops a claim |
 | `phil/rival` | theories in different terms set against each other: which the puzzle cannot tell apart, and the case that parts the rest |
 | `phil/crucial` | the combinations of a question's facts on which theories part, by rule |
-| `phil/rules` | the shortest rules that give a set of rulings, by trying them all: what a theory has to do better than; `-d` the cases that would tell most between them |
+| `phil/rules` | the shortest rules that give a set of rulings, by trying them all: what a theory has to do better than; `-d` the cases that would tell most between them, `-t` the shortest as a theory |
 | `phil/trial` | cases written where theories part, and where the short rules do, by a model not told why, and judged blind: what decides between theories that fit all that was ruled before, and shows them wrong together |
 | `phil/wander` | philosophy with nobody asking the questions: a puzzle, cases judged, theories held to them, a dissenter, a trial of them on cases where they part, and the next puzzle in what they leave unsettled |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |

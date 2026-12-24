@@ -15,6 +15,12 @@ phil/rules -d data/roles/question.logic /tmp/ruled
 sed 4q /tmp/ruled > /tmp/ruled4
 phil/rules -n 3 data/roles/question.logic /tmp/ruled4
 phil/rules -d -n 2 data/roles/question.logic /tmp/ruled4
+echo '== as a theory'
+phil/rules -t $q data/rules/fit
+phil/rules -t data/roles/question.logic /tmp/ruled > /tmp/rule
+grep '^P1' /tmp/rule
+phil/weigh -r /tmp/ruled data/roles/question.logic /tmp/rule | grep 'incoherent|wrong|right|names|undecided'
+rm -f /tmp/rule
 echo '== refused'
 phil/rules data/roles/question.logic data/rules/fit >[2=1]
 phil/rules data/roles/holder.logic /tmp/ruled >[2=1]
