@@ -8,7 +8,8 @@ name: CI
 # trees are checked out side by side, as the defaults expect.
 #
 # infernode-wwb is private: a secret WWB_TOKEN, a token that can read
-# it, lets this job check it out. Without one, the checkout fails.
+# it, lets the tests check it out. Without one they are skipped, and show as
+# skipped, not as passed: nothing here can be built without it.
 
 on:
   push:
@@ -25,7 +26,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  wwb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      readable: ${{ steps.look.outputs.readable }}
+    steps:
+    - name: Whether the Writer's Workbench can be read
+      id: look
+      env:
+        TOKEN: ${{ secrets.WWB_TOKEN || github.token }}
+      run: |
+        code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" \
+          https://api.github.com/repos/pdfinn/infernode-wwb)
+        case $code in
+        200)	echo readable=yes >> "$GITHUB_OUTPUT";;
+        401|403|404)	echo readable=no >> "$GITHUB_OUTPUT"
+          echo "::notice::infernode-wwb cannot be read ($code): the tests are skipped";;
+        *)	echo "asking for infernode-wwb: $code" >&2; exit 1;;
+        esac
+
   test:
+    needs: wwb
+    if: needs.wwb.outputs.readable == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
