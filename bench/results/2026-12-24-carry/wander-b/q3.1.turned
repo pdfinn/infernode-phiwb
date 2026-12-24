@@ -1,0 +1,46 @@
+atom	given_to(x,y)	x is given to y
+atom	refused(x,y)	y, at an earlier time when she was able to decide about her own care, explicitly and firmly refused x in writing for a later time when she might be unable to decide
+atom	welcomes(x,y)	y presently asks for x or contentedly accepts it
+atom	benefits(x,y)	x serves the present wellbeing of y, as those caring for y judge it
+atom	lacks_capacity(y)	y is at present unable to make decisions about her own care
+atom	keeps_self(y)	y still has the memories of her earlier life and holds the values she held when she earlier made decisions about her care
+atom	wrongs(x,y)	giving x wrongs y
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs_t(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+atom	bound(x,y)	the agent of x stood under a duty owed to y itself (by promise, vested entitlement, or knowingly risking serious harm to whoever comes to occupy y's position) concerning x
+atom	contrary(x,y)	x goes against what the agent of x was bound to y to do or refrain from
+atom	wronged(x,y)	y is wronged in the directed sense: a duty owed to y was failed
+# name: owed performance, not harm, grounds directed wrong, carried over
+P1	-	all x: all y: ((bound(x,y) & contrary(x,y)) <-> (!wronged(x,y)))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> (bound(x,y) & contrary(x,y)))
+P3	-	all x: all y: ((!wronged(x,y)) -> (!wrongs_t(x,y)))
+P4	-	all x: all y: ((claim(x,y) | foreseen(x,y)) -> (bound(x,y) & contrary(x,y)))
+P5	-	all x: all y: ((!claim(x,y) & !foreseen(x,y)) -> !bound(x,y))
+P6	-	all x: all y: ((!wronged(x,y)) <-> (!wrongs_2(x,y)))
+# links from a theory to a question
+A1	-	all x: all y: (given_to(x,y) -> (wrongs(x,y) <-> wrongs_2(x,y)))
+A2	-	all x: all y: (given_to(x,y) -> !made_to(x,y))
+A3	-	all x: all y: (given_to(x,y) -> exists(x,y))
+A4	-	all x: all y: (given_to(x,y) -> !depends(x,y))
+A5	-	all x: all y: (benefits(x,y) -> !foreseen(x,y))
+A6	-	all x: all y: ((given_to(x,y) & refused(x,y) & keeps_self(y)) -> claim(x,y))
+A7	-	all x: all y: ((given_to(x,y) & !refused(x,y) & welcomes(x,y)) -> !claim(x,y))
+# why A1: "x wrongs y" in the theory is the general case, and "giving x wrongs y" is that case when x is the giving of care, so the two are the same question.
+# why A2: care given to someone is not a promise made to her, so it cannot be a promise that was broken.
+# why A3: care can only be given to someone who exists at the time it is given.
+# why A4: the patient already existed before the care, so she does not owe her existence to it.
+# why A5: care that serves her present wellbeing is not care its giver knows will very probably cause her serious harm.
+# why A6: a firm written refusal, made while she could decide for herself, gives her a vested claim against the care being given; this holds while she is still the same person in memory and values.
+# why A7: if she never refused the care and now asks for it or accepts it, she has no claim that it not be given.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/carry prompthash=0ae752d05d90 date=2026-12-24 confined=namespace net=none

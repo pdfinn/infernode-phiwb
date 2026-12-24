@@ -1330,8 +1330,9 @@ into the account, the account held was tried on it:
 
 | account of | tried on | right | wrong | silent | turned round |
 |---|---|---|---|---|---|
-| question 1 | the poison | 0 | 0 | 23 | nothing said |
-| questions 1-2, two builders | the refused care | 0 | 0 | 18 | nothing said |
+| question 1 | the poison | 0 | 0 | 23 | 0 right, 0 wrong |
+| questions 1-2, builder 1 | the refused care | 0 | 0 | 18 | 2 right, 4 wrong |
+| questions 1-2, builder 2 | the refused care | 0 | 0 | 18 | 0 right, 2 wrong |
 | questions 1-3, builder 1 | the secret | 16 | 0 | 13 | 0 right, 16 wrong |
 | questions 1-3, builder 2 | the secret | 16 | 0 | 13 | 0 right, 16 wrong |
 
@@ -1342,7 +1343,7 @@ passed on the accounts say nothing. It is one question, and the judges are langu
 The last accounts are right of all 94 rulings, which they were built from. The law of the first: one wrongs another just when one overrides a title they hold, without
 their leave; harm, experience and existing at the time count only where they fix what the title covers.
 
-The turned figures of the last two rows were made again by hand. In that run `wander` turned only the notion its law decides and not the
+The turned figures were made again by hand. In that run `wander` turned only the notion its law decides and not the
 answers, which renames it and changes nothing, and in one theory it turned nothing; so the control agreed with the account, 16 right.
 `wander` is mended. `bench/tools/carry.py` finds the atoms by other code, and its figures stand.
 
