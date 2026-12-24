@@ -1,0 +1,50 @@
+not-owe.t.1 of 7 questions: coherent 1, postulates 15, terms 3, shared-terms 3, laws 1, right 92, wrong 0, silent 0
+not-owe.t.2 of 7 questions: coherent 1, postulates 9, terms 4, shared-terms 3, laws 1, right 92, wrong 0, silent 0
+not-forgive.t.1 of 7 questions: coherent 1, postulates 15, terms 3, shared-terms 3, laws 1, right 91, wrong 0, silent 0
+not-forgive.t.2 of 7 questions: coherent 1, postulates 13, terms 6, shared-terms 3, laws 1, right 91, wrong 0, silent 0
+not-off.t.1 of 7 questions: coherent 1, postulates 23, terms 6, shared-terms 3, laws 1, right 87, wrong 0, silent 0
+not-off.t.2 of 7 questions: coherent 1, postulates 8, terms 6, shared-terms 3, laws 1, right 87, wrong 0, silent 0
+not-promise.t.1 of 7 questions: coherent 1, postulates 11, terms 6, shared-terms 4, laws 1, right 78, wrong 0, silent 0
+not-promise.t.2 of 7 questions: coherent 1, postulates 17, terms 3, shared-terms 3, laws 1, right 78, wrong 0, silent 0
+not-decide.t.1 of 7 questions: coherent 1, postulates 11, terms 6, shared-terms 3, laws 1, right 91, wrong 0, silent 0
+not-decide.t.2 of 7 questions: coherent 1, postulates 11, terms 6, shared-terms 3, laws 1, right 91, wrong 0, silent 0
+not-self.t.1 of 7 questions: coherent 1, postulates 12, terms 5, shared-terms 3, laws 1, right 92, wrong 0, silent 0
+not-self.t.2 of 7 questions: coherent 1, postulates 10, terms 4, shared-terms 4, laws 1, right 92, wrong 0, silent 0
+not-later.t.1 of 7 questions: coherent 1, postulates 13, terms 6, shared-terms 3, laws 1, right 87, wrong 0, silent 0
+not-later.t.2 of 7 questions: coherent 1, postulates 11, terms 3, shared-terms 3, laws 1, right 87, wrong 0, silent 0
+not-absent.t.1 of 7 questions: coherent 1, postulates 18, terms 3, shared-terms 3, laws 1, right 89, wrong 0, silent 0
+not-absent.t.2 of 7 questions: coherent 1, postulates 13, terms 5, shared-terms 3, laws 1, right 89, wrong 0, silent 0
+to off	1 theory	3 right 0 wrong 11 silent
+to off	1 turned	0 right 3 wrong 11 silent
+to off	2 theory	3 right 0 wrong 11 silent
+to off	2 turned	0 right 3 wrong 11 silent
+to decide	1 theory	2 right 1 wrong 7 silent
+to decide	1 turned	1 right 2 wrong 7 silent
+to decide	2 theory	2 right 1 wrong 7 silent
+to decide	2 turned	1 right 2 wrong 7 silent
+to owe	1 theory	0 right 0 wrong 9 silent
+to owe	1 turned	0 right 0 wrong 9 silent
+to owe	2 theory	0 right 0 wrong 9 silent
+to owe	2 turned	0 right 0 wrong 9 silent
+to forgive	1 theory	0 right 0 wrong 10 silent
+to forgive	1 turned	0 right 0 wrong 10 silent
+to forgive	2 theory	0 right 0 wrong 10 silent
+to forgive	2 turned	0 right 4 wrong 6 silent
+to later	1 theory	0 right 0 wrong 14 silent
+to later	1 turned	0 right 0 wrong 14 silent
+to later	2 theory	0 right 0 wrong 14 silent
+to later	2 turned	0 right 0 wrong 14 silent
+to promise	1 theory	3 right 0 wrong 20 silent
+to promise	1 turned	0 right 3 wrong 20 silent
+to promise	2 theory	0 right 0 wrong 23 silent
+to promise	2 turned	2 right 18 wrong 3 silent
+to self	1 theory	0 right 0 wrong 9 silent
+to self	1 turned	0 right 0 wrong 9 silent
+to self	2 theory	0 right 0 wrong 9 silent
+to self	2 turned	0 right 0 wrong 9 silent
+to absent	1 theory	0 right 0 wrong 12 silent
+to absent	1 turned	0 right 0 wrong 12 silent
+to absent	2 theory	0 right 0 wrong 12 silent
+to absent	2 turned	0 right 0 wrong 12 silent
+sum	theory	right 13	wrong 2	silent 187	spoke in 5 of 16	no links 0
+sum	turned	right 4	wrong 35	silent 163	spoke in 7 of 16	no links 0

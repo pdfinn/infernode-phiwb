@@ -1289,6 +1289,27 @@ seen the rulings, which is what `phil/carry` does.
 giving a thing back to x. Two of the questions above (`forgive`, `later`) had claims put to builders so, beside the
 right atoms and cases. `phil/worded` now does it for builders without that fault.
 
+**Theories with a law carry over, a little.** The same eight questions, one kept each time, with a law now asked for. All sixteen theories have one and are right of every ruling
+of their seven questions (78 to 92), in 8 to 23 postulates. They were built apart, and the law is nearly always the same: something is owed
+to someone just when there is a claim, and nobody with the standing to do so has let it go. Of the question kept from them (`together`, `law/`),
+101 rulings, two theories each:
+
+| | right | wrong | nothing to say | spoke in |
+|---|---|---|---|---|
+| theories without a law | 6 | 1 | 195 | 2 of 16 |
+| the same turned round | 11 | 4 | 187 | 3 of 16 |
+| theories with a law | 13 | 2 | 187 | 5 of 16 |
+| the same turned round | 4 | 35 | 163 | 7 of 16 |
+
+Without a law, turning a theory round made no difference to how it did, so what it had right was not its doing. With one it is
+right where it speaks, and turned round it is wrong. Neither the builders nor whoever made the links had seen a ruling of that question. This is the first
+thing here to show that a theory holds more than the cases it was fitted to.
+
+It is little. They speak of three questions of eight, `off`, `decide` and `promise`, all of who may let a claim go,
+and say nothing of owing for a kindness, of forgiveness, of those who come later, of resolutions or of promises to the dead. Fifteen
+answers from five theories are not fifteen independent trials. And the rulings are of models, as the
+builder and the translator are.
+
 Until this date a dissenter to a question with roles could be told that its theory judged every case as
 the one held already when it did not: `phil/weigh -n` had `phil/rival` try every atom of every pair of individuals, and past ten
 facts it compared nothing and found them alike. A dissenter so refused was asked again, twice at most,
