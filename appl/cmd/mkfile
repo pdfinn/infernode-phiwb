@@ -18,6 +18,7 @@ TARG=\
 	says.dis\
 	skeleton.dis\
 	tableau.dis\
+	tei.dis\
 	verdict.dis\
 	sat.dis\
 	drat.dis\
@@ -36,9 +37,11 @@ SYSMODULES=\
 	bufio.m\
 	json.m\
 	keyring.m\
+	readdir.m\
 	sh.m\
 	draw.m\
 	sys.m\
+	xml.m\
 
 DISBIN=../../dis/phil
 

@@ -4,11 +4,17 @@ A design sketch, and what of it is built (December 2026):
 
 - `phil/canon`, by rule, over a table of works built from PerseusDL
   (`lib/phil/canon`, `bench/tools/canon.py`): every Plato dialogue and
-  the seven works of Aristotle in canonical-greekLit; Aristotle's
-  logical works, *Physics* and *De Anima* are not there and wait for
-  Open Greek and Latin.
-- `phil/quote`, by rule, over an edition given as a file (`-e`).
-  `/mnt/canon`, which would find the edition itself, is not built.
+  the works of Aristotle in canonical-greekLit; Aristotle's logical
+  works, *Physics*, *De Anima* and others not there are given by hand,
+  with Bekker's first and last pages and no text.
+- `phil/quote`, by rule, over an edition given as a file (`-e`), or
+  over the editions of the work a quotation is cited to. No `/mnt/canon`
+  was needed: an edition is a text file with a line to a passage, in a
+  directory named by its CTS URN (`lib/phil/editions/tlg0059.tlg030/`),
+  so `grep '^514a'` is the lookup, and another collection is bound over
+  it or put beside. `phil/texts` fetches Perseus's (`lib/phil/texts`, at
+  a named commit) and `phil/tei` makes them text; they are CC BY-SA 4.0
+  and are not kept in this repository.
 - `phil/cite`, by rule, over the catalogues `lib/phil/sources` lists,
   asked through webfs(4). No `/mnt/sources` was needed: webfs is
   already the web as files, the table says who is asked, and a table

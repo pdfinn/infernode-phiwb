@@ -793,6 +793,41 @@ and past three words in ten it is `quote/not-found`. The gold set's own
 26 passages, held to their books: all as printed, but for one letter
 (hume-induction has *à priori* where the ebook has *a priori*).
 
+**Quotations with citations** (`bench/cited.sh`): sentences of the 86
+Perseus editions `phil/texts` fetches, English and Greek, cited in six
+of the ways scholars cite. Two samples drawn after the rules were
+settled, 2,333 quotations, are all right:
+
+| Quotation | of | right | |
+|---|---|---|---|
+| cited to its passage, or the next one | 733 | 733 | found |
+| five to seven words of it; Greek | 400 | 400 | found |
+| cited to another page of the work | 400 | 400 | misplaced, and its page told |
+| a *not* dropped; a word changed | 400 | 400 | differs |
+| cited to another work | 200 | 200 | not-found |
+| with no citation | 200 | 200 | uncited |
+
+The measure and the rules have one author, so this says that the rules
+do what they were meant to, not that writers write so. For that, articles
+of the Stanford Encyclopedia on Plato and Aristotle, which are not kept
+here:
+
+- The first seven showed what the samples could not. `phil/canon` read
+  627 citations in them and missed 190 pages, most of them with no title
+  beside them; and `phil/quote` told of pages elsewhere for words that
+  were another translation's.
+- Eight more showed that the *Euthyphro* and the *Cratylus* had never
+  been in the table of works (they are now, and the builder says what it
+  leaves out), and that two quotations may share one citation.
+- Five more, with the rules as those had left them: 469 citations read
+  and 7 pages missed, all under titles since added.
+- Of 36 citations with no title beside them, drawn at random and looked
+  up by eye, 35 were given to the right work; *Lysis* 210e was taken for
+  the *Symposium*, which has a 210e and was named last.
+- Most quotations in them are from translations other than Perseus's, and
+  so not-found, or differs where the two are close. To check those, the
+  translation quoted has to be put in `lib/phil/editions`.
+
 **References** (`bench/tools/refs.py`): books and articles from the
 bibliographies of the Stanford Encyclopedia of Philosophy, 48 to a
 sample as they stand, and 48 changed in one known way or made up of

@@ -1,6 +1,6 @@
 .TH PHIL 1
 .SH NAME
-phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon, quote, cite, mend \- the Philosopher's Workbench, \(*fwb
+phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon, quote, texts, tei, cite, mend \- the Philosopher's Workbench, \(*fwb
 .SH SYNOPSIS
 .B run philns
 [
@@ -270,14 +270,30 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 ] [
 .B -n
 .I words
-]
-.B -e
-.I edition
-[
+] [
+.B -d
+.I editions
+] [
 .B -e
 .I edition ...
 ] [
 .I file ...
+]
+.br
+.B phil/texts
+[
+.B -b
+.I base
+] [
+.B -d
+.I editions
+] [
+.I work ...
+]
+.br
+.B phil/tei
+[
+.I file
 ]
 .br
 .B phil/cite
@@ -1200,8 +1216,16 @@ with the passage and its CTS URN,
 with where the work runs, or
 .B canon/unknown
 for an abbreviation the table lacks before what reads as a page.
-A Bekker citation is checked by page and column; a title with no
-passage after it is not a citation.
+A Bekker citation is checked by page and column.
+A title may be in italics and have a comma, a book or a chapter after it
+.RI ( "NE I.7, 1097b24" ).
+A page with no title
+.RI ( "(515c)" ,
+.IR "cf. 343c" ,
+.IR VII.14.1325b38 )
+is of the work last cited, or last named in italics, that has such a
+page: where two works named have it, the later may be the wrong one.
+A title with no passage after it is not a citation.
 .TP
 .B phil/quote
 A document's quotations held to the text they are quoted from, word by
@@ -1220,18 +1244,83 @@ Each
 .I edition
 is a file of plain text; a quotation is told by the one it is nearest
 to.
+.IP
+With no
+.BR -e ,
+a quotation is held to the passage it is cited to: the first citation
+.I phil/canon
+reads after it in its paragraph and before another quotation, or else
+the one before it, or the one it shares with the quotation after; for a
+block quote, one inside it, or in the paragraph before.
+The editions of the work cited are the files of its directory in
+.BR -d ,
+by default
+.BR /lib/phil/editions ;
+one place either side of the passage cited will do, as translations
+are not divided alike.
+Greek is compared without accents and breathings.
+With both
+.B -d
+and
+.BR -e ,
+.BR -e 's
+are for the quotations that cite nothing.
 A finding at the line the quotation begins on:
 .B quote/found
-with the edition's line,
+with the edition's line or passage,
 .B quote/differs
 with each difference (leaves out, adds, has one thing for another),
 .B quote/out-of-order
-where the edition has the parts in another order, or
+where the edition has the parts in another order,
+.B quote/misplaced
+with the passage of the work that has the words, when it is not the one
+cited, or
 .BR quote/not-found ,
 which is no charge: the words may be another work's or another
 translation's.
+For the same reason
+.B differs
+is a misquotation only of the edition it names: a quotation from another
+translation that is close to it differs too.
+.B quote/uncited
+and
+.B quote/no-edition
+say what was not compared, and why.
 .B -x
-raises a status if anything but found is said.
+raises a status if anything is said but found and those two.
+.TP
+.B phil/texts
+Editions fetched for
+.IR phil/quote :
+Perseus's Greek and English of the works of Plato and Aristotle that
+.B /lib/phil/texts
+lists, at the commit it names, or of each
+.I work
+given, as
+.I phil/canon
+names it
+.RI ( Republic ,
+.IR NE ),
+through
+.IR webfs (4)
+at
+.B /mnt/web
+or from
+.BR -b ,
+an address or a directory: a clone of the same collection.
+Each is made text by
+.I phil/tei
+in
+.IB editions / work / edition\fR,
+and one that is there is left as it is.
+They are under CC BY-SA 4.0, and are not part of this repository.
+An edition of your own goes beside them under any name.
+.TP
+.B phil/tei
+A TEI edition as plain text with its places: what it is, in lines that
+begin with #, and then a line to a passage, the place (514a, 1003a21)
+and the words, a tab between.
+Notes, headings, references and speakers' names are left out.
 .TP
 .B phil/cite
 References looked up in library catalogues and compared with the
@@ -2399,6 +2488,14 @@ joins a work's parts
 instructions to the model when
 .I argue
 asks which reading is right
+.TP
+.B /lib/phil/editions
+editions with their places, a directory to a work and a file to an edition
+.TP
+.B /lib/phil/texts
+the editions
+.I texts
+fetches
 .TP
 .B /lib/phil/claims
 instructions to the model when

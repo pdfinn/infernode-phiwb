@@ -100,7 +100,7 @@ if {ftest -f $t/setup} {
 	if {~ $serve 1} {
 		llmsrv $serveargs
 	}
-	# the web as files, for cite
+	# the web as files, for cite and texts
 	if {~ $webs 1} {
 		webfs
 	}
@@ -127,7 +127,7 @@ proxies() {
 	done
 }
 case $cmd in
-cite)
+cite|texts)
 	echo 'webs=1' > "$tmp/setup"
 	proxies
 	;;

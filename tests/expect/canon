@@ -6,6 +6,7 @@ data/canon/cites.md:3: canon/resolved: Phaedo 70c-72e: Plato, Phaedo, Stephanus 
 data/canon/cites.md:3: canon/resolved: Meno 80d-80e: Plato, Meno, Stephanus 80d-80e, urn:cts:greekLit:tlg0059.tlg024:80d
 data/canon/cites.md:4: canon/resolved: Metaphysics 1003a21: Aristotle, Metaphysics, Bekker 1003a21, urn:cts:greekLit:tlg0086.tlg025
 data/canon/cites.md:5: canon/resolved: Nicomachean Ethics 1097b22-1098a20: Aristotle, Nicomachean Ethics, Bekker 1097b22-1098a20, urn:cts:greekLit:tlg0086.tlg010
+data/canon/cites.md:5: canon/resolved: Sophistical Refutations 165b32: Aristotle, Sophistical Refutations, Bekker 165b32
 data/canon/cites.md:6: canon/resolved: Summa Theologica I q.2 a.3: Aquinas, Summa Theologiae, I q.2 a.3
 data/canon/cites.md:7: canon/resolved: Ak 4:421: Kant, Gesammelte Schriften (Akademie-Ausgabe), Akademie-Ausgabe 4:421
 data/canon/cites.md:7: canon/resolved: GMS 4:421: Kant, Groundwork of the Metaphysics of Morals, Akademie-Ausgabe 4:421
@@ -17,3 +18,34 @@ data/canon/cites.md:9: canon/no-such-passage: KrV A900: the first edition runs t
 data/canon/cites.md:9: canon/no-such-passage: ST I q.150 a.1: Aquinas, Summa Theologiae: part I has 119 questions
 data/canon/cites.md:9: canon/no-such-passage: DK 95 B 1: Diels-Kranz has 90 chapters
 data/canon/cites.md:10: canon/unknown: Xen. 23a: an abbreviation the table does not have
+data/canon/bare.md:1: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/bare.md:1: canon/resolved: Republic 515c: Plato, Republic, Stephanus 515c, urn:cts:greekLit:tlg0059.tlg030:515c
+data/canon/bare.md:1: canon/resolved: Republic 517b-517c: Plato, Republic, Stephanus 517b-517c, urn:cts:greekLit:tlg0059.tlg030:517b
+data/canon/bare.md:2: canon/resolved: Nicomachean Ethics 1097b24-1098a18: Aristotle, Nicomachean Ethics, Bekker 1097b24-1098a18, urn:cts:greekLit:tlg0086.tlg010
+data/canon/bare.md:2: canon/resolved: Republic 520a: Plato, Republic, Stephanus 520a, urn:cts:greekLit:tlg0059.tlg030:520a
+data/canon/bare.md:4: canon/resolved: Meno 80d-80e: Plato, Meno, Stephanus 80d-80e, urn:cts:greekLit:tlg0059.tlg024:80d
+data/canon/ways.md:1: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:2: canon/resolved: Republic 514a-514c: Plato, Republic, Stephanus 514a-514c, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:3: canon/resolved: Republic 514a-515c: Plato, Republic, Stephanus 514a-515c, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:4: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:5: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:6: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:7: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:8: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:9: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:10: canon/resolved: Rep. 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:11: canon/resolved: Rep. 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:12: canon/resolved: NE 1094a1-3: Aristotle, Nicomachean Ethics, Bekker 1094a1-3, urn:cts:greekLit:tlg0086.tlg010
+data/canon/ways.md:13: canon/resolved: Nicomachean Ethics 1094a1: Aristotle, Nicomachean Ethics, Bekker 1094a1, urn:cts:greekLit:tlg0086.tlg010
+data/canon/ways.md:14: canon/resolved: NE 1097b24: Aristotle, Nicomachean Ethics, Bekker 1097b24, urn:cts:greekLit:tlg0086.tlg010
+data/canon/ways.md:15: canon/resolved: NE 1097b24: Aristotle, Nicomachean Ethics, Bekker 1097b24, urn:cts:greekLit:tlg0086.tlg010
+data/canon/ways.md:16: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:17: canon/resolved: Phaedo 100c-100d: Plato, Phaedo, Stephanus 100c-100d, urn:cts:greekLit:tlg0059.tlg004:100c
+data/canon/ways.md:17: canon/resolved: Phaedo 101a: Plato, Phaedo, Stephanus 101a, urn:cts:greekLit:tlg0059.tlg004:101a
+data/canon/ways.md:18: canon/resolved: Symp. 211b: Plato, Symposium, Stephanus 211b, urn:cts:greekLit:tlg0059.tlg011:211b
+data/canon/ways.md:19: canon/resolved: Republic 514a: Plato, Republic, Stephanus 514a, urn:cts:greekLit:tlg0059.tlg030:514a
+data/canon/ways.md:20: canon/resolved: Metaphysics 1003a21: Aristotle, Metaphysics, Bekker 1003a21, urn:cts:greekLit:tlg0086.tlg025
+data/canon/ways.md:21: canon/resolved: Metaph. 1003a21: Aristotle, Metaphysics, Bekker 1003a21, urn:cts:greekLit:tlg0086.tlg025
+data/canon/not.md:3: canon/resolved: Republic 515c: Plato, Republic, Stephanus 515c, urn:cts:greekLit:tlg0059.tlg030:515c
+data/canon/not.md:3: canon/resolved: Gorgias 482c: Plato, Gorgias, Stephanus 482c, urn:cts:greekLit:tlg0059.tlg023:482c
+data/canon/not.md:3: canon/resolved: Gorgias 475e: Plato, Gorgias, Stephanus 475e, urn:cts:greekLit:tlg0059.tlg023:475e

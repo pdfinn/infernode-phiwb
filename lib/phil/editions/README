@@ -1,0 +1,9 @@
+Editions of the works phil/canon knows, which phil/quote holds quotations
+to: a directory a work, named as its CTS URN ends (tlg0059.tlg030 is the
+Republic), and in it a file an edition, a line to a passage, the place
+and the words with a tab between:
+
+	514a	Next, said I, compare our nature in respect of education ...
+
+phil/texts fetches Perseus's.  Put your own beside them, by any name.
+Nothing here but this file is kept in git.

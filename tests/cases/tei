@@ -1,0 +1,8 @@
+# phil/tei: an edition as plain text with its places: sections, Bekker's
+# pages and lines, no notes, headings or speakers; one with no places
+load std
+phil/tei data/texts/data/tlg0059/tlg002/tlg0059.tlg002.perseus-eng2.xml
+phil/tei data/texts/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml
+phil/tei data/tei/bekker.xml
+echo '<TEI><text><body><p>No place.</p></body></text></TEI>' | phil/tei >[2=1]
+echo status $status

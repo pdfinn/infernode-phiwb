@@ -16,3 +16,6 @@ __pycache__/
 !/mnt/reader/
 !/mnt/objector/
 !/mnt/web/
+# the editions phil/texts fetched, and your own
+/lib/phil/editions/*
+!/lib/phil/editions/README

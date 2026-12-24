@@ -170,3 +170,7 @@ jobs:
     - name: phil/cite against fake catalogues
       working-directory: infernode-phiwb
       run: tests/cite_test.sh
+
+    - name: phil/texts from a server on this machine
+      working-directory: infernode-phiwb
+      run: tests/texts_test.sh

@@ -1,9 +1,10 @@
 implement Quote;
 
 #
-# phil/quote [-x] [-n words] -e edition [-e edition ...] [file ...] -
+# phil/quote [-x] [-n words] [-d editions] [-e edition ...] [file ...] -
 # a document's quotations held to the text they are quoted from, word by
-# word and by rule.  A quotation is what stands between double quotation
+# word and by rule.  With -e, to the editions given; without, each to the
+# work and passage it is cited to (below).  A quotation is what stands between double quotation
 # marks (“ ”, " ", `` ''), between curly single ones (‘ ’), or in a
 # Markdown block quote; one of fewer than -n words (5) is a word used,
 # not a passage quoted, and is passed over.  The editions are plain
@@ -20,6 +21,23 @@ implement Quote;
 # edition's, [t]he and think[s] are the word with a letter changed,
 # [sic] and a note's mark are the quoter's.  Not-found is no charge: the
 # words may be another work's, or another translation's.
+#
+# Without -e a quotation's citation is the one phil/canon finds first
+# after it in its paragraph, before another quotation; or else the last
+# before it.  A block quote's is its own, or the paragraph's before it.
+# It is held to every edition of that work in -d (/lib/phil/editions,
+# which phil/texts fills), and to the place:
+#
+#	x.md:4: quote/found: "...": Republic 514a: tlg0059.tlg030/perseus-eng2 514a
+#	x.md:9: quote/misplaced: "...": Republic 514a: tlg0059.tlg030/perseus-eng2 has it at 517b
+#	x.md:12: quote/uncited: "...": no citation near it
+#	x.md:15: quote/no-edition: "...": Meno 80d: no edition of it in /lib/phil/editions
+#
+# A passage either side of the one cited will do, as translations
+# divide them differently.  Greek is compared without accents and
+# breathings.  With -d and -e both, -e's editions are for what is not
+# cited.
+#
 # With no file, standard input; -x raises a status if anything but
 # found is said.
 #
@@ -31,6 +49,9 @@ include "bufio.m";
 	bufio: Bufio;
 	Iobuf: import bufio;
 include "arg.m";
+include "readdir.m";
+	readdir: Readdir;
+include "sh.m";
 
 Quote: module
 {
@@ -47,7 +68,7 @@ Nhash: con 32749;
 Tok: adt {
 	s:	string;		# compared: lower case, letters and digits
 	raw:	string;		# shown
-	line:	int;
+	line:	int;		# or, in an edition with places, which place it is in
 	kind:	int;
 };
 
@@ -61,7 +82,10 @@ Edition: adt {
 	name:	string;
 	w:	array of ref Tok;
 	tab:	array of list of ref Entry;
+	places:	array of string;	# 514a, 1003a21; nil if it has none
+	starts:	array of int;		# the word each begins at
 
+	where:	fn(e: self ref Edition, p: int): string;
 	open:	fn(name: string): ref Edition;
 	look:	fn(e: self ref Edition, s: string): ref Entry;
 };
@@ -74,9 +98,31 @@ Place: adt {
 	diff:	string;
 };
 
+# a citation phil/canon found
+Cite: adt {
+	at:	int;			# where, in the document
+	text:	string;			# Republic 514a
+	work:	string;			# tlg0059.tlg030, or nil
+	first, last:	string;		# 514a, 515c
+};
+
+# a quotation in the document
+Passage: adt {
+	line:	int;
+	text:	string;
+	o0, o1:	int;			# its place in the document
+	para:	int;
+	block:	int;
+	long:	int;			# not a word used
+};
+
 out: ref Iobuf;
 minwords := 5;
 editions: list of ref Edition;
+shelf: list of (string, list of ref Edition);	# works' editions, opened once
+dir := "/lib/phil/editions";
+citing := 1;
+seen: list of ref Passage;	# last first
 bad := 0;
 
 init(nil: ref Draw->Context, args: list of string)
@@ -87,11 +133,15 @@ init(nil: ref Draw->Context, args: list of string)
 	if(bufio == nil || arg == nil)
 		fatal(sys->sprint("cannot load: %r"));
 	arg->init(args);
-	arg->setusage("phil/quote [-x] [-n words] -e edition [-e edition ...] [file ...]");
+	arg->setusage("phil/quote [-x] [-n words] [-d editions] [-e edition ...] [file ...]");
+	dflag := 0;
 	xflag := 0;
 	names: list of string;
 	while((o := arg->opt()) != 0)
 		case o {
+		'd' =>
+			dir = arg->earg();
+			dflag = 1;
 		'e' =>	names = arg->earg() :: names;
 		'n' =>
 			minwords = int arg->earg();
@@ -101,8 +151,13 @@ init(nil: ref Draw->Context, args: list of string)
 		* =>	arg->usage();
 		}
 	args = arg->argv();
-	if(names == nil)
-		arg->usage();
+	if(names != nil && !dflag)
+		citing = 0;
+	if(citing) {
+		readdir = load Readdir Readdir->PATH;
+		if(readdir == nil)
+			fatal(sys->sprint("cannot load: %r"));
+	}
 	for(; names != nil; names = tl names)
 		editions = Edition.open(hd names) :: editions;
 	out = bufio->fopen(sys->fildes(1), Bufio->OWRITE);
@@ -151,9 +206,23 @@ Edition.open(name: string): ref Edition
 	l: list of ref Tok;
 	n := 0;
 	line := 1;
-	for(i := 0; i < len s; ) {
+	places, starts: list of string;
+	np := 0;
+	(placed, b) := hasplaces(s);
+	for(i := b; i < len s; ) {
+		if(placed && (i == 0 || s[i-1] == '\n')) {
+			for(t := i; t < len s && s[t] != '\t' && s[t] != '\n'; t++)
+				;
+			if(t < len s && s[t] == '\t' && isplace(s[i:t])) {
+				places = s[i:t] :: places;
+				starts = string n :: starts;
+				line = np++;
+				i = t;
+				continue;
+			}
+		}
 		if(!wordc(s, i)) {
-			if(s[i] == '\n')
+			if(s[i] == '\n' && !placed)
 				line++;
 			i++;
 			continue;
@@ -163,7 +232,16 @@ Edition.open(name: string): ref Edition
 		n++;
 		i = j;
 	}
-	e := ref Edition(name, array[n] of ref Tok, array[Nhash] of list of ref Entry);
+	e := ref Edition(name, array[n] of ref Tok, array[Nhash] of list of ref Entry, nil, nil);
+	if(np > 0) {
+		e.places = array[np] of string;
+		e.starts = array[np] of int;
+		for(; places != nil; places = tl places) {
+			e.places[--np] = hd places;
+			e.starts[np] = int hd starts;
+			starts = tl starts;
+		}
+	}
 	for(; l != nil; l = tl l)
 		e.w[--n] = hd l;
 	for(i = 0; i < len e.w; i++) {
@@ -177,6 +255,45 @@ Edition.open(name: string): ref Edition
 		x.at = i :: x.at;
 	}
 	return e;
+}
+
+# is it an edition with places, a line to each?  Where its text begins
+hasplaces(s: string): (int, int)
+{
+	i := 0;
+	while(i < len s && s[i] == '#') {
+		while(i < len s && s[i] != '\n')
+			i++;
+		i++;
+	}
+	for(t := i; t < len s && s[t] != '\t' && s[t] != '\n'; t++)
+		;
+	if(t < len s && s[t] == '\t' && isplace(s[i:t]))
+		return (1, i);
+	return (0, 0);
+}
+
+# 514a, 1003a21
+isplace(s: string): int
+{
+	for(i := 0; i < len s && s[i] >= '0' && s[i] <= '9'; i++)
+		;
+	if(i == 0 || i == len s || i > 5 || s[i] < 'a' || s[i] > 'e')
+		return 0;
+	for(i++; i < len s; i++)
+		if(s[i] < '0' || s[i] > '9')
+			return 0;
+	return 1;
+}
+
+# where word p is: a place, or a line
+Edition.where(e: self ref Edition, p: int): string
+{
+	if(p >= len e.w)
+		p = len e.w - 1;
+	if(e.places != nil)
+		return " " + e.places[e.w[p].line];
+	return ":" + string e.w[p].line;
 }
 
 Edition.look(e: self ref Edition, s: string): ref Entry
@@ -213,13 +330,15 @@ endword(s: string, i: int): int
 
 apostrophe(c: int): int
 {
-	return c == '\'' || c == '’';
+	return c == '\'' || c == '’' || c == 16r2BC || c == 16r1FBD || c == 16r1FBF;
 }
 
 letter(c: int): int
 {
 	if(c < 16r80)
 		return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
+	if(apostrophe(c) || c == 16r387)	# nor Greek's semicolon
+		return 0;
 	# not Latin-1's signs, nor general punctuation and symbols
 	return c >= 16rC0 && c != '×' && c != '÷' && !(c >= 16r2000 && c < 16r2C00) && !(c >= 16r3000 && c < 16r3005);
 }
@@ -231,9 +350,14 @@ norm(s: string): string
 		c := s[i];
 		if(c >= 'A' && c <= 'Z')
 			c += 'a' - 'A';
-		else if((c >= 16rC0 && c <= 16rDE) || (c >= 16r391 && c <= 16r3A9))
+		else if(c >= 16rC0 && c <= 16rDE)
 			c += 16r20;
-		if(apostrophe(c))
+		else if(c >= 16r370 && c < 16r400)
+			c = GREEK[c - 16r370];
+		else if(c >= 16r1F00 && c < 16r2000)
+			c = POLYTONIC[c - 16r1F00];
+		# nor an accent set apart from its letter
+		if(apostrophe(c) || (c >= 16r300 && c < 16r370))
 			continue;
 		case c {
 		'æ' =>	r += "ae";
@@ -244,6 +368,15 @@ norm(s: string): string
 	return r;
 }
 
+# Greek's letters, small and without accents
+GREEK: con "ͱͱͳͳʹ ͷͷ  ͺͻͼͽ ϳ      α εηι ο υωιαβγδεζηθικλμνξοπρ στυφχψωιυαεηι" +
+	"υαβγδεζηθικλμνξοπρσστυφχψωιυουωϗϐϑϒϒϒϕϖϗϙϙϛϛϝϝϟϟϡϡϣϣϥϥϧϧϩϩϫϫϭϭϯϯ" +
+	"ϰϱϲϳθϵ ϸϸϲϻϻϼͻͼͽ";
+POLYTONIC: con "ααααααααααααααααεεεεεε  εεεεεε  ηηηηηηηηηηηηηηηηιιιιιιιιιιιιιιιι" +
+	"οοοοοο  οοοοοο  υυυυυυυυ υ υ υ υωωωωωωωωωωωωωωωωααεεηηιιοουυωω  " +
+	"ααααααααααααααααηηηηηηηηηηηηηηηηωωωωωωωωωωωωωωωωααααα ααααααα ι " +
+	"  ηηη ηηεεηηη   ιιιι  ιιιιιι    υυυυρρυυυυυυρ     ωωω ωωοοωωω   ";
+
 #
 # a document's quotations
 #
@@ -251,6 +384,9 @@ check(file: string, s: string)
 {
 	line := 1;
 	fence := 0;
+	para := 0;
+	seen = nil;
+	begins: list of int;	# each paragraph's, last first
 	for(i := 0; i < len s; ) {
 		# a paragraph, or a run of > lines, from i to j
 		start := line;
@@ -303,14 +439,50 @@ check(file: string, s: string)
 		}
 		if(j == i)
 			j = i + 1;
+		o := i;
 		i = j;
 		if(text == nil)
 			continue;
+		para++;
+		begins = o :: begins;
 		if(block)
-			passage(file, start, uncite(text));
+			keep(ref Passage(start, uncite(text), o, i, para, 1, 0));
 		else
-			marks(file, start, text);
+			marks(start, o, para, text);
 	}
+	l: list of ref Passage;
+	for(; seen != nil; seen = tl seen)
+		l = hd seen :: l;
+	if(!citing) {
+		for(; l != nil; l = tl l)
+			if((hd l).long)
+				passage(file, (hd l).line, (hd l).text);
+		return;
+	}
+	cites := citations(s);
+	bounds := array[para + 2] of { * => 0 };
+	bounds[para+1] = len s;
+	for(; begins != nil; begins = tl begins)
+		bounds[para--] = hd begins;
+	for(; l != nil; l = tl l) {
+		p := hd l;
+		if(!p.long)
+			continue;
+		next: ref Passage;
+		for(m := tl l; m != nil && next == nil; m = tl m)
+			if((hd m).long)
+				next = hd m;
+		cited(file, p, citation(p, next, cites, bounds));
+	}
+}
+
+keep(p: ref Passage)
+{
+	n := 0;
+	for(l := parse(p.text); l != nil; l = tl l)
+		n += len hd l;
+	p.long = n >= minwords;
+	seen = p :: seen;
 }
 
 blanks(s: string, i: int): int
@@ -357,7 +529,7 @@ uncite(s: string): string
 }
 
 # the quotations marked in a paragraph
-marks(file: string, line: int, s: string)
+marks(line, o, para: int, s: string)
 {
 	for(i := 0; i < len s; i++) {
 		c := s[i];
@@ -400,7 +572,7 @@ marks(file: string, line: int, s: string)
 		}
 		if(e < 0)
 			continue;
-		passage(file, line, s[b:e]);
+		keep(ref Passage(line, s[b:e], o + b, o + e, para, 0, 0));
 		for(; i < e && i < len s; i++)
 			if(s[i] == '\n')
 				line++;
@@ -414,17 +586,12 @@ marks(file: string, line: int, s: string)
 passage(file: string, line: int, s: string)
 {
 	parts := parse(s);
-	n := 0;
-	for(l := parts; l != nil; l = tl l)
-		n += len hd l;
-	if(n < minwords)
-		return;
 	show := clip(parts);
 	best: list of ref Place;	# its parts, last first
 	bestcost := -1;
 	border := 0;
 	for(el := editions; el != nil; el = tl el) {
-		(p, cost, order) := inedition(hd el, parts);
+		(p, cost, order) := inedition(hd el, parts, 0);
 		if(p != nil && (bestcost < 0 || cost < bestcost)) {
 			best = p;
 			bestcost = cost;
@@ -441,6 +608,22 @@ passage(file: string, line: int, s: string)
 		say(file, line, "not-found", show, "nothing near it in " + names);
 		return;
 	}
+	(msg, first, nil) := told(parts, best, border);
+	where := first.e.name + first.e.where(first.p);
+	rule := "found";
+	if(bestcost > 0)
+		rule = "differs";
+	else if(border)
+		rule = "out-of-order";
+	if(msg != nil)
+		where += ": " + msg;
+	say(file, line, rule, show, where);
+}
+
+# how a quotation's parts differ from their places (last first), and the
+# first place and the last
+told(parts: list of array of ref Tok, best: list of ref Place, border: int): (string, ref Place, ref Place)
+{
 	pl: list of ref Place;
 	for(; best != nil; best = tl best)
 		pl = hd best :: pl;
@@ -462,19 +645,364 @@ passage(file: string, line: int, s: string)
 		if(p.diff != nil)
 			msg = add(msg, p.diff);
 		if(border && last != nil && p.p < last.p)
-			msg = add(msg, sys->sprint("\"%s\" (line %d) comes before what is quoted before it (line %d)",
-				words(q, 0, len q, 8), p.e.w[p.p].line, last.e.w[last.p].line));
+			msg = add(msg, sys->sprint("\"%s\" (%s) comes before what is quoted before it (%s)",
+				words(q, 0, len q, 8), at(p), at(last)));
 		last = p;
 	}
-	where := sys->sprint("%s:%d", first.e.name, first.e.w[first.p].line);
+	return (msg, first, last);
+}
+
+at(p: ref Place): string
+{
+	if(p.e.places != nil)
+		return "at" + p.e.where(p.p);
+	return "line " + string p.e.w[p.p].line;
+}
+
+#
+# quotations and their citations
+#
+
+# phil/canon's findings on the document, in its order
+citations(s: string): list of ref Cite
+{
+	pin := array[2] of ref Sys->FD;
+	pout := array[2] of ref Sys->FD;
+	if(sys->pipe(pin) < 0 || sys->pipe(pout) < 0)
+		fatal(sys->sprint("no pipe: %r"));
+	ready := chan of string;
+	spawn runcanon(pin[1], pout[1], ready);
+	if((e := <-ready) != nil)
+		fatal(e);
+	pin[1] = pout[1] = nil;
+	spawn feed(pin[0], array of byte s);
+	pin[0] = nil;
+	b := bufio->fopen(pout[0], Bufio->OREAD);
+	l: list of ref Cite;
+	line := 1;
+	o := 0;		# past the citation before
+	bol := 0;	# where line begins
+	while((f := b.gets('\n')) != nil) {
+		n := field(f, "-:", ":");
+		name := field(f, ": canon/resolved: ", ": ");
+		if(n == nil || name == nil)
+			continue;
+		while(line < int n) {
+			while(s[bol++] != '\n')
+				;
+			line++;
+			o = bol;
+		}
+		for(i := len name - 1; i > 0 && name[i] != ' '; i--)
+			;
+		place := name[i+1:];
+		c := ref Cite(0, name, nil, place, place);
+		for(j := 0; j < len place; j++)
+			if(place[j] == '-') {
+				c.first = place[0:j];
+				c.last = place[j+1:];
+			}
+		# 1097b22-5 and 1097b22-c5 are of the page before
+		if(c.last != c.first && c.last != nil) {
+			(pn, pc, pl) := placeparts(c.first);
+			if(c.last[0] >= 'a' && c.last[0] <= 'e')
+				c.last = string pn + c.last;
+			else if(isnumber(c.last)) {
+				if(int c.last < pl && pl >= 10 && int c.last < 10)	# 22-5 is 22-25
+					c.last = string (pl / 10) + c.last;
+				c.last = sys->sprint("%d%c%s", pn, pc, c.last);
+			}
+		}
+		c.work = field(f, "urn:cts:greekLit:", ":");
+		c.at = placeof(s, o, c.first);
+		o = c.at + 1;
+		l = c :: l;
+	}
+	r: list of ref Cite;
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+# what follows the first b in s, up to e or the line's end
+field(s, b, e: string): string
+{
+	for(i := 0; i + len b <= len s; i++)
+		if(s[i:i+len b] == b) {
+			i += len b;
+			for(j := i; j < len s && s[j] != '\n'; j++)
+				if(j + len e <= len s && s[j:j+len e] == e)
+					break;
+			return s[i:j];
+		}
+	return nil;
+}
+
+# where in the line at o the citation's place is
+placeof(s: string, o: int, place: string): int
+{
+	for(i := o; i < len s && s[i] != '\n'; i++) {
+		# 514a may be written 514 a
+		k := i;
+		for(m := 0; m < len place && k < len s; k++)
+			if(s[k] == place[m])
+				m++;
+			else if(s[k] != ' ' || m == 0)
+				break;
+		if(m == len place)
+			break;
+	}
+	if(i < len s && s[i] != '\n')
+		return i;
+	return o;
+}
+
+# loaded here, not by the caller: a module's data keeps its files open
+runcanon(in, res: ref Sys->FD, ready: chan of string)
+{
+	sys->pctl(Sys->FORKFD, nil);
+	sys->dup(in.fd, 0);
+	sys->dup(res.fd, 1);
+	in = res = nil;
+	sys->pctl(Sys->NEWFD, 0 :: 1 :: 2 :: nil);
+	canon := load Command "/dis/phil/canon.dis";
+	if(canon == nil) {
+		ready <-= sys->sprint("cannot load phil/canon: %r");
+		return;
+	}
+	ready <-= nil;
+	{
+		canon->init(nil, "phil/canon" :: nil);
+	} exception {
+	"*" =>
+		;
+	}
+}
+
+feed(fd: ref Sys->FD, a: array of byte)
+{
+	for(o := 0; o < len a; o += 8192) {
+		n := len a - o;
+		if(n > 8192)
+			n = 8192;
+		if(sys->write(fd, a[o:o+n], n) != n)
+			return;
+	}
+}
+
+# a quotation's citation: the one that follows it, or the one before it
+# and the one it may share with the quotation after it, or none
+citation(p, next: ref Passage, cites: list of ref Cite, bounds: array of int): list of ref Cite
+{
+	lo := bounds[p.para];
+	hi := bounds[p.para+1];
+	own, before, after, beyond, above: ref Cite;
+	for(; cites != nil; cites = tl cites) {
+		c := hd cites;
+		if(p.block && c.at >= p.o0 && c.at < p.o1)
+			own = c;
+		else if(c.at < p.o0) {
+			if(c.at >= lo)
+				before = c;
+			else if(p.para > 1 && c.at >= bounds[p.para-1])
+				above = c;
+		} else if(c.at >= p.o1 && c.at < hi) {
+			if(after == nil && (next == nil || c.at < next.o0))
+				after = c;
+			if(beyond == nil)
+				beyond = c;
+		}
+	}
+	if(own != nil)
+		return own :: nil;
+	if(p.block) {
+		if(above == nil)
+			return nil;
+		return above :: nil;
+	}
+	if(after != nil)
+		return after :: nil;
+	l: list of ref Cite;
+	if(beyond != nil)
+		l = beyond :: l;
+	if(before != nil)
+		l = before :: l;
+	return l;
+}
+
+#
+# a quotation held to the work and the passage it is cited to
+#
+cited(file: string, q: ref Passage, l: list of ref Cite)
+{
+	parts := parse(q.text);
+	show := clip(parts);
+	if(l == nil) {
+		if(editions != nil)
+			passage(file, q.line, q.text);
+		else
+			say(file, q.line, "uncited", show, "no citation near it");
+		return;
+	}
+	(rule, msg, away) := held(parts, hd l);
+	for(l = tl l; l != nil && rule != "found"; l = tl l) {
+		(rule1, msg1, away1) := held(parts, hd l);
+		if(rule1 == "found" || (rule1 == "differs" && (rule != "differs" || away > away1)))
+			(rule, msg, away) = (rule1, msg1, away1);
+	}
+	say(file, q.line, rule, show, msg);
+}
+
+# a quotation held to one citation: the rule, what to say, and whether
+# it is elsewhere in the work
+held(parts: list of array of ref Tok, c: ref Cite): (string, string, int)
+{
+	eds := ofwork(c.work);
+	if(eds == nil)
+		return ("no-edition", c.text + ": no edition of it in " + dir, 0);
+	best: list of ref Place;
+	bestcost := -1;
+	border := 0;
+	off := 0;
+	names := "";
+	for(; eds != nil; eds = tl eds) {
+		e := hd eds;
+		if(names != nil)
+			names += ", ";
+		names += e.name;
+		(lo, hi) := span(e, c);
+		# first where it is cited, then anywhere
+		(p, cost, order) := inedition(e, parts, lo);
+		away := outside(p, lo, hi);
+		if(p == nil || cost > 0 || away || order) {
+			(p1, cost1, order1) := inedition(e, parts, 0);
+			# a few words the same elsewhere are no evidence
+			if(p1 != nil && outside(p1, lo, hi) && !telling(parts, cost1))
+				p1 = nil;
+			if(p != nil && away && !telling(parts, cost))
+				p = nil;
+			if(p1 != nil && (p == nil || cost1 < cost || (cost1 == cost && order1 < order))) {
+				(p, cost, order) = (p1, cost1, order1);
+				away = outside(p, lo, hi);
+			}
+		}
+		if(p != nil && (bestcost < 0 || cost < bestcost || (cost == bestcost && away < off))) {
+			best = p;
+			bestcost = cost;
+			border = order;
+			off = away;
+		}
+	}
+	if(best == nil)
+		return ("not-found", c.text + ": nothing near it in " + names, 0);
+	(msg, first, last) := told(parts, best, border);
 	rule := "found";
+	where := c.text + ": " + first.e.name;
 	if(bestcost > 0)
 		rule = "differs";
 	else if(border)
 		rule = "out-of-order";
+	else if(off)
+		rule = "misplaced";
+	if(off)
+		where += " has it at";
+	where += first.e.where(first.p);
+	if(first.e.where(last.q - 1) != first.e.where(first.p) && last.q > first.p)
+		where += "-" + first.e.where(last.q - 1)[1:];
 	if(msg != nil)
 		where += ": " + msg;
-	say(file, line, rule, show, where);
+	return (rule, where, off);
+}
+
+# Is a quotation found elsewhere than where it is cited too long, and
+# too near what is there, to be so by chance, or another translation?
+telling(parts: list of array of ref Tok, cost: int): int
+{
+	n := 0;
+	for(; parts != nil; parts = tl parts)
+		n += len hd parts;
+	if(cost == 0)
+		return n >= 6;
+	return n >= 8 && cost * 6 <= n;
+}
+
+# the words of e the citation covers, and a place either side
+span(e: ref Edition, c: ref Cite): (int, int)
+{
+	if(e.places == nil)
+		return (0, len e.w);
+	a := placed(e, c.first) - 1;
+	b := placed(e, c.last) + 2;
+	if(a < 0)
+		a = 0;
+	if(b >= len e.places)
+		return (e.starts[a], len e.w);
+	return (e.starts[a], e.starts[b]);
+}
+
+# the last place of e not after s
+placed(e: ref Edition, s: string): int
+{
+	(pn, pc, pl) := placeparts(s);
+	r := 0;
+	for(i := 0; i < len e.places; i++) {
+		(n, c, l) := placeparts(e.places[i]);
+		if(n < pn || (n == pn && (c < pc || (c == pc && l <= pl))))
+			r = i;
+	}
+	return r;
+}
+
+isnumber(s: string): int
+{
+	for(i := 0; i < len s; i++)
+		if(s[i] < '0' || s[i] > '9')
+			return 0;
+	return len s > 0;
+}
+
+placeparts(s: string): (int, int, int)
+{
+	for(i := 0; i < len s && s[i] >= '0' && s[i] <= '9'; i++)
+		;
+	if(i == len s)
+		return (int s, 0, 0);
+	l := 0;
+	if(i + 1 < len s)
+		l = int s[i+1:];
+	return (int s[0:i], s[i], l);
+}
+
+# is none of a quotation within the words lo to hi?
+outside(pl: list of ref Place, lo, hi: int): int
+{
+	for(; pl != nil; pl = tl pl)
+		if((p := hd pl) != nil && p.p < hi && p.q > lo)
+			return 0;
+	return 1;
+}
+
+# a work's editions, each file of its directory
+ofwork(work: string): list of ref Edition
+{
+	if(work == nil)
+		return nil;
+	for(l := shelf; l != nil; l = tl l) {
+		(w, eds) := hd l;
+		if(w == work)
+			return eds;
+	}
+	eds: list of ref Edition;
+	(a, n) := readdir->init(dir + "/" + work, Readdir->NAME|Readdir->DESCENDING);
+	for(i := 0; i < n; i++)
+		if((a[i].mode & Sys->DMDIR) == 0) {
+			f := work + "/" + a[i].name;
+			e := Edition.open(dir + "/" + f);
+			e.name = f;
+			eds = e :: eds;
+		}
+	shelf = (work, eds) :: shelf;
+	return eds;
 }
 
 add(a, b: string): string
@@ -486,7 +1014,7 @@ add(a, b: string): string
 
 say(file: string, line: int, rule, show, msg: string)
 {
-	if(rule != "found")
+	if(rule != "found" && rule != "uncited" && rule != "no-edition")
 		bad = 1;
 	out.puts(sys->sprint("%s:%d: quote/%s: \"%s\": %s\n", file, line, rule, show, msg));
 }
@@ -658,18 +1186,18 @@ ellipsis(s: string, i: int): int
 # there only in another order.  None at all if no part of any length is
 # there.
 #
-inedition(e: ref Edition, parts: list of array of ref Tok): (list of ref Place, int, int)
+inedition(e: ref Edition, parts: list of array of ref Tok, from: int): (list of ref Place, int, int)
 {
 	pl: list of ref Place;
 	cost := 0;
 	order := 0;
-	after := 0;
+	after := from;
 	some := 0;
 	for(; parts != nil; parts = tl parts) {
 		q := hd parts;
 		p := find(e, q, after);
-		if(p == nil || (p.cost > 0 && after > 0)) {
-			b := find(e, q, 0);
+		if(after > from && (p == nil || p.cost > 0)) {
+			b := find(e, q, from);
 			if(b != nil && (p == nil || b.cost < p.cost)) {
 				p = b;
 				if(b.p < after)
