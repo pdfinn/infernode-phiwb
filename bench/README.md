@@ -75,11 +75,13 @@ the order each closes the most (STATUS.md, items 5 and 6).
    in [judge/](judge/): no logic to read, no word of which model or run a
    report is, and the step each fault is about.
 
-       bench/judge.sh packet bench/gold results/gold bench/heldout results/heldout
+       bench/judge.sh -n 1 packet bench/gold results/gold bench/heldout results/heldout
        python3 -I bench/alpha.py theirs.tsv ours.tsv
 
    makes the packet from a finished run (it refuses one with a run
-   missing) and measures agreement. `judge/kind.tsv` is ready; the packet
+   missing) and measures agreement. `-n 1` puts one run of each passage
+   in it, drawn by lot: 25 reports and 18,000 words, some two hours,
+   where all three runs are 40,000 and much alike. `judge/kind.tsv` is ready; the packet
    waits for the run it should be made from. In order:
 
    - [x] instructions two readers can follow alike, tried on passages

@@ -1,0 +1,14 @@
+# the argument of aquinas-will-antecedent.md as claude-opus-5-5 read it: check that it says what the text says
+logic	s5
+# The argument speaks of one thing God wills, and of what is "necessary absolutely".
+atom	wills	God wills the thing
+atom	comes	the thing comes to pass
+atom	ante_nec	the thing is necessary by its antecedent cause (the divine will)
+# S2: "necessary absolutely" is read as []comes.
+P1	S2	ante_nec → □comes	kind conceptual
+P2	S3	wills → ante_nec
+P3	S4	wills → comes
+P4	S4	□(wills → comes)
+# S4 offers P3 and P4 as support for S3, but they cannot be shown to yield P2 without a link the text does not state. So P2 is taken as stated.
+C	S5	wills → □comes	from P1 P2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -48,6 +48,9 @@ for w in secret-model 'SAYS the converse' 'logic.r' lighthouse 'argue/' planted;
 done
 [ "$(grep -c '^guild' out/answers.tsv)" = 4 ] || no 'a line to fill in for the passage and each report'
 [ "$(grep -c 'logic.r' out/key.tsv)" = 3 ] || no 'the key says which run each is'
+python3 -I "$here/bench/tools/packet.py" -n 1 one gold res > said 2>&1
+grep -q '^1 passages, 1 reports;' said && [ "$(grep -c '^### guild/' one/packet.md)" = 1 ] || no "-n 1: one report a passage: $(cat said)"
+grep -q 'logic.r[123]$' one/key.tsv || no '-n 1: the key says which run was drawn'
 rm res/guild.logic.r2 res/guild.logic.r3; p > said 2>&1 && no 'a packet with runs missing is made'
 grep -q 'guild: 1 runs' said || no "what is missing is said: $(cat said)"
 gold nostep inference; for i in 1 2; do for e in '' .says .out; do cp res/guild.logic.r1$e res/nostep.logic.r$i$e; done; done; cp res/guild.sents res/nostep.sents

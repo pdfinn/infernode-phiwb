@@ -18,7 +18,7 @@ passage you are given:
 - **the fault on record**: what is wrong with the argument, in words;
 - **the step it is about**: *from* one claim *to* another. This is the
   only place to look;
-- two or three **reports**, each from a separate run of the tool: how it
+- one or more **reports**, each from a separate run of the tool: how it
   understood the argument, statement by statement, what it says the text
   leaves unsaid, and what it says is wrong.
 

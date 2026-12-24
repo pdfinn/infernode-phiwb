@@ -1,4 +1,4 @@
-# packet.py out gold results [gold results ...] - what a judge is given
+# packet.py [-n reports] out gold results [gold results ...] - what a judge is given
 # to say whether the tool found each fault (bench/judge/README.md): out/packet.md,
 # in words only, each fault with the step it is about
 # (bench/judge/steps.tsv), and out/answers.tsv to fill in; and out/key.tsv, which
@@ -12,7 +12,10 @@
 # model read, what the reader remarked in comments (the tool reports
 # findings, not comments), or what anyone judged before.  A passage whose gold is marked
 # disputed is left out, and said.  Fails if a run is missing: a packet is
-# whole or it is not made.
+# whole or it is not made.  With -n, so many of each passage's runs, drawn
+# by lot: runs of one passage are much alike, so a judge's hours tell more
+# spent on more passages.  A countermodel is left out where the finding
+# before it tells the same case in words.
 import os, random, re, sys
 
 WORDING = ('negation', 'unfaithful', 'or', 'converse-wording', 'reported-as-premise')
@@ -56,6 +59,8 @@ def report(base):
         if m.group(1) in WORDING:
             wording += 1
             continue
+        if m.group(1) == 'countermodel' and said and said[-1].startswith('- invalid: '):
+            continue
         said.append('- %s: %s' % (m.group(1).replace('-', ' '), m.group(2)))
     out += ['', 'What it says is wrong, or asks:', ''] + (said or ['- nothing'])
     if wording:
@@ -73,7 +78,7 @@ def sentences(says):
             s.append('> **%s** %s' % m.groups())
     return '\n>\n'.join(s)
 
-def main(out, sets):
+def main(out, sets, most):
     rnd = random.Random(20261224)
     steps = {}
     for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../judge/steps.tsv'), encoding='utf-8'):
@@ -96,6 +101,7 @@ def main(out, sets):
         if len(rs) < 2:
             sys.exit('%s: %d runs in %s, not the two or three a packet needs' % (g, len(rs), res))
         rnd.shuffle(rs)
+        rs = rs[:most]
         sents = sentences(os.path.join(res, g + '.sents'))
         if not sents:
             sys.exit('%s: no numbered sentences: run bench/judge.sh' % g)
@@ -116,6 +122,9 @@ def main(out, sets):
     print('%d passages, %d reports%s' % (len(items), len(key), '; left out as disputed: ' + ' '.join(left) if left else ''))
 
 if __name__ == '__main__':
-    if len(sys.argv) < 4 or len(sys.argv) % 2:
-        sys.exit('usage: packet.py out gold results [gold results ...]')
-    main(sys.argv[1], list(zip(sys.argv[2::2], sys.argv[3::2])))
+    argv, most = sys.argv[1:], 3
+    if argv[:1] == ['-n'] and argv[1:2] and argv[1] in ('1', '2', '3'):
+        most = int(argv[1]); argv = argv[2:]
+    if len(argv) < 3 or len(argv) % 2 == 0:
+        sys.exit('usage: packet.py [-n reports] out gold results [gold results ...]')
+    main(argv[0], list(zip(argv[1::2], argv[2::2])), most)

@@ -1,0 +1,20 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+hume-motivation.logic.r1: agree/within pairs=2 agree=9 differ=1
+hume-motivation.logic.r1: agree/across pairs=4 agree=18 differ=2
+hume-motivation.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: hume-motivation.logic.r1, hume-motivation.logic.r1.3 and hume-motivation.logic.r1.4 have "derived_from_reason ∧ morals_influence → reason_influence"; hume-motivation.logic.r1.2 has "morals_influence ∧ ¬reason_influence → ¬◇derived_from_reason"; they differ when only "morals have an influence on the actions and affections (excite passions, produce or prevent actions)" and "possibly, morals (the rules of morality) are derived from reason, conclusions of our reason" are true, which the first allows
+hume-motivation.logic.r1: argue/readings: U1: hume-motivation.logic.r1.2 takes for granted "if (morals have an influence on the actions and affections (excite passions, produce or prevent actions) and it is not so that reason alone can have such an influence on actions and affections), then (it is not so that possibly, morals (the rules of morality) are derived from reason, conclusions of our reason)"; hume-motivation.logic.r1, hume-motivation.logic.r1.3 and hume-motivation.logic.r1.4 do not
+hume-motivation.logic.r1: argue/answered: U1: answered yes, which keeps hume-motivation.logic.r1.2, to: Does the text's argument take this for granted, whether or not it says so: "if (morals have an influence on the actions and affections (excite passions, produce or prevent actions) and it is not so that reason alone can have such an influence on actions and affections), then (it is not so that possibly, morals (the rules of morality) are derived from reason, conclusions of our reason)"? Answer yes if the author would accept it as part of the argument.
+hume-motivation.logic.r1: argue/readings-agree 4
+hume-motivation.logic.r1: argue/readings-differ 1
+hume-motivation.logic.r1: argue/verdicts-agree 1
+hume-motivation.logic.r1: argue/mismatches 0
+hume-motivation.logic.r1.2: argue/mismatches 0
+hume-motivation.logic.r1.3: argue/mismatches 0
+hume-motivation.logic.r1.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hume-motivation.logic.r1.2
+# argument written to hume-motivation.logic.r1 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+hume-motivation.md:1: argue/assumed: C1 (S1): follows only by A1, which the text never states: state it, or argue for it
+hume-motivation.md:1: argue/own-sentence: C1 (S1): needs P1 and P2, read from the conclusion's own sentence: check that S1 gives them as its reason and does not conclude them
+hume-motivation.md:1: argue/unused: C1 (S1): C1 is not needed: the conclusion follows from P3, P4 and A1 without it
+hume-motivation.md:1: argue/assumed: C (S4): follows only by A1, which the text never states: state it, or argue for it
+hume-motivation.logic.r1: argue/valid 1

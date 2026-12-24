@@ -1,0 +1,19 @@
+# reading 2 of euthydemus-learn.md by gpt-6.3-astra
+atom	learner	Cleinias was a learner under the grammar-master and the lyre-master
+atom	knew	when learning, Cleinias already knew the things he was learning
+atom	wise	Cleinias was wise (knowing) when he was learning
+atom	unlearned	Cleinias was unlearned when he was learning
+atom	learned_dictation	Cleinias learned the dictation (in the sense of catching on to it)
+atom	clever	the boys who learned the dictation were the wise (clever) boys
+# "Learn" changes from acquiring knowledge to catching on to dictation, and "wise" from knowing to clever.
+A1	-	clever → wise
+P1	S3	learner	kind empirical
+P2	S5	learner → ¬knew	kind empirical
+P3	S8	¬wise	kind empirical
+P4	S9	¬wise → unlearned	kind conceptual
+C1	S11	learner ∧ ¬knew ∧ unlearned	from P1 P2 P3 P4
+C2	S13	(unlearned → learner) ∧ (wise → ¬learner)	from C1 P3
+P5	S16	learned_dictation → clever	says cleinias	kind empirical
+P6	S16	learned_dictation → clever	kind empirical
+C	S17	(clever → learned_dictation) ∧ (unlearned → ¬learned_dictation) ∧ ¬((unlearned → learner) ∧ (wise → ¬learner))	from P6 C2 A1
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

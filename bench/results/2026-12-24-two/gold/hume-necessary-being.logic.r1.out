@@ -1,0 +1,19 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+hume-necessary-being.logic.r1: agree/within pairs=2 agree=9 differ=1
+hume-necessary-being.logic.r1: agree/across pairs=4 agree=18 differ=2
+hume-necessary-being.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: hume-necessary-being.logic.r1, hume-necessary-being.logic.r1.3 and hume-necessary-being.logic.r1.4 have "∀x conc_ex(x)"; hume-necessary-being.logic.r1.2 has nothing from it; they differ when nothing is true, which the second allows
+hume-necessary-being.logic.r1: argue/readings: U1: hume-necessary-being.logic.r1, hume-necessary-being.logic.r1.3 and hume-necessary-being.logic.r1.4 take for granted "for every x, we conceive x as existent"; hume-necessary-being.logic.r1.2 does not
+hume-necessary-being.logic.r1: argue/answered: U1: answered yes, which keeps hume-necessary-being.logic.r1, hume-necessary-being.logic.r1.3 and hume-necessary-being.logic.r1.4, to: Does the text's argument take this for granted, whether or not it says so: "for every x, we conceive x as existent"? Answer yes if the author would accept it as part of the argument.
+hume-necessary-being.md:1: argue/negation: hume-necessary-being.logic.r1 P1 (S1): the sentence says "nothing", but P1 denies nothing it speaks of: it reads "for every x, if the existence of being x is demonstrable, then the non-existence of being x (the contrary of its existence) implies a contradiction"
+hume-necessary-being.logic.r1: argue/verdicts: valid as hume-necessary-being.logic.r1, hume-necessary-being.logic.r1.3, hume-necessary-being.logic.r1.4 read it, not as the others do: which reading is right decides the verdict
+hume-necessary-being.logic.r1: argue/readings-agree 4
+hume-necessary-being.logic.r1: argue/readings-differ 1
+hume-necessary-being.logic.r1: argue/verdicts-agree 0
+hume-necessary-being.logic.r1: argue/mismatches 1
+hume-necessary-being.logic.r1.2: argue/mismatches 0
+hume-necessary-being.logic.r1.3: argue/mismatches 0
+hume-necessary-being.logic.r1.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hume-necessary-being.logic.r1.3
+# argument written to hume-necessary-being.logic.r1 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+hume-necessary-being.md:1: argue/assumed: C1 (S4): follows only by A1, which the text never states: state it, or argue for it
+hume-necessary-being.logic.r1: argue/valid 1

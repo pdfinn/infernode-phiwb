@@ -1,0 +1,22 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aristotle-chief-good.logic.r2: agree/within pairs=2 agree=4 differ=0
+aristotle-chief-good.logic.r2: agree/across pairs=4 agree=8 differ=0
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r2 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r2.2 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r2.3 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r2.4 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, x aims at some good"
+aristotle-chief-good.logic.r2: argue/readings-agree 2
+aristotle-chief-good.logic.r2: argue/readings-differ 0
+aristotle-chief-good.logic.r2: argue/verdicts-agree 1
+aristotle-chief-good.logic.r2: argue/mismatches 1
+aristotle-chief-good.logic.r2.2: argue/mismatches 1
+aristotle-chief-good.logic.r2.3: argue/mismatches 1
+aristotle-chief-good.logic.r2.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: aristotle-chief-good.logic.r2
+# argument written to aristotle-chief-good.logic.r2 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+aristotle-chief-good.md:1: argue/quantifier: P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, x aims at some good"
+aristotle-chief-good.md:1: argue/unlinked: C (S1): the conclusion speaks of ""that which all things aim at" is a by no means bad description of the Chief Good", which no premise mentions: nothing links it to them
+aristotle-chief-good.md:1: argue/invalid: C (S1): does not follow: when "another aims at some good" is true, ""that which all things aim at" is a by no means bad description of the Chief Good" is false, every premise holds and the conclusion fails
+aristotle-chief-good.md:1: argue/countermodel: C (S1): D = {another}; chief_good_desc = F, art_aims = {another}
+aristotle-chief-good.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "x aims at some good": as written it cannot bear on the conclusion; was the same thing named two ways?
+aristotle-chief-good.logic.r2: argue/valid 0

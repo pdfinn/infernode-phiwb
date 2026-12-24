@@ -1,0 +1,17 @@
+# reading 3 of euthydemus-knowing.md by claude-opus-5-5
+atom	know_some	you know something
+atom	ignorant_some	there are many other things which you do not know
+atom	knowing_known	you are knowing, in respect of the knowledge which you have
+atom	knowing_unknown	you are knowing, in respect of that which you do not know
+atom	knowing	you are knowing (unqualified, as used in S9)
+# "knowing" shifts sense: qualified (of what is known / of what is not known) vs unqualified in S9; the sophist's conclusion equivocates.
+P1	S2	know_some	kind empirical
+P2	S3	know_some → knowing
+P3	S4	know_some → knowing_known
+P4	S6	ignorant_some	kind empirical
+P5	S7	ignorant_some → ¬knowing
+P6	S8	ignorant_some → ¬knowing_unknown
+C1	S9	knowing	from P1 P2
+C2	S9	¬knowing	from P4 P5
+C	S9	knowing ∧ ¬knowing	from C1 C2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none
