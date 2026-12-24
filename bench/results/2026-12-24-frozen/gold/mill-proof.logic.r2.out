@@ -1,0 +1,37 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+mill-proof.logic.r2: agree/within pairs=2 agree=3 differ=6
+mill-proof.logic.r2: agree/across pairs=4 agree=8 differ=8
+mill-proof.md:1: argue/readings: S5 is read 2 ways: mill-proof.logic.r2 and mill-proof.logic.r2.2 have nothing from it; mill-proof.logic.r2.3 and mill-proof.logic.r2.4 have "desires_own"; they differ when nothing is true, which the first allows
+mill-proof.md:1: argue/answered: S5: answered no, which keeps mill-proof.logic.r2.3 and mill-proof.logic.r2.4, to: Suppose "each person, so far as he believes it attainable, desires his own happiness" is false. Is S5, "No reason can be given why the general happiness is desirable, except that each person, so far as he believes it to be attainable, desires his own happiness.", true then?
+mill-proof.md:1: argue/readings: S6 is read 2 ways: mill-proof.logic.r2 and mill-proof.logic.r2.2 have "desires_own"; mill-proof.logic.r2.3 and mill-proof.logic.r2.4 have nothing from it; they differ when nothing is true, which the second allows
+mill-proof.md:1: argue/answered: S6: answered no, which keeps mill-proof.logic.r2 and mill-proof.logic.r2.2, to: Suppose "each person, so far as he believes it attainable, desires his own happiness" is false. Is S6, "This, however, being a fact, we have not only all the proof which the case admits of, but all which it is possible to require, that happiness is a good: that each person's happiness is a good to that person, and the general happiness, therefore, a good to the aggregate of all persons.", true then?
+mill-proof.md:1: argue/readings: S7 is read 2 ways: mill-proof.logic.r2 has "end_of_conduct → criterion"; mill-proof.logic.r2.2, mill-proof.logic.r2.3 and mill-proof.logic.r2.4 have nothing from it; they differ when only "happiness is one of the ends of conduct" is true, which the second allows
+mill-proof.md:1: argue/answered: S7: answered no, which keeps mill-proof.logic.r2, to: Suppose "happiness is one of the ends of conduct" is true and "happiness is one of the criteria of morality" is false. Is S7, "Happiness has made out its title as one of the ends of conduct, and consequently one of the criteria of morality.", true then?
+mill-proof.md:1: argue/readings: the conclusion is read 2 ways: mill-proof.logic.r2, mill-proof.logic.r2.2 and mill-proof.logic.r2.4 have "criterion"; mill-proof.logic.r2.3 has "end_of_conduct ∧ criterion"; they differ when only "happiness is one of the criteria of morality" is true, which the first allows
+mill-proof.md:1: argue/answered: the conclusion: answered no, which keeps mill-proof.logic.r2.3, to: Suppose "happiness is one of the criteria of morality" is true and "happiness is one of the ends of conduct" is false. Is the conclusion, "Happiness has made out its title as one of the ends of conduct, and consequently one of the criteria of morality.", true then?
+mill-proof.logic.r2: argue/readings-agree 1
+mill-proof.logic.r2: argue/readings-differ 4
+mill-proof.logic.r2: argue/verdicts-agree 1
+mill-proof.logic.r2: argue/answers-split: no reading agrees with all 4 answers (mill-proof.logic.r2 2, mill-proof.logic.r2.2 1, mill-proof.logic.r2.3 2, mill-proof.logic.r2.4 1 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+mill-proof.logic.r2: argue/mismatches 0
+mill-proof.logic.r2.2: argue/mismatches 0
+mill-proof.logic.r2.3: argue/mismatches 0
+mill-proof.logic.r2.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: mill-proof.logic.r2
+# argument written to mill-proof.logic.r2
+mill-proof.md:1: argue/own-sentence: C1 (S6): needs P2, read from the conclusion's own sentence: check that S6 gives it as its reason and does not conclude it
+mill-proof.md:1: argue/invalid: C2 (S6): does not follow: when "happiness is desirable in the sense of capable of being desired, shown by people actually desiring it" is true, "each person's happiness is a good to that person" is false, every premise holds and the conclusion fails
+mill-proof.md:1: argue/countermodel: C2 (S6): desirable_capable = T, own_good = F
+mill-proof.md:1: argue/missing: C2 (S6): it would follow given "desirable_capable → own_good"
+mill-proof.md:1: argue/unlinked: C1 (S6): C1 is the only statement about "happiness is desirable in the sense of capable of being desired, shown by people actually desiring it": as written it cannot bear on the conclusion; was the same thing named two ways?
+mill-proof.md:1: argue/invalid: C3 (S6): does not follow: when "each person's happiness is a good to that person" is true, "the general happiness is a good to the aggregate of all persons" is false, every premise holds and the conclusion fails
+mill-proof.md:1: argue/countermodel: C3 (S6): general_good = F, own_good = T
+mill-proof.md:1: argue/missing: C3 (S6): it would follow given "own_good → general_good"
+mill-proof.md:1: argue/unlinked: C2 (S6): C2 is the only statement about "each person's happiness is a good to that person": as written it cannot bear on the conclusion; was the same thing named two ways?
+mill-proof.md:1: argue/invalid: C4 (S7): does not follow: when "each person's happiness is a good to that person" and "the general happiness is a good to the aggregate of all persons" are true, "happiness is one of the ends of conduct" is false, every premise holds and the conclusion fails
+mill-proof.md:1: argue/countermodel: C4 (S7): end_of_conduct = F, general_good = T, own_good = T
+mill-proof.md:1: argue/missing: C4 (S7): it would follow given "own_good → end_of_conduct", or "general_good → end_of_conduct"
+mill-proof.md:1: argue/unlinked: C2 (S6): C2 is the only statement about "each person's happiness is a good to that person": as written it cannot bear on the conclusion; was the same thing named two ways?
+mill-proof.md:1: argue/unlinked: C3 (S6): C3 is the only statement about "the general happiness is a good to the aggregate of all persons": as written it cannot bear on the conclusion; was the same thing named two ways?
+mill-proof.md:1: argue/own-sentence: C (S7): needs P3, read from the conclusion's own sentence: check that S7 gives it as its reason and does not conclude it
+mill-proof.logic.r2: argue/valid 0

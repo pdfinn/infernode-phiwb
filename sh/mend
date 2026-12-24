@@ -1,0 +1,62 @@
+#!/dis/sh.dis
+# phil/mend logicfile [findings] - a reading, on standard output, with
+# each step drawn from the assumptions it needs and leaves out of its
+# from.  A reader that writes down what a step needs and the text never
+# states (A1) may forget to say the step rests on it; the prover then
+# finds the step invalid, and says what it left out:
+#
+#	argue/missing: C1 (S3): C1 would follow if it were drawn from A1 too: add it to its from
+#
+# mend does that, and no more, where all that is missing is assumptions
+# the reading itself states: A1, A2, ....  A premise or a step left out
+# is not added: that the text does not draw on what it says elsewhere is
+# a finding, not a slip.  An assumption stays one: the prover goes on
+# saying that the step follows only by it.  Each step mended is said in
+# a comment, last in the file:
+#
+#	# mended: C1 is drawn from A1 too, which this reading states and left out of its from
+#
+#	phil/prove x.logic x.md | phil/mend x.logic > y.logic
+#
+# The findings are standard input's, or the file named.  A reading with
+# nothing to mend comes out as it was.
+load std
+if {! ~ $#* 1 2} {
+	echo 'usage: phil/mend logicfile [findings]' >[1=2]
+	raise fail:usage
+}
+for g in $* {
+	if {! ftest -f $g} {
+		echo 'phil/mend: no file '^$g >[1=2]
+		raise 'fail:no file'
+	}
+}
+f=$1
+found=${tl $*}
+{
+	# step, then the assumptions, a blank between
+	sed -n 's/^.*: argue\/missing: .*: (C[0-9]*) would follow if it were drawn from (A[0-9][A0-9, and]*) too: add .*$/mend	\1	\2/p' $found |
+		sed 's/, / /g; s/ and / /g'
+	echo reading
+	cat $f
+} | awk -F '	' '
+	!reading && $1 == "mend" { add[$2] = $3; next }
+	!reading && $0 == "reading" { reading = 1; next }
+	($1 in add) {
+		done = 0
+		line = $1
+		for(i = 2; i <= NF; i++) {
+			w = $i
+			if(!done && w ~ /^from /) {
+				w = w " " add[$1]
+				done = 1
+			}
+			line = line "	" w
+		}
+		if(done)
+			said[++n] = "# mended: " $1 " is drawn from " add[$1] " too, which this reading states and left out of its from"
+		print line
+		next
+	}
+	{ print }
+	END { for(i = 1; i <= n; i++) print said[i] }'

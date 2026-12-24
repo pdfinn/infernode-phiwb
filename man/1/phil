@@ -1,6 +1,6 @@
 .TH PHIL 1
 .SH NAME
-phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon \- the Philosopher's Workbench, \(*fwb
+phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon, mend \- the Philosopher's Workbench, \(*fwb
 .SH SYNOPSIS
 .B run philns
 [
@@ -238,6 +238,12 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .br
 .B phil/shape
 .I logicfile ...
+.br
+.B phil/mend
+.I logicfile
+[
+.I findings
+]
 .br
 .B phil/agree
 .B -d
@@ -1036,6 +1042,35 @@ or a reading and a key, are set side by side by sentence with
 .I join
 or
 .IR awk .
+.TP
+.B phil/mend
+A reading, on standard output, with each step drawn from the
+assumptions it needs and leaves out of its
+.IR from .
+Given
+.IR prove 's
+findings, on standard input or in the file named, it acts on those
+.RB ( argue/missing )
+that say a step would follow if it were drawn from more of what the
+file states, and only where all that is left out is assumptions
+.RB ( A1 ,
+.BR A2 ,
+\&...),
+which the reader wrote down as what the text needs and never says; a
+premise or a step left out is a finding about the text and is not added.
+Each step mended is said in a comment.
+The step then follows by the assumption, which
+.I prove
+goes on reporting
+.RB ( argue/assumed ).
+.I Argue
+mends the reading it keeps, not the parts of a long work
+.RB ( -w );
+a file written by a person is mended only by this command:
+.IP
+.EX
+phil/prove x.logic x.md | phil/mend x.logic > y.logic
+.EE
 .TP
 .B phil/agree
 How far readings of one text agree, within a model and across models.

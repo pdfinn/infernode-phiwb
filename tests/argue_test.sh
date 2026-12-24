@@ -89,6 +89,21 @@ want 'P1	S1	patched → secure' 'the corrected file is kept' out2
 dontwant 'argue.logic.answer' 'no working files are left' out2
 [ "$(ls "$here/tests/out" | grep -c 'argue.logic.')" = 0 ] || { echo 'FAIL: working files left beside the logic file'; fail=1; }
 
+# a step that leaves out of its from an assumption the reading states is
+# given it (phil/mend), and the argument proved again, once
+kill $fake 2>/dev/null
+port=$(python3 -I -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+python3 -I "$here/tests/fakellm.py" "$port" "$tmp/requestsm" "$here/tests/data/mend/slip.logic" &
+fake=$!
+sleep 1
+timeout 120 "$emu" -c1 -r"$ROOT" sh "#U*$here/tests/argue.inferno" "#U*$here" "#U*$wwb" "$port" -d data/mend/slip.md 2>&1 |
+	grep -v '^fs: fsqid' > "$tmp/outm"
+want '# mended: C1 is drawn from A1 too' 'an assumption left out of a from is put in, and said' outm
+want 'from P2 P3 A1' 'the file kept is the mended one' outm
+want 'argue/assumed: C1 (S4): follows only by A1' 'the assumption is still reported as one' outm
+[ "$(grep 'out/argue.logic: argue/valid' "$tmp/outm")" = 'out/argue.logic: argue/valid 1' ] || { echo 'FAIL: the mended argument has one verdict, valid'; fail=1; }
+[ "$(ls "$here/tests/out" | grep -c 'argue.logic.')" = 0 ] || { echo 'FAIL: working files left by mending'; fail=1; }
+
 # three readings: the first misreads S1, the other two agree; the
 # model is asked whether S1 holds in a case that tells them apart, and
 # its answer keeps the two

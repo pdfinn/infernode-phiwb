@@ -90,11 +90,13 @@ the order each closes the most (STATUS.md, items 5 and 6).
    - [x] the prover's counterexample to "every ... some", which was a
      world with nothing in it and told a reader nothing, has individuals
    - [x] a run by readers of two families (item 2)
-   - [ ] the tools and prompts frozen: whether a step's `from` that leaves
-     out an assumption the reading states is mended (RESULTS.md, "Two
-     model families"), decided and the run scored again first
-   - [ ] each reference in a gold file looked up in the book it names
-   - [ ] the packet made, and the judge
+   - [x] the tools and prompts frozen (RESULTS.md, "Frozen for a judge")
+   - [x] the packet made: `judge/packet/`, beside `judge/kind.tsv`
+   - [ ] the judge
+   - [ ] each reference in a gold file looked up in the book it names; the
+     judge is not shown them, and answers whether each fault is fair
+
+   `again.sh` scores readings already made with the tools as they are.
 
 2. **Two model families in one run.** `run.sh` passes `$READERS` on to
    `./phil` (a line a model), so each passage's three readings are by

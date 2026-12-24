@@ -1,0 +1,17 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aristotle-chief-good.logic.r3: agree/within pairs=2 agree=4 differ=0
+aristotle-chief-good.logic.r3: agree/across pairs=4 agree=8 differ=0
+aristotle-chief-good.logic.r3: argue/readings-agree 2
+aristotle-chief-good.logic.r3: argue/readings-differ 0
+aristotle-chief-good.logic.r3: argue/verdicts-agree 1
+aristotle-chief-good.logic.r3: argue/mismatches 0
+aristotle-chief-good.logic.r3.2: argue/mismatches 0
+aristotle-chief-good.logic.r3.3: argue/mismatches 0
+aristotle-chief-good.logic.r3.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aristotle-chief-good.logic.r3
+# argument written to aristotle-chief-good.logic.r3
+aristotle-chief-good.md:1: argue/unlinked: C (S1): the conclusion speaks of "the Chief Good is, by a common and by no means a bad description, "that which all things aim at"", which no premise mentions: nothing links it to them
+aristotle-chief-good.md:1: argue/invalid: C (S1): does not follow: when nothing is true, every premise holds and the conclusion fails
+aristotle-chief-good.md:1: argue/countermodel: C (S1): D = {another}; chief_good_described_as_aim = F, action = ∅, aims = ∅, art = ∅, choice = ∅, good = ∅, science = ∅
+aristotle-chief-good.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "x is an art", "x is a science reduced to a teachable form", "x is an action", "x is a moral choice", "y is a good" and "x aims at y": as written it cannot bear on the conclusion; was the same thing named two ways?
+aristotle-chief-good.logic.r3: argue/valid 0

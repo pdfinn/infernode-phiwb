@@ -629,7 +629,26 @@ if {~ $k 1} {
 	from=$logic^.read1
 }
 tidy $logic
+# a step that leaves out of its from an assumption the reading states
+# is given it (phil/mend), said, and proved again
+phil/prove $x $logic $f > $logic^.found
+found=$status
+phil/mend $logic < $logic^.found > $logic^.mended
+if {cmp -s $logic $logic^.mended} {
+	rm -f $logic^.mended
+} {
+	mv $logic^.mended $logic
+	grep '^# mended: ' $logic
+	phil/prove $x $logic $f > $logic^.found
+	found=$status
+}
 seal $logic $from
 rm -f $from
 echo '#' argument written to $logic by $who '(a language model, not a rule)'
-phil/prove $x $logic $f
+cat $logic^.found
+rm -f $logic^.found
+# the prover's status is argue's
+if {~ $"found ''} {
+	exit
+}
+raise $"found

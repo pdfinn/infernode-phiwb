@@ -1,0 +1,42 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+gorgias-polus.logic.r2: agree/within pairs=2 agree=8 differ=4
+gorgias-polus.logic.r2: agree/across pairs=4 agree=10 differ=22
+gorgias-polus.md:29: argue/readings: S15 is read 2 ways: gorgias-polus.logic.r2 and gorgias-polus.logic.r2.3 have nothing from it; gorgias-polus.logic.r2.2 and gorgias-polus.logic.r2.4 have "more_disgraceful → more_painful ∨ more_evil"; they differ when only "doing wrong is more disgraceful than suffering wrong" is true, which the first allows
+gorgias-polus.md:29: argue/answered: S15: answered no, which keeps gorgias-polus.logic.r2.2 and gorgias-polus.logic.r2.4, to: Suppose "doing wrong is more disgraceful than suffering wrong" is true and "doing wrong exceeds suffering wrong in pain" and "doing wrong exceeds suffering wrong in evil (is a greater evil)" are false. Is S15, "SOCRATES: And of two deformed things, that which exceeds in deformity or disgrace, exceeds either in pain or evil—must it not be so?", true then?
+gorgias-polus.md:33: argue/readings: S18 is read 2 ways: gorgias-polus.logic.r2 and gorgias-polus.logic.r2.3 have nothing from it; gorgias-polus.logic.r2.2 and gorgias-polus.logic.r2.4 have "more_disgraceful"; they differ when nothing is true, which the first allows
+gorgias-polus.md:33: argue/answered: S18: answered no, which keeps gorgias-polus.logic.r2.2 and gorgias-polus.logic.r2.4, to: Suppose "doing wrong is more disgraceful than suffering wrong" is false. Is S18, "Did you not say, that suffering wrong was more evil, and doing wrong more disgraceful?", true then?
+gorgias-polus.md:37: argue/readings: S20 is read 2 ways: gorgias-polus.logic.r2 and gorgias-polus.logic.r2.3 have "more_disgraceful → more_painful ∨ more_evil"; gorgias-polus.logic.r2.2 and gorgias-polus.logic.r2.4 have nothing from it; they differ when only "doing wrong is more disgraceful than suffering wrong" is true, which the second allows
+gorgias-polus.md:37: argue/answered: S20: answered no, which keeps gorgias-polus.logic.r2 and gorgias-polus.logic.r2.3, to: Suppose "doing wrong is more disgraceful than suffering wrong" is true and "doing wrong exceeds suffering wrong in pain" and "doing wrong exceeds suffering wrong in evil (is a greater evil)" are false. Is S20, "SOCRATES: Then, if doing wrong is more disgraceful than suffering, the more disgraceful must be more painful and must exceed in pain or in evil or both: does not that also follow?", true then?
+gorgias-polus.md:41: argue/readings: S22 is read 3 ways: gorgias-polus.logic.r2 has "¬injurers_suffer_more"; gorgias-polus.logic.r2.2 and gorgias-polus.logic.r2.4 have nothing from it; they differ when only "the injurers suffer more than the injured" is true, which the second allows; gorgias-polus.logic.r2.3 has "more_painful → injurers_suffer_more"
+gorgias-polus.md:41: argue/answered: S22: answered no, which keeps gorgias-polus.logic.r2, to: Suppose "doing wrong exceeds suffering wrong in pain" and "the injurers suffer more than the injured" are true. Is S22, "SOCRATES: First, then, let us consider whether the doing of injustice exceeds the suffering in the consequent pain: Do the injurers suffer more than the injured?", true then?
+gorgias-polus.md:43: argue/readings: S23 is read 2 ways: gorgias-polus.logic.r2 has nothing from it; gorgias-polus.logic.r2.2, gorgias-polus.logic.r2.3 and gorgias-polus.logic.r2.4 have "¬injurers_suffer_more"; they differ when only "the injurers suffer more than the injured" is true, which the first allows
+gorgias-polus.md:43: argue/answered: S23: answered no, which keeps gorgias-polus.logic.r2.2, gorgias-polus.logic.r2.3 and gorgias-polus.logic.r2.4, to: Suppose "the injurers suffer more than the injured" is true. Is S23, "POLUS: No, Socrates; certainly not.", true then?
+gorgias-polus.md:65: argue/readings: S34 is read 2 ways: gorgias-polus.logic.r2, gorgias-polus.logic.r2.3 and gorgias-polus.logic.r2.4 have "more_disgraceful"; gorgias-polus.logic.r2.2 has nothing from it; they differ when nothing is true, which the second allows
+gorgias-polus.md:65: argue/answered: S34: answered yes, which keeps gorgias-polus.logic.r2.2, to: Suppose "doing wrong is more disgraceful than suffering wrong" is false. Is S34, "SOCRATES: But have not you and the world already agreed that to do injustice is more disgraceful than to suffer?", true then?
+gorgias-polus.logic.r2: argue/readings: what the text leaves unstated is read 2 ways: gorgias-polus.logic.r2, gorgias-polus.logic.r2.2 and gorgias-polus.logic.r2.4 have "more_painful → injurers_suffer_more"; gorgias-polus.logic.r2.3 has nothing from it; they differ when only "doing wrong exceeds suffering wrong in pain" is true, which the second allows
+gorgias-polus.logic.r2: argue/readings: the main conclusion is read at 2 sentences: gorgias-polus.logic.r2 and gorgias-polus.logic.r2.2 put it at S32, "SOCRATES: Then doing injustice will have an excess of evil, and will therefore be a greater evil than suffering injustice?"; gorgias-polus.logic.r2.3 and gorgias-polus.logic.r2.4 at S36, "SOCRATES: And that is now discovered to be more evil?"
+gorgias-polus.logic.r2: argue/answered: M: answered yes, which keeps gorgias-polus.logic.r2 and gorgias-polus.logic.r2.2, to: Is the text's main conclusion S32, "SOCRATES: Then doing injustice will have an excess of evil, and will therefore be a greater evil than suffering injustice?", rather than S36, "SOCRATES: And that is now discovered to be more evil?"?
+gorgias-polus.md:41: argue/negation: gorgias-polus.logic.r2 P4 (S22): the sentence states "the injurers suffer more than the injured", with no word of denial, but P4 denies it: it reads "it is not so that the injurers suffer more than the injured"
+gorgias-polus.md:43: argue/unfaithful: gorgias-polus.logic.r2.2 P4 (S23): the sentence has no word of "the injurers suffer more than the injured": is it the sentence P4 came from?
+gorgias-polus.md:43: argue/unfaithful: gorgias-polus.logic.r2.3 P3 (S23): the sentence has no word of "the injurers suffer more than the injured": is it the sentence P3 came from?
+gorgias-polus.md:43: argue/unfaithful: gorgias-polus.logic.r2.4 P4 (S23): the sentence has no word of "the injurers suffer more than the injured": is it the sentence P4 came from?
+gorgias-polus.logic.r2: argue/readings-agree 1
+gorgias-polus.logic.r2: argue/readings-differ 7
+gorgias-polus.logic.r2: argue/verdicts-agree 1
+gorgias-polus.logic.r2: argue/answers-split: no reading agrees with all 7 answers (gorgias-polus.logic.r2 3, gorgias-polus.logic.r2.2 5, gorgias-polus.logic.r2.3 2, gorgias-polus.logic.r2.4 3 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+gorgias-polus.logic.r2: argue/mismatches 1
+gorgias-polus.logic.r2.2: argue/mismatches 1
+gorgias-polus.logic.r2.3: argue/mismatches 1
+gorgias-polus.logic.r2.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: gorgias-polus.logic.r2.2
+# argument written to gorgias-polus.logic.r2
+gorgias-polus.md:43: argue/unfaithful: P4 (S23): the sentence has no word of "the injurers suffer more than the injured": is it the sentence P4 came from?
+gorgias-polus.md:49: argue/unfaithful: C3 (S26): the sentence has no word of "doing wrong exceeds suffering wrong in evil (is a greater evil)": is it the sentence C3 came from?
+gorgias-polus.md:49: argue/empty: C3 (S26): C3 is true whatever the case: it says nothing
+gorgias-polus.md:37: argue/invalid: C1 (S20): does not follow: when "doing wrong is more disgraceful than suffering wrong" and "doing wrong exceeds suffering wrong in evil (is a greater evil)" are true, "doing wrong exceeds suffering wrong in pain" is false, every premise holds and the conclusion fails
+gorgias-polus.md:37: argue/countermodel: C1 (S20): more_disgraceful = T, more_evil = T, more_painful = F
+gorgias-polus.md:37: argue/missing: C1 (S20): it would follow given "more_disgraceful → ¬more_evil", or "¬more_painful → ¬more_evil"
+gorgias-polus.md:45: argue/assumed: C2 (S24): follows only by A1, which the text never states: state it, or argue for it
+gorgias-polus.md:49: argue/trivial: C3 (S26): the conclusion is true whatever the case, so it needs no argument
+gorgias-polus.md:33: argue/inconsistent: P3 (S18): P3, C1 and C2 contradict each other, so anything at all would follow from them
+gorgias-polus.logic.r2: argue/valid 0

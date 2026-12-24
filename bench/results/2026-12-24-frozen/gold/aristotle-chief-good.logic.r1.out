@@ -1,0 +1,24 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aristotle-chief-good.logic.r1: agree/within pairs=2 agree=4 differ=1
+aristotle-chief-good.logic.r1: agree/across pairs=4 agree=8 differ=2
+aristotle-chief-good.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: aristotle-chief-good.logic.r1 has "∀x (art_or_science_or_action(x) → aims_at_good(x)) → good_description"; aristotle-chief-good.logic.r1.2, aristotle-chief-good.logic.r1.3 and aristotle-chief-good.logic.r1.4 have nothing from it; they differ when nothing is true, which the second allows
+aristotle-chief-good.logic.r1: argue/readings: U1: aristotle-chief-good.logic.r1 takes for granted "if (for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good), then "that which all things aim at" is a by no means bad description of the Chief Good"; aristotle-chief-good.logic.r1.2, aristotle-chief-good.logic.r1.3 and aristotle-chief-good.logic.r1.4 do not
+aristotle-chief-good.logic.r1: argue/answered: U1: answered yes, which keeps aristotle-chief-good.logic.r1, to: Does the text's argument take this for granted, whether or not it says so: "if (for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good), then "that which all things aim at" is a by no means bad description of the Chief Good"? Answer yes if the author would accept it as part of the argument.
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1 P2 (S1): the sentence says "some", but P2 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1.2 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1.3 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/quantifier: aristotle-chief-good.logic.r1.4 P1 (S1): the sentence says "some", but P1 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.logic.r1: argue/verdicts: valid as aristotle-chief-good.logic.r1 reads it, not as the others do: which reading is right decides the verdict
+aristotle-chief-good.logic.r1: argue/readings-agree 2
+aristotle-chief-good.logic.r1: argue/readings-differ 1
+aristotle-chief-good.logic.r1: argue/verdicts-agree 0
+aristotle-chief-good.logic.r1: argue/mismatches 1
+aristotle-chief-good.logic.r1.2: argue/mismatches 1
+aristotle-chief-good.logic.r1.3: argue/mismatches 1
+aristotle-chief-good.logic.r1.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: aristotle-chief-good.logic.r1
+# argument written to aristotle-chief-good.logic.r1
+aristotle-chief-good.md:1: argue/quantifier: P2 (S1): the sentence says "some", but P2 says all: it reads "for every x, if x is an art, a teachable science, an action or a moral choice, then x aims at some good"
+aristotle-chief-good.md:1: argue/assumed: C (S1): follows only by A1, which the text never states: state it, or argue for it
+aristotle-chief-good.md:1: argue/own-sentence: C (S1): needs P2, read from the conclusion's own sentence: check that S1 gives it as its reason and does not conclude it
+aristotle-chief-good.logic.r1: argue/valid 1

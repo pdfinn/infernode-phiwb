@@ -731,6 +731,44 @@ not run. The gate gives Codex its default effort (low) and no
 temperature. Held-out passages have no gold sentence, and the Claude runs
 of them (results/2026-12-24-heldout/) are three readings, not four.
 
+## Frozen for a judge (24 December 2026)
+
+**A slip mended.** A reading that states what a step needs and leaves it
+out of the step's `from` is now mended by rule (`phil/mend`, which
+`phil/argue` runs on the reading it keeps): an assumption the reading
+itself wrote is put in and said, a premise or step of the text's is not.
+It was found in the runs it is scored on, so the gain below is no
+evidence of what it does elsewhere. The same readings, no model asked
+(`bench/again.sh`):
+
+| Gold set, before and after | Claude alone | Both |
+|---|---|---|
+| runs mended, of 78 | 7 | 5 |
+| faulty, and called invalid, of 48 | 15, 12 | 25, 24 |
+| valid, and called invalid, of 24 | 0, 0 | 4, 2 |
+| inference, located, of 33 | 24, 24 | 29, 29 |
+| equivocation, located, of 15 | 7, 6 | 9, 8 |
+
+It costs a little: a fault at a step the slip had failed is now told as
+an assumption (`argue/assumed`), no longer as a failure. Held out, 3 runs
+of 27 were mended and detected went from 13 of 15 to 12. October's
+readings had none to mend. No reading not mended changed.
+
+**The runs a judge is given** are both families', mended:
+[results/2026-12-24-frozen/](results/2026-12-24-frozen/). The prompt
+(`48e3990c5a0a`), `phil/prove` and `phil/mend` as committed with this
+section are what is judged. A change to any of them after the judge has
+begun is a new tool, to be scored apart.
+
+**The packet** ([judge/packet/](judge/packet/)) has one run of each of 25
+passages, drawn by lot: 17,600 words. Tried first by two sessions that
+had seen none of it, one of each family, they gave the same answer on 23
+reports of 25, alpha 0.86 (0.65 to 1.00), so the instructions can be
+followed; it says nothing of whether the answers are right. Codex called
+one fault on record unfair (locke-labour: it finds the premise said, with
+a qualification, in S4) and was unsure of another (gorgias-polus). Those
+are for the judge.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

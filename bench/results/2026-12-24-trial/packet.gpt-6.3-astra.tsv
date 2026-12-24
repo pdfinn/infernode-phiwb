@@ -1,0 +1,51 @@
+# answers by gpt-6.3-astra, a trial judge
+descartes-real-distinction	fair	Doubt alone cannot establish distinctness.
+descartes-real-distinction/a	found	Flags both intermediate inference and distinctness as unsupported.
+gorgias-polus	unsure	Greater evil for whom is unspecified
+gorgias-polus/a	no	Questions pain inference, conflates senses of evil
+aquinas-second-way	fair	Firstless series dismissed without justification
+aquinas-second-way/a	found	Wrong reason at S8, challenges necessity
+euthydemus-perish	fair	Confuses losing ignorance with ceasing to exist
+euthydemus-perish/a	partly	Checks whether S9 supplies its own reason
+berkeley-master	fair	Thinking confused with thought content
+berkeley-master/a	partly	Questions S5’s own-sentence support
+aquinas-providence-necessary	fair	Necessary consequence confused with necessary effect
+aquinas-providence-necessary/a	found	Wrong reason, missing causal assumptions
+berkeley-principles-4	fair	Perceiving objects versus having ideas
+berkeley-principles-4/a	no	Objects only to inference to contradiction
+mill-proof	fair	Individual goods need not establish collective good
+mill-proof/a	partly	Asks whether S6 supplies the inference
+aristotle-chief-good	fair	Individual aims need not coincide
+aristotle-chief-good/a	found	Wrong reason, but rejects the step
+locke-labour	unfair	S4 states a qualified ownership principle
+locke-labour/a	found	Explicitly challenges mixing to ownership
+aquinas-ontological-objection	fair	Mental existence does not establish actual existence
+aquinas-ontological-objection/a	found	A1 supplies the missing inference
+republic-overreach	fair	Getting more shifts to outperforming
+republic-overreach/a	found	A1 questions doing more to gaining more
+phaedo-opposites	fair	Comparatives do not establish reciprocal generation of life and death
+phaedo-opposites/a	found	Wrong reason, requires unstated assumptions for S39
+euthydemus-learn	fair	Two senses of learning
+euthydemus-learn/a	found	Rejects S17 for wrong reason
+aquinas-will-antecedent	fair	Necessary conditional does not establish necessary consequent
+aquinas-will-antecedent/a	no	Marks necessary conditional unused
+aristotle-function	fair	Analogy lacks a supporting premise
+aristotle-function/a	found	Flags missing bridge in A1
+euthydemus-knowing	fair	Knowing different things is compatible
+euthydemus-knowing/a	found	Distinguishes knowing some from knowing all
+hume-miracles	fair	Definition risks excluding contrary testimony
+hume-miracles/a	found	A1 challenges the inference to uniform experience
+aquinas-first-way	fair	S12 assumes dependence on a first mover
+aquinas-first-way/a	found	A4 flags the missing link to a first mover
+boethius-foreknowledge	fair	Infallibility does not entail necessary events
+boethius-foreknowledge/a	no	Accepts S2, questions later freedom inference
+aquinas-known-necessary	fair	Conclusion needs necessity of the thing
+aquinas-known-necessary/a	no	Objects to human-to-divine knowledge inference
+aquinas-will-necessary	fair	Conditional necessity need not transfer
+aquinas-will-necessary/a	found	Wrong reason, assumes necessity in P4
+republic-function	fair	Functioning well need not mean happiness
+republic-function/a	no	Accepts S16, questions earlier and later steps
+meno-paradox	fair	Partial knowledge permits enquiry
+meno-paradox/a	partly	Asks whether S2 gives P5 as a reason
+aquinas-third-way	fair	Individual absences need not coincide
+aquinas-third-way/a	found	Explicitly rejects C3 from P2

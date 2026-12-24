@@ -1,0 +1,39 @@
+# the prover could not read aquinas-will-necessary.logic.r1.2: gpt-6.3-astra is asked again
+aquinas-will-necessary.logic.r1.2: argue/no-conclusion: the argument has no conclusion (a line C)
+bind: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+bind: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+bind: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+cd: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+# the prover could not read aquinas-will-necessary.logic.r1.2: gpt-6.3-astra is asked again
+aquinas-will-necessary.logic.r1.2: argue/no-conclusion: the argument has no conclusion (a line C)
+bind: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+bind: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+bind: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+cd: /tmp/phil.read.246: '/tmp/phil.read.246' does not exist
+# reading 2, by gpt-6.3-astra, is left out: the prover still cannot read it
+# 3 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-will-necessary.logic.r1: agree/within pairs=1 agree=3 differ=1
+aquinas-will-necessary.logic.r1: agree/across pairs=2 agree=5 differ=3
+aquinas-will-necessary.md:1: argue/readings: S2 is read 2 ways: aquinas-will-necessary.logic.r1 and aquinas-will-necessary.logic.r1.4 have "saved → wills"; aquinas-will-necessary.logic.r1.3 has nothing from it; they differ when only "someone is saved" is true, which the second allows
+aquinas-will-necessary.md:1: argue/answered: S2: answered no, which keeps aquinas-will-necessary.logic.r1 and aquinas-will-necessary.logic.r1.4, to: Suppose "someone is saved" is true and "God wills a thing (that someone be saved)" is false. Is S2, "For Augustine says (Enchiridion 103): "No one is saved, except whom God has willed to be saved.", true then?
+aquinas-will-necessary.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: aquinas-will-necessary.logic.r1 and aquinas-will-necessary.logic.r1.3 have "(wills → □saved) → imposes_necessity"; aquinas-will-necessary.logic.r1.4 has nothing from it; they differ when only "God wills a thing (that someone be saved)" and "necessarily, someone is saved" are true, which the second allows
+aquinas-will-necessary.logic.r1: argue/readings: U1: aquinas-will-necessary.logic.r1 and aquinas-will-necessary.logic.r1.3 take for granted "if (if God wills a thing (that someone be saved), then necessarily, someone is saved), then the will of God imposes necessity on the things willed"; aquinas-will-necessary.logic.r1.4 does not
+aquinas-will-necessary.logic.r1: argue/answered: U1: answered yes, which keeps aquinas-will-necessary.logic.r1 and aquinas-will-necessary.logic.r1.3, to: Does the text's argument take this for granted, whether or not it says so: "if (if God wills a thing (that someone be saved), then necessarily, someone is saved), then the will of God imposes necessity on the things willed"? Answer yes if the author would accept it as part of the argument.
+aquinas-will-necessary.md:1: argue/negation: aquinas-will-necessary.logic.r1 P3 (S2): the sentence says "no", but P3 denies nothing it speaks of: it reads "if someone is saved, then God wills a thing (that someone be saved)"
+aquinas-will-necessary.md:1: argue/unfaithful: aquinas-will-necessary.logic.r1 P4 (S3): the sentence has no word of "someone is saved": is it the sentence P4 came from?
+aquinas-will-necessary.md:1: argue/unfaithful: aquinas-will-necessary.logic.r1.3 P3 (S3): the sentence has no word of "someone is saved": is it the sentence P3 came from?
+aquinas-will-necessary.md:1: argue/negation: aquinas-will-necessary.logic.r1.4 P2 (S2): the sentence says "no", but P2 denies nothing it speaks of: it reads "if someone is saved, then God wills a thing (that someone be saved)"
+aquinas-will-necessary.md:1: argue/unfaithful: aquinas-will-necessary.logic.r1.4 P4 (S3): the sentence has no word of "someone is saved": is it the sentence P4 came from?
+aquinas-will-necessary.logic.r1: argue/verdicts: valid as aquinas-will-necessary.logic.r1, aquinas-will-necessary.logic.r1.3 read it, not as the others do: which reading is right decides the verdict
+aquinas-will-necessary.logic.r1: argue/readings-agree 2
+aquinas-will-necessary.logic.r1: argue/readings-differ 2
+aquinas-will-necessary.logic.r1: argue/verdicts-agree 0
+aquinas-will-necessary.logic.r1: argue/mismatches 2
+aquinas-will-necessary.logic.r1.3: argue/mismatches 1
+aquinas-will-necessary.logic.r1.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: aquinas-will-necessary.logic.r1
+# argument written to aquinas-will-necessary.logic.r1
+aquinas-will-necessary.md:1: argue/negation: P3 (S2): the sentence says "no", but P3 denies nothing it speaks of: it reads "if someone is saved, then God wills a thing (that someone be saved)"
+aquinas-will-necessary.md:1: argue/unfaithful: P4 (S3): the sentence has no word of "someone is saved": is it the sentence P4 came from?
+aquinas-will-necessary.md:1: argue/assumed: C (S1): follows only by A1, which the text never states: state it, or argue for it
+aquinas-will-necessary.logic.r1: argue/valid 1

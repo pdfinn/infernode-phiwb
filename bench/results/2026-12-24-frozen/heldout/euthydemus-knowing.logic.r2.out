@@ -1,0 +1,28 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+euthydemus-knowing.logic.r2: agree/within pairs=2 agree=11 differ=5
+euthydemus-knowing.logic.r2: agree/across pairs=4 agree=22 differ=8
+euthydemus-knowing.md:7: argue/readings: S4 is read 3 ways: euthydemus-knowing.logic.r2 and euthydemus-knowing.logic.r2.2 have nothing from it; euthydemus-knowing.logic.r2.3 has "know_some → knowing_qual"; they differ when only "you know something" is true, which the first allows; euthydemus-knowing.logic.r2.4 has "knowing_qual"
+euthydemus-knowing.md:7: argue/answered: S4: answered no, which keeps euthydemus-knowing.logic.r2.3 and euthydemus-knowing.logic.r2.4, to: Suppose "you know something" is true and "you are knowing of the knowledge which you have (Socrates' qualified sense)" is false. Is S4, "Certainly, of the knowledge which I have.", true then?
+euthydemus-knowing.md:9: argue/readings: S5 is read 2 ways: euthydemus-knowing.logic.r2, euthydemus-knowing.logic.r2.3 and euthydemus-knowing.logic.r2.4 have "knowing → know_all"; euthydemus-knowing.logic.r2.2 has "□(knowing → know_all)"; they differ when only "you know all things" and "you are knowing (unqualified sense used by the sophist)" are true, which the first allows
+euthydemus-knowing.md:9: argue/modal-ambiguous: S5 is read euthydemus-knowing.logic.r2, euthydemus-knowing.logic.r2.3 and euthydemus-knowing.logic.r2.4 with no modality; euthydemus-knowing.logic.r2.2 as what is necessary or possible: its "must" does not say which it means
+euthydemus-knowing.md:9: argue/answered: S5: answered no, which keeps euthydemus-knowing.logic.r2.2, to: Suppose "you know all things" and "you are knowing (unqualified sense used by the sophist)" are true and "necessarily, (if you are knowing (unqualified sense used by the sophist), then you know all things)" is false. Is S5, "That makes no difference;--and must you not, if you are knowing, know all things?", true then?
+euthydemus-knowing.md:15: argue/readings: S8 is read 3 ways: euthydemus-knowing.logic.r2 and euthydemus-knowing.logic.r2.2 have nothing from it; euthydemus-knowing.logic.r2.3 has "¬know_all → notknowing_qual"; they differ when nothing is true, which the first allows; euthydemus-knowing.logic.r2.4 has "notknowing_qual"
+euthydemus-knowing.md:15: argue/answered: S8: answered no, which keeps euthydemus-knowing.logic.r2.3 and euthydemus-knowing.logic.r2.4, to: Suppose "you know all things" and "you are not knowing of that which you do not know (Socrates' qualified sense)" are false. Is S8, "Yes, friend, of that which I do not know.", true then?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r2.2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r2.3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r2.4 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.logic.r2: argue/readings-agree 5
+euthydemus-knowing.logic.r2: argue/readings-differ 3
+euthydemus-knowing.logic.r2: argue/verdicts-agree 1
+euthydemus-knowing.logic.r2: argue/answers-split: no reading agrees with all 3 answers (euthydemus-knowing.logic.r2 0, euthydemus-knowing.logic.r2.2 1, euthydemus-knowing.logic.r2.3 2, euthydemus-knowing.logic.r2.4 2 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+euthydemus-knowing.logic.r2: argue/mismatches 1
+euthydemus-knowing.logic.r2.2: argue/mismatches 1
+euthydemus-knowing.logic.r2.3: argue/mismatches 1
+euthydemus-knowing.logic.r2.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: euthydemus-knowing.logic.r2.3
+# argument written to euthydemus-knowing.logic.r2
+euthydemus-knowing.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:17: argue/negation: C1 (S9): the sentence says "not", but C1 denies nothing it speaks of: it reads "you are knowing (unqualified sense used by the sophist)"
+euthydemus-knowing.md:17: argue/inconsistent: C1 (S9): C1 and C2 contradict each other, so anything at all would follow from them
+euthydemus-knowing.logic.r2: argue/valid 0

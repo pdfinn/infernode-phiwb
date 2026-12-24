@@ -1,0 +1,23 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-evil-objection.logic.r2: agree/within pairs=2 agree=8 differ=2
+aquinas-evil-objection.logic.r2: agree/across pairs=4 agree=16 differ=4
+aquinas-evil-objection.md:1: argue/readings: S3 is read 2 ways: aquinas-evil-objection.logic.r2 has "evil_destroyed → ¬evil_exists" and "evil_exists"; aquinas-evil-objection.logic.r2.2, aquinas-evil-objection.logic.r2.3 and aquinas-evil-objection.logic.r2.4 have "evil_exists"; they differ when only "evil, the contrary of goodness, would be altogether destroyed (no evil discoverable)" and "there is evil in the world" are true, which the second allows
+aquinas-evil-objection.md:1: argue/answered: S3: answered yes, which keeps aquinas-evil-objection.logic.r2.2, aquinas-evil-objection.logic.r2.3 and aquinas-evil-objection.logic.r2.4, to: Suppose "evil, the contrary of goodness, would be altogether destroyed (no evil discoverable)" and "there is evil in the world" are true. Is S3, "If, therefore, God existed, there would be no evil discoverable; but there is evil in the world.", true then?
+aquinas-evil-objection.logic.r2: argue/readings: what the text leaves unstated is read 2 ways: aquinas-evil-objection.logic.r2 has nothing from it; aquinas-evil-objection.logic.r2.2, aquinas-evil-objection.logic.r2.3 and aquinas-evil-objection.logic.r2.4 have "evil_destroyed → ¬evil_exists"; they differ when only "evil, the contrary of goodness, would be altogether destroyed (no evil discoverable)" and "there is evil in the world" are true, which the first allows
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2 P4 (S3): the sentence says "no", but P4 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2.2 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2.3 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r2.4 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.logic.r2: argue/readings-agree 3
+aquinas-evil-objection.logic.r2: argue/readings-differ 2
+aquinas-evil-objection.logic.r2: argue/verdicts-agree 1
+aquinas-evil-objection.logic.r2: argue/mismatches 1
+aquinas-evil-objection.logic.r2.2: argue/mismatches 1
+aquinas-evil-objection.logic.r2.3: argue/mismatches 1
+aquinas-evil-objection.logic.r2.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: aquinas-evil-objection.logic.r2.2
+# argument written to aquinas-evil-objection.logic.r2
+aquinas-evil-objection.md:1: argue/negation: P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: C1 (S3): the sentence says "no", but C1 denies nothing it speaks of: it reads "if God exists, then evil, the contrary of goodness, would be altogether destroyed (no evil discoverable)"
+aquinas-evil-objection.md:1: argue/assumed: C (S4): follows only by A1, which the text never states: state it, or argue for it
+aquinas-evil-objection.logic.r2: argue/valid 1

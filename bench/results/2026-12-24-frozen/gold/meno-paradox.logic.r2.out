@@ -1,0 +1,25 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+meno-paradox.logic.r2: agree/within pairs=2 agree=3 differ=1
+meno-paradox.logic.r2: agree/across pairs=4 agree=6 differ=2
+meno-paradox.md:1: argue/reported-as-premise: C (S2): C rests on P1, which reports what meno says: a work's account of another's claim is not its premise; if the work holds it, it says so on a line of its own
+meno-paradox.md:1: argue/reported-as-premise: C (S2): C rests on P2, which reports what meno says: a work's account of another's claim is not its premise; if the work holds it, it says so on a line of its own
+meno-paradox.md:1: argue/readings: S2 is read 2 ways: meno-paradox.logic.r2, meno-paradox.logic.r2.2 and meno-paradox.logic.r2.4 have "knows → ¬needs_enquire" and "¬knows → ¬can_enquire"; meno-paradox.logic.r2.3 has nothing from it; they differ when only "a man knows that about which he is to enquire" and "he has need to enquire" are true, which the second allows
+meno-paradox.md:1: argue/answered: S2: answered yes, which keeps meno-paradox.logic.r2.3, to: Suppose "a man knows that about which he is to enquire" and "he has need to enquire" are true and "a man can enquire about it" is false. Is S2, "You argue that a man cannot enquire either about that which he knows, or about that which he does not know; for if he knows, he has no need to enquire; and if not, he cannot; for he does not know the very subject about which he is to enquire", true then?
+meno-paradox.md:1: argue/negation: meno-paradox.logic.r2 P4 (S2): the sentence says "not", but P4 denies nothing it speaks of: it reads "if a man knows that about which he is to enquire, then it is not so that he has need to enquire"
+meno-paradox.md:1: argue/negation: meno-paradox.logic.r2.2 P3 (S2): the sentence says "not", but P3 denies nothing it speaks of: it reads "if a man knows that about which he is to enquire, then it is not so that he has need to enquire"
+meno-paradox.md:1: argue/negation: meno-paradox.logic.r2.4 P4 (S2): the sentence says "not", but P4 denies nothing it speaks of: it reads "if a man knows that about which he is to enquire, then it is not so that he has need to enquire"
+meno-paradox.logic.r2: argue/readings-agree 1
+meno-paradox.logic.r2: argue/readings-differ 1
+meno-paradox.logic.r2: argue/verdicts-agree 1
+meno-paradox.logic.r2: argue/mismatches 1
+meno-paradox.logic.r2.2: argue/mismatches 1
+meno-paradox.logic.r2.3: argue/mismatches 0
+meno-paradox.logic.r2.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: meno-paradox.logic.r2.3
+# argument written to meno-paradox.logic.r2
+meno-paradox.md:1: argue/reported-as-premise: C (S2): C rests on P1, which reports what meno says: a work's account of another's claim is not its premise; if the work holds it, it says so on a line of its own
+meno-paradox.md:1: argue/reported-as-premise: C (S2): C rests on P2, which reports what meno says: a work's account of another's claim is not its premise; if the work holds it, it says so on a line of its own
+meno-paradox.md:1: argue/unlinked: C (S2): the conclusion speaks of "a man can enquire about it", which no premise mentions: nothing links it to them
+meno-paradox.md:1: argue/invalid: C (S2): does not follow: when "a man can enquire about it" is true, the conclusion fails, and there are no premises
+meno-paradox.md:1: argue/countermodel: C (S2): can_enquire = T
+meno-paradox.logic.r2: argue/valid 0

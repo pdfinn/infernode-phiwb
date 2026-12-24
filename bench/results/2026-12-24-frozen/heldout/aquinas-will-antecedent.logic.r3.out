@@ -1,0 +1,45 @@
+# the prover could not read aquinas-will-antecedent.logic.r3.2: gpt-6.3-astra is asked again
+aquinas-will-antecedent.logic.r3.2: argue/no-conclusion: the argument has no conclusion (a line C)
+# the prover could not read aquinas-will-antecedent.logic.r3.2: gpt-6.3-astra is asked again
+aquinas-will-antecedent.logic.r3.2: argue/no-conclusion: the argument has no conclusion (a line C)
+# reading 2, by gpt-6.3-astra, is left out: the prover still cannot read it
+# the prover could not read aquinas-will-antecedent.logic.r3.4: gpt-6.3-astra is asked again
+aquinas-will-antecedent.logic.r3.4: argue/no-conclusion: the argument has no conclusion (a line C)
+# the prover could not read aquinas-will-antecedent.logic.r3.4: gpt-6.3-astra is asked again
+aquinas-will-antecedent.logic.r3.4: argue/no-conclusion: the argument has no conclusion (a line C)
+# 3 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-will-antecedent.logic.r3: agree/within pairs=1 agree=3 differ=1
+aquinas-will-antecedent.logic.r3: agree/across pairs=2 agree=0 differ=8
+aquinas-will-antecedent.md:1: argue/readings: S2 is read 3 ways: aquinas-will-antecedent.logic.r3 has "nec_by_antecedent → □(wills → comes)"; aquinas-will-antecedent.logic.r3.3 has "nec_by_antecedent → (wills → □comes)"; they differ when only "what God wills is necessary by its antecedent cause", "God wills a thing" and "necessarily, (if God wills a thing, then the thing comes to pass)" are true, which the first allows; aquinas-will-antecedent.logic.r3.4 has "necessary_by_cause → □comes_to_pass"
+aquinas-will-antecedent.md:1: argue/answered: S2: answered no, which keeps aquinas-will-antecedent.logic.r3.3, to: Suppose "what God wills is necessary by its antecedent cause", "God wills a thing", "The thing is necessary by its antecedent cause", "necessarily, The thing comes to pass" and "necessarily, (if God wills a thing, then the thing comes to pass)" are true and "necessarily, the thing comes to pass" is false. Is S2, "3: Further, whatever is necessary by its antecedent cause is necessary absolutely; it is thus necessary that animals should die, being compounded of contrary elements.", true then?
+aquinas-will-antecedent.md:1: argue/readings: S3 is read 2 ways: aquinas-will-antecedent.logic.r3 and aquinas-will-antecedent.logic.r3.3 have "nec_by_antecedent"; aquinas-will-antecedent.logic.r3.4 has "antecedent_cause"; they differ when only "what God wills is necessary by its antecedent cause" is true, which the first allows
+aquinas-will-antecedent.md:1: argue/answered: S3: answered no, which keeps aquinas-will-antecedent.logic.r3.4, to: Suppose "what God wills is necessary by its antecedent cause" is true and "The divine will is an antecedent cause of the thing" is false. Is S3, "Now things created by God are related to the divine will as to an antecedent cause, whereby they have necessity.", true then?
+aquinas-will-antecedent.md:1: argue/readings: S4 is read 2 ways: aquinas-will-antecedent.logic.r3 and aquinas-will-antecedent.logic.r3.3 have "conditional_true" and "conditional_true → □(wills → comes)"; aquinas-will-antecedent.logic.r3.4 has "true_conditional" and "true_conditional → □(willed → comes_to_pass)"; they differ when only "the conditional "if God wills a thing, it comes to pass" is true", "The conditional statement that if God wills the thing it comes to pass is true" and "necessarily, (if God wills a thing, then the thing comes to pass)" are true, which the first allows
+aquinas-will-antecedent.md:1: argue/answered: S4: answered no, which keeps aquinas-will-antecedent.logic.r3.4, to: Suppose "God wills a thing", "the thing comes to pass", "the conditional "if God wills a thing, it comes to pass" is true", "The conditional statement that if God wills the thing it comes to pass is true", "necessarily, (if God wills a thing, then the thing comes to pass)" and "necessarily, (if God wills a thing, then the thing comes to pass)" are true and "necessarily, (if God wills the thing, then The thing comes to pass)" is false. Is S4, "For the conditional statement is true that if God wills a thing, it comes to pass; and every true conditional statement is necessary.", true then?
+aquinas-will-antecedent.md:1: argue/readings: the conclusion is read 2 ways: aquinas-will-antecedent.logic.r3 and aquinas-will-antecedent.logic.r3.3 have "wills → □comes"; aquinas-will-antecedent.logic.r3.4 has "willed → □comes_to_pass"; they differ when only "God wills a thing", "God wills the thing" and "necessarily, the thing comes to pass" are true, which the first allows
+aquinas-will-antecedent.md:1: argue/answered: the conclusion: answered no, which keeps aquinas-will-antecedent.logic.r3.4, to: Suppose "God wills a thing", "God wills the thing", "necessarily, the thing comes to pass" and "necessarily, the thing comes to pass" are true and "necessarily, The thing comes to pass" is false. Is the conclusion, "It follows therefore that all that God wills is necessary absolutely.", true then?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3 P1 (S2): the sentence has no word of "the thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3 P1 (S2): the sentence has no word of "God wills a thing": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3 C (S5): the sentence has no word of "the thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.3 P1 (S2): the sentence has no word of "the thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.3 P1 (S2): the sentence has no word of "God wills a thing": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.3 C (S5): the sentence has no word of "the thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.4 P1 (S2): the sentence has no word of "The thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.4 C (S5): the sentence has no word of "The thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.logic.r3: argue/verdicts: valid as aquinas-will-antecedent.logic.r3.3 reads it, not as the others do: which reading is right decides the verdict
+aquinas-will-antecedent.logic.r3: argue/readings-agree 0
+aquinas-will-antecedent.logic.r3: argue/readings-differ 4
+aquinas-will-antecedent.logic.r3: argue/verdicts-agree 0
+aquinas-will-antecedent.logic.r3: argue/answers-split: no reading agrees with all 4 answers (aquinas-will-antecedent.logic.r3 0, aquinas-will-antecedent.logic.r3.3 1, aquinas-will-antecedent.logic.r3.4 3 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+aquinas-will-antecedent.logic.r3: argue/mismatches 3
+aquinas-will-antecedent.logic.r3.3: argue/mismatches 3
+aquinas-will-antecedent.logic.r3.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: aquinas-will-antecedent.logic.r3.4
+# argument written to aquinas-will-antecedent.logic.r3
+aquinas-will-antecedent.md:1: argue/unfaithful: P1 (S2): the sentence has no word of "The thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: C (S5): the sentence has no word of "The thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.md:1: argue/invalid: C1 (S3): does not follow: when "God wills the thing", "The divine will is an antecedent cause of the thing", "The conditional statement that if God wills the thing it comes to pass is true" and "necessarily, (if God wills the thing, then The thing comes to pass)" are true, "The thing is necessary by its antecedent cause" is false, every premise holds and the conclusion fails
+aquinas-will-antecedent.md:1: argue/countermodel: C1 (S3): W = {w0, w1, w2, w3}; R = W × W; w0: antecedent_cause = T, comes_to_pass = T, necessary_by_cause = F, true_conditional = T, willed = T; w1: comes_to_pass = T, willed = F; w2: comes_to_pass = T, willed = F; w3: comes_to_pass = T, willed = F
+aquinas-will-antecedent.md:1: argue/unlinked: P2 (S3): P2 is the only statement about "The divine will is an antecedent cause of the thing": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-will-antecedent.md:1: argue/unlinked: P4 (S4): P4 is the only statement about "The thing comes to pass": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-will-antecedent.logic.r3: argue/valid 0

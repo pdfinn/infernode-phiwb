@@ -1,0 +1,9 @@
+# the argument of aristotle-chief-good.md as claude-opus-5-5 read it: check that it says what the text says
+atom	aims_at_good(x)	x aims at some good
+atom	art_or_science_or_action(x)	x is an art, a teachable science, an action or a moral choice
+atom	good_description	"that which all things aim at" is a by no means bad description of the Chief Good
+P1	S1	∀x (art_or_science_or_action(x) → aims_at_good(x))	says common
+P2	S1	∀x (art_or_science_or_action(x) → aims_at_good(x))
+A1	-	∀x (art_or_science_or_action(x) → aims_at_good(x)) → good_description
+C	S1	good_description	from P2 A1
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

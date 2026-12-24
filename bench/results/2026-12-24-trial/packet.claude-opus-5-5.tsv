@@ -1,0 +1,51 @@
+# answers by claude-opus-5-5, a trial judge
+descartes-real-distinction	fair	doubtability is not a property of the thing
+descartes-real-distinction/a	found	C2 "invalid" from P1, distinctness "unlinked"; generic reason
+gorgias-polus	fair	"evil" shifts from harm to someone to harm to the doer
+gorgias-polus/a	no	reads "evil" one way; objects only to S20 (C1), S24 (A1), S26 and an inconsistency
+aquinas-second-way	fair	regress conflation is a classic, fair objection
+aquinas-second-way/a	found	wrong reason: objects to S8 over "necessarily", not the conflation
+euthydemus-perish	fair	equivocation on "be" (be something vs exist)
+euthydemus-perish/a	partly	flags C2 as resting on P3 from its own sentence S9; no equivocation objection
+berkeley-master	fair	act of conceiving confused with content conceived
+berkeley-master/a	partly	flags C1 as read from its own sentence; says P2 not needed; takes the step as sound otherwise
+aquinas-providence-necessary	fair	classic necessity of consequence vs consequent
+aquinas-providence-necessary/a	found	A1 flagged as unstated link; wrong reason, no consequence/consequent distinction
+berkeley-principles-4	fair	classic equivocation on "perceive" (by sense vs. having ideas)
+berkeley-principles-4/a	no	treats P2 and P3 as separate premises; objects only to unstated A1/A2 linking premises to C
+mill-proof	fair	"therefore" in S6 moves from each person's good to the aggregate's good
+mill-proof/a	partly	takes the step as premise P3 read from S6 and asks to check it; does not object
+aristotle-chief-good	fair	The text moves from each thing aiming at some good to one good all things aim at.
+aristotle-chief-good/a	found	Wrong reason: it says C is unlinked to P1 and does not follow, but never names the quantifier shift.
+locke-labour	fair	S4 partly says it, but only of labour
+locke-labour/a	found	C (S3) flagged invalid from "mixed" to "property"; A1 is the missing premise
+aquinas-ontological-objection	fair	Aquinas's own reply targets this inference
+aquinas-ontological-objection/a	found	says C1 follows only by unstated A1; reason is generic, not the record's reason
+republic-overreach	fair	pleonexia shifts sense between arts and justice in the passage
+republic-overreach/a	partly	no objection to the step; flags C1 (one of the step's two claims) as resting on unstated A1, not on equivocation
+phaedo-opposites	fair	the comparative pattern is extended to the life/death pair
+phaedo-opposites/a	found	objects that C1 (S39) needs the unstated A1–A3; wrong reason, never names comparatives vs contradictories
+euthydemus-learn	fair	equivocation on "learn" is plain in the text
+euthydemus-learn/a	found	says S17 does not follow; wrong reason (all-false case)
+aquinas-will-antecedent	fair	classic confusion of necessity of the consequence with necessity of the consequent
+aquinas-will-antecedent/a	no	says the argument holds; only calls P3 and P4 unused, routing the conclusion through P1 and P2 instead
+aristotle-function	fair	analogy from parts/crafts to whole man is unsupported as printed
+aristotle-function/a	found	says C follows only by unstated A1 linking crafts/members to man
+euthydemus-knowing	fair	equivocation on "knowing" is plain in the text
+euthydemus-knowing/a	found	says C does not follow; flags the sense shift
+hume-miracles	fair	S6 rests uniformity on the name "miracle" ("otherwise the event would not merit that appellation")
+hume-miracles/a	found	wrong reason: says C1 needs unstated A1 (linking P1 to uniform experience), not question-begging
+aquinas-first-way	fair	S12's reason presupposes a first mover; God identification unargued
+aquinas-first-way/a	found	A4: first mover follows only by an unstated premise; verdict "holds"
+boethius-foreknowledge	fair	S2 as printed slides from necessity of the conditional to necessity of what is foreseen
+boethius-foreknowledge/a	partly	no objection to the step; only "own sentence" check on P2, which carries the scope shift; main objection is unstated A1 (freedom needs possible otherwise)
+aquinas-known-necessary	fair	the passage moves from "necessarily, what God knows is so" to "what God knows is necessary"
+aquinas-known-necessary/a	no	objects only to deriving C1 from human knowledge (P1, P2); reads C1 de re, no ambiguity flagged
+aquinas-will-necessary	fair	necessity of the conditional vs of the thing willed
+aquinas-will-necessary/a	found	A1 is exactly the missing link from P4 to C
+republic-function	fair	"live well" plausibly shifts from functioning well to faring well
+republic-function/a	no	takes S16 as stated premise; flags only S10, S14, S22 gaps
+meno-paradox	fair	the dilemma trades on two senses of "know"
+meno-paradox/a	partly	takes P5 as given; A1/A2 object only to the later step to C; asks to check P4/P5 drawn from S2
+aquinas-third-way	fair	classic quantifier shift, visible in S3–S4 as printed
+aquinas-third-way/a	found	C3 (S4) marked invalid from P2; wrong reason: treated as unanalysed propositions, not a quantifier shift

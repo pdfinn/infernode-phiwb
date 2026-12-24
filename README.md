@@ -47,6 +47,7 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/audit` | whether each reading is one a model wrote, as it now stands: its statements against the records `read` and `argue` sealed in the audit log (auditfs); a reading written or changed by another hand is `audit/unbacked` |
 | `phil/skeleton` | a reading by rule, with no model: from wwb's parse, the conclusion by its marker, conditionals, disjunctions, denials, necessity and ought, and quantified subjects, an atom to each clause; a reader of another kind to set beside a model's |
 | `phil/shape` | the form of each statement, atoms as letters, and its main connective: two readings whose atoms differ compared by sentence |
+| `phil/mend` | a reading whose step leaves out of its `from` an assumption the reading itself states, with it put there, and said; by the prover's findings, no model asked |
 | `phil/agree` | how far several readings of one text agree, pairs of one model's and pairs of two models' counted apart: samples of one model are not independent readers |
 | `phil/align` | which atoms of two readings of one text are one claim, by rule: paired by the form of their statements at each sentence, and by their meanings' words where the form says nothing; `negates` where one meaning denies; proposals in a corpus's `align` lines |
 | `phil/cases` | a problem's cases (situations, each judged possible or not) run against its claims and positions, by `prove -k`: which positions fail which cases |

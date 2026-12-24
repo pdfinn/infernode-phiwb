@@ -1,0 +1,33 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+euthydemus-knowing.logic.r1: agree/within pairs=2 agree=6 differ=7
+euthydemus-knowing.logic.r1: agree/across pairs=4 agree=16 differ=12
+euthydemus-knowing.md:5: argue/readings: S3 is read 2 ways: euthydemus-knowing.logic.r1 and euthydemus-knowing.logic.r1.4 have "know_some → knowing_known"; euthydemus-knowing.logic.r1.2 and euthydemus-knowing.logic.r1.3 have "know_some → knowing"; they differ when only "you know something" and "you are knowing, in respect of the knowledge which you have" are true, which the first allows
+euthydemus-knowing.md:5: argue/answered: S3: answered no, which keeps euthydemus-knowing.logic.r1.2 and euthydemus-knowing.logic.r1.3, to: Suppose "you know something" and "you are knowing, in respect of the knowledge which you have" are true and "you are knowing (unqualified, as used in S9)" is false. Is S3, "If you know, you are knowing.", true then?
+euthydemus-knowing.md:7: argue/readings: S4 is read 2 ways: euthydemus-knowing.logic.r1, euthydemus-knowing.logic.r1.2 and euthydemus-knowing.logic.r1.4 have nothing from it; euthydemus-knowing.logic.r1.3 has "know_some → knowing_known"; they differ when only "you know something" is true, which the first allows
+euthydemus-knowing.md:7: argue/answered: S4: answered no, which keeps euthydemus-knowing.logic.r1.3, to: Suppose "you know something" is true and "you are knowing, in respect of the knowledge which you have" is false. Is S4, "Certainly, of the knowledge which I have.", true then?
+euthydemus-knowing.md:9: argue/readings: S5 is read 3 ways: euthydemus-knowing.logic.r1 and euthydemus-knowing.logic.r1.3 have nothing from it; euthydemus-knowing.logic.r1.2 has "□(knowing → ¬ignorant_some)"; they differ when nothing is true, which the first allows; euthydemus-knowing.logic.r1.4 has "knowing → ¬ignorant_some"
+euthydemus-knowing.md:9: argue/modal-ambiguous: S5 is read euthydemus-knowing.logic.r1, euthydemus-knowing.logic.r1.3 and euthydemus-knowing.logic.r1.4 with no modality; euthydemus-knowing.logic.r1.2 as what is necessary or possible: its "must" does not say which it means
+euthydemus-knowing.md:9: argue/answered: S5: answered no, which keeps euthydemus-knowing.logic.r1.2 and euthydemus-knowing.logic.r1.4, to: Suppose "there are many other things which you do not know" and "you are knowing (unqualified, as used in S9)" are true and "necessarily, (if you are knowing (unqualified, as used in S9), then it is not so that there are many other things which you do not know)" is false. Is S5, "That makes no difference;--and must you not, if you are knowing, know all things?", true then?
+euthydemus-knowing.md:13: argue/readings: S7 is read 2 ways: euthydemus-knowing.logic.r1 and euthydemus-knowing.logic.r1.4 have "ignorant_some → ¬knowing_unknown"; euthydemus-knowing.logic.r1.2 and euthydemus-knowing.logic.r1.3 have "ignorant_some → ¬knowing"; they differ when only "there are many other things which you do not know" and "you are knowing (unqualified, as used in S9)" are true, which the first allows
+euthydemus-knowing.md:13: argue/answered: S7: answered no, which keeps euthydemus-knowing.logic.r1.2 and euthydemus-knowing.logic.r1.3, to: Suppose "there are many other things which you do not know" and "you are knowing (unqualified, as used in S9)" are true and "you are knowing, in respect of that which you do not know" is false. Is S7, "And if you do not know, you are not knowing.", true then?
+euthydemus-knowing.md:15: argue/readings: S8 is read 2 ways: euthydemus-knowing.logic.r1, euthydemus-knowing.logic.r1.2 and euthydemus-knowing.logic.r1.4 have nothing from it; euthydemus-knowing.logic.r1.3 has "ignorant_some → ¬knowing_unknown"; they differ when only "there are many other things which you do not know" and "you are knowing, in respect of that which you do not know" are true, which the first allows
+euthydemus-knowing.md:15: argue/answered: S8: answered no, which keeps euthydemus-knowing.logic.r1.3, to: Suppose "there are many other things which you do not know" and "you are knowing, in respect of that which you do not know" are true. Is S8, "Yes, friend, of that which I do not know.", true then?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r1 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r1.2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r1.3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r1.4 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.logic.r1: argue/verdicts: valid as euthydemus-knowing.logic.r1.2, euthydemus-knowing.logic.r1.3 read it, not as the others do: which reading is right decides the verdict
+euthydemus-knowing.logic.r1: argue/readings-agree 3
+euthydemus-knowing.logic.r1: argue/readings-differ 5
+euthydemus-knowing.logic.r1: argue/verdicts-agree 0
+euthydemus-knowing.logic.r1: argue/answers-split: no reading agrees with all 5 answers (euthydemus-knowing.logic.r1 0, euthydemus-knowing.logic.r1.2 3, euthydemus-knowing.logic.r1.3 4, euthydemus-knowing.logic.r1.4 1 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+euthydemus-knowing.logic.r1: argue/mismatches 1
+euthydemus-knowing.logic.r1.2: argue/mismatches 1
+euthydemus-knowing.logic.r1.3: argue/mismatches 1
+euthydemus-knowing.logic.r1.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: euthydemus-knowing.logic.r1.3
+# argument written to euthydemus-knowing.logic.r1
+euthydemus-knowing.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:17: argue/negation: C1 (S9): the sentence says "not", but C1 denies nothing it speaks of: it reads "you are knowing (unqualified, as used in S9)"
+euthydemus-knowing.md:17: argue/inconsistent: C1 (S9): C1 and C2 contradict each other, so anything at all would follow from them
+euthydemus-knowing.logic.r1: argue/valid 0

@@ -1,0 +1,20 @@
+# reading 3 of mill-proof.md by claude-opus-5-5
+atom	desires_own	each person, so far as he believes it attainable, desires his own happiness
+atom	desirable_able	happiness is desirable in the sense of capable of being desired (actually desired)
+atom	own_good	each person's happiness is a good to that person (desirable in the sense of worth desiring)
+atom	general_good	the general happiness is a good to the aggregate of all persons
+atom	end_of_conduct	happiness is one of the ends of conduct
+atom	criterion_morality	happiness is one of the criteria of morality
+# "desirable" shifts sense: S3 treats it as "capable of being desired" (like visible/audible), while S6 concludes happiness is "a good", i.e. worth desiring. Kept as two atoms.
+P1	S5	desires_own	kind empirical
+P2	S3	desires_own → desirable_able
+C1	S3	desirable_able	from P1 P2
+P3	S6	desires_own → own_good
+C2	S6	own_good	from P1 P3
+P4	S6	own_good → general_good
+C3	S6	general_good	from C2 P4
+P5	S7	own_good → end_of_conduct
+P6	S7	end_of_conduct → criterion_morality
+C4	S7	end_of_conduct	from C2 P5
+C	S7	criterion_morality	from C4 P6
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

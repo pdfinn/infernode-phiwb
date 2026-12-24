@@ -1,0 +1,22 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+hume-motivation.logic.r3: agree/within pairs=2 agree=7 differ=2
+hume-motivation.logic.r3: agree/across pairs=4 agree=13 differ=7
+hume-motivation.md:1: argue/readings: S1 is read 2 ways: hume-motivation.logic.r3 and hume-motivation.logic.r3.3 have nothing from it; hume-motivation.logic.r3.2 and hume-motivation.logic.r3.4 have "influence" and "¬reason_influence"; they differ when only "morals have an influence on the actions and affections (excite passions, produce or prevent actions)" and "reason alone can have such an influence on actions and affections" are true, which the first allows
+hume-motivation.md:1: argue/answered: S1: answered no, which keeps hume-motivation.logic.r3.2 and hume-motivation.logic.r3.4, to: Suppose "morals have an influence on the actions and affections (excite passions, produce or prevent actions)" and "reason alone can have such an influence on actions and affections" are true. Is S1, "Since morals, therefore, have an influence on the actions and affections, it follows, that they cannot be derived from reason; and that because reason alone, as we have already proved, can never have any such influence.", true then?
+hume-motivation.logic.r3: argue/readings: what the text leaves unstated is read 3 ways: hume-motivation.logic.r3 has "derived → reason_influence"; hume-motivation.logic.r3.2 and hume-motivation.logic.r3.3 have "derived → (influence → reason_influence)"; they differ when only "morals are derived from reason (the rules of morality are conclusions of our reason)" is true, which the second allows; hume-motivation.logic.r3.4 has "◇derived ∧ influence → reason_influence"
+hume-motivation.logic.r3: argue/readings: U1: hume-motivation.logic.r3.4 takes for granted "if (possibly, morals are derived from reason (the rules of morality are conclusions of our reason) and morals have an influence on the actions and affections (excite passions, produce or prevent actions)), then reason alone can have such an influence on actions and affections"; hume-motivation.logic.r3, hume-motivation.logic.r3.2 and hume-motivation.logic.r3.3 do not
+hume-motivation.logic.r3: argue/answered: U1: answered yes, which keeps hume-motivation.logic.r3.4, to: Does the text's argument take this for granted, whether or not it says so: "if (possibly, morals are derived from reason (the rules of morality are conclusions of our reason) and morals have an influence on the actions and affections (excite passions, produce or prevent actions)), then reason alone can have such an influence on actions and affections"? Answer yes if the author would accept it as part of the argument.
+hume-motivation.logic.r3: argue/readings-agree 3
+hume-motivation.logic.r3: argue/readings-differ 2
+hume-motivation.logic.r3: argue/verdicts-agree 1
+hume-motivation.logic.r3: argue/mismatches 0
+hume-motivation.logic.r3.2: argue/mismatches 0
+hume-motivation.logic.r3.3: argue/mismatches 0
+hume-motivation.logic.r3.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hume-motivation.logic.r3.4
+# argument written to hume-motivation.logic.r3
+hume-motivation.md:1: argue/assumed: C1 (S1): follows only by A1, which the text never states: state it, or argue for it
+hume-motivation.md:1: argue/own-sentence: C1 (S1): needs P1 and P2, read from the conclusion's own sentence: check that S1 gives them as its reason and does not conclude them
+hume-motivation.md:1: argue/unused: C1 (S1): C1 is not needed: the conclusion follows from P3, P4 and A1 without it
+hume-motivation.md:1: argue/assumed: C (S4): follows only by A1, which the text never states: state it, or argue for it
+hume-motivation.logic.r3: argue/valid 1
