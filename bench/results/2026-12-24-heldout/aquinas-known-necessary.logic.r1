@@ -1,0 +1,17 @@
+# the argument of aquinas-known-necessary.md as claude-opus-5-5 read it: check that it says what the text says
+# the argument of aquinas-known-necessary.md as claude-opus-5-5 read it: check that it says what the text says
+# "must necessarily be" is kept inside the predicate bound_to_be(x), not written as [], because the argument
+# quantifies over things known and future contingent things. Modal logic here takes no all or some.
+# P2 (God's knowledge is more certain than ours) is the text's ground for moving from our knowledge to God's;
+# the step from P1 P2 to C1 is written as the text gives it, with no added bridge.
+atom	known(x)	x is known by God
+atom	known_us(x)	x is known by us
+atom	future_contingent(x)	x is a future contingent thing
+atom	bound_to_be(x)	x must necessarily be
+atom	god_more_certain	the knowledge of God is much more certain than ours
+P1	S2	∀x (known_us(x) → bound_to_be(x))
+P2	S2	god_more_certain
+C1	S2	∀x (known(x) → bound_to_be(x))	from P1 P2
+P3	S3	∀x (future_contingent(x) → ¬bound_to_be(x))
+C	S4	∀x (future_contingent(x) → ¬known(x))	from C1 P3
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

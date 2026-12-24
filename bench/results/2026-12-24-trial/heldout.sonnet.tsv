@@ -1,0 +1,37 @@
+# answers by sonnet, a trial judge
+euthydemus-learn	fair	Equivocation on "learn"/"wise"; second answer doesn't refute first
+euthydemus-learn/a	no	Objects to S17 needing A1; step "refutes first" not questioned
+euthydemus-learn/b	found	A2 contradiction needed; inconsistency of C1, P4, A1 objected
+euthydemus-learn/c	no	Objects C2 assumed, own-sentence; not the refutation step
+republic-overreach	fair	Equivocation on "desire more than" (share vs. skill) is real in the text
+republic-overreach/a	found	C needs unstated A4/A5 bridging just and wise patterns
+republic-overreach/b	found	C follows only via unstated A3/A4; other objections extra
+republic-overreach/c	no	Objects only to C1, C2; takes S7 as licensing the final step
+aquinas-known-necessary	fair	Classic necessity of consequence vs consequent; step equivocates.
+aquinas-known-necessary/a	found	Says C1 doesn't follow from P1; wrong reason, countermodel.
+aquinas-known-necessary/b	no	Takes argument as sound, no objection.
+aquinas-known-necessary/c	found	Says C1 doesn't follow; objects to the step, odd reason.
+aquinas-will-antecedent	fair	Modal fallacy: necessity of the consequence does not give necessity of the consequent
+aquinas-will-antecedent/a	partly	Reads the conclusion as the necessity of the conditional; only asks whether C1 is argued for or merely restated from S4
+aquinas-will-antecedent/b	found	Says an unstated A1 is needed to get from the necessary conditional to the conclusion (wrong reason)
+aquinas-will-antecedent/c	no	Takes the step as sound, reads the conclusion as the necessity of the conditional, and raises no objection
+euthydemus-knowing	fair	Equivocation on "knowing" is a real flaw in the text
+euthydemus-knowing/a	no	Objects to P3 and inconsistency; verdict says argument holds
+euthydemus-knowing/b	found	Says C does not follow from what it rests on
+euthydemus-knowing/c	partly	Reads "knowing" in two senses but does not object to the step
+aquinas-will-necessary	fair	Necessary conditional vs necessary consequent; step needs bridge
+aquinas-will-necessary/a	found	Says C follows only via unstated A1
+aquinas-will-necessary/b	found	Same: needs unstated A1 bridging
+aquinas-will-necessary/c	no	Treats C as restating P4; no objection to step
+gorgias-polus	fair	"evil" shifts sense; the step is a real gap
+gorgias-polus/a	no	says the argument holds
+gorgias-polus/b	no	objects only that C1 restates P4 (circular)
+gorgias-polus/c	no	says the argument holds
+euthydemus-perish	fair	Equivocation on "not to be"
+euthydemus-perish/a	partly	Asks to check S9 is not concluded; holds argument
+euthydemus-perish/b	partly	Objects to C1 only; checks S9 own sentence
+euthydemus-perish/c	partly	Objects to C1/C2 only; checks S9 own sentence
+aquinas-providence-necessary	fair	Consequence vs consequent necessity is a real gap
+aquinas-providence-necessary/a	found	A1 and A2 flagged as the unstated bridge
+aquinas-providence-necessary/b	found	C2 needs A1, C needs A2
+aquinas-providence-necessary/c	found	C needs A1 and A2, unstated

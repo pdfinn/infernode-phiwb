@@ -1,0 +1,10 @@
+# reading 2 of hand-map.md by claude-opus-5-5
+atom	handmade(x)	x is made by hand
+atom	intention(x)	x bears its maker's intention
+atom	shows_coast	the map shows the coast as it was
+# the map in the lower drawer is named map1
+P1	S1	∀x (handmade(x) → intention(x))
+P2	S2	handmade(map1)	kind empirical
+C	S3	shows_coast	from P1 P2
+# The text gives no link from bearing its maker's intention to showing the coast as it was; no assumption added.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

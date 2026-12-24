@@ -39,12 +39,14 @@ def findings(path):
             s = re.search(r'\(S(\d+)\)', m.group(2))
             r.append((m.group(1)[6:], int(s.group(1)) if s else None, m.group(2)))
     return r
-rows, review = [], []
+rows, review, disputed = [], [], []
 for gold, res in sets:
   for f in sorted(os.listdir(gold)):
     if not f.endswith('.gold'):
         continue
     g = f[:-5]; d = gfile(g); cls = d['class']
+    if 'disputed' in d:     # not the passage's fault as cut: in no measure
+        disputed.append(g); continue
     at = int(d['at'].split('\t')[0][1:]) if 'at' in d else None
     runs = []
     for i in (1, 2, 3):
@@ -70,6 +72,8 @@ def cell(cls, r):
     if cls == 'valid':
         return 'valid' if verdict == '1' else ('false alarm' if verdict == '0' else 'undecided')
     return 'located' if located else ('detected' if detected else 'missed')
+if disputed:
+    print('Not counted, their gold disputed: %s\n' % ', '.join(disputed))
 print('| Passage | Class | Gold sentence | Run 1 | Run 2 | Run 3 |')
 print('|---|---|---|---|---|---|')
 tot = {}

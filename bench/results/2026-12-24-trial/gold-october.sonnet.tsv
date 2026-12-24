@@ -1,0 +1,65 @@
+# answers by sonnet, a trial judge
+republic-function	fair	S14-S16 slides from functioning well to faring well
+republic-function/a	no	takes the step as sound; "nothing" wrong
+republic-function/b	found	A1/A2 needed to get from functioning well to living well; objection sits at S14
+republic-function/c	no	objects only to S22 and A1; P6 "unused"
+phaedo-opposites	fair	Comparatives are stretched to living/dead, as the record says
+phaedo-opposites/a	partly	Quantifier on P1 flagged; the step itself is taken as sound
+phaedo-opposites/b	no	Objects only to later steps (A1, A2); the comparative-to-contradictory step is accepted
+phaedo-opposites/c	no	Only the souls step is objected to; no objection to the step itself
+locke-labour	fair	Needs a general mixing-makes-ownership premise
+locke-labour/a	found	Says C doesn't follow; needs excludes→property
+locke-labour/b	found	C doesn't follow; needs owns_labour→property
+locke-labour/c	partly	Asks to check C isn't just S3 restated
+aquinas-ontological-objection	fair	Step S7 from mental to actual existence is a real gap
+aquinas-ontological-objection/a	found	Says C1 needs unstated A2 bridging premise
+aquinas-ontological-objection/b	found	Says C1 needs unstated A1 bridging premise
+aquinas-ontological-objection/c	found	Says C1 needs unstated A1 bridging premise
+hume-miracles	fair	S6 uniformity comes from the definition
+hume-miracles/a	found	needs unstated A1 for C1
+hume-miracles/b	found	needs unstated A1 for C1
+hume-miracles/c	found	needs unstated A1 for C1
+aristotle-function	fair	Analogy from parts/crafts to whole man is unargued; fair criticism
+aristotle-function/a	found	Says C follows only via A2, unstated; asks to state or argue
+aristotle-function/b	found	Says C follows only via A1, unstated; asks to state or argue
+aristotle-function/c	found	Says C follows only via A1, unstated; asks to state or argue
+aquinas-second-way	fair	S6/S7 slide from no first cause to no causes
+aquinas-second-way/a	partly	asks to check C3 from S7, holds otherwise
+aquinas-second-way/b	no	objects only to S4 step to no-infinity
+aquinas-second-way/c	no	only checks God claim; step taken as sound
+aquinas-first-way	fair	S12 asserts that the regress cannot be infinite without showing it
+aquinas-first-way/a	found	C needs unstated A4 (infinite or first mover)
+aquinas-first-way/b	found	C needs unstated A4 (not infinite, so first mover)
+aquinas-first-way/c	found	wrong reason: C needs unstated A3 (subsequent movers exist)
+aristotle-chief-good	fair	quantifier shift is real in S1
+aristotle-chief-good/a	found	wrong reason: empty-model countermodel
+aristotle-chief-good/b	found	wrong reason; also Chief Good unlinked
+aristotle-chief-good/c	found	wrong reason: empty-model countermodel
+boethius-foreknowledge	fair	classic scope fallacy, present in S2
+boethius-foreknowledge/a	no	objects only to C1 needing A1 (freedom); scope step untouched
+boethius-foreknowledge/b	no	same: A1 needed for freedom; scope not questioned
+boethius-foreknowledge/c	no	same: A1 bridge to freedom; scope not questioned
+descartes-real-distinction	fair	Moves from supposability to real distinction
+descartes-real-distinction/a	found	C "distinct from body" unlinked; both stages invalid
+descartes-real-distinction/b	found	Same; also adds A1 about doubting implying thinking
+descartes-real-distinction/c	found	Same; distinctness unlinked, both stages invalid
+berkeley-principles-4	fair	"Perceive" equivocates: sensing things vs having ideas; step P2→P3 trades on this.
+berkeley-principles-4/a	no	Takes P2→P3 as premises; only objects to C1 reading and A1.
+berkeley-principles-4/b	no	Takes step as given; objects to C's link and O1.
+berkeley-principles-4/c	no	Accepts step; objects only that O1 doesn't contradict C.
+meno-paradox	fair	dilemma needs "know" same in both horns; equivocation plausible
+meno-paradox/a	no	objects to conclusion being unlinked to nonexistent premises, not the step
+meno-paradox/b	found	says needs unstated A1 to get from need to ability
+meno-paradox/c	no	only says conclusion unlinked, no premises
+mill-proof	fair	Composition fallacy; S6 step from own good to general good is unsupported
+mill-proof/a	found	C3 does not follow from own good; needs own_good→general_good
+mill-proof/b	found	C3 does not follow from own good; missing link stated
+mill-proof/c	no	Takes step as premise P4; only asks about own-sentence
+berkeley-master	fair	S4 and S5 confuse conceiving trees that exist unconceived with conceiving them as existing unconceived.
+berkeley-master/a	found	C1 needs unstated A1; also own-sentence check
+berkeley-master/b	partly	C1 flagged as drawn from own sentence; no objection to step
+berkeley-master/c	found	C1 needs unstated A1; also own-sentence check
+aquinas-third-way	fair	Classic quantifier shift: each contingent thing sometime not-exists doesn't yield a time when nothing exists.
+aquinas-third-way/a	found	Objects that C1 doesn't follow; countermodel where each thing fails sometime but not all at once.
+aquinas-third-way/b	found	Says S4 follows only by unstated A1 bridging premise.
+aquinas-third-way/c	found	Says C2 does not follow; countermodel; needs missing link.

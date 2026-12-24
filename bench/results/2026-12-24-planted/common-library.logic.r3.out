@@ -1,0 +1,19 @@
+# 3 readings by claude-opus-5-5, compared
+common-library.md:1: argue/negation: common-library.logic.r3 P1 (S1): the sentence says "no", but P1 denies nothing it speaks of: it reads "for every x, if someone can borrow x, then taking x is with an owner's leave"
+common-library.md:1: argue/negation: common-library.logic.r3 P2 (S1): the sentence says "no", but P2 denies nothing it speaks of: it reads "for every x, if taking x is with an owner's leave, then someone owns x"
+common-library.md:1: argue/negation: common-library.logic.r3.2 P1 (S1): the sentence says "no", but P1 denies nothing it speaks of: it reads "for every x, if someone can borrow x, then taking x is with an owner's leave"
+common-library.md:1: argue/negation: common-library.logic.r3.2 P2 (S1): the sentence says "no", but P2 denies nothing it speaks of: it reads "for every x, if taking x is with an owner's leave, then someone owns x"
+common-library.md:1: argue/negation: common-library.logic.r3.3 P1 (S1): the sentence says "no", but P1 denies nothing it speaks of: it reads "for every x, if someone can borrow x, then taking x is with an owner's leave"
+common-library.md:1: argue/negation: common-library.logic.r3.3 P2 (S1): the sentence says "no", but P2 denies nothing it speaks of: it reads "for every x, if taking x is with an owner's leave, then someone owns x"
+common-library.logic.r3: argue/readings-agree 3
+common-library.logic.r3: argue/readings-differ 0
+common-library.logic.r3: argue/verdicts-agree 1
+common-library.logic.r3: argue/mismatches 2
+common-library.logic.r3.2: argue/mismatches 2
+common-library.logic.r3.3: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: common-library.logic.r3
+# argument written to common-library.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+common-library.md:1: argue/negation: P1 (S1): the sentence says "no", but P1 denies nothing it speaks of: it reads "for every x, if someone can borrow x, then taking x is with an owner's leave"
+common-library.md:1: argue/negation: P2 (S1): the sentence says "no", but P2 denies nothing it speaks of: it reads "for every x, if taking x is with an owner's leave, then someone owns x"
+common-library.md:1: argue/own-sentence: C1 (S1): follows from P1 and P2 alone, read from the conclusion's own sentence: unless S1 gives them as its reason, the reading has it assert what it concludes
+common-library.logic.r3: argue/valid 1

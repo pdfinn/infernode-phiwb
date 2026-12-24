@@ -1,0 +1,27 @@
+# the argument of republic-overreach.md as claude-opus-5-5 read it: check that it says what the text says
+atom	just_pattern	the just does not desire more than his like but more than his unlike
+atom	unjust_pattern	the unjust desires more than both his like and his unlike
+atom	knowing_pattern	the man who has knowledge does not wish to do more than another who has knowledge, but the same as his like
+atom	ignorant_pattern_k	the ignorant desires to have more than both the knowing and the ignorant
+atom	knowing_is_wise	the knowing is wise
+atom	wise_is_good	the wise is good
+atom	wise_good_pattern	the wise and good will not desire to gain more than his like, but more than his unlike and opposite
+atom	bad_pattern	the bad and ignorant will desire to gain more than both
+atom	just_like_wise	the just is like the wise and good
+atom	unjust_like_evil	the unjust is like the evil and ignorant
+# S7: each is such as his like is. Rendered as the two instances the argument uses.
+P1	S1	just_pattern ∧ unjust_pattern
+P2	S27	knowing_pattern	kind empirical
+P3	S29	ignorant_pattern_k	kind empirical
+P4	S31	knowing_is_wise	kind conceptual
+P5	S33	wise_is_good	kind conceptual
+A1	-	knowing_pattern ∧ knowing_is_wise ∧ wise_is_good → wise_good_pattern
+A2	-	ignorant_pattern_k → bad_pattern
+C1	S35	wise_good_pattern	from P2 P4 P5 A1
+C2	S37	bad_pattern	from P3 A2
+P6	S39	unjust_pattern
+P7	S42	just_pattern
+P8	S7	just_pattern ∧ wise_good_pattern → just_like_wise
+P9	S7	unjust_pattern ∧ bad_pattern → unjust_like_evil
+C	S44	just_like_wise ∧ unjust_like_evil	from C1 C2 P6 P7 P8 P9
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -627,6 +627,46 @@ thus or consequently; if neither does, the later): it agreed with Opus
 in 7. They are asked where the words do not decide, which is where a
 marker rule has nothing to go on.
 
+## Before a judge (24 December 2026)
+
+A person's judgement of the runs was to come next. First, whether the
+instructions could be followed: two model sessions that had seen none of
+this (`claude-opus-5-5` and `sonnet`, through claude-gate) were given what
+a judge would be (`bench/judge/`), and their answers compared
+(`bench/alpha.py`; the interval by drawing passages again). They stand in
+for people here only to try the instructions. Both are Claude, as the
+reader was, so nothing below says the tool is right.
+
+| Instructions | Packet | Reports | Alike | Alpha |
+|---|---|---|---|---|
+| as gold-judged.tsv had them | gold, 19 October | 48 | 69% | 0.54 (0.25 to 0.75) |
+| the step stated, two questions | the same | 48 | 79% | 0.59 (0.22 to 0.86) |
+| and two rules for what is not an objection | the same | 48 | 88% | 0.77 (0.51 to 0.96) |
+| the same, on passages they were not worded on | held out | 27 | 78% | 0.66 (0.32 to 0.93) |
+| the same | planted | 27 | 100% | undefined: every answer was "found" |
+| what kind of claim | judge/kind.tsv | 100 | 78% | 0.69 (0.58 to 0.80) |
+
+What it showed:
+
+- **"Partly" had meant two things**, and the fault on record was prose in
+  which a judge had to find the step. The counts judged by hand in
+  October (above) used that rule. They are not to be compared with a
+  judge's by the new one.
+- **The planted set is too easy.** Run for the first time (`argue -n 3 -k
+  3`, `claude-opus-5-5`; results/2026-12-24-planted/), the fault was
+  located in 21 runs of 21 where it is an inference, and both trial judges
+  answered "found" for all 27 reports. Two of the nine runs on valid
+  passages were false alarms, both `common-library`. Nothing is left for a
+  second family to add, and a person would learn nothing by judging it.
+  Harder ones are wanted: faults inside a page of argument.
+- **The counterexample to "every ... some" is empty.** With no name in
+  the argument the prover tries one individual, and with one the
+  conclusion can fail only where there is nothing at all. Both trial
+  judges marked it, six runs of six, as a poor reason.
+- The first sample of claims showed the judge what the reader and the rule
+  had answered. It is replaced by `judge/kind.tsv`, 100 claims in words,
+  drawn afresh, with those in a key.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

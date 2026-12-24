@@ -1,0 +1,12 @@
+# the argument of gorgias-polus.md as claude-opus-5-5 read it: check that it says what the text says
+atom	more_disgraceful	doing wrong is more disgraceful than suffering wrong
+atom	more_painful	doing wrong exceeds suffering wrong in pain
+atom	more_evil	doing wrong exceeds suffering wrong in evil (is a greater evil)
+# S20: the more disgraceful exceeds in pain or evil or both, drawn from the opposite-standard measure (S11, S15)
+P1	S20	more_disgraceful → more_painful ∨ more_evil
+P2	S18	more_disgraceful
+P3	S34	more_disgraceful	kind empirical
+P4	S22	¬more_painful	kind empirical
+C1	S24	¬more_painful	from P4
+C	S32	more_evil	from P1 P3 C1
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

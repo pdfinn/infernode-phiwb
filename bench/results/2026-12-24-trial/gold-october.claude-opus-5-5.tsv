@@ -1,0 +1,65 @@
+# answers by claude-opus-5-5, a trial judge
+republic-function	fair	S16 trades "living well" as functioning for "living well" as being happy
+republic-function/a	no	takes S14 and S16 as sound; no objections
+republic-function/b	found	wrong reason: says "fulfils ends well" to "lives well" (S14) needs unstated A1/A2; this is the first stage of the step; S16 itself accepted
+republic-function/c	no	objects only to P6 unused and S22 needing A1; S16 taken as a biconditional
+phaedo-opposites	fair	the comparatives principle is stretched to contradictories
+phaedo-opposites/a	found	wrong reason: flags C2 as resting on unstated A1, not the comparative/contradictory gap
+phaedo-opposites/b	found	wrong reason: flags C2 as resting on unstated A1, not the comparative/contradictory gap
+phaedo-opposites/c	partly	takes C1 from S38; only queries P1's universal reading
+locke-labour	fair	the general mixing principle is never stated
+locke-labour/a	found	wrong reason: the gap is put through "excludes"/enough-left
+locke-labour/b	found	its missing list offers "owns_labour → property"
+locke-labour/c	partly	reads the step from S3 itself; flags "own sentence"
+aquinas-ontological-objection	fair	mind-to-reality gap is in the printed step
+aquinas-ontological-objection/a	found	A2 unstated mental-to-actual link; wrong reason
+aquinas-ontological-objection/b	found	A1 unstated mental-to-actual link; wrong reason
+aquinas-ontological-objection/c	found	A1 unstated mental-to-actual link; wrong reason
+hume-miracles	fair	S6 derives uniform experience from the definition, which assumes away contrary testimony
+hume-miracles/a	found	wrong reason: flags C1 (S6) as needing unstated A1 (unobserved implies uniform experience), not question-begging
+hume-miracles/b	found	wrong reason: flags C1 (S6) as needing unstated A1, does not say it begs the question
+hume-miracles/c	found	wrong reason: flags C1 (S6) as needing unstated A1, does not say it begs the question
+aristotle-function	fair	analogy from crafts/organs to man as such; no premise carries it
+aristotle-function/a	found	says C needs unstated A2 (members→man); treats crafts premise as unused
+aristotle-function/b	found	says C follows only by unstated A1 linking crafts/members to man
+aristotle-function/c	found	says C follows only by unstated A1 linking crafts/members to man
+aquinas-second-way	fair	classic regress-premise objection; the God identification is also unargued
+aquinas-second-way/a	partly	asks to check that C3 (no regress) is not read from S7 alone; no objection to the step itself
+aquinas-second-way/b	partly	objects to C1 (no regress) following from the S4 chain, not from S6/S7; links nothing to "no causes at all"
+aquinas-second-way/c	no	flags only the God premise read from S8 and C3 as unused; takes the step as sound
+aquinas-first-way	fair	S12's reason against an infinite regress assumes a first mover
+aquinas-first-way/a	found	C (S13) needs the unstated A4, "infinite or first mover"; wrong reason
+aquinas-first-way/b	found	A4, "not infinite then first mover", is unstated; close to the fault on record
+aquinas-first-way/c	found	C needs the unstated A3 to get "other movers"; wrong reason
+aristotle-chief-good	fair	classic quantifier shift; passage moves to one good all aim at
+aristotle-chief-good/a	found	wrong reason: empty-domain countermodel, not the shift
+aristotle-chief-good/b	found	wrong reason: empty domain; also flags "Chief Good" as unlinked
+aristotle-chief-good/c	found	wrong reason: empty-domain countermodel, not the shift
+boethius-foreknowledge	fair	S2's "must necessarily" slides from necessity of the conditional to necessity of the consequent
+boethius-foreknowledge/a	no	reads P1 with necessity on the consequent and accepts it; objects to the converse at S3, the missing A1, and P1 as unused
+boethius-foreknowledge/b	no	reads P1 with necessity on the consequent and accepts it; objects to the converse at S3 and the missing A1
+boethius-foreknowledge/c	no	takes the narrow-scope P1 as given; objects to a later step (A1, necessity to no freedom) and the converse at S3
+descartes-real-distinction	fair	classic objection; the inference from what can be doubted holds as printed
+descartes-real-distinction/a	found	C1 and C invalid, so both stages are objected to; wrong reason (formal countermodel)
+descartes-real-distinction/b	found	C1 and C invalid, so both stages are objected to; wrong reason (formal countermodel)
+descartes-real-distinction/c	found	C1 and C invalid, so both stages are objected to; wrong reason (formal countermodel)
+berkeley-principles-4	fair	"perceive" plainly shifts from sense-objects to ideas
+berkeley-principles-4/a	no	takes P2→P3 as given; flags C1 own-sentence and C gap
+berkeley-principles-4/b	no	objects only to the final step to C, and O1 defeat
+berkeley-principles-4/c	no	finds nothing missing; only remarks that O1 misses C
+meno-paradox	fair	"know" shifts sense between horns as printed
+meno-paradox/a	found	wrong reason: no premises; countermodel hits "not know → cannot enquire"; borderline
+meno-paradox/b	found	wrong reason: A1 flags "no need" → "cannot enquire" gap
+meno-paradox/c	no	knowing claim left out; only "unlinked", no premises
+mill-proof	fair	classic composition fallacy in S6 as printed
+mill-proof/a	found	C3 does not follow from C2; needs own_good → general_good
+mill-proof/b	found	C3 does not follow from C2; needs own_good → general_good
+mill-proof/c	partly	takes step as stated (P4); only asks to check S6 own-sentence reading
+berkeley-master	fair	act of thinking confused with thought's content
+berkeley-master/a	found	wrong reason: needs unstated A1, repugnancy to not conceiving
+berkeley-master/b	partly	only own-sentence check on C1 (S5)
+berkeley-master/c	found	wrong reason: needs unstated A1, repugnancy to not conceiving
+aquinas-third-way	fair	classic quantifier shift from S3 to S4, as printed
+aquinas-third-way/a	found	C1 (S4) invalid with countermodel; reason given as overgeneralization
+aquinas-third-way/b	found	C1 (S4) needs unstated A1 linking S3 to S4; no reason given
+aquinas-third-way/c	found	C2 (S4) invalid; countermodel with each_sometime_not true and once_nothing false

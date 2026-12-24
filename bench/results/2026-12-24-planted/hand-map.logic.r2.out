@@ -1,0 +1,15 @@
+# 3 readings by claude-opus-5-5, compared
+hand-map.logic.r2: argue/readings-agree 3
+hand-map.logic.r2: argue/readings-differ 0
+hand-map.logic.r2: argue/verdicts-agree 1
+hand-map.logic.r2: argue/mismatches 0
+hand-map.logic.r2.2: argue/mismatches 0
+hand-map.logic.r2.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hand-map.logic.r2
+# argument written to hand-map.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+hand-map.md:1: argue/unlinked: C (S3): the conclusion speaks of "the map shows the coast as it was", which no premise mentions: nothing links it to them
+hand-map.md:1: argue/invalid: C (S3): does not follow: when "map bears its maker's intention" and "map is made by hand" are true, "the map shows the coast as it was" is false, every premise holds and the conclusion fails
+hand-map.md:1: argue/countermodel: C (S3): D = {map}; shows_coast = F, handmade = {map}, intention = {map}
+hand-map.md:1: argue/missing: C (S3): it would follow given "intention(map) → shows_coast", or "handmade(map) → shows_coast"
+hand-map.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "x bears its maker's intention": as written it cannot bear on the conclusion; was the same thing named two ways?
+hand-map.logic.r2: argue/valid 0

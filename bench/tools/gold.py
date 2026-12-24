@@ -94,3 +94,11 @@ G = [
 ('berkeley-heat-pain', 4724, 'G. Berkeley, Three Dialogues (1713), first dialogue', 'But is not the most vehement and intense degree of heat a very great pain?', 'HYL. I grant it.', 'valid',
  None, 'valid as stated; the dispute is over the premise that intense heat is a pain (Hylas withdraws it next)', 'J. Bennett, Locke, Berkeley, Hume (1971)'),
 ]
+# Faults the readings showed not to be the passage's as cut: kept, said,
+# and counted in no measure (score.py) and no judge's packet.
+DISPUTED = {
+'aquinas-fourth-way':
+ 'the fault calls the Platonic premise only illustrated, and S4 states it (bench/RESULTS.md)',
+'descartes-cogito':
+ 'the passage states the cogito and concludes that it may be accepted as a first principle; the inference the fault is about is not the passage\'s argument (bench/RESULTS.md)',
+}

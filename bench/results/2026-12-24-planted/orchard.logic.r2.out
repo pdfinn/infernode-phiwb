@@ -1,0 +1,14 @@
+# 3 readings by claude-opus-5-5, compared
+orchard.logic.r2: argue/readings-agree 4
+orchard.logic.r2: argue/readings-differ 0
+orchard.logic.r2: argue/verdicts-agree 1
+orchard.logic.r2: argue/mismatches 0
+orchard.logic.r2.2: argue/mismatches 0
+orchard.logic.r2.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: orchard.logic.r2
+# argument written to orchard.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+orchard.md:1: argue/invalid: C (S3): does not follow: when "north_row was grafted from old_pear" is true, "north_row will sicken before the fourth summer comes" is false, and nothing else is true, every premise holds and the conclusion fails
+orchard.md:1: argue/countermodel: C (S3): D = {north_row, old_pear}; grafted_from = {(north_row, old_pear)}, sick = ∅, sickens_before_fourth = ∅, sickens_third = ∅
+orchard.md:1: argue/missing: C (S3): it would follow given "sickens_third(north_row)" (north_row sickens in its third summer), or "sick(old_pear)" (old_pear is a sick stock), or "¬sickens_third(north_row) → sickens_before_fourth(north_row)"
+orchard.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "y is a sick stock": as written it cannot bear on the conclusion; was the same thing named two ways?
+orchard.logic.r2: argue/valid 0

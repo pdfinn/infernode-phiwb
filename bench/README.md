@@ -71,10 +71,27 @@ Results, with the model, the prompt's hash and the date, are in
 What the bench lacks to be a test rather than a development result, in
 the order each closes the most (STATUS.md, items 5 and 6).
 
-1. **A second judge.** `results/gold-judged.tsv` and `kind/sample.tsv`
-   judged by a second person who did not write the gold; agreement
-   reported as Krippendorff's alpha with the number and the band, not a
-   pass; disagreements kept as a third column.
+1. **A judge who did not make it.** What a judge is given, and told, is
+   in [judge/](judge/): no logic to read, no word of which model or run a
+   report is, and the step each fault is about.
+
+       bench/judge.sh packet bench/gold results/gold bench/heldout results/heldout
+       python3 -I bench/alpha.py theirs.tsv ours.tsv
+
+   makes the packet from a finished run (it refuses one with a run
+   missing) and measures agreement. `judge/kind.tsv` is ready; the packet
+   waits for the run it should be made from. In order:
+
+   - [x] instructions two readers can follow alike, tried on passages
+     they were not worded on (RESULTS.md, "Before a judge")
+   - [x] the gold the runs showed to be wrong set aside (`disputed`)
+   - [ ] the prover's counterexample to "every ... some" is a world with
+     nothing in it, which tells a reader nothing: one with individuals
+   - [ ] a run by readers of two families (item 2), with the tools and
+     prompts as they are to be judged, and neither changed after
+   - [ ] each reference in a gold file looked up in the book it names
+   - [ ] the packet made, and the judge
+
 2. **Two model families in one run.** `run.sh` passes `$READERS` on to
    `./phil` (a line a model), so each passage's three readings are by
    them in turn, and each `.out` counts their agreement within a model

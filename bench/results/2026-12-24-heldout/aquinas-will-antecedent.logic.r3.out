@@ -1,0 +1,21 @@
+# 3 readings by claude-opus-5-5, compared
+aquinas-will-antecedent.md:1: argue/readings: S3 is read 2 ways: aquinas-will-antecedent.logic.r3 and aquinas-will-antecedent.logic.r3.3 have "wills → comes"; aquinas-will-antecedent.logic.r3.2 has nothing from it; they differ when only "God wills the thing (the divine will as its antecedent cause)" is true, which the second allows
+aquinas-will-antecedent.md:1: argue/answered: S3: answered no, which keeps aquinas-will-antecedent.logic.r3 and aquinas-will-antecedent.logic.r3.3, to: Suppose "God wills the thing (the divine will as its antecedent cause)" is true and "the thing comes to pass" is false. Is S3, "Now things created by God are related to the divine will as to an antecedent cause, whereby they have necessity.", true then?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3 P1 (S2): the sentence has no word of "the thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3 C (S5): the sentence has no word of "the thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.2 P1 (S2): the sentence has no word of "the thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.2 C (S5): the sentence has no word of "the thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.3 P1 (S2): the sentence has no word of "the thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: aquinas-will-antecedent.logic.r3.3 C (S5): the sentence has no word of "the thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.logic.r3: argue/readings-agree 3
+aquinas-will-antecedent.logic.r3: argue/readings-differ 1
+aquinas-will-antecedent.logic.r3: argue/verdicts-agree 1
+aquinas-will-antecedent.logic.r3: argue/mismatches 2
+aquinas-will-antecedent.logic.r3.2: argue/mismatches 2
+aquinas-will-antecedent.logic.r3.3: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: aquinas-will-antecedent.logic.r3
+# argument written to aquinas-will-antecedent.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+aquinas-will-antecedent.md:1: argue/unfaithful: P1 (S2): the sentence has no word of "the thing comes to pass": is it the sentence P1 came from?
+aquinas-will-antecedent.md:1: argue/unfaithful: C (S5): the sentence has no word of "the thing comes to pass": is it the sentence C came from?
+aquinas-will-antecedent.md:1: argue/own-sentence: C1 (S4): follows from P3 and P4 alone, read from the conclusion's own sentence: unless S4 gives them as its reason, the reading has it assert what it concludes
+aquinas-will-antecedent.logic.r3: argue/valid 1

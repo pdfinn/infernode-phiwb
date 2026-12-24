@@ -1,0 +1,11 @@
+# the argument of assembly.md as claude-opus-5-5 read it: check that it says what the text says
+# The step from "for each question there is a member" to "some member answers every question" swaps the order of the quantifiers.
+# "Ought to preside" is written as the predicate ought_preside(x) rather than with kd logic. Quantified arguments take no modal operators.
+# "Can answer" in S2 is taken to mean "able to answer" in S1, so both use one atom.
+atom	question(x)	x is a question put to the assembly
+atom	member(x)	x is a member of the assembly
+atom	able_answer(x, y)	member x is able to answer question y
+atom	ought_preside(x)	x ought to preside
+P1	S1	∀y (question(y) → ∃x (member(x) ∧ able_answer(x, y)))	kind empirical
+C	S2	∃x (member(x) ∧ ∀y (question(y) → able_answer(x, y)) ∧ ought_preside(x))	from P1
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

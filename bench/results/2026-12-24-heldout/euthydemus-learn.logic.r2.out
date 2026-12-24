@@ -1,0 +1,36 @@
+# the prover could not read euthydemus-learn.logic.r2.3: claude-opus-5-5 is asked again
+euthydemus-learn.logic.r2.3: argue/no-conclusion: the argument has no conclusion (a line C)
+# 3 readings by claude-opus-5-5, compared
+euthydemus-learn.md:13: argue/readings: S7 is read 2 ways: euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.3 have "¬knew → ¬wise_knowing"; euthydemus-learn.logic.r2.2 has nothing from it; they differ when only "the boy was wise, in the sense of knowing what he was learning" is true, which the second allows
+euthydemus-learn.md:13: argue/answered: S7: answered no, which keeps euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.3, to: Suppose "the boy was wise, in the sense of knowing what he was learning" is true and "the boy already knew the things he was learning" is false. Is S7, "And were you wise then?", true then?
+euthydemus-learn.md:15: argue/readings: S8 is read 2 ways: euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.3 have nothing from it; euthydemus-learn.logic.r2.2 has "¬knew → ¬wise_knowing"; they differ when only "the boy was wise, in the sense of knowing what he was learning" is true, which the first allows
+euthydemus-learn.md:15: argue/answered: S8: answered no, which keeps euthydemus-learn.logic.r2.2, to: Suppose "the boy was wise, in the sense of knowing what he was learning" is true and "the boy already knew the things he was learning" is false. Is S8, "No, indeed, he said.", true then?
+euthydemus-learn.md:29: argue/readings: S16 is read 2 ways: euthydemus-learn.logic.r2 has "learning → wise_clever"; euthydemus-learn.logic.r2.2 and euthydemus-learn.logic.r2.3 have "wise_clever"; they differ when nothing is true, which the first allows
+euthydemus-learn.md:29: argue/answered: S16: answered no, which keeps euthydemus-learn.logic.r2.2 and euthydemus-learn.logic.r2.3, to: Suppose "the boy was learning (was a learner)" and "the learners of the dictation were the wise boys, in the sense of clever or apt pupils" are false. Is S16, "The wise, replied Cleinias.", true then?
+euthydemus-learn.logic.r2: argue/readings: what the text leaves unstated is read 2 ways: euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.3 have nothing from it; euthydemus-learn.logic.r2.2 has "wise_clever → ¬unlearned"; they differ when only "the boy was unlearned" and "the learners of the dictation were the wise boys, in the sense of clever or apt pupils" are true, which the first allows
+euthydemus-learn.md:31: argue/readings: the conclusion is read 2 ways: euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.2 have "wise_clever ∧ ¬unlearned"; euthydemus-learn.logic.r2.3 has "unlearned"; they differ when only "the learners of the dictation were the wise boys, in the sense of clever or apt pupils" is true, which the first allows
+euthydemus-learn.logic.r2: argue/readings: the main conclusion is read at 2 sentences: euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.2 put it at S17, "Then after all the wise are the learners and not the unlearned; and your last answer to Euthydemus was wrong."; euthydemus-learn.logic.r2.3 at S13, "Then the unlearned learn, and not the wise, Cleinias, as you imagine."
+euthydemus-learn.logic.r2: argue/answered: M: answered yes, which keeps euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.2, to: Is the text's main conclusion S17, "Then after all the wise are the learners and not the unlearned; and your last answer to Euthydemus was wrong.", rather than S13, "Then the unlearned learn, and not the wise, Cleinias, as you imagine."?
+euthydemus-learn.logic.r2: argue/readings: U1: euthydemus-learn.logic.r2.2 takes for granted "if the learners of the dictation were the wise boys, in the sense of clever or apt pupils, then it is not so that the boy was unlearned"; euthydemus-learn.logic.r2 and euthydemus-learn.logic.r2.3 do not
+euthydemus-learn.logic.r2: argue/answered: U1: answered yes, which keeps euthydemus-learn.logic.r2.2, to: Does the text's argument take this for granted, whether or not it says so: "if the learners of the dictation were the wise boys, in the sense of clever or apt pupils, then it is not so that the boy was unlearned"? Answer yes if the author would accept it as part of the argument.
+euthydemus-learn.md:13: argue/unfaithful: euthydemus-learn.logic.r2 P2 (S7): the sentence has no word of "the boy already knew the things he was learning": is it the sentence P2 came from?
+euthydemus-learn.md:29: argue/unfaithful: euthydemus-learn.logic.r2 P5 (S16): the sentence has no word of "the boy was learning (was a learner)": is it the sentence P5 came from?
+euthydemus-learn.md:15: argue/unfaithful: euthydemus-learn.logic.r2.2 P3 (S8): the sentence has no word of "the boy was wise, in the sense of knowing what he was learning": is it the sentence P3 came from?
+euthydemus-learn.md:15: argue/unfaithful: euthydemus-learn.logic.r2.2 P3 (S8): the sentence has no word of "the boy already knew the things he was learning": is it the sentence P3 came from?
+euthydemus-learn.md:13: argue/unfaithful: euthydemus-learn.logic.r2.3 P3 (S7): the sentence has no word of "the boy already knew the things he was learning": is it the sentence P3 came from?
+euthydemus-learn.logic.r2: argue/verdicts: valid as euthydemus-learn.logic.r2.2, euthydemus-learn.logic.r2.3 read it, not as the others do: which reading is right decides the verdict
+euthydemus-learn.logic.r2: argue/readings-agree 3
+euthydemus-learn.logic.r2: argue/readings-differ 5
+euthydemus-learn.logic.r2: argue/verdicts-agree 0
+euthydemus-learn.logic.r2: argue/answers-split: no reading agrees with all 5 answers (euthydemus-learn.logic.r2 2, euthydemus-learn.logic.r2.2 4, euthydemus-learn.logic.r2.3 2 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+euthydemus-learn.logic.r2: argue/mismatches 2
+euthydemus-learn.logic.r2.2: argue/mismatches 2
+euthydemus-learn.logic.r2.3: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: euthydemus-learn.logic.r2.2
+# argument written to euthydemus-learn.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+euthydemus-learn.md:15: argue/unfaithful: P3 (S8): the sentence has no word of "the boy was wise, in the sense of knowing what he was learning": is it the sentence P3 came from?
+euthydemus-learn.md:15: argue/unfaithful: P3 (S8): the sentence has no word of "the boy already knew the things he was learning": is it the sentence P3 came from?
+euthydemus-learn.md:31: argue/assumed: C (S17): follows only by A1, which the text never states: state it, or argue for it
+euthydemus-learn.md:5: argue/inconsistent: P1 (S3): P1, P2, P3, P4, P5 and A1 cannot all be true: read together, the work's premises and assumptions contradict each other
+euthydemus-learn.md:25: argue/unused-step: C1 (S13): nothing rests on C1, and it is not the conclusion: a step that leads nowhere
+euthydemus-learn.logic.r2: argue/valid 1

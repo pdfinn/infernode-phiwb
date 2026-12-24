@@ -1,0 +1,15 @@
+# 3 readings by claude-opus-5-5, compared
+crystal-order.logic.r1: argue/readings-agree 3
+crystal-order.logic.r1: argue/readings-differ 0
+crystal-order.logic.r1: argue/verdicts-agree 1
+crystal-order.logic.r1: argue/mismatches 0
+crystal-order.logic.r1.2: argue/mismatches 0
+crystal-order.logic.r1.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: crystal-order.logic.r1
+# argument written to crystal-order.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+crystal-order.md:1: argue/unlinked: C (S3): the conclusion speaks of "someone gave x its order (arrangement)", which no premise mentions: nothing links it to them
+crystal-order.md:1: argue/invalid: C (S3): does not follow: when "someone gave the order (a command) concerning crystals" and "there is order (regular arrangement) in crystals" are true, "someone gave crystals its order (arrangement)" is false, every premise holds and the conclusion fails
+crystal-order.md:1: argue/countermodel: C (S3): D = {crystals}; arranged = ∅, commanded = {crystals}, orderly = {crystals}
+crystal-order.md:1: argue/missing: C (S3): it would follow given "commanded(crystals) → arranged(crystals)", or "orderly(crystals) → arranged(crystals)"
+crystal-order.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "someone gave the order (a command) concerning x": as written it cannot bear on the conclusion; was the same thing named two ways?
+crystal-order.logic.r1: argue/valid 0

@@ -1,0 +1,31 @@
+# 3 readings by claude-opus-5-5, compared
+euthydemus-perish.md:13: argue/readings: S7 is read 2 ways: euthydemus-perish.logic.r1 and euthydemus-perish.logic.r1.2 have "wish_wise ∧ not_wise → wish_not_be_what_is"; euthydemus-perish.logic.r1.3 has nothing from it; they differ when only "you wish Cleinias to become wise" and "Cleinias is not wise as yet" are true, which the second allows
+euthydemus-perish.md:13: argue/answered: S7: answered no, which keeps euthydemus-perish.logic.r1 and euthydemus-perish.logic.r1.2, to: Suppose "you wish Cleinias to become wise" and "Cleinias is not wise as yet" are true and "you wish him no longer to be what he is" is false. Is S7, "You wish him to be what he is not, and no longer to be what he is?", true then?
+euthydemus-perish.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: euthydemus-perish.logic.r1 and euthydemus-perish.logic.r1.2 have nothing from it; euthydemus-perish.logic.r1.3 has "wish_wise ∧ not_wise → wish_not_be_what_is"; they differ when only "you wish Cleinias to become wise" and "Cleinias is not wise as yet" are true, which the first allows
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r1 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r1 P2 (S4): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:13: argue/unfaithful: euthydemus-perish.logic.r1 P3 (S7): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P3 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r1 P5 (S10): the sentence has no word of "you wish him not to be (not to exist)": is it the sentence P5 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r1.2 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r1.2 P2 (S4): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:13: argue/unfaithful: euthydemus-perish.logic.r1.2 P3 (S7): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P3 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r1.2 P5 (S10): the sentence has no word of "you wish him not to be (not to exist)": is it the sentence P5 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r1.3 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r1.3 P2 (S4): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r1.3 P4 (S10): the sentence has no word of "you wish him not to be (not to exist)": is it the sentence P4 came from?
+euthydemus-perish.logic.r1: argue/readings-agree 5
+euthydemus-perish.logic.r1: argue/readings-differ 2
+euthydemus-perish.logic.r1: argue/verdicts-agree 1
+euthydemus-perish.logic.r1: argue/mismatches 4
+euthydemus-perish.logic.r1.2: argue/mismatches 4
+euthydemus-perish.logic.r1.3: argue/mismatches 3
+# kept the reading that best fits the words and the other readings: euthydemus-perish.logic.r1
+# argument written to euthydemus-perish.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+euthydemus-perish.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: P2 (S4): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:13: argue/unfaithful: P3 (S7): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P3 came from?
+euthydemus-perish.md:17: argue/unfaithful: P5 (S10): the sentence has no word of "you wish him not to be (not to exist)": is it the sentence P5 came from?
+euthydemus-perish.md:13: argue/own-sentence: C1 (S7): needs P3, read from the conclusion's own sentence: check that S7 gives it as its reason and does not conclude it
+euthydemus-perish.md:17: argue/own-sentence: C2 (S9): needs P4, read from the conclusion's own sentence: check that S9 gives it as its reason and does not conclude it
+euthydemus-perish.md:17: argue/own-sentence: C (S10): needs P5, read from the conclusion's own sentence: check that S10 gives it as its reason and does not conclude it
+euthydemus-perish.logic.r1: argue/valid 1

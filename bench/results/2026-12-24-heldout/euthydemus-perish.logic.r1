@@ -1,0 +1,17 @@
+# the argument of euthydemus-perish.md as claude-opus-5-5 read it: check that it says what the text says
+atom	wish_wise	you wish Cleinias to become wise
+atom	not_wise	Cleinias is not wise as yet
+atom	wish_not_be_what_is	you wish him no longer to be what he is
+atom	wish_perish	you wish him to perish
+atom	bad_lovers	you are pretty lovers and friends, who want your favourite not to be, or to perish
+# "to be" shifts sense: "be what he is" (be ignorant, predicative) versus "not to be" (exist). Separate atoms kept for the two senses.
+atom	wish_not_exist	you wish him not to be (not to exist)
+P1	S2	wish_wise
+P2	S4	not_wise	kind empirical
+P3	S7	wish_wise ∧ not_wise → wish_not_be_what_is
+C1	S7	wish_not_be_what_is	from P1 P2 P3
+P4	S9	wish_not_be_what_is → wish_perish
+C2	S9	wish_perish	from C1 P4
+P5	S10	wish_perish ∨ wish_not_exist → bad_lovers
+C	S10	bad_lovers	from C2 P5
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

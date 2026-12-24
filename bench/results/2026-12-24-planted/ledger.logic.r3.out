@@ -1,0 +1,12 @@
+# 3 readings by claude-opus-5-5, compared
+ledger.logic.r3: argue/readings-agree 3
+ledger.logic.r3: argue/readings-differ 0
+ledger.logic.r3: argue/verdicts-agree 1
+ledger.logic.r3: argue/mismatches 0
+ledger.logic.r3.2: argue/mismatches 0
+ledger.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: ledger.logic.r3
+# argument written to ledger.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+ledger.md:1: argue/invalid: C (S3): does not follow: when "the ledger balances" and "necessarily, (if the ledger balances, then the clerk counted correctly)" are true, "necessarily, the clerk counted correctly" is false, every premise holds and the conclusion fails
+ledger.md:1: argue/countermodel: C (S3): W = {w0, w1, w2}; R = W × W; w0: balances = T, counted = T; w1: balances = F, counted = F; w2: balances = F, counted = F
+ledger.logic.r3: argue/valid 0

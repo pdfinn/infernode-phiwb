@@ -1,0 +1,21 @@
+# 3 readings by claude-opus-5-5, compared
+euthydemus-knowing.md:11: argue/readings: S6 is read 2 ways: euthydemus-knowing.logic.r1 and euthydemus-knowing.logic.r1.3 have "not_know_some"; euthydemus-knowing.logic.r1.2 has "not_know_some" and "not_know_some → ¬knows_all"; they differ when only "you know all things" and "there are things you do not know" are true, which the first allows
+euthydemus-knowing.md:11: argue/answered: S6: answered no, which keeps euthydemus-knowing.logic.r1.2, to: Suppose "you know all things" and "there are things you do not know" are true. Is S6, "Certainly not, I said, for there are many other things which I do not know.", true then?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r1 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r1.2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r1.3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.logic.r1: argue/readings-agree 5
+euthydemus-knowing.logic.r1: argue/readings-differ 1
+euthydemus-knowing.logic.r1: argue/verdicts-agree 1
+euthydemus-knowing.logic.r1: argue/mismatches 1
+euthydemus-knowing.logic.r1.2: argue/mismatches 1
+euthydemus-knowing.logic.r1.3: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: euthydemus-knowing.logic.r1.2
+# argument written to euthydemus-knowing.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+euthydemus-knowing.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:17: argue/negation: C1 (S9): the sentence says "not", but C1 denies nothing it speaks of: it reads "you are knowing (without qualification)"
+euthydemus-knowing.md:17: argue/inconsistent: C1 (S9): C1 and C2 contradict each other, so anything at all would follow from them
+euthydemus-knowing.logic.r1: argue/valid 0
+euthydemus-knowing.md:9: argue/defeated: P3 (S5): P3 falls to O1, which nothing answers
+euthydemus-knowing.md:17: argue/defeated: C (S9): C cannot stand: it does not follow from what it rests on, so no reply to the objections can save it
+euthydemus-knowing.logic.r1: argue/survives 0

@@ -1,0 +1,13 @@
+# 3 readings by claude-opus-5-5, compared
+travellers.logic.r3: argue/readings-agree 2
+travellers.logic.r3: argue/readings-differ 0
+travellers.logic.r3: argue/verdicts-agree 1
+travellers.logic.r3: argue/mismatches 0
+travellers.logic.r3.2: argue/mismatches 0
+travellers.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: travellers.logic.r3
+# argument written to travellers.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+travellers.md:1: argue/unlinked: C (S2): the conclusion speaks of "the road's safety is owed to y", which no premise mentions: nothing links it to them
+travellers.md:1: argue/invalid: C (S2): does not follow: when nothing is true, every premise holds and the conclusion fails
+travellers.md:1: argue/countermodel: C (S2): D = {another}; guide = ∅, safety_owed = ∅, traveller = ∅, trusts = ∅
+travellers.logic.r3: argue/valid 0

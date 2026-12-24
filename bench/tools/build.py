@@ -8,7 +8,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pgtext import cut
-from gold import G
+from gold import G, DISPUTED
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 for (gid, n, src, start, end, cls, at, fault, ref) in G:
@@ -23,4 +23,6 @@ for (gid, n, src, start, end, cls, at, fault, ref) in G:
         f.write('fault\t%s\n' % fault)
         f.write('reference\t%s\n' % ref)
         f.write('known\tcanon\n')     # the fault is the literature's
+        if gid in DISPUTED:
+            f.write('disputed\t%s\n' % DISPUTED[gid])
     print('%-30s %5d words  %s' % (gid, len(t.split()), cls))

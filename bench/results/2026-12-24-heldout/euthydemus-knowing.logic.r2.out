@@ -1,0 +1,16 @@
+# 3 readings by claude-opus-5-5, compared
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r2.2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r2.3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.logic.r2: argue/readings-agree 6
+euthydemus-knowing.logic.r2: argue/readings-differ 0
+euthydemus-knowing.logic.r2: argue/verdicts-agree 1
+euthydemus-knowing.logic.r2: argue/mismatches 1
+euthydemus-knowing.logic.r2.2: argue/mismatches 1
+euthydemus-knowing.logic.r2.3: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: euthydemus-knowing.logic.r2
+# argument written to euthydemus-knowing.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+euthydemus-knowing.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/inconsistent: P1 (S2): P1, P2, P3, P4 and P5 contradict each other, so anything at all would follow from them
+euthydemus-knowing.md:17: argue/unused-step: C1 (S9): nothing rests on C1, and it is not the conclusion: a step that leads nowhere
+euthydemus-knowing.logic.r2: argue/valid 0

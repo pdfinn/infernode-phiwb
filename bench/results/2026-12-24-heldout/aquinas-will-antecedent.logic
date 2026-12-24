@@ -1,0 +1,12 @@
+# the argument of aquinas-will-antecedent.md as claude-opus-5-5 read it: check that it says what the text says
+logic	s5
+atom	wills	God wills a thing
+atom	comes	the thing comes to pass
+atom	antecedent_nec	the thing is necessary by its antecedent cause (the divine will)
+P1	S2	antecedent_nec → □comes
+P2	S3	wills → antecedent_nec
+P3	S4	□(wills → comes)
+# S4: "every true conditional statement is necessary" applied to the conditional; read as the whole conditional being necessary
+C	S5	wills → □comes	from P1 P2
+# The text also offers P3 as support; from [](wills -> comes) alone one gets only necessity of the conditional, not wills -> []comes
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

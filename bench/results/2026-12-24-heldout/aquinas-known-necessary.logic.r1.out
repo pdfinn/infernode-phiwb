@@ -1,0 +1,29 @@
+# the prover could not read aquinas-known-necessary.logic.r1: claude-opus-5-5 is asked again
+aquinas-known-necessary.logic.r1:8: argue/syntax: P1: all and some are not decided in modal logic here: its arguments are propositional
+aquinas-known-necessary.logic.r1:9: argue/syntax: P2: all and some are not decided in modal logic here: its arguments are propositional
+aquinas-known-necessary.logic.r1:10: argue/syntax: P3: all and some are not decided in modal logic here: its arguments are propositional
+aquinas-known-necessary.logic.r1:11: argue/syntax: C: all and some are not decided in modal logic here: its arguments are propositional
+# the prover could not read aquinas-known-necessary.logic.r1: claude-opus-5-5 is asked again
+aquinas-known-necessary.logic.r1:10: argue/syntax: P1: necessity and possibility need a line logic s5, ought and permitted logic kd, both logic s5kd
+aquinas-known-necessary.logic.r1:12: argue/syntax: C1: necessity and possibility need a line logic s5, ought and permitted logic kd, both logic s5kd
+aquinas-known-necessary.logic.r1:13: argue/syntax: P3: necessity and possibility need a line logic s5, ought and permitted logic kd, both logic s5kd
+aquinas-known-necessary.logic.r1:14: argue/syntax: C is drawn from C1, which is not in the file
+aquinas-known-necessary.logic.r1:14: argue/syntax: C is drawn from P3, which is not in the file
+bind: /tmp/phil.read.84: '/tmp/phil.read.84' does not exist
+bind: /tmp/phil.read.84: '/tmp/phil.read.84' does not exist
+bind: /tmp/phil.read.84: '/tmp/phil.read.84' does not exist
+cd: /tmp/phil.read.84: '/tmp/phil.read.84' does not exist
+# 3 readings by claude-opus-5-5, compared
+aquinas-known-necessary.logic.r1: argue/readings-agree 3
+aquinas-known-necessary.logic.r1: argue/readings-differ 0
+aquinas-known-necessary.logic.r1: argue/verdicts-agree 1
+aquinas-known-necessary.logic.r1: argue/mismatches 0
+aquinas-known-necessary.logic.r1.2: argue/mismatches 0
+aquinas-known-necessary.logic.r1.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aquinas-known-necessary.logic.r1
+# argument written to aquinas-known-necessary.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+aquinas-known-necessary.md:1: argue/invalid: C1 (S2): does not follow: when "the knowledge of God is much more certain than ours" and "another is known by God" are true, "another must necessarily be" is false, every premise holds and the conclusion fails; this is a generalization: what holds of the cases named need not hold of every case
+aquinas-known-necessary.md:1: argue/countermodel: C1 (S2): D = {another}; god_more_certain = T, bound_to_be = ∅, known = {another}, known_us = ∅
+aquinas-known-necessary.md:1: argue/unlinked: P1 (S2): P1 is the only statement about "x is known by us": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-known-necessary.md:1: argue/unlinked: P2 (S2): P2 is the only statement about "the knowledge of God is much more certain than ours": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-known-necessary.logic.r1: argue/valid 0

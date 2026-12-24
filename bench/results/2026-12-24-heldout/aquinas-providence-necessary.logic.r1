@@ -1,0 +1,20 @@
+# the argument of aquinas-providence-necessary.md as claude-opus-5-5 read it: check that it says what the text says
+atom	effect_has_cause	the effect foreseen has a per se cause, present or past, which it necessarily follows
+atom	effect_necessary	the effect happens from necessity
+atom	providence_eternal	the providence of God is eternal
+atom	providence_preexists	divine providence pre-exists the effect
+atom	flows_necessarily	the effect flows from divine providence of necessity
+atom	cannot_be_frustrated	divine providence cannot be frustrated
+atom	imposes_necessity	divine providence imposes necessity upon things foreseen
+# The objection's general rule over all effects is rendered propositionally for the effect foreseen.
+P1	S2	effect_has_cause → effect_necessary	says aristotle
+P2	S2	effect_has_cause → effect_necessary
+P3	S3	providence_eternal
+P4	S3	providence_eternal → providence_preexists
+P5	S3	cannot_be_frustrated
+P6	S3	cannot_be_frustrated → flows_necessarily
+C1	S3	providence_preexists ∧ flows_necessarily	from P3 P4 P5 P6
+A1	-	providence_preexists ∧ flows_necessarily → effect_has_cause
+A2	-	effect_necessary → imposes_necessity
+C	S4	imposes_necessity	from C1 A1 P2 A2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

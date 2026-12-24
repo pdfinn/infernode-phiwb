@@ -162,3 +162,7 @@ jobs:
     - name: phil/sat and phil/drat against answers made by trying every assignment
       working-directory: infernode-phiwb
       run: tests/sat_test.sh
+
+    - name: a judge's packet, blind and whole, and judges' agreement
+      working-directory: infernode-phiwb
+      run: tests/packet_test.sh
