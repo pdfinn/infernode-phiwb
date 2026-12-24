@@ -75,11 +75,18 @@ the order each closes the most (STATUS.md, items 5 and 6).
    judged by a second person who did not write the gold; agreement
    reported as Krippendorff's alpha with the number and the band, not a
    pass; disagreements kept as a third column.
-2. **Two model families in one run.** `run.sh` takes two `$WWBMODEL`s
-   and binds each in turn at `/mnt/llm`, so each gold passage has
-   readings from both; `score.py` and RESULTS.md report agreement
-   within a model and across models apart, and a fault found by one
-   family only is listed.
+2. **Two model families in one run.** `run.sh` passes `$READERS` on to
+   `./phil` (a line a model), so each passage's three readings are by
+   them in turn, and each `.out` counts their agreement within a model
+   and across (`phil/agree`). Over a run:
+
+       cat results/*.logic.r?.out | awk '/: agree\/(within|across) / {
+           split($3, p, "="); split($4, a, "="); split($5, d, "=")
+           n[$2] += p[2]; s[$2] += a[2]; t[$2] += d[2] }
+           END { for(k in n) print k, n[k], "pairs", s[k], "of", s[k] + t[k], "sentences alike" }'
+
+   Still to do: a gold run made so, those two numbers in RESULTS.md,
+   and a fault found by one family only listed by `score.py`.
 3. **Canon and held-out scored apart.** Each `gold/<id>.gold` says
    whether its fault is in the standard literature (Kenny, Geach,
    Moore, the commentaries named) or planted here; RESULTS.md gives

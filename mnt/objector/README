@@ -1,0 +1,4 @@
+The mount point for a second agent harness (veltrosrv -M /mnt/objector),
+started where another model is at /mnt/llm: phil/drive's objector is a
+session of it, if there is one, else of /mnt/veltro.  philns adds this
+directory to /mnt.

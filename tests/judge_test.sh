@@ -47,6 +47,14 @@ phil/agenda $3/p > $3/agenda >[2=1]
 llmsrv -m /mnt/reader -b openai -u http://127.0.0.1:^$5^/v1 -M fake-reader &
 sleep 1
 phil/judge $3/p story > $3/out2 >[2=1]
+# a directory of services there, as phil/read's readers have
+unmount /mnt/reader
+mkdir -p $3/two/none $3/two/x $3/two/y
+bind $3/two /mnt/reader
+llmsrv -m /mnt/reader/y -b openai -u http://127.0.0.1:^$5^/v1 -M reader-y
+llmsrv -m /mnt/reader/x -b openai -u http://127.0.0.1:^$5^/v1 -M reader-x
+phil/judge $3/p story > $3/out3 >[2=1]
+grep reader $3/p/cases/story/verdicts > $3/verdicts3
 echo halt > /dev/sysctl
 X
 i=0
@@ -80,5 +88,6 @@ want "$tmp/agenda" 'case towns: its logic says what its text, to a reader, does 
 want "$tmp/requests2" 'Socrates is a man in Rome, and Plato a man in Athens.' 'a model service at /mnt/reader reads the case'
 wont "$tmp/requests" 'Socrates is a man in Rome, and Plato a man in Athens.' 'the agent'"'"'s model at /mnt/llm is not asked when there is a reader'
 want "$tmp/p/cases/story/verdicts" 'possible	0	reader	fake-reader' 'the reader'"'"'s verdict kept with the reader'"'"'s model named'
+want "$tmp/verdicts3" 'reader	reader-x' 'of a directory of services at /mnt/reader, the first reads'
 [ $fail = 0 ] || { echo '--- emulator'; tail -5 "$tmp/emu"; }
 exit $fail

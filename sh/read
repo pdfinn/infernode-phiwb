@@ -49,8 +49,13 @@
 # taken as it is, unchecked: a reader's way of saying there is nothing
 # to read (# no argument).
 #
-# The model is the one at /mnt/llm, a session of it opened for each
-# reader (/lib/phil/llm); -m names it.
+# The model is what is mounted for readers at /mnt/reader (another
+# family's model than /mnt/llm's, or a directory of them, which -k's
+# readers take in turn, so that readings are not samples of one model),
+# else the one at /mnt/llm, which -m names (/lib/phil/llm).  Each reader
+# has its own at /mnt/llm, bound there in its name space, and is not
+# told that there are others.  A reading asked for again is asked of the
+# same model.
 load std
 run /lib/phil/llm
 
@@ -109,13 +114,23 @@ if {~ $#again 0} {
 	again=$question
 }
 
-# who reads, and how: a session opened to say
-llmopen $m
-who=`{llmname}
-who=$"who
-how=`{llmsettings}
-how=$"how
-echo close > $session/ctl
+llmreaders $m
+# who the ith reader is, and how it is asked: a session opened to say
+fn seat {
+	i := $1
+	says := "{
+		pctl forkns
+		llmseat $i
+		llmopen $rm
+		llmname
+		llmsettings
+		echo close > $session/ctl
+	}
+	says=${split '
+' $says}
+	who=${hd $says}
+	how=${hd ${tl $says}}
+}
 # the instructions, by a hash of what they say
 hash=`{sha1sum $prompt}
 hash=`{echo ${hd $hash} | sed 's/^(............).*/\1/'}
@@ -152,13 +167,15 @@ fn seal {
 	}
 }
 
-# a reader of its own, blinded; the question on its
-# standard input
+# reader question answer i: the ith reader, a session of its own,
+# blinded; the question on its standard input
 fn reader {
 	q=$1
 	a=$2
+	seat := $3
 	{
 		pctl forkns
+		llmseat $seat
 		if {ftest -d '#C'} {
 			bind -a '#C' / >[2] /dev/null
 		}
@@ -174,7 +191,7 @@ fn reader {
 		}
 		cd $empty
 		pctl nodevs
-		llmopen $m
+		llmopen $rm
 		cat $prompt > $session/system
 		cat > $session/ask
 		cat $session/ask
@@ -198,10 +215,12 @@ fn keep {
 	} > $target
 }
 
-# mend target: a reading the checker cannot read goes back to a new
-# reader, twice at most; unreadable says whether it still cannot be read
+# mend target i: a reading the checker cannot read goes back to a new
+# reader of the same model, the ith's, twice at most; unreadable says
+# whether it still cannot be read
 fn mend {
 	target=$1
+	which := $2
 	unreadable=()
 	tries=(1 2 3)
 	# nothing to read, as the reader says, or nothing to read it with
@@ -235,7 +254,7 @@ fn mend {
 				echo
 				echo 'Write the whole file again, corrected, and nothing else.'
 			} > $target^.again
-			reader $target^.again $target^.answer
+			reader $target^.again $target^.answer $which
 			keep $target^.answer $target
 		}
 	}
@@ -248,10 +267,14 @@ for i in `{seq 1 $k} {
 	if {! ~ $k 1} {
 		t=$out^.$i
 	}
-	reader $question $t^.answer
+	seat $i
+	if {~ $#who 0} {
+		raise 'fail:no model'
+	}
+	reader $question $t^.answer $i
 	keep $t^.answer $t
 	rm -f $t^.answer
-	mend $t
+	mend $t $i
 	seal $t
 	if {~ $#unreadable 1} {
 		lost=($lost $t)

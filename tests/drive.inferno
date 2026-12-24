@@ -25,6 +25,14 @@ echo 'drive status '^$status >> $o/drive
 # it stops when that changes nothing
 echo -n > $o/nothing
 phil/drive -n 4 -p $o/nothing $w/evil > $o/met >[2=1]
+# the objector a session of its own harness, started where another
+# model is at /mnt/llm
+unmount /mnt/llm
+llmsrv -b openai -u http://127.0.0.1:^$port^/v1 -M other-model
+/dis/veltro/veltrosrv.dis -A -M /mnt/objector -p $w
+unmount /mnt/llm
+llmsrv -b openai -u http://127.0.0.1:^$port^/v1 -M fake-model
+phil/drive -n 3 -o 2 $w/evil > $o/two >[2=1]
 for(f in evil/cases/plague/logic evil/cases/quake/verdicts evil/cases/quake/reading) {
 	echo $w/$f > /tool/read/ctl
 	cat /tool/read/ctl > $o/^`{echo $f | sed 's,/,_,g'}

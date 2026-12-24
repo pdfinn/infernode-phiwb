@@ -5,7 +5,8 @@ implement Judge;
 # from its author (inquiry(2)'s files): a session of its own at
 # /mnt/reader, if a model service is mounted there (another family's
 # model, so that the case's author and its reader do not share one
-# model's habits), else at /mnt/llm, is given the case's text and the problem's atoms with what
+# model's habits; of a directory of them, as phil/read's readers have,
+# the first), else at /mnt/llm, is given the case's text and the problem's atoms with what
 # each means, and nothing else: not the claims, not the case's logic,
 # not who wrote it or what they said of it (the instructions are
 # /lib/phil/judge).  It says whether the situation could happen, and
@@ -104,9 +105,7 @@ init(nil: ref Draw->Context, args: list of string)
 
 	# a session of its own, on the reader's model service if one is
 	# mounted for it
-	llm := LLM;
-	if(sys->stat(READER + "/new").t0 >= 0)
-		llm = READER;
+	llm := service();
 	sid := strip(readfile(llm + "/new"));
 	if(sid == "")
 		fatal(sys->sprint("no model at %s: %r", llm));
@@ -184,6 +183,29 @@ init(nil: ref Draw->Context, args: list of string)
 		print(sys->sprint("%s: judge/agrees: case %s: a reader of its text alone says it could happen, and reads it as its logic does", vf, id));
 	print(sys->sprint("%s: judge/possible %d", cdir, possible));
 	print(sys->sprint("%s: judge/differs %d", cdir, differ));
+}
+
+# the reader's model service: the one at READER; the first of a
+# directory of them there, by name; else LLM
+service(): string
+{
+	if(sys->stat(READER + "/new").t0 >= 0)
+		return READER;
+	first := "";
+	fd := sys->open(READER, Sys->OREAD);
+	if(fd != nil) {
+		for(;;) {
+			(n, d) := sys->dirread(fd);
+			if(n <= 0)
+				break;
+			for(j := 0; j < n; j++)
+				if((first == "" || d[j].name < first) && sys->stat(READER + "/" + d[j].name + "/new").t0 >= 0)
+					first = d[j].name;
+		}
+	}
+	if(first != "")
+		return READER + "/" + first;
+	return LLM;
 }
 
 # An atom's line: as written (with its places), and what it means.

@@ -279,8 +279,9 @@ In order of what they close:
   records of the readings they name.
 - **Two model families in one bench run**, each reader's model in its
   provenance line, and RESULTS.md reporting agreement within a model
-  and across models separately. `tests/read_test.sh`'s pattern, with
-  two fake models bound in turn at `/mnt/llm`.
+  and across models separately. The mechanism is built and tested with
+  two fake models (`tests/read_test.sh`, `tests/argue_test.sh`:
+  `/mnt/reader`, `phil/agree`); the gold runs are still to be made so.
 - **A verdict written into a corpus file by hand is not read.**
   `ledger` rebuilt ignores it; `corpus/stale` names it if its id is
   gone.

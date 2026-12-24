@@ -21,4 +21,8 @@ echo '#' the claims
 cat out/source.claims
 echo '#' files
 ls out | grep 'source\.claims\.'
+echo '# by the model for readers'
+llmsrv -m /mnt/reader -b openai -u http://127.0.0.1:^$port^/v1 -M fake-reader
+phil/claims -m fake-model -o out/source.claims data/claims/source.md
+grep '^# (the claims|read model)' out/source.claims
 echo halt > /dev/sysctl

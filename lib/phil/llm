@@ -18,8 +18,26 @@
 #
 #	temperature=0.70 maxtokens=8192 thinking=disabled
 #
+# A reader of a text need not be the model at /mnt/llm.  What is
+# mounted at /mnt/reader reads instead: one model service, or a
+# directory of them, each another family's, say, which readers take in
+# turn, the first the first, and round again.  A tool finds them once,
+# and gives each reader its own in a name space of its own:
+#
+#	llmreaders $m			# sets $readers and $rm
+#	@{pctl forkns; llmseat $i; ... llmopen $rm ...}
+#
+# llmreaders sets $readers to their directories, none if /mnt/reader
+# has nothing, and $rm to the model to ask them for: $m where they read
+# at /mnt/llm, and none where they do not, as -m names /mnt/llm's model
+# and a service at /mnt/reader has the one it was started with.
+# llmseat i binds the ith reader's service over /mnt/llm, and empties
+# /mnt/reader: what runs there has that model at /mnt/llm and no other
+# to read with.  llmwho i prints the ith reader's model.  With nothing
+# at /mnt/reader every reader is at /mnt/llm.
+#
 # Their own variables are local (:=), so that they change none of the
-# tool's; $session is the one they set.
+# tool's; $session, $readers and $rm are the ones they set.
 
 fn llmopen {
 	a := $*
@@ -50,4 +68,43 @@ fn llmsettings {
 	k := `{cat $session/maxtokens}
 	h := `{cat $session/thinking}
 	echo 'temperature='^$"t 'maxtokens='^$"k 'thinking='^$"h
+}
+
+fn llmreaders {
+	rm=$*
+	readers=()
+	if {ftest -f /mnt/reader/new} {
+		readers=/mnt/reader
+	} {ftest -d /mnt/reader} {
+		for r in `{ls /mnt/reader} {
+			if {ftest -f $r/new} {
+				readers=($readers $r)
+			}
+		}
+	}
+	if {! ~ $#readers 0} {
+		rm=()
+	}
+}
+
+fn llmseat {
+	i := $1
+	if {! ~ $#readers 0} {
+		n := `{echo '('^$i^' - 1) % '^$#readers^' + 1' | calc}
+		bind ${index $n $readers} /mnt/llm
+		none := /tmp/phil.none
+		mkdir -p $none
+		bind $none /mnt/reader
+	}
+}
+
+fn llmwho {
+	i := $1
+	@{
+		pctl forkns
+		llmseat $i
+		llmopen $rm
+		llmname
+		echo close > $session/ctl
+	}
 }

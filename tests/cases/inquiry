@@ -46,10 +46,10 @@ phil/agenda pap | grep 'jones.*unread|agenda/unread '
 echo '#' with flicker gone, frankfurt survives every case: its probe names jones, now unread
 rm -r pap/cases/flicker
 phil/agenda pap | grep 'unprobed'
-echo '#' the story held fixed: the theses alone are consistent; in the story they are not
+echo '# the story held fixed: the theses alone are consistent; in the story they are not'
 cp -r ../../data/inquiry/story story
 phil/prove -p story/claims.logic | grep 'impossible|coherent '
 phil/prove -p -k story/cases/story/logic story/claims.logic
-echo '#' the agenda works in the story; the old pap has no story
+echo '# the agenda works in the story; the old pap has no story'
 phil/agenda story | grep 'agenda/(nostory|unread|inconsistent) |story.*unread'
 phil/agenda pap | grep 'agenda/nostory |pap.*beside'

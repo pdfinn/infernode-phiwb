@@ -18,8 +18,7 @@
 # tools9p and veltro start, and veltro -a philosopher works a problem.
 #
 # ϕwb reads prose through the Writer's Workbench: its sentence
-# numbering, its markup removal, its prose library and its way to a
-# model (wwb/ask).  If /dis/wwb is not here already, wwbdir's wwbns is
+# numbering, its markup removal and its prose library.  If /dis/wwb is not here already, wwbdir's wwbns is
 # run first; wwbdir is by default infernode-wwb beside this checkout.
 load std
 self=$0
@@ -63,11 +62,16 @@ if {ftest -d /dis/veltro/tools} {
 	bind -a $phildir/lib/veltro/tools /lib/veltro/tools
 	bind -a $phildir/lib/veltro/agents /lib/veltro/agents
 }
-# a mount point for the reader's model service (phil/judge reads cases
-# with the one mounted at /mnt/reader, if any): another family's model,
-# so that a case's author and its reader are not one model
-if {! ftest -d /mnt/reader} {
-	bind -a $phildir/mnt /mnt
+# mount points: for the model service (/mnt/llm; a fresh clone of
+# InferNode has none), for the readers' (/mnt/reader: another family's
+# model, or a directory of them, so that a text's readers, or a case's
+# author and its reader, are not one model), and for the objector's
+# harness (/mnt/objector).  See mnt/*/README.
+if {! ftest -d /mnt/llm || ! ftest -d /mnt/reader || ! ftest -d /mnt/objector} {
+	# -c: tools9p and veltrosrv make mount points of their own, and a
+	# union takes a new name only in a member bound so; they are made
+	# here (.gitignore has them), not in InferNode's tree
+	bind -ac $phildir/mnt /mnt
 }
 if {ftest -d /man} {
 	bind -a $phildir/man/1 /man/1

@@ -28,6 +28,13 @@
 # (openai http://localhost:11434/v1 for Ollama, say); https_proxy and
 # no_proxy as they are.
 #
+# READERS gives a text's readers other models than LLM's, one a line,
+# each a backend as LLM has it and the model's name last:
+#	READERS='anthropic claude-opus-5-5
+#	openai http://localhost:11434/v1 llama3.1' ./phil argue -k 3 x.md
+# Each is served at /mnt/reader/1, /mnt/reader/2, ..., and the readers
+# take them in turn; what they differ on is settled by LLM's.
+#
 # PHILAUDIT names a host file to keep an audit log in (auditfs(4)): each
 # command serves it again, so the chain runs on from one to the next,
 # phil/read and phil/argue seal their readings in it, and phil audit
@@ -93,6 +100,11 @@ if {ftest -f $t/setup} {
 	if {~ $serve 1} {
 		llmsrv $serveargs
 	}
+	# the readers' models, a directory of them
+	if {ftest -f $t/readers.run} {
+		bind $t/readers /mnt/reader
+		run $t/readers.run
+	}
 }
 {phil/^$cmd $args} >[2=1]
 echo $status > $t/status
@@ -129,7 +141,22 @@ argue|senses|claims|read|settle)
 	esac
 	for v in https_proxy HTTPS_PROXY no_proxy NO_PROXY; do
 		eval "val=\${$v:-}"
-		[ -n "$val" ] && echo "$v=$(q "$val")" >> "$tmp/setup"
+		if [ -n "$val" ]; then echo "$v=$(q "$val")" >> "$tmp/setup"; fi
+	done
+	n=0
+	printf '%s\n' "${READERS:-}" | while read -r kind url name; do
+		[ -n "$kind" ] || continue
+		# the model's name is the last word, a url before it optional
+		if [ -z "$name" ]; then name=$url url=; fi
+		case $kind:$url:$name in
+		anthropic:*:?*)	args=;;
+		openai:?*:?*)	args="-b openai ";;
+		*)	echo "phil: a line of READERS is anthropic [url] model or openai url model, not $kind $url $name" >&2; exit 2;;
+		esac
+		[ -z "$url" ] || args="$args-u $(q "$url") "
+		n=$((n+1))
+		mkdir -p "$tmp/readers/$n"
+		echo "llmsrv -m /mnt/reader/$n $args-M $(q "$name")" >> "$tmp/readers.run"
 	done
 	) || exit 2
 	;;

@@ -213,6 +213,27 @@ want 'P1	S1	patched → secure' 'the first run'"'"'s reading is the logic file' 
 [ -f "$here/tests/out/argue.logic.r2" ] || { echo 'FAIL: the runs are not kept'; fail=1; }
 rm -f "$here/tests/out/argue.logic.r"*
 
+# readers of two models (/mnt/reader), the first misreading: each reading
+# by its own, the question between them put to the one at /mnt/llm, and
+# their agreement counted within a model and across
+kill $fake 2>/dev/null
+port=$(python3 -I -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+python3 -I "$here/tests/fakellm.py" "$port" "$tmp/requests13" "$here/tests/data/argue/kreplies" &
+fake=$!
+sleep 1
+timeout 120 "$emu" -c1 -r"$ROOT" sh "#U*$here/tests/argue.inferno" "#U*$here" "#U*$wwb" "$port" -R -k 3 2>&1 |
+	grep -v '^fs: fsqid' > "$tmp/out13"
+want '# 3 readings by family-a, family-b, compared' 'the models that read are named' out13
+want 'out/argue.logic: agree/within pairs=1 agree=2 differ=1' 'the first model agrees with itself on two sentences of three' out13
+want 'out/argue.logic: agree/across pairs=2 agree=5 differ=1' 'and the two with each other on five of six' out13
+want '# kept the reading that best fits the words and the other readings: out/argue.logic.2' 'the second model'"'"'s reading is kept' out13
+want '# read model=family-b' 'and says so' out13
+want 'affirming the consequent' 'and is proved' out13
+[ "$(grep '"model": "' "$tmp/requests13" | tr -d ' ,\n')" = '"model":"family-a""model":"family-b""model":"family-a""model":"fake-model"' ] ||
+	{ echo "FAIL: readers are asked in turn, and the model at /mnt/llm settles: $(grep '"model": "' "$tmp/requests13")"; fail=1; }
+[ "$(ls "$here/tests/out" | grep -c 'argue.logic\.')" = 0 ] || { echo 'FAIL: working files left after readers of two models'; fail=1; }
+dontwant 'agree/' 'readings of one model are not counted apart' out3
+
 # a long work, part by part (-w): a part rests on an earlier one's
 # conclusion, a part that argues nothing is passed over, and the main
 # conclusion is joined to the parts' steps by a link the work never states
@@ -232,6 +253,18 @@ want 'Use these atoms where they fit' 'and the atoms they used' requests8
 want 'C2	S7	breathes	from P3 C1' 'the later part rests on the earlier step' out8
 want 'What each part concludes, with its sentence' 'the model is asked to join the steps' requests8
 want 'S12 line 15: Therefore Moby must come up for air.' 'and shown the work'"'"'s closing sentences' requests8
+# the work's own first and last sentences, whatever their numbers: S12
+# was read as 1
+python3 -I - "$tmp/requests8" <<'P' || fail=1
+import json, re, sys
+d, s, reqs = json.JSONDecoder(), open(sys.argv[1]).read(), []
+while s.strip():
+    r, n = d.raw_decode(s.lstrip()); s = s.lstrip()[n:]; reqs.append(r)
+join = [c for c in (r["messages"][-1]["content"] for r in reqs) if "Its closing sentences:" in c]
+closing = join[0].split("Its closing sentences:")[1] if join else ""
+if "S12 line" not in closing or re.search(r"S1 line", closing):
+    print("FAIL: the closing sentences are the work's last:" + closing[:200]); sys.exit(1)
+P
 want '# the work as a whole, 4 parts' 'the whole is proved' out8
 want 'argue/assumed: C (S12): follows only by A1' 'the unstated link between parts is found' out8
 want 'out/argue.logic: argue/valid 1' 'and the whole holds' out8

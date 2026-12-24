@@ -239,6 +239,10 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .B phil/shape
 .I logicfile ...
 .br
+.B phil/agree
+.B -d
+.I document reading reading ...
+.br
 .B phil/align
 [
 .B -w
@@ -538,6 +542,36 @@ is an empty directory too: the model is reached through
 whose server
 .RI ( llmsrv )
 makes the call from its own name space with its own key.
+.IP
+Which model reads is what is mounted.  With a model service at
+.B /mnt/reader
+the readers use it and not
+.BR /mnt/llm 's;
+with a directory of services there,
+.BI /mnt/reader/ name\fR,
+they take them in turn by name, the first reader the first, and round
+again, so that readings are not all samples of one model.
+Each is bound over
+.B /mnt/llm
+in its reader's name space, where no other can be seen.  A reading sent
+back goes to the model that wrote it.
+.B -m
+names the model for
+.BR /mnt/llm ;
+a service at
+.B /mnt/reader
+reads with the one it was started with
+.RB ( "llmsrv -m /mnt/reader/a -M" " model" ).
+.I Argue
+and
+.I claims
+read so too, and what
+.I argue
+or
+.I settle
+asks about the readings it asks at
+.BR /mnt/llm .
+.IP
 Each reading's first line is
 .BI # " header"
 .RB ( -H ),
@@ -1002,6 +1036,33 @@ or a reading and a key, are set side by side by sentence with
 .I join
 or
 .IR awk .
+.TP
+.B phil/agree
+How far readings of one text agree, within a model and across models.
+Readings by one model share its habits: where its error is systematic
+they agree on it, so that agreement says less than two models' does.
+Each pair is compared by
+.IR prove " -c" ,
+and the sentences read alike and not are counted, for the pairs of one
+model
+.RB ( agree/within )
+and of two
+.RB ( agree/across ):
+.IP
+.EX
+x.logic: agree/within pairs=1 agree=2 differ=1
+x.logic: agree/across pairs=2 agree=5 differ=1
+.EE
+.IP
+A reading's model is the one its provenance names, for one written by
+rule the tool; a pair with a reading that names none is counted in
+neither
+.RB ( agree/unknown ),
+nor is one the prover could not compare
+.RB ( agree/uncompared ).
+The readings share their atoms, as those of
+.IR argue " -k"
+do, which runs this when its readers were of more than one model.
 .TP
 .B phil/align
 Which atoms of two readings of one text are one claim, by rule.
@@ -2016,7 +2077,8 @@ is what an agent can close.
 is a reader of one case, apart from its author.  A session of its own
 at
 .BR /mnt/reader ,
-if a model service is mounted there, else at
+if a model service is mounted there (of a directory of them, the
+first), else at
 .BR /mnt/llm ,
 is given the case's text and the atoms with what each means, and
 nothing else: not the claims, the case's logic or anyone's verdict.
@@ -2065,6 +2127,23 @@ to the policy
 .B /lib/phil/done
 by default) with
 .IR wwb/gate .
+The objector is a session of the harness mounted at
+.BR /mnt/objector ,
+if there is one: a harness keeps the model that was at
+.B /mnt/llm
+when it started, so one started where another model was gives an
+objector that does not share the philosopher's blind spots.
+Start it first, then the philosopher's, whose model
+.I judge
+asks if nothing is at
+.BR /mnt/reader :
+.IP
+.EX
+llmsrv -b openai -u url; veltrosrv -A -M /mnt/objector -p dir
+unmount /mnt/llm
+llmsrv; veltrosrv -A -p dir
+.EE
+.PP
 While anything is open it tells the philosopher what, and goes on;
 every
 .I every
@@ -2143,6 +2222,19 @@ phil/prove -p claims.logic
 .EE
 .SH FILES
 .TF /lib/phil/argue-work
+.TP
+.B /mnt/llm
+the model service
+.RI ( llmsrv ,
+or one mounted from another machine)
+.TP
+.B /mnt/reader
+the readers' model service, or a directory of them, if they are to have
+others
+.TP
+.B /mnt/objector
+.IR drive 's
+objector's harness, if it is to have its own
 .TP
 .B /lib/phil/argue
 instructions to the model for

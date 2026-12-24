@@ -52,10 +52,13 @@ if {! ftest -f $f} {
 if {~ $#logic 0} {
 	logic=$f^.claims
 }
-llmopen $m
-who=`{llmname}
+# the reader: /mnt/reader's model, if there is one, else /mnt/llm's
+llmreaders $m
+who=`{llmwho 1}
 who=$"who
-echo close > $session/ctl
+if {~ $who ''} {
+	raise 'fail:no model'
+}
 
 {
 	echo 'The sentences, numbered:'

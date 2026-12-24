@@ -65,8 +65,9 @@ tools moved, October 2026; update it as things move.
    times. Three samples of one model agree where its error is
    systematic, the question `settle` would ask is never asked, and the
    vote is unanimous and wrong. The mechanism for readers of different
-   models is built (a different server at `/mnt/llm` for each,
-   CORPUS.md) and is not yet how a bench run is made. What is wanted:
+   models is built (`/mnt/reader`, a directory of model services;
+   CORPUS.md), agreement is counted within a model and across
+   (`phil/agree`), and it is not yet how a bench run is made. What is wanted:
    two model families in every gold run, agreement reported within a
    model and across models apart; a reader of another kind (the
    skeleton by rule, MECHANICAL.md) counted as more than a third

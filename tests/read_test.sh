@@ -5,7 +5,12 @@
 # each saying who read it, with which settings and instructions, and
 # when; a reading the prover still cannot read after asking again is
 # kept and read fails; each reader is sent the instructions and the
-# question; with nothing at /mnt/llm, read says so.  Needs python3;
+# question; with nothing at /mnt/llm, read says so.  And: with a
+# directory of model services at /mnt/reader the readers take them in
+# turn, each reading naming its own, -m not sent to them and /mnt/llm
+# not asked; a reading sent back goes to the model that wrote it; with
+# one service there it reads them all; the caller's name space is as it
+# was.  Needs python3;
 # ROOT as for tests/run.sh; WWB, the Writer's Workbench, by default
 # beside this tree.
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -59,6 +64,28 @@ done
 grep -q 'a fourth reading' "$tmp/out" && { echo 'FAIL: -k 3 gives more than three readings'; fail=1; }
 want 'You are helping check the reasoning' 'the reader is sent the instructions' requests
 want 'Is it?' 'and the question' requests
+sed -n '/^# readers of two models$/,/^# readers of two models, neither/p' "$tmp/out" > "$tmp/two"
+grep -q '^status $' "$tmp/two" || { echo 'FAIL: readings by two models succeed'; fail=1; }
+want 'two.1 # read model=family-a' 'the first reading is by the first model at /mnt/reader' two
+want 'two.2 # read model=family-b' 'the second by the second' two
+want 'two.3 # read model=family-a' 'the third by the first again' two
+want 'here still: a b notaservice at fake-model' 'the binds were each reader'"'"'s own' two
+sed -n '/^# readers of two models, neither/,/^# one model for/p' "$tmp/out" > "$tmp/badtwo"
+want 'read out/read/badtwo.1: family-a is asked again' 'a reading sent back names its own model' badtwo
+want 'read out/read/badtwo.2: family-b is asked again' 'and the other its own' badtwo
+want 'status fail:unreadable' 'and fails if it stays unreadable' badtwo
+sed -n '/^# one model for/,/^# a reader that never/p' "$tmp/out" > "$tmp/other"
+want 'other.1 # read model=family-c' 'one service at /mnt/reader reads the first' other
+want 'other.2 # read model=family-c' 'and the second' other
+asked() {
+	n=$(grep -c "\"model\": \"$1\"" "$tmp/requests")
+	[ "$n" = "$2" ] || { echo "FAIL: $1 is asked $2 times ($n)"; fail=1; }
+}
+asked family-a 5	# two readings, and one asked for three times
+asked family-b 4	# one, and one asked for three times
+asked family-c 2
+asked fake-model 7	# one, three, and one asked for three times
+asked not-the-readers 0
 section 'a reader that never writes' bad
 want 'is asked again' 'an unreadable reading goes back to the reader' bad
 want 'status fail:unreadable' 'read fails when a reading still cannot be read' bad

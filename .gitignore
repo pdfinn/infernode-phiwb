@@ -10,3 +10,8 @@
 # What the tests last wrote
 /tests/out/
 __pycache__/
+# mount points servers make for themselves (philns)
+/mnt/*
+!/mnt/llm/
+!/mnt/reader/
+!/mnt/objector/

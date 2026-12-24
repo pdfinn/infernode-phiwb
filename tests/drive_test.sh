@@ -59,6 +59,9 @@ want met "the objector's attack changed nothing" 'the driver stops when the obje
 want evil_cases_plague_logic 'needed	0' 'the objector'"'"'s case is kept'
 want evil_cases_quake_verdicts 'possible	1	reader	' 'the reader'"'"'s verdict is kept beside the author'"'"'s'
 want evil_cases_quake_reading 'needed	0' 'the reader'"'"'s own reading is kept'
+want two 'objector /mnt/objector/0' 'with a harness at /mnt/objector the objector is a session of it'
+want two 'philosopher /mnt/veltro/' 'and the philosopher of the first'
+want two 'phil/drive: 3 rounds: stopping with these open' 'and the driver goes on as with one'
 want noagent 'no problem at /nonesuch' 'a problem that is not there stops it, saying so, before any session'
 python3 -I - "$tmp/requests" <<'PY' || fail=1
 import json, sys
@@ -70,7 +73,14 @@ def check(ok, what):
     global bad
     print(("PASS: " if ok else "FAIL: ") + what)
     bad |= not ok
-check(len(judge) == 2, "the reader is asked once a run, by the case's one judge call")
+# the third run's objector is on the other model, and nothing else is
+who = [(r["who"], r["body"].get("model")) for r in reqs]
+check(("objector", "other-model") in who, "the objector's harness asks its own model")
+check(("objector", "fake-model") in who, "where there is one harness the objector asks the philosopher's")
+check(not any(m == "other-model" and w != "objector" for w, m in who), "the philosopher and the reader keep the model they started with")
+first = who.index(("objector", "other-model")) if ("objector", "other-model") in who else 0
+check(not any(w == "objector" and m == "fake-model" for w, m in who[first:]), "and the objector is then never the philosopher's model")
+check(len(judge) == 3, "the reader is asked once a run, by the case's one judge call")
 q = " ".join(str(m.get("content")) for m in judge[0]["body"]["messages"]) if judge else ""
 check("An earthquake kills thousands" in q and "needed: some evil is needed" in q,
       "the reader is given the case's text and the atoms' meanings")

@@ -149,7 +149,7 @@ pap/claims.logic: agenda/unprobed: value 5: the position that gives up P4, P5 an
 pap/claims.logic: agenda/unprobed: value 5: the position that gives up P3, P5 and A2 survives every counted case: write the case that would refute it, if there is one
 pap/claims.logic: agenda/unprobed: value 5: the position that gives up P1, P4 and A1 survives every counted case: write the case that would refute it, if there is one
 pap: agenda/unprobed 10
-# the story held fixed: the theses alone are consistent
+# the story held fixed: the theses alone are consistent; in the story they are not
 story/claims.logic: positions/impossible 0
 story/claims.logic: positions/coherent 1
 story/claims.logic:6: positions/impossible: P1 (S1): P1, A1 and A2 cannot all be true in case story
@@ -159,7 +159,7 @@ story/claims.logic: positions/coherent: give up P1: as when only "the agent is m
 story/claims.logic: positions/checked 8
 story/claims.logic: positions/impossible 1
 story/claims.logic: positions/coherent 3
-# the agenda works in the story
+# the agenda works in the story; the old pap has no story
 story/cases/story/logic: agenda/unread: value 1: the story: no reader has checked its logic against its text: phil judge story story
 story: agenda/inconsistent 0
 story: agenda/nostory 0

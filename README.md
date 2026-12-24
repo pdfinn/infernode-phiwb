@@ -47,6 +47,7 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/audit` | whether each reading is one a model wrote, as it now stands: its statements against the records `read` and `argue` sealed in the audit log (auditfs); a reading written or changed by another hand is `audit/unbacked` |
 | `phil/skeleton` | a reading by rule, with no model: from wwb's parse, the conclusion by its marker, conditionals, disjunctions, denials, necessity and ought, and quantified subjects, an atom to each clause; a reader of another kind to set beside a model's |
 | `phil/shape` | the form of each statement, atoms as letters, and its main connective: two readings whose atoms differ compared by sentence |
+| `phil/agree` | how far several readings of one text agree, pairs of one model's and pairs of two models' counted apart: samples of one model are not independent readers |
 | `phil/align` | which atoms of two readings of one text are one claim, by rule: paired by the form of their statements at each sentence, and by their meanings' words where the form says nothing; `negates` where one meaning denies; proposals in a corpus's `align` lines |
 | `phil/cases` | a problem's cases (situations, each judged possible or not) run against its claims and positions, by `prove -k`: which positions fail which cases |
 | `phil/ledger` | what each claim of a problem costs: the sets it is in that cannot all be true, the cases it fails, the positions that keep it, who holds it |
@@ -165,6 +166,30 @@ does. With a Claude subscription and no API key, InferNode's claude-gate
 API for llmsrv to use. The whole
 document goes to the model; for one that must not leave the machine, use
 a local model.
+
+**Which model reads is a matter of what is mounted.** Three readings by
+one model share its habits: where it misreads, all three may. What is at
+`/mnt/reader` reads instead of `/mnt/llm`: one model service, or a
+directory of them, which `-k`'s readers take in turn, each finding its
+own at `/mnt/llm` in a name space of its own:
+
+```
+mkdir -p /tmp/two/a /tmp/two/b; bind /tmp/two /mnt/reader
+llmsrv -m /mnt/reader/a -M claude-opus-5-5
+llmsrv -m /mnt/reader/b -b openai -u http://127.0.0.1:11436/v1 -M gpt-5.5    # codex-gate
+phil/argue -k 3 chapter.md
+```
+
+or a service mounted from another machine (`mount -A tcp!gpu!5640
+/mnt/reader/b`). Each reading's provenance names its model; what they
+differ on is put to the model at `/mnt/llm`; and `phil/agree` counts how
+far they agree within a model and across models. From the host, `READERS`
+gives them, one a line:
+
+```sh
+READERS='anthropic claude-opus-5-5
+openai http://localhost:11434/v1 llama3.1' ./phil argue -k 3 chapter.md
+```
 
 ## Trying it
 

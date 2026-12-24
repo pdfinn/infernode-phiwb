@@ -8,7 +8,9 @@
 # changing); TIMEOUT the seconds an emulator may run (14400).  READERURL
 # (and READERMODEL, default "default") mounts a second model service at
 # /mnt/reader, which phil/judge reads cases with: another family's model
-# (codex-gate, http://127.0.0.1:11436/v1).  RESUME=1 carries on the last
+# (codex-gate, http://127.0.0.1:11436/v1).  OBJECTORURL (and
+# OBJECTORMODEL) gives the objector a model of its own: a second harness
+# at /mnt/objector, started where that model is at /mnt/llm.  RESUME=1 carries on the last
 # run of each problem: what its agent staged is applied to the work
 # directory, which is kept, and the driver goes on from there.
 here=$(cd "$(dirname "$0")/../.." && pwd)
@@ -34,6 +36,8 @@ for p in $probs; do
 	fi
 	reader=
 	[ -n "$READERURL" ] && reader="llmsrv -m /mnt/reader -b openai -u $READERURL -M ${READERMODEL:-default} &"
+	objector=
+	[ -n "$OBJECTORURL" ] && objector="unmount /mnt/llm; llmsrv -b openai -u $OBJECTORURL -M ${OBJECTORMODEL:-default}; /dis/veltro/veltrosrv.dis -A -M /mnt/objector -p \$w; unmount /mnt/llm; llmsrv -b openai -u ${LLMURL:-http://127.0.0.1:11435/v1} -M ${LLMMODEL:-claude-sonnet-5-5}"
 	cap=
 	[ -n "$ROUNDS" ] && cap="-n $ROUNDS"
 	mkdir -p "$out/$p"
@@ -51,6 +55,7 @@ ftest -f \$w/$p/claims.md || cp \$1/bench/agent/$p/claims.md \$w/$p/
 /dis/veltro/tools9p.dis read list write edit phil >[2] /dev/null &
 sleep 2
 /dis/veltro/veltrosrv.dis -A -p \$w
+$objector
 phil/drive $cap \$w/$p '$task'
 echo '@@ FILES'
 echo 'cases -v '^\$w^'/$p' > /tool/phil/ctl

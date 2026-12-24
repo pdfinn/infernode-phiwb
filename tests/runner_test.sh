@@ -25,6 +25,10 @@ echo "$out" | grep -q 'C (S5)' || no "a name with a blank and a quote: $out"
 # model's file is proved; LLM naming no backend is refused
 out=$(LLM='os claude -p' "$here/phil" argue data/argue/sample.md 2>&1) && no 'LLM naming no backend succeeded'
 echo "$out" | grep -q 'LLM is anthropic' || no "LLM naming no backend: $out"
+for r in 'openai llama3.1' 'os claude'; do
+	out=$(LLM='openai http://127.0.0.1:1/v1' READERS=$r "$here/phil" argue data/argue/sample.md 2>&1) && no "READERS='$r' succeeded"
+	echo "$out" | grep -q 'a line of READERS is' || no "READERS='$r': $out"
+done
 if command -v python3 > /dev/null; then
 	port=$(python3 -I -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
 	python3 -I "$here/tests/fakellm.py" "$port" "$tmp/requests" "$here/tests/data/argue/reply" &
@@ -32,8 +36,20 @@ if command -v python3 > /dev/null; then
 	sleep 1
 	cp data/argue/sample.md "$tmp/sample.md"
 	out=$(cd "$tmp" && LLM="openai http://127.0.0.1:$port/v1" "$here/phil" argue -m fake-model sample.md 2>&1) || no "argue through a fake API failed: $out"
-	kill $fake 2>/dev/null
 	echo "$out" | grep -q 'affirming the consequent' || no "argue through a fake API: $out"
+	# a host with no proxy set: its unset variables stop nothing
+	out=$(cd "$tmp" && env -u https_proxy -u HTTPS_PROXY -u no_proxy -u NO_PROXY LLM="openai http://127.0.0.1:$port/v1" "$here/phil" argue -m fake-model sample.md 2>&1) || no "argue with no proxy variable set: $out"
+	# READERS: the text read by other models than LLM's, in turn
+	port2=$(python3 -I -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+	python3 -I "$here/tests/fakellm.py" "$port2" "$tmp/requests2" "$here/tests/data/argue/reply" &
+	fake2=$!
+	sleep 1
+	out=$(cd "$tmp" && LLM="openai http://127.0.0.1:$port/v1" READERS="openai http://127.0.0.1:$port2/v1 reader-a
+openai http://127.0.0.1:$port2/v1 reader-b" "$here/phil" argue -k 3 -o readers.logic sample.md 2>&1) || no "argue with READERS failed: $out"
+	echo "$out" | grep -q '# 3 readings by reader-a, reader-b, compared' || no "READERS' models not named: $out"
+	[ "$(grep -c '"model": "reader-a"' "$tmp/requests2")" = 2 ] || no 'the first reader is not asked for the first and third readings'
+	[ "$(grep -c '"model": "reader-b"' "$tmp/requests2")" = 1 ] || no 'the second reader is not asked for the second reading'
+	kill $fake $fake2 2>/dev/null
 	grep -q 'You are helping check the reasoning' "$tmp/requests" || no 'the fake API was not sent /lib/phil/argue'
 	[ -f "$tmp/sample.md.logic" ] || no 'the logic file was not kept'
 fi

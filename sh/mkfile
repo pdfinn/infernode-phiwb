@@ -3,6 +3,7 @@
 # Shell scripts, installed beside the Limbo commands so that the shell
 # finds them as phil/name.
 SCRIPTS=\
+	agree\
 	argue\
 	claims\
 	drive\

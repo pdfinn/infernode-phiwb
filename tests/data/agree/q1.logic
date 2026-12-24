@@ -1,0 +1,6 @@
+atom	patched	the server is patched
+atom	secure	the server is secure
+P1	S1	patched -> secure
+P2	S2	secure
+C	S3	patched
+# read model='the big one' temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

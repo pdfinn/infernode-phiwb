@@ -15,6 +15,18 @@
 # and the problem is done only if that changes nothing.  What is left at the end that only a person
 # can close (a case only models have judged; judges who differ) is said.
 #
+# The objector is best not the philosopher's model, which shares its
+# blind spots.  If a second harness is mounted at /mnt/objector, the
+# objector is a session of that.  A harness keeps the model that was at
+# /mnt/llm when it started, so start the objector's where another model
+# is there, then put the philosopher's there and start its own:
+#	llmsrv -b openai -u url; veltrosrv -A -M /mnt/objector -p $dir
+#	unmount /mnt/llm
+#	llmsrv; veltrosrv -A -p $dir
+# The philosopher's last: tools9p has its starter's name space, and
+# phil/judge, which it runs, asks what is at /mnt/llm then if nothing
+# is at /mnt/reader.
+#
 # It runs where the agent's services are: veltrosrv(4) at /mnt/veltro,
 # started -A, and tools9p(8) offering the phil tool at /tool, as
 # philns, then tools9p and veltrosrv -A, give them.  -A matters: each
@@ -59,11 +71,13 @@ if {! ftest -f /tool/phil/ctl} {
 tmp=/tmp/phildrive.^${pid}
 mkdir -p $tmp
 
+# session persona harness: a session of the harness mounted there
 fn session {
-	id=`{cat /mnt/veltro/new}
-	echo persona $1 > /mnt/veltro/$id/ctl
-	echo maxsteps 60 > /mnt/veltro/$id/ctl
-	echo /mnt/veltro/$id
+	h := $2
+	id=`{cat $h/new}
+	echo persona $1 > $h/$id/ctl
+	echo maxsteps 60 > $h/$id/ctl
+	echo $h/$id
 }
 # a turn: what is said, then wait for the agent to finish it
 fn turn {
@@ -102,8 +116,12 @@ fn checkcap {
 	cap=no
 	if {! ~ $rounds 0} {if {! ~ `{echo $i '<' $rounds | calc} 1} {cap=yes}}
 }
-phil=`{session philosopher}
-objector=`{session objector}
+phil=`{session philosopher /mnt/veltro}
+oh=/mnt/veltro
+if {ftest -f /mnt/objector/new} {
+	oh=/mnt/objector
+}
+objector=`{session objector $oh}
 echo 'phil/drive: '^$dir^': philosopher '^$phil^', objector '^$objector
 turn $phil $"task
 i=1

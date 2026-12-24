@@ -1,0 +1,81 @@
+#!/dis/sh.dis
+# phil/agree -d document reading reading ... - how far readings of one
+# text agree, within a model and across models.  Readings of one model
+# share its habits: where its error is systematic they agree on it, so
+# their agreement says less than that of readings by two.  Each pair is
+# compared by the prover (phil/prove -c: the sentences both read, alike
+# or not), and the pairs of one model and of two are counted apart, a
+# line each, at the first reading:
+#
+#	x.logic: agree/within pairs=1 agree=3 differ=0
+#	x.logic: agree/across pairs=2 agree=4 differ=2
+#
+# A reading's model is what its provenance says (# read model=...; for
+# one written by rule, # rules tool=..., the tool).  A pair with a
+# reading that says neither is counted in neither, and said:
+# agree/unknown pairs=1.  The readings share their atoms, as phil/argue
+# -k's do.
+load std
+
+fn usage {
+	echo 'usage: phil/agree -d document reading reading ...' >[1=2]
+	raise fail:usage
+}
+
+args=$*
+if {! ~ ${hd $args} -d} {usage}
+doc=${hd ${tl $args}}
+files=${tl ${tl $args}}
+if {~ $#files 0 1} {usage}
+for f in $doc $files {
+	if {! ftest -f $f} {
+		echo 'phil/agree: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+{
+	left=$files
+	while {! ~ $#left 1} {
+		a=${hd $left}
+		left=${tl $left}
+		for b in $left {
+			echo pair
+			for f in $a $b {
+				# the last such line is the reading's own
+				grep '^# (read model|rules tool)=' $f | tail -1 |
+					sed 's/^# (read model|rules tool)=/model	/; s/^(model	''[^'']*'')( .*)?$/\1/; s/^(model	[^'' ][^ ]*)( .*)?$/\1/'
+			}
+			phil/prove -c -d $doc $a $b >[2=1] | grep ': argue/readings-(agree|differ) [0-9]+$' |
+				sed 's/.*readings-([a-z]*) /\1	/'
+		}
+	}
+	echo pair
+} | awk -F '	' -v 'file='^${hd $files} '
+	function count(   kind) {
+		if(!any)
+			return
+		if(!compared)
+			bad++
+		kind = "unknown"
+		if(nm == 2) {
+			kind = "across"
+			if((m[1] "") == (m[2] ""))
+				kind = "within"
+		}
+		pairs[kind]++
+		agree[kind] += ag
+		differ[kind] += df
+	}
+	$1 == "pair" { count(); any = 1; nm = 0; ag = 0; df = 0; compared = 0 }
+	$1 == "model" { m[++nm] = $2 }
+	$1 == "agree" { ag = $2; compared = 1 }
+	$1 == "differ" { df = $2; compared = 1 }
+	END {
+		print file ": agree/within pairs=" (pairs["within"] + 0) " agree=" (agree["within"] + 0) " differ=" (differ["within"] + 0)
+		print file ": agree/across pairs=" (pairs["across"] + 0) " agree=" (agree["across"] + 0) " differ=" (differ["across"] + 0)
+		if(pairs["unknown"] > 0)
+			print file ": agree/unknown pairs=" pairs["unknown"]
+		if(bad > 0) {
+			print file ": agree/uncompared pairs=" bad ": the prover could not compare them"
+		}
+	}'

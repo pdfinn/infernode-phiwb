@@ -1,8 +1,9 @@
 #!/dis/sh.dis
 # read.inferno phildir wwbdir port - phil/read through a real llmsrv
 # whose backend is tests/fakellm.py, answering with data/read/replies:
-# one reading, three, and a reader whose file the prover never can
-# read; run by tests/read_test.sh.
+# one reading, three, readings by the models at /mnt/reader (a
+# directory of two, then one), and readers whose file the prover never
+# can read; run by tests/read_test.sh.
 load std
 
 phil=$1
@@ -33,6 +34,34 @@ for f in out/read/three.1 out/read/three.2 out/read/three.3 {
 if {ftest -f out/read/three.4} {
 	echo a fourth reading
 }
+
+echo '# readers of two models'
+two=/tmp/phil.two.^${pid}
+mkdir -p $two/a $two/b $two/notaservice
+bind $two /mnt/reader
+llmsrv -m /mnt/reader/a -b openai -u http://127.0.0.1:^$port^/v1 -M family-a
+llmsrv -m /mnt/reader/b -b openai -u http://127.0.0.1:^$port^/v1 -M family-b
+phil/read -m not-the-readers -k 3 -o out/read/two /lib/phil/argue out/read/question
+echo status $status
+for i in 1 2 3 {
+	echo two.^$i `{grep '^# read model=' out/read/two.^$i | sed 's/ temperature.*//'}
+}
+echo here still: `{ls /mnt/reader | sed 's,.*/,,'} at `{cat /mnt/llm/`{cat /mnt/llm/new}^/model}
+
+echo '# readers of two models, neither readable'
+phil/read -c phil/readable -d out/read/doc.md -k 2 -o out/read/badtwo /lib/phil/argue out/read/question
+echo status $status
+
+echo '# one model for readers'
+unmount /mnt/reader
+rm -r $two
+llmsrv -m /mnt/reader -b openai -u http://127.0.0.1:^$port^/v1 -M family-c
+phil/read -k 2 -o out/read/other /lib/phil/argue out/read/question
+echo status $status
+for i in 1 2 {
+	echo other.^$i `{grep '^# read model=' out/read/other.^$i | sed 's/ temperature.*//'}
+}
+unmount /mnt/reader
 
 echo '# a reader that never writes a file the prover can read'
 phil/read -c phil/readable -d out/read/doc.md -o out/read/bad /lib/phil/argue out/read/question

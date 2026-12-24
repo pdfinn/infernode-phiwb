@@ -77,7 +77,7 @@ commands extracted from `argue`:
   line says which.
 - **Several, and not all one model.** `-k` readers, each a new
   session; different models by binding a different server at
-  `/mnt/llm` for each. Samples of one model are not independent
+  `/mnt/llm` for each (those in `/mnt/reader`, in turn). Samples of one model are not independent
   readers: where its error is systematic they agree on it, and the
   question `settle` would ask is never asked (STATUS.md, "Independence
   of readings"). So where a verdict matters, the readers are of at least
