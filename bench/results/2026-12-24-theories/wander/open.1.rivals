@@ -1,0 +1,10 @@
+open.d/1.theory.1: rival/same: open.d/1.theory.2: they allow the same cases: one theory in two vocabularies
+open.d/1.theory.1: rival/differs: open.d/1.theory.other: it allows, and the other does not, the case where same, wants, binding true and waived false; the other allows, and it does not, the case where same, wants, waived, binding true
+open.d/1.theory.2: rival/differs: open.d/1.theory.other: it allows, and the other does not, the case where same, wants, binding true and waived false; the other allows, and it does not, the case where same, wants, waived, binding true
+rival/theories 3
+rival/kinds 2
+rival/same 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 2

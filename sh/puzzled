@@ -1,0 +1,66 @@
+#!/dis/sh.dis
+# phil/puzzled [-f] logicfile - whether claims are a puzzle: they cannot
+# all be true, and giving up any one of them saves the rest, so that
+# each is part of the difficulty.  By phil/prove -Q, and no model.
+#
+#	x.logic: puzzle/consistent: the claims can all be true: there is no puzzle
+#	x.logic: puzzle/idle: P4: the others clash without it
+#	x.logic: puzzle/false: P2: it cannot be true by itself
+#
+# and the counts puzzle/claims, puzzle/faults and puzzle/sound (1 or 0).  -f
+# says only the faults: phil/read -c sends a puzzle that has any back.
+load std
+f=0
+args=$*
+if {~ ${hd $args} -f} {
+	f=1
+	args=${tl $args}
+}
+if {! ~ $#args 1} {
+	echo 'usage: phil/puzzled [-f] logicfile' >[1=2]
+	raise fail:usage
+}
+t=$args
+if {! ftest -f $t} {
+	echo 'phil/puzzled: no file '^$t >[1=2]
+	raise 'fail:no file'
+}
+tmp=/tmp/phil.puzzled.^${pid}
+mkdir -p $tmp
+phil/readable -n $t > $tmp/unread
+if {ftest -s $tmp/unread} {
+	cat $tmp/unread
+} {
+	awk -F '	' '
+		$1 ~ /^P[0-9]+$/ { p[++n] = $1; g[n] = $3 }
+		END {
+			for(i = 1; i <= n; i++) all = all (i > 1 ? " " : "") p[i]
+			if(n) print "all\t" all "\t" g[1]
+			for(i = 1; i <= n; i++) {
+				s = ""
+				for(j = 1; j <= n; j++) if(j != i) s = s (s == "" ? "" : " ") p[j]
+				if(n > 1) print "but." p[i] "\t" s "\t" g[1]
+				print "self." p[i] "\t" p[i] "\t" g[i]
+			}
+		}' $t > $tmp/q
+	phil/prove -Q $tmp/q $t > $tmp/a >[2=1]
+	awk -F '	' -v 'T='^$t -v 'f='^$f '
+		FILENAME == ARGV[1] { if($1 ~ /^P[0-9]+$/) { p[++n] = $1; g[n] = $3 }; next }
+		{ split($0, w, " "); a[w[2]] = w[1]; if(w[1] !~ /^entails\/(yes|no|inconsistent)$/) bad = bad $0 "\n" }
+		function say(k, m) { print T ": puzzle/" k ": " m; nf++ }
+		END {
+			if(bad != "") { printf "%s", bad; exit }
+			if(n < 2) say("consistent", "fewer than two claims: there is no puzzle")
+			else if(a["all"] != "entails/inconsistent") say("consistent", "the claims can all be true: there is no puzzle")
+			else for(i = 1; i <= n; i++) {
+				if(a["self." p[i]] == "entails/inconsistent") say("false", p[i] ": it cannot be true by itself")
+				else if(a["but." p[i]] == "entails/inconsistent") say("idle", p[i] ": the others clash without it")
+			}
+			if(f) exit
+			print T ": puzzle/claims " n+0
+			print T ": puzzle/faults " nf+0
+			print T ": puzzle/sound " (nf == 0)
+		}' $t $tmp/a
+}
+rm -rf $tmp
+exit

@@ -21,6 +21,9 @@ tools moved, October 2026; update it as things move.
    in the right reading; what gets through is a paraphrase the words cannot
    show (an antonym, a synonym), which only a second, independent reader
    would catch.
+   Theories built and not only read are new and barely tried
+   ([THEORY.md](THEORY.md)): the puzzles found want judged cases, and the
+   theories quantifiers.
 2. **Exactness in `prove`.** Done as far as logic allows: the decidable
    fragments are decided, a proof is sought for the rest, and what is
    neither proved nor refuted is said to be undecided.

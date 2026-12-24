@@ -1,0 +1,18 @@
+atom	s	history and natural science each judge what is true by a standard of their own, and the two standards are different
+atom	c	some judgment that, on a question both address (such as the date of an ancient object), the verdict of one of these ways of understanding should yield to the other's is correct
+atom	n	every such comparative judgment is made under the standard of truth of one of the ways of understanding being compared
+atom	o	there is a standpoint for judging truth that belongs to none of the ways of understanding
+# name: ratified yielding
+atom	r	some judgment that one way's verdict should yield on a shared question is also endorsed by the yielding way's own standard of truth (as when history's rules for weighing testimony themselves rank physical evidence of an object's age above a later chronicle's say-so)
+P1	-	s
+P2	-	r
+P3	-	r -> c
+P4	-	c -> (n | o)
+P5	-	!o
+# why P1: The historian weighs testimony and documents while the scientist weighs measurement and experiment, and these are different standards of truth.
+# why P2: History's own rules for weighing sources rank a chronicle written centuries later below direct evidence of an object's age, so the side that yields endorses the radiocarbon verdict by its own standard.
+# why P3: A judgment made under one side's standard does not assume what is in question when the other side's own standard also endorses it, so such a judgment can be correct between them.
+# why P4: Any judgment is made by some standard, and that standard belongs either to one of the ways compared or to none of them.
+# why P5: Every judgment of truth is made from within some way of understanding, so nobody can occupy a standpoint outside all of them.
+# gives up: P4 of the puzzle, which says that if the standards differ and every comparative judgment is made under one of them, then no such judgment is correct. It seemed true because a verdict reached by one side's standard alone, and refused by the other's, does assume what is in question. But a yielding is correct when the side that yields ratifies it by its own standard. The two standards differ without being sealed off from each other, so a correct judgment can be made from inside one of the ways, with no need for a view from nowhere.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

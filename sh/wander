@@ -1,0 +1,116 @@
+#!/dis/sh.dis
+# phil/wander [-r rounds] [-n builders] [-m model] -o dir subject - philosophy
+# with nobody asking the questions: from a subject, a file of a line or
+# more, a puzzle is found, theories of it built, and the next puzzle
+# found in what the theories leave unsettled.
+#
+# Each step is a command of its own, and this is only their order:
+#
+#	phil/read, with /lib/phil/puzzle		a puzzle, sent back until phil/puzzled finds it sound
+#	phil/theorize -n			theories, each builder blind to the others
+#	phil/theorize -a			one more, that must differ from the first
+#	phil/weigh				what each keeps, gives up and takes for granted
+#	phil/rival				which the puzzle cannot tell apart, and the case that parts the rest
+#
+# Everything is kept in dir: N.puzzle.logic, N.puzzle.md, N.theory.1
+# ..., N.weighed, N.rivals.  Nothing here says that a theory is true:
+# where two survive, the case that parts them is put for a person
+# to judge (N.rivals), and a ruling written to N.rulings (phil/weigh -r)
+# is one that later theories of the puzzle can be held to.
+load std
+
+fn usage {
+	echo 'usage: phil/wander [-r rounds] [-n builders] [-m model] -o dir subject' >[1=2]
+	raise fail:usage
+}
+
+rounds=1
+n=2
+m=()
+dir=()
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $#args 0} {usage}
+	if {~ $opt -r} {
+		rounds=${hd $args}
+	} {~ $opt -n} {
+		n=${hd $args}
+	} {~ $opt -m} {
+		m=(-m ${hd $args})
+	} {~ $opt -o} {
+		dir=${hd $args}
+	} {
+		usage
+	}
+	args=${tl $args}
+}
+if {! ~ $#args 1 || ~ $#dir 0} {usage}
+subject=$args
+if {! ftest -f $subject} {
+	echo 'phil/wander: no file '^$subject >[1=2]
+	raise 'fail:no file'
+}
+mkdir -p $dir
+theories=()
+last=()
+for i in `{seq 1 $rounds} {
+	d=$dir^/^$i
+	{
+		echo 'The subject:'
+		echo
+		cat $subject
+		if {! ~ $#last 0} {
+			echo
+			echo 'The last puzzle:'
+			echo
+			grep '^(# puzzle|atom|P[0-9])' $last^.puzzle.logic
+			echo
+			echo 'The theories held of it:'
+			for t in $theories {
+				echo
+				grep '^(#|atom|P[0-9])' $t | grep -v '^# read '
+			}
+			echo
+			echo 'What the prover says of them:'
+			echo
+			grep '(denies|open|takes|bare):|rival/(alike|stronger|weaker|contrary|differs):' $last^.weighed $last^.rivals | sed 's/^[^ ]*: ([^ ]*: )?(theory|rival)/\2/'
+		}
+	} > $d^.asked
+	phil/read $m -c 'phil/puzzled -f' -o $d^.puzzle.logic /lib/phil/puzzle $d^.asked
+	sed -n 's/^# puzzle: //p' $d^.puzzle.logic > $d^.puzzle.md
+	{
+		echo
+		echo 'These claims are each hard to give up, and they cannot all be true:'
+		echo
+		# (prove -e reads an argument: the first claim stands in for a conclusion)
+		{
+			cat $d^.puzzle.logic
+			awk -F '	' '$1 ~ /^P[0-9]+$/ { print "C	-	" $3; exit }' $d^.puzzle.logic
+		} > $d^.said
+		phil/prove -e $d^.said | sed -n 's/^.*argue\/says: (P[0-9]+): reads "(.*)"$/\1: \2/p'
+		rm -f $d^.said
+		grep '^# why' $d^.puzzle.logic
+	} >> $d^.puzzle.md
+	echo '#' puzzle $i
+	cat $d^.puzzle.md
+	phil/theorize -n $n $m -o $d^.theory $d^.puzzle.md $d^.puzzle.logic
+	theories=()
+	if {~ $n 1} {
+		mv $d^.theory $d^.theory.1
+	}
+	for j in `{seq 1 $n} {
+		theories=($theories $d^.theory.$j)
+	}
+	phil/theorize $m -a $d^.theory.1 -o $d^.theory.other $d^.puzzle.md $d^.puzzle.logic
+	theories=($theories $d^.theory.other)
+	phil/weigh $d^.puzzle.logic $theories > $d^.weighed
+	phil/rival $d^.puzzle.logic $theories > $d^.rivals
+	echo '#' theories $i
+	grep '^# (name|gives up)' $theories
+	grep 'answers|incoherent|bare' $d^.weighed
+	cat $d^.rivals
+	last=$d
+}
+exit

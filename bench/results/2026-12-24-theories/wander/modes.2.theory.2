@@ -1,0 +1,18 @@
+atom	s	history and natural science each judge what is true by a standard of their own, and the two standards are different
+atom	d	history's own standard of evidence directs it, on every question that both history and science address and on which science gives a verdict (such as the age of an object), to accept science's verdict over any conflicting testimony
+atom	f	on at least one question that both history and science address, history's final verdict, after applying its own standard, differs from science's verdict
+# name: deference by rank: history's standard differs in its evidence and its reach, not in shared verdicts
+atom	r	history's standard counts testimony and documents as evidence in their own right, ranking them by independence and closeness to the event, while science's standard does not count testimony as evidence about nature at all
+atom	g	there is at least one question that history addresses and science does not settle, such as what an agent intended or what a text meant, on which history's standard still yields a final verdict
+P1	-	d
+P2	-	d -> !f
+P3	-	r
+P4	-	g
+P5	-	(r & g) -> s
+# why P1: Source criticism ranks a physical measurement of the object above any later report, so deferring to science on shared questions is an output of history's own rule and not a surrender of it.
+# why P2: If history's own ranking places science's verdict first on every shared question, then history's final verdict there is science's verdict, so the two cannot diverge on any shared question.
+# why P3: Only history admits testimony as evidence. It weighs a chronicle against a charter by asking who reported what and how far each stood from the event, and science has no such test.
+# why P4: Many questions that history must answer lie wholly outside science's verdicts, such as why a council was summoned or what a treaty clause was taken to mean.
+# why P5: Two standards are genuinely different when they admit different kinds of evidence and that difference decides some verdicts. History's admission of testimony meets this condition on the questions science leaves open.
+# gives up: P3 (s -> f). It seemed true because a difference that never shows in any verdict would be a difference in name only. That much is right, but the difference shows where history judges and science is silent. It need not show where both judge, and history's own rank-ordering explains why the two never part on shared questions.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

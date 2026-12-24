@@ -1,0 +1,18 @@
+atom	ruth_can	Ruth, now in advanced dementia, is able to release her husband from his promise to always take her to Sunday Mass
+atom	proxy_can	Someone other than Ruth, such as her guardian, her priest or her husband himself acting on her behalf, has the power to release the husband from that promise
+atom	harmful	Being taken to Mass now causes Ruth serious and lasting distress, with no compensating good to her that she can now experience
+atom	can_end	The promise's force on the husband can now come to an end without his breaking it
+# name: lapse by the promise's own limit, not by release
+atom	beyond_scope	The situation lies outside what the promise was ever given to cover: keeping it now serves none of the promisee's ends that the promise was made to serve and works only against her, so both parties, when it was made, would have understood it as not reaching this case
+P1	-	!ruth_can
+P2	-	!proxy_can
+P3	-	harmful
+P4	-	harmful -> beyond_scope
+P5	-	beyond_scope -> can_end
+# why P1: Releasing a promise is an act of normative power that requires grasping what is given up, and Ruth can no longer grasp what the promise was or what cancelling it would mean.
+# why P2: The claim a promise creates belongs to the promisee alone, so no guardian, priest or promisor can waive it on her behalf.
+# why P3: This is the case as it stands: each Sunday she is frightened and resists, and the faith the Mass served is no longer something she can live.
+# why P4: A promise made for someone's good carries that good in its content; when keeping it brings only lasting distress and no good she can now have, the case has passed beyond what the promise was given to cover.
+# why P5: What a promise never covered it cannot bind, so once the case lies beyond its scope the husband who stops is not breaking it; the promise has run its course.
+# gives up: the puzzle's P5, that a promise's force ends only through release by someone with standing. It seemed true because it rightly blocks promisors from slipping out whenever keeping a promise gets hard. But release is not the only way a promise ends: it can also run out at the edge of its own content. That edge is fixed by the promise as it was made, not by anyone's present will, and here it is set by the promisee's good, not the promisor's burden. So no one gains a self-serving loophole. The husband is not released; the promise simply never reached this Sunday.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,42 @@
+modes.d/1.theory.1: theory/takes: P1: P1 says it
+modes.d/1.theory.1: theory/derives: P2: from postulates none of which says it alone
+modes.d/1.theory.1: theory/takes: P3: P4 says it
+modes.d/1.theory.1: theory/denies: P4
+modes.d/1.theory.1: theory/takes: P5: P5 says it
+modes.d/1.theory.1: theory/answers TDT-T
+modes.d/1.theory.1: theory/coherent 1
+modes.d/1.theory.1: theory/postulates 5
+modes.d/1.theory.1: theory/terms 1
+modes.d/1.theory.1: theory/idle-terms 0
+modes.d/1.theory.1: theory/derives 1
+modes.d/1.theory.1: theory/takes 3
+modes.d/1.theory.1: theory/denies 1
+modes.d/1.theory.1: theory/open 0
+modes.d/1.theory.2: theory/takes: P1: P1 says it
+modes.d/1.theory.2: theory/derives: P2: from postulates none of which says it alone
+modes.d/1.theory.2: theory/takes: P3: P2 says it
+modes.d/1.theory.2: theory/denies: P4
+modes.d/1.theory.2: theory/takes: P5: P3 says it
+modes.d/1.theory.2: theory/answers TDT-T
+modes.d/1.theory.2: theory/coherent 1
+modes.d/1.theory.2: theory/postulates 6
+modes.d/1.theory.2: theory/terms 2
+modes.d/1.theory.2: theory/idle-terms 0
+modes.d/1.theory.2: theory/derives 1
+modes.d/1.theory.2: theory/takes 3
+modes.d/1.theory.2: theory/denies 1
+modes.d/1.theory.2: theory/open 0
+modes.d/1.theory.other: theory/takes: P1: P1 says it
+modes.d/1.theory.other: theory/derives: P2: from postulates none of which says it alone
+modes.d/1.theory.other: theory/denies: P3
+modes.d/1.theory.other: theory/derives: P4: from postulates none of which says it alone
+modes.d/1.theory.other: theory/takes: P5: P5 says it
+modes.d/1.theory.other: theory/answers TD-DT
+modes.d/1.theory.other: theory/coherent 1
+modes.d/1.theory.other: theory/postulates 5
+modes.d/1.theory.other: theory/terms 1
+modes.d/1.theory.other: theory/idle-terms 0
+modes.d/1.theory.other: theory/derives 2
+modes.d/1.theory.other: theory/takes 2
+modes.d/1.theory.other: theory/denies 1
+modes.d/1.theory.other: theory/open 0

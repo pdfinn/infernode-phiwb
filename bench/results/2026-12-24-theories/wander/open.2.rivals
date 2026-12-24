@@ -1,0 +1,10 @@
+open.d/2.theory.1: rival/alike: open.d/2.theory.2: they allow the same cases: the puzzle cannot tell them apart
+open.d/2.theory.1: rival/stronger: open.d/2.theory.other: the other allows, and it does not, the case where nothing is true and ruth_can, proxy_can, harmful, can_end false
+open.d/2.theory.2: rival/stronger: open.d/2.theory.other: the other allows, and it does not, the case where nothing is true and ruth_can, proxy_can, harmful, can_end false
+rival/theories 3
+rival/kinds 2
+rival/alike 1
+rival/stronger 2
+rival/weaker 0
+rival/contrary 0
+rival/differs 0

@@ -25,6 +25,7 @@ test:V:	install
 	tests/run.sh
 	tests/argue_test.sh
 	tests/senses_test.sh
+	tests/theorize_test.sh
 	tests/claims_test.sh
 	tests/audit_test.sh
 	tests/read_test.sh

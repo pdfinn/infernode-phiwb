@@ -861,6 +861,61 @@ Gassendi's *Objections*, which are parts of the *Meditations*. Whether a
 cited chapter says what the key says it does is still for someone with
 the book.
 
+## Building theories (24 December 2026)
+
+[docs/THEORY.md](../docs/THEORY.md) has the tools. Results:
+`results/2026-12-24-theories/`. One day's trials, small ones.
+
+**Invented puzzles** (`tools/worlds.py`): a people whose one word covers
+two notions, each with a rule of its own over four features; sayings
+that all use the one word; five of the sixteen cases ruled on. No model has
+read about them, and the right theory is known. A theory is scored on
+all 32 judgements. `tools/rounds.py` adds a ruling after each round.
+`claude-opus-5-5`, with `sonnet` as the second builder in the first two
+rows; six puzzles, one run of each. (The columns are the first
+builder's or the held theory's.)
+
+| After each round | 5 cases told | 8 told | Right on all 32, of 6 |
+|---|---|---|---|
+| a case at random | 158 of 192 | 166 | 1, after 9 |
+| the case that parts the two, until they agree | 160 | none got so far | 0 |
+| the case that parts a held theory from a dissenter | 162 | 173 | 2, after 10 and 11 |
+
+- **Two builders agreeing means little.** In the second row the two
+  agreed in all six puzzles, after 0 to 2 rounds, on theories with 25 to
+  30 of 32 right.
+- **A dissenter's case was not shown to be better than one at random**:
+  173 to 166 is within what the starts differ by, and at nine cases the
+  five puzzles that have both are 146 and 145. It keeps going where
+  agreement stops. With no list of cases to draw from, as in
+  philosophy, it is also a way to find one.
+- **Sending a theory back** mended sonnet's drafts: on four other puzzles
+  three of its four gave no theory that could be read when none was sent
+  back, and all four did when they were.
+- One theory passed the checker by saying nothing of any case; silence
+  on a judged case is a fault since.
+- GPT was left out: its service refused many requests ("Request
+  blocked").
+
+**Left to itself** (`phil/wander -r 2 -n 2`, `claude-opus-5-5`), once
+with no subject and once with the dispute whether ways of understanding
+are sealed from each other. It chose a promise made to someone before
+her dementia. Its second puzzles went for what the first theories had
+leaned on: how a promise ends if nobody is left who can release it; and
+what is left of history's own standard if by that standard it always
+yields to science. The questions are good ones and near to known work
+(Dworkin on earlier wishes, for one); nobody has judged them. Of twelve
+theories eight are bare: `phil/weigh` finds they say what the puzzle
+does with one claim struck out. The other four leave the facts of the
+case open and state a rule.
+
+**A fault found on the way**: every emulator of one `ROOT` shares its
+`/tmp`, and process numbers repeat, so two runs at once could take each
+other's working files; `./phil` gives each a `/tmp` of its own since.
+Earlier results are not touched: `phil/argue` keeps nothing there, and
+`phil/read` only an empty directory, so that a clash could have cost a
+reading and not changed one.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

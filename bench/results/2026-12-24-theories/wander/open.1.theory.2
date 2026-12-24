@@ -1,0 +1,18 @@
+atom	same	Ruth, now in advanced dementia, is the same person as the Ruth to whom her husband promised to always take her to Sunday Mass
+atom	wants	Ruth now sincerely and persistently wants not to be taken to Mass
+atom	waived	Ruth has released her husband from his promise to take her to Sunday Mass
+atom	binding	The husband's promise still gives him a reason to take Ruth to Sunday Mass
+# name: release takes standing, not wanting
+atom	authority	Ruth can now use her power over the promise: she grasps what was promised to her and that, by objecting, she would be cancelling his duty rather than just refusing an outing
+atom	incapacity	Ruth's dementia is advanced enough that she can no longer grasp what the promise was or what giving it up would mean
+P1	-	waived -> authority
+P2	-	incapacity -> !authority
+P3	-	incapacity
+P4	-	!waived -> binding
+# why P1: Releasing someone from a promise is an act of normative power, not a feeling, so only someone who can grasp what she is giving up can perform it.
+# why P2: Someone who cannot grasp what the promise was cannot knowingly give it up, however strongly she wants something else.
+# why P3: This is the fact of the case: advanced dementia has taken away her understanding of the promise and of what cancelling it would mean.
+# why P4: A promise keeps giving its promisor reasons until its promisee releases it; a change in her mind alone does not end it.
+# gives up: P3 of the puzzle, the step from her sincere wish to her release. It seemed true because a wish not to have a promise kept usually is a release. With an ordinary promisee who understands the promise, wanting it broken and saying so is exactly how one waives it. The child case fits as well, since a child does understand what giving up a promised outing means. The step fails only when the person can no longer grasp what she would be giving up, which is precisely the situation Ruth's promise was made to cover. So she can be the same person, and her wish can be real, yet she has not released him, and the promise still binds. Her distress may still give him other reasons, from her present wellbeing, to weigh against the promise. It does not cancel the promise.
+# settles: Someone who cannot understand a promise, such as a person in a coma, cannot release it either. The promise then stands until someone with standing ends it.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

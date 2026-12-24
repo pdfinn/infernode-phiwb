@@ -1,0 +1,26 @@
+# name: says nothing
+P1	-	enva <-> salt
+
+=====
+Here is a theory.
+# name: two notions
+atom	bound	it is bound to its maker's house
+P1	-	salt <-> !made
+P2	-	carried <-> bound
+P3	-	bound <-> night
+P4	-	enva <-> salt
+
+=====
+Here is a theory.
+# name: two notions
+atom	bound	it is bound to its maker's house
+P1	-	salt <-> !made
+P2	-	carried <-> bound
+P3	-	bound <-> night
+P4	-	enva <-> salt
+
+=====
+# name: another
+P1	-	salt <-> !made
+P2	-	carried <-> (night | !made)
+

@@ -107,6 +107,10 @@ jobs:
       working-directory: infernode-phiwb
       run: tests/senses_test.sh
 
+    - name: phil/theorize, theories sent back until the prover finds no fault
+      working-directory: infernode-phiwb
+      run: tests/theorize_test.sh
+
     - name: phil/claims, what a source claims
       working-directory: infernode-phiwb
       run: tests/claims_test.sh

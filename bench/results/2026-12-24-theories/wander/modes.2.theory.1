@@ -1,0 +1,18 @@
+atom	s	history and natural science each judge what is true by a standard of their own, and the two standards are different
+atom	d	history's own standard of evidence directs it, on every question that both history and science address and on which science gives a verdict (such as the age of an object), to accept science's verdict over any conflicting testimony
+atom	f	on at least one question that both history and science address, history's final verdict, after applying its own standard, differs from science's verdict
+# name: difference of grounds and reach, not of shared verdicts
+atom	r	history's standard ranks evidence by an order of its own (independence from report, nearness to the event) that is not derived from science's rules, so that even where it accepts a scientific result it accepts it for a reason of that order
+atom	u	history's standard yields verdicts on some questions on which science gives no verdict at all (motives, meanings, who said what to whom)
+P1	-	d
+P2	-	d -> !f
+P3	-	d -> r
+P4	-	u
+P5	-	(r & u) -> s
+# why P1: Source criticism, applied consistently, places a measurement of the object above any later report about it, so deference on shared questions is history's own rule.
+# why P2: A standard that hands every shared question over to science's verdict must end, on those questions, where science ends.
+# why P3: History defers because its own ranking puts the measurement first, not because some rule from outside overrides it, so deference shows that history ranks evidence by an order of its own.
+# why P4: Most of what history judges consists of intentions, meanings and testimony about deeds that leave no measurable trace, and science gives no verdict on these.
+# why P5: Two standards are distinct when they rest on different grounds and reach different questions. Neither needs to contradict the other where both reach.
+# gives up: P3, the claim that distinct standards must disagree on some shared question. It seemed true because standards that give the same verdict on every shared question and reach no further would differ only in name. History's standard does reach further, and it also agrees with science for its own reasons. So the difference lies in grounds and in reach, not in clashing verdicts.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

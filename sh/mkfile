@@ -8,14 +8,19 @@ SCRIPTS=\
 	claims\
 	drive\
 	mend\
+	puzzled\
 	read\
 	readable\
+	rival\
 	scope\
 	senses\
 	settle\
 	shape\
 	texts\
 	tree\
+	theorize\
+	wander\
+	weigh\
 
 DISBIN=../dis/phil
 

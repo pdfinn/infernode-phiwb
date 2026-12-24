@@ -1,0 +1,11 @@
+atom	borrowed	the thing was borrowed
+atom	broken	the thing has been broken
+atom	given	the thing was given away
+atom	won	the thing was won in a game
+atom	bormi	the thing is bormi, as the Kerodri say
+atom	youngest	it is passed to the youngest
+atom	salt	salt is put on it
+P1	-	given -> !bormi
+P2	-	bormi <-> salt
+P3	-	bormi <-> youngest
+P4	-	!broken -> !bormi

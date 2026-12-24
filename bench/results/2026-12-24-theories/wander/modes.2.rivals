@@ -1,0 +1,10 @@
+modes.d/2.theory.1: rival/alike: modes.d/2.theory.2: they allow the same cases: the puzzle cannot tell them apart
+modes.d/2.theory.1: rival/contrary: modes.d/2.theory.other: it allows, and the other does not, the case where s, d true and f false; the other allows, and it does not, the case where s, f true and d false
+modes.d/2.theory.2: rival/contrary: modes.d/2.theory.other: it allows, and the other does not, the case where s, d true and f false; the other allows, and it does not, the case where s, f true and d false
+rival/theories 3
+rival/kinds 2
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 2
+rival/differs 0

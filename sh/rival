@@ -1,0 +1,125 @@
+#!/dis/sh.dis
+# phil/rival [-a atoms] puzzle theory theory ... - theories of one puzzle set against
+# each other, by phil/prove and no model.
+#
+# What a theory says of the puzzle is the cases it allows: the ways the
+# puzzle's own atoms can be true and false together, whatever is made of
+# the theory's own.  So theories in different terms can be compared.
+# Each pair, at the first's file, is one of
+#
+#	a.logic: rival/alike: b.logic: ...	they allow the same cases: the puzzle cannot tell them apart
+#	a.logic: rival/stronger: b.logic: ...	it says all b does, and more
+#	a.logic: rival/weaker: b.logic: ...
+#	a.logic: rival/contrary: b.logic: ...	no case is allowed by both
+#	a.logic: rival/differs: b.logic: ...	each allows a case the other does not
+#
+# with a case that decides between them, the one with the fewest claims
+# true: what a thought experiment would have to be about.  The counts
+# are rival/theories, how many of them are different (rival/kinds), and
+# rival/alike, stronger, weaker, contrary and differs.
+#
+# -a compares them only on the atoms named (blanks between them): on
+# what is to be judged, say, and not on what each calls it.
+#
+# Two that are alike need not be one theory.  They may give different
+# reasons, and part over something the puzzle has no word for: then it is
+# the puzzle that wants another atom.
+#
+# It is for theories in propositional logic, of a puzzle of ten atoms or
+# fewer: it tries every case.
+load std
+args=$*
+about=()
+if {~ ${hd $args} -a} {
+	about=${hd ${tl $args}}
+	args=${tl ${tl $args}}
+}
+if {~ $#args 0 1 2} {
+	echo 'usage: phil/rival [-a atoms] puzzle theory theory ...' >[1=2]
+	raise fail:usage
+}
+puzzle=${hd $args}
+for f in $args {
+	if {! ftest -f $f} {
+		echo 'phil/rival: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+if {grep -s '^(atom	[^	]*\(|domain|logic)' $args} {
+	echo 'phil/rival: only theories in propositional logic can be compared case by case' >[1=2]
+	raise 'fail:not propositional'
+}
+tmp=/tmp/phil.rival.^${pid}
+mkdir -p $tmp
+n=0
+all=()
+grep '^atom	' $puzzle > $tmp/atoms
+if {! ~ $#about 0} {
+	echo $about | awk '{ for(i = 1; i <= NF; i++) print "atom\t" $i "\t-" }' > $tmp/atoms
+}
+for t in ${tl $args} {
+	n=`{echo $n^' + 1' | calc}
+	awk -F '	' '
+		FILENAME == ARGV[1] && $1 == "atom" { a[++na] = $2 }
+		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p = p (p == "" ? "" : " ") $1 }
+		END {
+			if(na > 10) { print "phil/rival: more than ten atoms" > "/fd/2"; exit 1 }
+			for(k = 0; k < 2^na; k++) {
+				x = k; row = ""; f = ""
+				for(i = 1; i <= na; i++) {
+					b = x % 2; x = int(x / 2)
+					row = row b
+					f = f (i > 1 ? " & " : "") (b ? "" : "!") a[i]
+				}
+				print row "\t" p "\t!(" f ")"
+			}
+		}' $tmp/atoms $t > $tmp/q
+	phil/prove -Q $tmp/q $t > $tmp/$n >[2=1]
+	all=($all $tmp/$n)
+}
+echo ${tl $args} | tr ' ' '
+' > $tmp/names
+awk '
+	FILENAME == ARGV[1] { name[++nt] = $0; next }
+	FILENAME == ARGV[2] { if($1 == "atom") a[++na] = $2; next }
+	FILENAME != last { last = FILENAME; t++ }
+	$1 == "entails/inconsistent" { none[t] = 1 }
+	$1 ~ /^entails\/(yes|no)$/ { if(!($2 in seen)) { seen[$2] = 1; row[++nr] = $2 } ; ok[t, $2] = $1 == "entails/no" }
+	function told(r,   i, s, u) {
+		for(i = 1; i <= na; i++) if(substr(r, i, 1) == "1") s = s (s == "" ? "" : ", ") a[i]; else u = u (u == "" ? "" : ", ") a[i]
+		return (s == "" ? "nothing is true" : s " true") (u == "" ? "" : " and " u " false")
+	}
+	function ones(r,   s) { s = r; return gsub(/1/, "", s) }
+	END {
+		for(i = 1; i <= nt; i++) {
+			if(none[i]) { print name[i] ": rival/incoherent: its postulates cannot all be true"; continue }
+			new = 1
+			for(j = 1; j < i; j++) if(!none[j]) {
+				ij = ji = both = 0; ci = cj = ""
+				for(k = 1; k <= nr; k++) {
+					x = ok[i, row[k]]; y = ok[j, row[k]]
+					if(x && y) both++
+					if(x && !y) { ij++; if(ci == "" || ones(row[k]) < ones(ci)) ci = row[k] }
+					if(y && !x) { ji++; if(cj == "" || ones(row[k]) < ones(cj)) cj = row[k] }
+				}
+				v = !ij && !ji ? "alike" : !both ? "contrary" : !ij ? "weaker" : !ji ? "stronger" : "differs"
+				if(v == "alike") new = 0
+				m = "they allow the same cases: the puzzle cannot tell them apart"
+				if(v != "alike") {
+					m = ""
+					if(cj != "") m = "it allows, and the other does not, the case where " told(cj)
+					if(ci != "") m = m (m == "" ? "" : "; ") "the other allows, and it does not, the case where " told(ci)
+				}
+				print name[j] ": rival/" v ": " name[i] ": " m
+				c[v]++
+			}
+			if(new) kinds++
+			th++
+		}
+		print "rival/theories " th+0
+		print "rival/kinds " kinds+0
+		split("alike stronger weaker contrary differs", w, " ")
+		for(i = 1; i <= 5; i++) print "rival/" w[i] " " c[w[i]]+0
+	}' $tmp/names $tmp/atoms $all
+rm -rf $tmp
+exit

@@ -1,0 +1,10 @@
+modes.d/1.theory.1: rival/same: modes.d/1.theory.2: they allow the same cases: one theory in two vocabularies
+modes.d/1.theory.1: rival/contrary: modes.d/1.theory.other: it allows, and the other does not, the case where s, c, n true and o false; the other allows, and it does not, the case where s, c true and n, o false
+modes.d/1.theory.2: rival/contrary: modes.d/1.theory.other: it allows, and the other does not, the case where s, c, n true and o false; the other allows, and it does not, the case where s, c true and n, o false
+rival/theories 3
+rival/kinds 2
+rival/same 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 2
+rival/differs 0

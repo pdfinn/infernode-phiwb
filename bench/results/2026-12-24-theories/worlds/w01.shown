@@ -1,0 +1,10 @@
+r01a	!given & !burnt & !childnamed & made	carried
+r01b	!given & !burnt & !childnamed & made	youngest
+r02a	!given & !burnt & childnamed & !made	!carried
+r02b	!given & !burnt & childnamed & !made	youngest
+r03a	!given & !burnt & childnamed & made	carried
+r03b	!given & !burnt & childnamed & made	youngest
+r06a	!given & burnt & childnamed & !made	carried
+r06b	!given & burnt & childnamed & !made	!youngest
+r14a	given & burnt & childnamed & !made	carried
+r14b	given & burnt & childnamed & !made	!youngest

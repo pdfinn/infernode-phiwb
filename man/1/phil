@@ -174,6 +174,64 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I document
 .I reading ...
 .br
+.B phil/theorize
+[
+.B -1
+] [
+.B -n
+.I builders
+] [
+.B -m
+.I model
+] [
+.B -r
+.I rulings
+] [
+.B -a
+.I held ...
+]
+.B -o
+.I out puzzle.md puzzle.logic
+.br
+.B phil/weigh
+[
+.B -f
+] [
+.B -r
+.I rulings
+] [
+.B -n
+.I held
+]
+.I puzzle theory ...
+.br
+.B phil/rival
+[
+.B -a
+.I atoms
+]
+.I puzzle theory theory ...
+.br
+.B phil/puzzled
+[
+.B -f
+]
+.I logicfile
+.br
+.B phil/wander
+[
+.B -r
+.I rounds
+] [
+.B -n
+.I builders
+] [
+.B -m
+.I model
+]
+.B -o
+.I dir subject
+.br
 .B phil/senses
 [
 .B -x
@@ -723,6 +781,101 @@ does, and is not run by
 The answers are kept in
 .IB logicfile .senses ,
 with the model, the instructions' hash and the date.
+.TP
+.B phil/theorize
+Theories that resolve a puzzle: claims, in
+.IR puzzle.logic ,
+that cannot all be true, and
+.IR puzzle.md ,
+the same in words.
+Each is written by a builder of its own
+.RB ( -n
+of them), a
+.I phil/read
+reader blind to the others, with the instructions in
+.BR /lib/phil/theorize .
+One in which
+.B phil/weigh -f
+finds a fault goes back, twice at most
+.RB ( -1 :
+none does).
+.I Rulings
+are cases already judged, a line each: an id, the facts and the
+judgement, formulas in the puzzle's atoms, separated by tabs.
+.B -a
+names a theory held (again for another), shown to the builder, who is
+asked for one that judges some case differently.
+.TP
+.B phil/weigh
+What a theory does to a puzzle, by
+.I prove
+and no model:
+each claim is
+.B theory/derives
+(from postulates none of which says it alone),
+.B takes
+(one says it),
+.B denies
+or
+.BR open ;
+each ruling is right,
+.BR theory/wrong ,
+.B silent
+or
+.B excludes
+(the theory says there can be no such case).
+.BR theory/incoherent ,
+.B idle
+(a postulate the others give) and
+.B idle-term
+(a notion without which every answer is the same) are faults of its own.
+.B theory/bare
+is one that says of the puzzle's atoms what the puzzle does with one claim
+struck out, and no more.
+.B theory/not-new
+judges every case as one held
+.RB ( -n )
+does.
+.B -f
+says only the faults.
+.TP
+.B phil/rival
+Sets theories of one puzzle against each other by the cases each allows,
+whatever terms of its own it has:
+.B rival/alike
+(the puzzle cannot tell them apart),
+.BR stronger ,
+.BR weaker ,
+.B contrary
+(no case is allowed by both) or
+.BR differs ,
+with a case that parts them.
+.B -a
+compares them on those atoms only.
+It tries every case, so it takes propositional theories of a puzzle of
+ten atoms or fewer.
+.TP
+.B phil/puzzled
+Whether the claims of a file are a puzzle: they cannot all be true
+.RB ( puzzle/consistent
+if they can), none cannot be true by itself
+.RB ( false )
+and the others do not clash without it
+.RB ( idle ).
+.TP
+.B phil/wander
+From a
+.IR subject ,
+a file, finds a puzzle (the instructions are
+.BR /lib/phil/puzzle ),
+has theories built and one more that must differ, weighs them and sets
+them against each other, and looks for the next puzzle in what they leave
+unsettled,
+.I rounds
+times.
+Everything is kept in
+.IR dir .
+It is a script of the commands above.
 .TP
 .B phil/scope
 Whether the argument read in
@@ -2501,6 +2654,16 @@ fetches
 instructions to the model when
 .I claims
 reads what a document claims
+.TP
+.B /lib/phil/theorize
+instructions to the model when
+.I theorize
+has a theory built
+.TP
+.B /lib/phil/puzzle
+instructions to the model when
+.I wander
+looks for a puzzle
 .TP
 .B /lib/phil/senses
 instructions to the model when

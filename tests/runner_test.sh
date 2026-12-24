@@ -53,5 +53,13 @@ openai http://127.0.0.1:$port2/v1 reader-b" "$here/phil" argue -k 3 -o readers.l
 	grep -q 'You are helping check the reasoning' "$tmp/requests" || no 'the fake API was not sent /lib/phil/argue'
 	[ -f "$tmp/sample.md.logic" ] || no 'the logic file was not kept'
 fi
+# each run has a /tmp of its own: runs at once would share ROOT's, and
+# process numbers with it
+mark=$ROOT/tmp/phil.runner.$$.logic
+cp data/theory/idle.logic "$mark"
+out=$(./../phil puzzled "/tmp/${mark##*/}" 2>&1) && no "a run sees another's files in /tmp: $out"
+rm -f "$mark"
+n=$(for i in 1 2 3 4 5 6; do ./../phil weigh data/theory/puzzle.logic data/theory/good.logic & done 2>&1 | grep -c 'theory/coherent 1')
+[ "$n" = 6 ] || no "six runs at once: $n answered"
 [ $fail = 0 ] && echo 'runner: ok'
 exit $fail

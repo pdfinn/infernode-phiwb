@@ -71,8 +71,12 @@ cmd=$1
 shift
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/phil.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
+mkdir "$tmp/tmp"
 cat > "$tmp/run" <<'E'
 load std
+# a /tmp of its own: every emulator of one ROOT has the same one, and
+# the same process numbers to name its files by
+bind -c $4/tmp /tmp
 run $1/philns $1 $2
 cd $3
 t=$4
@@ -131,7 +135,7 @@ cite|texts)
 	echo 'webs=1' > "$tmp/setup"
 	proxies
 	;;
-argue|senses|claims|read|settle)
+argue|senses|claims|read|settle|theorize|wander)
 	(
 	umask 077
 	: > "$tmp/setup"

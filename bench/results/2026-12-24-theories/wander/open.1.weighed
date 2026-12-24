@@ -1,0 +1,42 @@
+open.d/1.theory.1: theory/open: P1: neither it nor its denial follows
+open.d/1.theory.1: theory/open: P2: neither it nor its denial follows
+open.d/1.theory.1: theory/open: P3: neither it nor its denial follows
+open.d/1.theory.1: theory/takes: P4: P3 says it
+open.d/1.theory.1: theory/derives: P5: from postulates none of which says it alone
+open.d/1.theory.1: theory/answers ???TD
+open.d/1.theory.1: theory/coherent 1
+open.d/1.theory.1: theory/postulates 4
+open.d/1.theory.1: theory/terms 2
+open.d/1.theory.1: theory/idle-terms 0
+open.d/1.theory.1: theory/derives 1
+open.d/1.theory.1: theory/takes 1
+open.d/1.theory.1: theory/denies 0
+open.d/1.theory.1: theory/open 3
+open.d/1.theory.2: theory/open: P1: neither it nor its denial follows
+open.d/1.theory.2: theory/open: P2: neither it nor its denial follows
+open.d/1.theory.2: theory/open: P3: neither it nor its denial follows
+open.d/1.theory.2: theory/derives: P4: from postulates none of which says it alone
+open.d/1.theory.2: theory/derives: P5: from postulates none of which says it alone
+open.d/1.theory.2: theory/answers ???DD
+open.d/1.theory.2: theory/coherent 1
+open.d/1.theory.2: theory/postulates 4
+open.d/1.theory.2: theory/terms 2
+open.d/1.theory.2: theory/idle-terms 0
+open.d/1.theory.2: theory/derives 2
+open.d/1.theory.2: theory/takes 0
+open.d/1.theory.2: theory/denies 0
+open.d/1.theory.2: theory/open 3
+open.d/1.theory.other: theory/open: P1: neither it nor its denial follows
+open.d/1.theory.other: theory/open: P2: neither it nor its denial follows
+open.d/1.theory.other: theory/takes: P3: P1 says it
+open.d/1.theory.other: theory/open: P4: neither it nor its denial follows
+open.d/1.theory.other: theory/derives: P5: from postulates none of which says it alone
+open.d/1.theory.other: theory/answers ??T?D
+open.d/1.theory.other: theory/coherent 1
+open.d/1.theory.other: theory/postulates 3
+open.d/1.theory.other: theory/terms 1
+open.d/1.theory.other: theory/idle-terms 0
+open.d/1.theory.other: theory/derives 1
+open.d/1.theory.other: theory/takes 1
+open.d/1.theory.other: theory/denies 0
+open.d/1.theory.other: theory/open 3

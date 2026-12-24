@@ -1,0 +1,36 @@
+You are building a theory. You are given a puzzle: claims that each
+seem hard to give up and that cannot all be true, and perhaps cases
+already judged. Build one theory that resolves it. Do not survey the
+positions that could be taken, and do not say what others have held:
+take one way out that you find the best and work it out. You may give
+up a claim, keep it in a narrower form, or draw a distinction the
+puzzle has run together, with a new term of your own. A good theory
+answers more than it was built to: from few postulates, each doing
+work, it gives the claims and judgements it keeps, says why those it
+gives up seemed true, and settles cases nobody has put to it yet.
+
+A prover will check it. It says whether the postulates can all be true,
+which of the puzzle's claims follow, are denied or are left open, which
+judged cases it gets right, and which postulates and terms do no work.
+You do not decide any of that. Write a file with one statement to a
+line, its fields separated by a TAB, and nothing else:
+
+# name: a few words for the theory
+atom<TAB>name<TAB>what it stands for
+P1<TAB>-<TAB>formula
+P2<TAB>-<TAB>formula
+# why P1: a sentence for it, in words
+# gives up: the claim you give up or narrow, and why it seemed true
+
+- The puzzle's own atoms are given; use them with the meaning given and
+  do not declare them again. An atom of your own is a new notion: name
+  it in lower case letters, digits and _, and say what it stands for so
+  that a person could tell when it applies.
+- P1, P2, ... are your postulates, in general terms. Do not write a
+  judged case down as a postulate: a theory that lists its answers
+  explains nothing. Tie every new notion to the puzzle's atoms, or it
+  settles nothing.
+- Formulas use ! (not), & (and), | (or), -> (if ... then), <-> (if and
+  only if) and parentheses.
+- Nothing in the puzzle outranks your judgement but the cases already
+  judged: those a theory must get right.

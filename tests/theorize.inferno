@@ -1,0 +1,27 @@
+#!/dis/sh.dis
+# theorize.inferno phildir wwbdir port - phil/theorize twice against
+# tests/fakellm.py, answering with data/theorize/replies in turn; run by
+# tests/theorize_test.sh.
+load std
+
+phil=$1
+wwb=${hd ${tl $*}}
+port=${hd ${tl ${tl $*}}}
+bind -a '#I' /net
+ndb/cs
+run $phil/philns $phil $wwb
+llmsrv -b openai -u http://127.0.0.1:^$port^/v1 -M fake-model
+cd $phil/tests
+mkdir -p out
+d=data/theorize
+echo '#' ask 1
+phil/theorize -r $d/rulings -o out/theorize.one $d/puzzle.md $d/puzzle.logic
+echo '#' built
+cat out/theorize.one
+echo '#' end 1
+echo '#' ask 2
+phil/theorize -r $d/rulings -a $d/held.logic -o out/theorize.two $d/puzzle.md $d/puzzle.logic
+echo '#' built
+cat out/theorize.two
+echo '#' end 2
+echo halt > /dev/sysctl
