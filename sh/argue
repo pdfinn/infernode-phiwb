@@ -601,7 +601,7 @@ if {! ~ $k 1} {
 				whos=($whos $iwho)
 			}
 		} {
-			echo '#' reading $i is left out: the prover still cannot read it
+			echo '#' reading $i, by $iwho, is left out: the prover still cannot read it
 		}
 	}
 	# the readings' models, named: agreement between two of one model
