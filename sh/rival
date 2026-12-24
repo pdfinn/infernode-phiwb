@@ -1,6 +1,6 @@
 #!/dis/sh.dis
-# phil/rival [-a atoms] puzzle theory theory ... - theories of one puzzle set against
-# each other, by phil/prove and no model.
+# phil/rival [-a atoms] [-i n] puzzle theory theory ... - theories of one puzzle set against
+# each other, by phil/entails and no model.
 #
 # What a theory says of the puzzle is the cases it allows: the ways the
 # puzzle's own atoms can be true and false together, whatever is made of
@@ -12,11 +12,12 @@
 #	a.logic: rival/weaker: b.logic: ...
 #	a.logic: rival/contrary: b.logic: ...	no case is allowed by both
 #	a.logic: rival/differs: b.logic: ...	each allows a case the other does not
+#	a.logic: rival/undecided: b.logic: ...	it was not settled what one of them allows
 #
 # with a case that decides between them, the one with the fewest claims
 # true: what a thought experiment would have to be about.  The counts
 # are rival/theories, how many of them are different (rival/kinds), and
-# rival/alike, stronger, weaker, contrary and differs.
+# rival/alike, stronger, weaker, contrary, differs and undecided.
 #
 # -a compares them only on the atoms named (blanks between them): on
 # what is to be judged, say, and not on what each calls it.
@@ -25,17 +26,28 @@
 # reasons, and part over something the puzzle has no word for: then it is
 # the puzzle that wants another atom.
 #
-# It is for theories in propositional logic, of a puzzle of ten atoms or
-# fewer: it tries every case.
+# It tries every case, so the puzzle may have ten atoms or fewer.  Where atoms
+# are of individuals (kept(x), owed(x,y)) and theories speak of all and
+# some, a case is one individual, or two where an atom relates them (-i n
+# for n; those the puzzle names are among them), and all that is so of them
+# in the puzzle's atoms, whatever else there may be; ten such facts or
+# fewer.  Theories no such case parts are asked of each other's postulates, those
+# in the puzzle's own atoms: one that does not say what the other
+# postulates differs from it, though it takes more individuals to show.
 load std
 args=$*
 about=()
-if {~ ${hd $args} -a} {
-	about=${hd ${tl $args}}
+people=0
+while {~ ${hd $args} -a -i} {
+	if {~ ${hd $args} -a} {
+		about=${hd ${tl $args}}
+	} {
+		people=${hd ${tl $args}}
+	}
 	args=${tl ${tl $args}}
 }
 if {~ $#args 0 1 2} {
-	echo 'usage: phil/rival [-a atoms] puzzle theory theory ...' >[1=2]
+	echo 'usage: phil/rival [-a atoms] [-i n] puzzle theory theory ...' >[1=2]
 	raise fail:usage
 }
 puzzle=${hd $args}
@@ -45,25 +57,71 @@ for f in $args {
 		raise 'fail:no file'
 	}
 }
-if {grep -s '^(atom	[^	]*\(|domain|logic)' $args} {
-	echo 'phil/rival: only theories in propositional logic can be compared case by case' >[1=2]
-	raise 'fail:not propositional'
+if {grep -s '^(domain|logic)	' $args} {
+	echo 'phil/rival: theories in modal logic, or of a fixed domain, cannot be compared case by case' >[1=2]
+	raise 'fail:not classical'
 }
 tmp=/tmp/phil.rival.^${pid}
 mkdir -p $tmp
 n=0
 all=()
-grep '^atom	' $puzzle > $tmp/atoms
-if {! ~ $#about 0} {
-	echo $about | awk '{ for(i = 1; i <= NF; i++) print "atom\t" $i "\t-" }' > $tmp/atoms
+# the facts a case is made of: each atom, of each individual or pair
+awk -F '	' -v 'about='^$"about -v 'people='^$people '
+	function add(p, k, got,   i) {
+		if(k == 0) { print "atom\t" p (got == "" ? "" : "(" got ")") "\t-"; return }
+		for(i = 1; i <= ni; i++) add(p, k-1, got (got == "" ? "" : ",") who[i])
+	}
+	$1 == "atom" {
+		a[++na] = $2; p = $2; k = 0
+		if(p ~ /\(/) { k = split(p, w, ","); sub(/\(.*/, "", p) }
+		a[na] = p; arity[na] = k; is[p] = 1
+		if(k > most) most = k
+		next
+	}
+	$1 ~ /^[PAC][0-9]*$/ { said = said " " $3 }
+	END {
+		# the individuals the puzzle names: what its atoms are of, and no all or some binds
+		gsub(/[∀∃]/, " all ", said)
+		n = split(said, w, /[^a-z0-9_(),]+/)
+		for(i = 1; i < n; i++) if(w[i] ~ /^\(*(all|some|every|each|forall|exists)$/) bound[w[i+1]] = 1
+		while(match(said, /[a-z][a-z0-9_]*\([a-z0-9_, ]*\)/)) {
+			t = substr(said, RSTART, RLENGTH); said = substr(said, RSTART+RLENGTH)
+			p = t; sub(/\(.*/, "", p); if(!(p in is)) continue
+			sub(/^[^(]*\(/, "", t); sub(/\).*/, "", t); gsub(/ /, "", t)
+			k = split(t, v, ",")
+			for(i = 1; i <= k; i++) if(!(v[i] in bound) && !(v[i] in had)) { had[v[i]] = 1; who[++ni] = v[i] }
+		}
+		if(people == 0) people = most > 1 ? 2 : 1
+		for(i = 1; ni < people; i++) { t = substr("abdefgh", i, 1); if(!(t in had)) who[++ni] = t }
+		m = split(about, w, " ")
+		if(m == 0) for(i = 1; i <= na; i++) add(a[i], arity[i], "")
+		for(j = 1; j <= m; j++) for(i = 1; i <= na; i++) if(a[i] == w[j]) add(a[i], arity[i], "")
+	}' $puzzle > $tmp/atoms
+# the theories' postulates that are in the puzzle's atoms
+> $tmp/plain
+i=0
+for t in ${tl $args} {
+	i=`{echo $i^' + 1' | calc}
+	awk -F '	' -v 't='^$i '
+		FILENAME == ARGV[1] { if($1 == "atom") { p = $2; sub(/\(.*/, "", p); old[p] = 1 } next }
+		$1 == "atom" { p = $2; sub(/\(.*/, "", p); if(!(p in old)) new[p] = 1 }
+		$1 ~ /^[PA][0-9]+$/ {
+			g = " " $3 " "; gsub(/[^a-z0-9_]/, " ", g); own = 0
+			for(p in new) if(index(g, " " p " ")) own = 1
+			if(!own) print t "." $1 "\t" $3
+		}' $puzzle $t >> $tmp/plain
+}
+if {! grep -s '^atom	[^	]*\(' $puzzle} {
+	> $tmp/plain
 }
 for t in ${tl $args} {
 	n=`{echo $n^' + 1' | calc}
 	awk -F '	' '
 		FILENAME == ARGV[1] && $1 == "atom" { a[++na] = $2 }
 		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p = p (p == "" ? "" : " ") $1 }
+		FILENAME == ARGV[3] { say[++ns] = $1; what[ns] = $2 }
 		END {
-			if(na > 10) { print "phil/rival: more than ten atoms" > "/fd/2"; exit 1 }
+			if(na > 10) { print "phil/rival: more than ten facts to a case: choose the atoms (-a)" > "/fd/2"; exit 1 }
 			for(k = 0; k < 2^na; k++) {
 				x = k; row = ""; f = ""
 				for(i = 1; i <= na; i++) {
@@ -73,8 +131,9 @@ for t in ${tl $args} {
 				}
 				print row "\t" p "\t!(" f ")"
 			}
-		}' $tmp/atoms $t > $tmp/q
-	phil/prove -Q $tmp/q $t > $tmp/$n >[2=1]
+			for(k = 1; k <= ns; k++) print "says." say[k] "\t" p "\t" what[k]
+		}' $tmp/atoms $t $tmp/plain > $tmp/q
+	phil/entails $tmp/q $t > $tmp/$n >[2=1]
 	all=($all $tmp/$n)
 }
 echo ${tl $args} | tr ' ' '
@@ -84,6 +143,8 @@ awk '
 	FILENAME == ARGV[2] { if($1 == "atom") a[++na] = $2; next }
 	FILENAME != last { last = FILENAME; t++ }
 	$1 == "entails/inconsistent" { none[t] = 1 }
+	$2 ~ /^says\./ { split($2, w, "."); x = w[2] "." w[3]; if(!(x in post)) { post[x] = w[2]; nm[x] = w[3]; list[++nl] = x }; says[t, x] = $1; next }
+	$1 == "entails/undecided" { hazy[t] = 1; next }
 	$1 ~ /^entails\/(yes|no)$/ { if(!($2 in seen)) { seen[$2] = 1; row[++nr] = $2 } ; ok[t, $2] = $1 == "entails/no" }
 	function told(r,   i, s, u) {
 		for(i = 1; i <= na; i++) if(substr(r, i, 1) == "1") s = s (s == "" ? "" : ", ") a[i]; else u = u (u == "" ? "" : ", ") a[i]
@@ -102,13 +163,34 @@ awk '
 					if(x && !y) { ij++; if(ci == "" || ones(row[k]) < ones(ci)) ci = row[k] }
 					if(y && !x) { ji++; if(cj == "" || ones(row[k]) < ones(cj)) cj = row[k] }
 				}
+				if(hazy[i] || hazy[j]) {
+					print name[j] ": rival/undecided: " name[i] ": of some cases it was not settled whether " (hazy[j] ? "it" : "the other") " allows them"
+					c["undecided"]++
+					continue
+				}
 				v = !ij && !ji ? "alike" : !both ? "contrary" : !ij ? "weaker" : !ji ? "stronger" : "differs"
-				if(v == "alike") new = 0
 				m = "they allow the same cases: the puzzle cannot tell them apart"
-				if(v != "alike") {
+				told1 = ""
+				li = lj = 0; left = ""
+				for(k = 1; k <= nl; k++) {
+					x = list[k]
+					if(post[x] == i && says[j, x] == "entails/no") lj = 1
+					if(post[x] == j && says[i, x] == "entails/no") li = 1
+					if(post[x] == i && says[j, x] == "entails/no") told1 = told1 (told1 == "" ? "" : "; ") "the other says " nm[x] ", and it does not"
+					if(post[x] == j && says[i, x] == "entails/no") told1 = told1 (told1 == "" ? "" : "; ") "it says " nm[x] ", and the other does not"
+					if(post[x] == i && says[j, x] == "entails/undecided" || post[x] == j && says[i, x] == "entails/undecided") left = nm[x]
+				}
+				# one that says all the other does of so few, and not all it says
+				if(v == "alike" && told1 != "") { v = li && lj ? "differs" : li ? "stronger" : "weaker"; m = "no case of so few individuals parts them, but " told1; short = 1 }
+				else short = 0
+				if(v == "stronger" && lj && !short || v == "weaker" && li && !short) v = "differs"
+				if(v == "alike") new = 0
+				if(v == "alike" && left != "") m = m ", so far as was settled (whether one says " left " of the other was not)"
+				if(v != "alike" && !short) {
 					m = ""
 					if(cj != "") m = "it allows, and the other does not, the case where " told(cj)
 					if(ci != "") m = m (m == "" ? "" : "; ") "the other allows, and it does not, the case where " told(ci)
+					if(told1 != "" && (ci == "" || cj == "") && v == "differs") m = m "; and of others, " told1
 				}
 				print name[j] ": rival/" v ": " name[i] ": " m
 				c[v]++
@@ -120,6 +202,7 @@ awk '
 		print "rival/kinds " kinds+0
 		split("alike stronger weaker contrary differs", w, " ")
 		for(i = 1; i <= 5; i++) print "rival/" w[i] " " c[w[i]]+0
+		if(c["undecided"]) print "rival/undecided " c["undecided"]
 	}' $tmp/names $tmp/atoms $all
 rm -rf $tmp
 exit

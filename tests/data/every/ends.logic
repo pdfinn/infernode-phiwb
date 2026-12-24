@@ -1,0 +1,6 @@
+# name: trust ends in someone who saw
+atom	trusts(x,y)	x takes y at their word because of someone
+atom	sees(x)	x has seen it for themselves
+P1	-	all x: all y: (trusts(x,y) -> !trusts(y,x))
+P2	-	all x: all y: (sees(x) -> !trusts(x,y))
+P3	-	some x: sees(x)

@@ -135,6 +135,10 @@ jobs:
       working-directory: infernode-phiwb
       run: tests/prove_z3_test.sh
 
+    - name: phil/entails against Z3, on random theories of all and some
+      working-directory: infernode-phiwb
+      run: tests/entails_z3_test.sh
+
     - name: Logic files rewritten, countermodels checked, tableaux closed
       working-directory: infernode-phiwb
       run: tests/format_test.sh

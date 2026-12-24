@@ -1,0 +1,16 @@
+# puzzle: Could a community in which each person believes something only because another member told them still contain anyone who is justified in believing it?
+atom	ja	Ann is justified in believing that the bridge is closed
+atom	jb	Ben is justified in believing that the bridge is closed
+atom	ta	Ann believes that the bridge is closed only because Ben told her so
+atom	tb	Ben believes that the bridge is closed only because Ann told him so
+atom	oa	Ann's belief that the bridge is closed has some support other than Ben's telling her so
+atom	ob	Ben's belief that the bridge is closed has some support other than Ann's telling him so
+P1	-	ja | jb
+P2	-	ta & tb
+P3	-	(ta -> !oa) & (tb -> !ob)
+P4	-	(!oa & !ob) -> !(ja | jb)
+# why P1: Ordinary people who have been told something by a trusted neighbour count as justified in believing it, so at least one of these two ordinary listeners must be.
+# why P2: The question is whether everyone could believe only what someone else told them, and in a community of two, that means each believes only on the other's word.
+# why P3: A belief held only because of one person's telling has no support besides that telling, since any other support would be part of why it is held.
+# why P4: Testimony passes on justification the teller already has and does not create any, so if neither belief has support beyond the other's telling, neither can be justified.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

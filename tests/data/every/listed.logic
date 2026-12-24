@@ -1,0 +1,6 @@
+# name: no more than the case of m
+atom	promise(x)	x is a promise
+atom	released(x)	the one promised has let the promiser off x
+atom	gone(x)	the one x was made to has died
+atom	binds(x)	x gives its maker a reason to keep it
+P1	-	promise(m) & !released(m) & binds(m)

@@ -1,0 +1,14 @@
+# puzzle: If a whole is nothing over its parts, must it have what all its parts have, and if so how can a sack of grains that each weigh under a gram itself weigh more?
+atom	grain(x)	x is one of the grains of rice in the sack on the table
+atom	light(x)	x weighs less than one gram
+atom	sack_light	the sack of rice on the table, taken as a whole, weighs less than one gram
+atom	reducible	the weight of the sack of rice is nothing over and above the weights of its grains: fixing the grains' weights fixes the sack's weight with no further fact
+P1	-	all x: (grain(x) -> light(x))
+P2	-	!sack_light
+P3	-	reducible
+P4	-	reducible -> ((all x: (grain(x) -> light(x))) -> sack_light)
+# why P1: each grain of rice, weighed alone on a fine scale, plainly comes in under a gram.
+# why P2: the sack holds a million grains and you can feel its heft in your arms.
+# why P3: no new mass appears when grains are poured together; the whole weighs what it does wholly because of what its grains weigh.
+# why P4: if a whole is nothing but its members in some respect, it seems there is nothing for it to be in that respect except what they are, so whatever they all are in it, it is too.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

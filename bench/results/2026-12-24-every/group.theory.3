@@ -1,0 +1,19 @@
+atom	grain(x)	x is one of the grains of rice in the sack on the table
+atom	light(x)	x weighs less than one gram
+atom	sack_light	the sack of rice on the table, taken as a whole, weighs less than one gram
+atom	reducible	the weight of the sack of rice is nothing over and above the weights of its grains: fixing the grains' weights fixes the sack's weight with no further fact
+# name: summation is not inheritance
+atom	tiny(x)	x weighs less than one twentieth of a gram, as a typical grain of rice does
+atom	many_grains	the sack holds more than twenty grains whose weights, added together, come to more than a gram
+P1	-	all x: (grain(x) -> tiny(x))
+P2	-	all x: (tiny(x) -> light(x))
+P3	-	reducible
+P4	-	many_grains
+P5	-	(reducible & many_grains) -> !sack_light
+# why P1: a grain of rice weighs about two hundredths of a gram, so each grain in the sack is tiny.
+# why P2: whatever weighs under a twentieth of a gram weighs under a gram.
+# why P3: the sack's weight is nothing over its grains' weights. It is just their sum, and no further fact is needed.
+# why P4: the sack holds thousands of grains, and their weights add up to well over a gram.
+# why P5: if the sack's weight is the sum of its grains' weights and that sum is more than a gram, then the sack does not weigh under a gram.
+# gives up: P4, the claim that if the sack's weight is nothing over its grains' weights, then light grains make a light sack. Being nothing over the parts fixes the whole's weight by adding up the parts' weights. It does not make the whole share every property that all the parts share. Weighing under a gram is not kept when weights are added. The claim seemed true because "nothing over and above" was heard as "nothing but what each part has." That reading holds for properties that survive adding, like "is made of rice," and in cases where the sum stays under a gram. It fails here because thousands of tiny weights add up to more than a gram.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

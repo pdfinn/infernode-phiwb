@@ -1005,6 +1005,50 @@ judged once, by its last form. A model service now and then took a question and
 never answered: `llmask` (`lib/phil/llm`) cancels after 300 s and asks once
 more, for `phil/read` and `phil/poll`.
 
+## Every and some (24 December 2026)
+
+Theories may now speak of all and some, and so may puzzles and rulings
+(`all x: (promise(x) -> (binds(x) <-> !released(x)))`), and `phil/weigh`,
+`phil/rival` and `phil/puzzled` say of them what they said of
+propositional ones.
+
+**A fault in `phil/prove -Q`, found on the way.** `-Q`, which the theory
+tools, the ledger and the agenda put their questions to, tried too few individuals for a
+question that names nobody: it said that some x being good entails that every x is.
+An ordinary argument (`phil/prove`) was always right about the same thing.
+Against Z3, on 600 random questions of a kind that names hardly anybody it was wrong of 8; on
+960 that name two people, of none. It also did not say when trying cases cannot
+decide. `phil/prove` is frozen for the judge, so it is as it was, and
+a new command, `phil/entails`, asks what `-Q` cannot be trusted with in a way
+that can be. On those 1,560 and every random question since it has contradicted
+Z3 on none (`tests/entails_z3_test.sh`, in CI). All theories
+reported above this section are propositional, which `-Q` decides, so
+nothing there changes. The ledger and the agenda now put to `-Q` only
+what it decides and ask the rest as arguments, one at a time; on the three example
+projects with an all or a some they say what they said. An argument that `phil/prove` calls circular
+can still be one that only finitely many individuals make so; such an
+argument has yet to be met outside a test.
+
+**Models hide the quantifier.** Asked for puzzles about duties nobody in
+particular bears, about everyone believing on another's word, and about
+wholes and parts, the model wrote all three with none, and two had it inside
+an atom: "each bystander is under a duty" and "some particular
+bystander is" as two plain claims, between which the prover sees no
+connection. That step is where such puzzles go wrong, so `phil/puzzled` and
+`phil/weigh` now find by rule an atom with no places that says each,
+every or at least one, and send it back. Asked again, with
+instructions that say so too, one of the three
+was put with an all (a sack of grains each of which is light), and
+two were put about named people instead.
+
+**Theories.** Six builders, three for the sack and three for a puzzle of
+promises with four rulings, all wrote postulates about every x that the
+prover could decide, and the three were right of the rulings, which they had been
+shown. Two of them are one theory in other words, and `phil/rival` says so.
+All six are close to what their puzzle suggests: a distinction (what is summed
+is not inherited; a claim may be waived) and no surprise. Results:
+`results/2026-12-24-every/`.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

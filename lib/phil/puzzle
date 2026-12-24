@@ -20,12 +20,23 @@ P2<TAB>-<TAB>formula
 
 - An atom is one plain claim that is true or false, named in lower case
   letters, digits and _; say what it stands for exactly enough that two
-  people would agree when it is true. At most eight atoms.
+  people would agree when it is true. At most eight atoms, and fewer
+  where they are of two individuals.
 - P1, P2, ... are the claims, from three to six. Each must be something
   a careful person who had not seen the others would accept, and each
   must be worth denying: no definitions put in to make the logic work,
   and no claim that is only the denial of the others put together.
 - Say each step a reader would have to grant. If the clash depends on a
   further claim nobody has stated, state it: it may be the one to give up.
+- Where a claim is about every one or some one of a kind, let it say
+  so. An atom may be of individuals: released(x), "x has been let off",
+  or owes(x,y), "x owes y something", declared once with its places and
+  what it stands for; then all x: (promise(x) -> binds(x)), and some x:
+  (promise(x) & !binds(x)). Say what kind of thing is meant (promise(x)
+  -> ...), as x may be anything at all. An atom
+  with no places must not have an every, each, any or at least one
+  in what it stands for: the prover cannot see into it, and that step
+  may be where the difficulty lies. A some inside an all (all x: some y: owes(x,y)) can be
+  beyond any prover: use one only if the point is lost without it.
 - Formulas use ! (not), & (and), | (or), -> (if ... then), <-> (if and
   only if) and parentheses.

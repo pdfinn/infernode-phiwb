@@ -1,0 +1,53 @@
+entails/no someall
+entails/no self
+entails/no shift
+entails/yes back
+entails/undecided endless
+entails/undecided finite
+entails/inconsistent clash
+hard.logic: entails/syntax: question none names P9, which is not a statement of it
+hard.logic: entails/syntax: bad: argue/syntax: P2: g( wants the names of individuals, separated by commas
+promise.logic: puzzle/claims 3
+promise.logic: puzzle/faults 0
+promise.logic: puzzle/sound 1
+hides.logic: puzzle/hidden: bound: what it stands for says each, and the prover cannot see into it: put it in the formula, with an atom of individuals (all x: ... or some x: ...)
+held.logic: theory/denies: P1
+held.logic: theory/open: P2: neither it nor its denial follows
+held.logic: theory/takes: P3: P4 says it
+held.logic: theory/answers -?T1111
+direct.logic: theory/denies: P1
+direct.logic: theory/open: P2: neither it nor its denial follows
+direct.logic: theory/takes: P3: P2 says it
+direct.logic: theory/answers -?T1111
+dies.logic: theory/denies: P1
+dies.logic: theory/open: P2: neither it nor its denial follows
+dies.logic: theory/takes: P3: P2 says it
+dies.logic: theory/wrong: c3: in the case promise(m) & !released(m) & gone(m) the ruling is binds(m), and the theory says not
+dies.logic: theory/answers -?T1101
+listed.logic: theory/open: P1: neither it nor its denial follows
+listed.logic: theory/open: P2: neither it nor its denial follows
+listed.logic: theory/open: P3: neither it nor its denial follows
+listed.logic: theory/excludes: c2: in the case promise(m) & released(m) & !gone(m) the ruling is !binds(m), and the theory says there can be no such case
+listed.logic: theory/excludes: c4: in the case promise(m) & released(m) & promise(k) & !released(k) & !gone(k) the ruling is binds(k) & !binds(m), and the theory says there can be no such case
+listed.logic: theory/answers ???1x1x
+held.logic: rival/alike: direct.logic: they allow the same cases: the puzzle cannot tell them apart
+held.logic: rival/differs: dies.logic: it allows, and the other does not, the case where promise(a), gone(a), binds(a) true and released(a) false; the other allows, and it does not, the case where promise(a), gone(a) true and released(a), binds(a) false
+direct.logic: rival/differs: dies.logic: it allows, and the other does not, the case where promise(a), gone(a), binds(a) true and released(a) false; the other allows, and it does not, the case where promise(a), gone(a) true and released(a), binds(a) false
+held.logic: rival/differs: listed.logic: the other allows, and it does not, the case where promise(a) true and released(a), gone(a), binds(a) false; and of others, it says P4, and the other does not; the other says P1, and it does not
+direct.logic: rival/differs: listed.logic: the other allows, and it does not, the case where promise(a) true and released(a), gone(a), binds(a) false; and of others, it says P1, and the other does not; it says P2, and the other does not; the other says P1, and it does not
+dies.logic: rival/differs: listed.logic: the other allows, and it does not, the case where promise(a) true and released(a), gone(a), binds(a) false; and of others, it says P1, and the other does not; it says P2, and the other does not; the other says P1, and it does not
+rival/theories 4
+rival/kinds 3
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 5
+endless.logic: theory/undecided: whether its postulates can all be true was not settled: neither a case nor a proof was found; a postulate with a some inside an all may be put without one
+endless.logic: theory/answers 
+endless.logic: theory/coherent -1
+ends.logic: theory/derives: P5: from postulates none of which says it alone
+ends.logic: theory/answers ?-T?D
+ends.logic: theory/coherent 1
+endless.logic: rival/undecided: ends.logic: of some cases it was not settled whether it allows them
+rival/undecided 1

@@ -30,6 +30,16 @@ P2<TAB>-<TAB>formula
   judged case down as a postulate: a theory that lists its answers
   explains nothing. Tie every new notion to the puzzle's atoms, or it
   settles nothing.
+- Where the puzzle's atoms are of individuals, or a postulate is about every one or some one of a kind, let it say
+  so. An atom may be of individuals: released(x), "x has been let off",
+  or owes(x,y), "x owes y something", declared once with its places and
+  what it stands for; then all x: (promise(x) -> binds(x)), and some x:
+  (promise(x) & !binds(x)). Say what kind of thing is meant (promise(x)
+  -> ...), as x may be anything at all. An atom
+  with no places must not have an every, each, any or at least one
+  in what it stands for: the prover cannot see into it, and that step
+  may be where the difficulty lies. A some inside an all (all x: some y: owes(x,y)) can be
+  beyond any prover: use one only if the point is lost without it.
 - Formulas use ! (not), & (and), | (or), -> (if ... then), <-> (if and
   only if) and parentheses.
 - Nothing in the puzzle outranks your judgement but the cases already

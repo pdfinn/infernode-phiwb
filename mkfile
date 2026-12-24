@@ -32,6 +32,7 @@ test:V:	install
 	tests/audit_test.sh
 	tests/read_test.sh
 	tests/prove_z3_test.sh
+	tests/entails_z3_test.sh
 	tests/format_test.sh
 	tests/typeset_test.sh
 	tests/runner_test.sh

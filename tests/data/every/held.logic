@@ -1,0 +1,10 @@
+# name: a promise binds while someone holds it
+atom	promise(x)	x is a promise
+atom	released(x)	the one promised has let the promiser off x
+atom	gone(x)	the one x was made to has died
+atom	binds(x)	x gives its maker a reason to keep it
+atom	held(x)	someone has a claim to x being kept, and has not given it up
+P1	-	all x: (promise(x) -> (binds(x) <-> held(x)))
+P2	-	all x: (released(x) -> !held(x))
+P3	-	all x: ((promise(x) & !released(x)) -> held(x))
+P4	-	some x: (promise(x) & released(x))

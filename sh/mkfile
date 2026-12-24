@@ -9,6 +9,7 @@ SCRIPTS=\
 	brief\
 	claims\
 	drive\
+	entails\
 	mend\
 	poll\
 	puzzled\

@@ -1,0 +1,4 @@
+c1	promise(m) & !released(m) & !gone(m)	binds(m)
+c2	promise(m) & released(m) & !gone(m)	!binds(m)
+c3	promise(m) & !released(m) & gone(m)	binds(m)
+c4	promise(m) & released(m) & promise(k) & !released(k) & !gone(k)	binds(k) & !binds(m)

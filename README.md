@@ -63,6 +63,7 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/refine` | the fact such cases show the question wants |
 | `phil/ballot` | a blind sheet for people to judge the cases on, and the sheet read back: people go before models ([bench/review](bench/review/README.md) has two ready) |
 | `phil/brief` | a question and its rulings in words, for a builder |
+| `phil/entails` | many questions of entailment put to a file's statements at once, all and some among them; it says when one was not settled |
 | `phil/theorize` | theories of a puzzle, each by a builder blind to the others, sent back until the prover finds no fault; `-a` one that must differ from a theory held |
 | `phil/weigh` | what a theory does to a puzzle and to judged cases: what it derives, takes for granted, denies and leaves open, the parts that do no work, and whether it only drops a claim |
 | `phil/rival` | theories in different terms set against each other: which the puzzle cannot tell apart, and the case that parts the rest |
@@ -496,6 +497,7 @@ ROOT=/path/to/infernode tests/run.sh             # the golden cases, in an emula
 ROOT=/path/to/infernode tests/argue_test.sh      # phil/argue calling a fake model's API directly
 ROOT=/path/to/infernode tests/read_test.sh       # phil/read's readers blinded: what they cannot see, by name or device
 ROOT=/path/to/infernode tests/theorize_test.sh   # phil/theorize over a scripted model: theories sent back, and one that must differ
+ROOT=/path/to/infernode tests/entails_z3_test.sh # phil/entails against Z3, on random theories of all and some
 ROOT=/path/to/infernode tests/poll_test.sh       # phil/poll: what a judge is told and is not, and a model that never answers
 ROOT=/path/to/infernode tests/refine_test.sh     # phil/refine over a scripted model
 ROOT=/path/to/infernode tests/format_test.sh     # every logic file rewritten and proved the same; countermodels checked; tableaux close

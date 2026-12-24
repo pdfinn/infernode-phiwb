@@ -1,0 +1,153 @@
+#!/dis/sh.dis
+# phil/entails questions logicfile - questions of entailment about a
+# logic file's statements, theories of all and some among them.  A line of
+# questions is an id, the names of the statements it is about (blanks
+# between) and a formula, separated by tabs; an answer is one of
+#
+#	entails/yes ID		those statements entail the formula
+#	entails/no ID		a case makes them true and it false
+#	entails/inconsistent ID	they cannot all be true
+#	entails/undecided ID	neither a case nor a proof was found
+#
+# These are phil/prove -Q's questions and answers, and the last.  prove -Q
+# tries every case over the individuals named and a few more, once
+# for all the questions.  That decides them where nothing is quantified, or where
+# the statements only say what holds of all (all x: all y: ..., nothing
+# quantified inside) and the question is of named individuals, or of
+# none.  Elsewhere it can answer yes where a case with more individuals,
+# or endlessly many, says no.  Such a question is made two here:
+# whether the statements can all be true, and whether they can with the
+# formula denied.  Where prove -Q finds a case, they can.  Where it finds
+# none and each of them is only of the form all x: all y: ... or some x:
+# some y: ..., with no more than sixteen somes among them, they cannot
+# (the Bernays-Schönfinkel class, which that many individuals decide).
+# Otherwise they are put to phil/prove as the premises of an argument to
+# something else, and it says they contradict each other only if the logic
+# is one that trying cases decides, or it has a proof.
+load std
+if {! ~ $#* 2} {
+	echo 'usage: phil/entails questions logicfile' >[1=2]
+	raise fail:usage
+}
+q=$1
+t=$2
+for f in $q $t {
+	if {! ftest -f $f} {
+		echo 'phil/entails: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+tmp=/tmp/phil.entails.^${pid}
+mkdir -p $tmp
+awk -F '	' -v 'd='^$tmp '
+	function quantified(f) { return f ~ /∀|∃|(^|[^a-z0-9_])(all|some|every|each|forall|exists)[ 	]+[a-z]/ }
+	# how many individuals a formula says there are, if it is all x: all
+	# y: ... or some x: some y: ... with nothing quantified inside, or
+	# has no all or some; -1 if it is none of these.  Denied, the alls are
+	# what it says there are.
+	function somes(f, denied,   n, k, kind) {
+		for(;;) {
+			sub(/^ */, "", f); sub(/ *$/, "", f)
+			if(f ~ /^\(/ && whole(f)) { f = substr(f, 2, length(f)-2); continue }
+			if(f ~ /^((all|every|each|forall)[ ]+|∀[ ]*)[a-z][a-z0-9_]*[ ]*[:.]/) k = "all"
+			else if(f ~ /^((some|exists)[ ]+|∃[ ]*)[a-z][a-z0-9_]*[ ]*[:.]/) k = "some"
+			else break
+			if(kind != "" && k != kind) return -1
+			kind = k; n++
+			sub(/^[^:.]*[:.]/, "", f)
+		}
+		if(quantified(f)) return -1
+		return (kind == "some") == !denied ? n+0 : 0
+	}
+	function plain(f) { return somes(f, 0) == 0 }
+	function count(n) { if(n < 0) simple = -1; else if(simple >= 0) simple += n }
+	# whether the bracket a formula begins with closes at its end
+	function whole(f,   i, n, c) {
+		sub(/^ */, "", f); sub(/ *$/, "", f)
+		for(i = 1; i <= length(f); i++) {
+			c = substr(f, i, 1)
+			if(c == "(") n++
+			else if(c == ")" && --n == 0) return i == length(f)
+		}
+		return 0
+	}
+	# whether the statements named, and f denied if given, can all be
+	# true: a problem of its own, once
+	function problem(names, f,   k, n, w, i, file) {
+		k = names SUBSEP f
+		if(k in num) return num[k]
+		num[k] = ++np
+		file = d "/" np ".logic"
+		printf "%s", head > file
+		n = split(names, w, " ")
+		for(i = 1; i <= n; i++) print "P" i "\t-\t" text[w[i]] > file
+		if(f != "") print "P" n+1 "\t-\t!(" f ")" > file
+		print "atom\tsomething_else\tsomething else is so\nC\t-\tsomething_else" > file
+		close(file)
+		if(f != "") count(somes(f, 1))
+		if(f != "") print "DENY" np "\t-\t!(" f ")" > (d "/all.logic")
+		print np "\t" names (f == "" ? "" : " DENY" np) "\tsomething_else" > (d "/first")
+		return np
+	}
+	FILENAME == ARGV[1] {
+		if($1 == "atom" || $1 == "domain" || $1 == "logic") { head = head $0 "\n"; print > (d "/all.logic") }
+		else if($1 ~ /^[A-Z]+[0-9]*$/) { print > (d "/all.logic"); text[$1] = $3; count(somes($3, 0)); if(!plain($3)) hard = 1 }
+		next
+	}
+	NF == 3 {
+		if(!begun++) {
+			print "atom\tsomething_else\tsomething else is so" > (d "/all.logic")
+		}
+		if(!hard && !quantified($3)) { print > (d "/quick"); print "quick\t" $1; next }
+		n = split($2, w, " "); s = ""
+		for(i = 1; i <= n; i++) if(!(w[i] in text)) s = w[i]
+		if(s != "" || n == 0) { print "bad\t" $1 "\t" s; next }
+		print "slow\t" $1 "\t" problem($2, "") "\t" problem($2, $3)
+		next
+	}
+	NF { print "bad\t" $1 "\t" }
+	END { if(simple >= 0 && simple <= 16) print "simple" > (d "/simple") }' $t $q > $tmp/plan
+if {ftest -f $tmp/quick} {
+	phil/prove -Q $tmp/quick $t > $tmp/answers >[2=1]
+} {
+	> $tmp/answers
+}
+> $tmp/can
+simple=0
+if {ftest -f $tmp/simple} {
+	simple=1
+}
+if {ftest -f $tmp/first} {
+	phil/prove -Q $tmp/first $tmp/all.logic >[2=1] | awk -v 'simple='^$simple '
+		$1 == "entails/no" { print $2 "	yes	" }
+		$1 == "entails/inconsistent" && simple == 1 { print $2 "	no	" }' > $tmp/can
+}
+# the statements by themselves first: where they cannot all be true, or
+# it is not settled whether they can, a denial added settles nothing
+for turn in 3 4 {
+	for p in `{awk -F '	' -v 'turn='^$turn '
+		FILENAME == ARGV[1] { can[$1] = $2; next }
+		$1 == "slow" && !($turn in can) && !($turn in seen) && (turn == 3 || can[$3] == "yes") { seen[$turn] = 1; print $turn }' $tmp/can $tmp/plan} {
+		phil/prove $tmp/$p^.logic >[2=1] | awk -v 'p='^$p '
+			/: argue\/syntax: / { bad = $0; sub(/^[^ ]*: /, "", bad) }
+			/: argue\/inconsistent: / { v = "no" }
+			/: argue\/undecided: / { v = "undecided" }
+			/: argue\/invalid: / { v = "yes" }
+			END { print p "\t" (bad != "" ? "syntax" : v == "" ? "undecided" : v) "\t" bad }' >> $tmp/can
+	}
+}
+awk -F '	' -v 't='^$t '
+	FILENAME == ARGV[1] { can[$1] = $2; why[$1] = $3; next }
+	FILENAME == ARGV[2] { if(split($0, w, " ") == 2 && w[1] ~ /^entails\/(yes|no|inconsistent)$/) quick[w[2]] = w[1]; else print; next }
+	$1 == "quick" { if($2 in quick) print quick[$2] " " $2; next }
+	$1 == "bad" { print t ": entails/syntax: question " $2 ($3 == "" ? " is not an id, statements and a formula, separated by tabs" : " names " $3 ", which is not a statement of it"); next }
+	{
+		a = can[$3]; b = can[$4]
+		if(a == "syntax" || b == "syntax") print t ": entails/syntax: " $2 ": " why[a == "syntax" ? $3 : $4]
+		else if(b == "yes") print "entails/no " $2
+		else if(a == "no") print "entails/inconsistent " $2
+		else if(a == "yes" && b == "no") print "entails/yes " $2
+		else print "entails/undecided " $2
+	}' $tmp/can $tmp/answers $tmp/plan
+rm -rf $tmp
+exit

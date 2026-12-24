@@ -229,6 +229,9 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .B phil/brief
 .I question rulings
 .br
+.B phil/entails
+.I questions logicfile
+.br
 .B phil/theorize
 [
 .B -1
@@ -908,6 +911,16 @@ reads one back as lines for
 A question and its rulings in words, for
 .IR theorize .
 .TP
+.B phil/entails
+Questions and answers as
+.B "phil/prove -Q"
+has them, and
+.BI entails/undecided " id"
+where neither a case nor a proof was found.
+.B "Prove -Q"
+can say yes of all and some for want of enough individuals to try;
+what it cannot be trusted with is asked here another way.
+.TP
 .B phil/theorize
 Theories that resolve a puzzle: claims, in
 .IR puzzle.logic ,
@@ -955,6 +968,11 @@ or
 (a postulate the others give) and
 .B idle-term
 (a notion without which every answer is the same) are faults of its own.
+.B theory/undecided
+is what neither a case nor a proof settled, and
+.B theory/hidden
+an atom of its own whose meaning has an every or a some in it, which the
+prover cannot see into.
 .B theory/bare
 is one that says of the puzzle's atoms what the puzzle does with one claim
 struck out, and no more.
@@ -978,8 +996,13 @@ whatever terms of its own it has:
 with a case that parts them.
 .B -a
 compares them on those atoms only.
-It tries every case, so it takes propositional theories of a puzzle of
-ten atoms or fewer.
+It tries every case, so it takes a puzzle of ten atoms or fewer; where they are
+of individuals, a case is one of them, or two if an atom relates them
+.RB ( -i
+says how many), with ten facts or fewer, and theories no case parts are
+asked of each other's postulates.
+.B Undecided
+is a pair of which it was not settled.
 .TP
 .B phil/puzzled
 Whether the claims of a file are a puzzle: they cannot all be true
@@ -988,6 +1011,10 @@ if they can), none cannot be true by itself
 .RB ( false )
 and the others do not clash without it
 .RB ( idle ).
+An atom whose meaning says each or at least one is
+.BR hidden ,
+and what was not settled
+.BR undecided .
 .TP
 .B phil/wander
 From a

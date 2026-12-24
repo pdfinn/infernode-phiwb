@@ -310,6 +310,19 @@ batch(a: ref Analysis, qs: list of (list of string, int, string))
 	}
 	if(qlines == nil)
 		return;
+	# prove -Q tries the individuals named, which decides statements that
+	# say only what holds of all, and questions of those named; what has
+	# a some in it entails asks by itself, as an argument
+	for(ll := lines; ll != nil; ll = tl ll){
+		(nil, fl) := sys->tokenize(hd ll, "\t");
+		if(len fl == 3 && hd fl != "atom" && hd fl != "domain" && hd fl != "logic" && !plain(hd tl tl fl))
+			return;
+	}
+	for(ll = qlines; ll != nil; ll = tl ll){
+		(nil, fl) := sys->tokenize(hd ll, "\t");
+		if(len fl == 3 && quantified(hd tl tl fl))
+			return;
+	}
 	pid := sys->pctl(0, nil);
 	(lf, qf) := (sys->sprint("%s/.entails%d.logic", a.dir, pid), sys->sprint("%s/.entails%d.q", a.dir, pid));
 	if(writefile(lf, reverse(lines)) != nil || writefile(qf, reverse(qlines)) != nil){
@@ -336,6 +349,40 @@ batch(a: ref Analysis, qs: list of (list of string, int, string))
 		j := int hd tl w;
 		if(v >= 0 && j >= 0 && j < n)
 			entcache = (ka[j], v) :: entcache;
+	}
+}
+
+# Whether a formula has an all or a some.
+quantified(f: string): int
+{
+	(nil, ws) := sys->tokenize(f, " \t()&|!¬∧∨→↔<>-~");
+	for(; ws != nil; ws = tl ws)
+		case hd ws {
+		"all" or "some" or "every" or "each" or "forall" or "exists" =>
+			return 1;
+		* =>
+			if((hd ws)[0] == '∀' || (hd ws)[0] == '∃')
+				return 1;
+		}
+	return 0;
+}
+
+# Whether it is all x: all y: ... and nothing quantified after, or
+# has no all or some.
+plain(f: string): int
+{
+	for(;;){
+		(nil, ws) := sys->tokenize(f, " \t");
+		if(ws == nil)
+			return 1;
+		w := hd ws;
+		if(w != "all" && w != "every" && w != "each" && w != "forall" && w[0] != '∀')
+			return !quantified(f);
+		for(i := 0; i < len f && f[i] != ':' && f[i] != '.'; i++)
+			;
+		if(i == len f)
+			return 0;
+		f = f[i+1:];
 	}
 }
 

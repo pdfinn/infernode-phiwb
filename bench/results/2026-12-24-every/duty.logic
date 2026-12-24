@@ -1,0 +1,13 @@
+# puzzle: When a rescue is owed by everyone present but needs only one rescuer, who bears the duty?
+atom	owed	the rescue of the drowning child is morally owed, not merely a kindness
+atom	oa	bystander a is personally obligated to rescue the child
+atom	ob	bystander b is personally obligated to rescue the child
+P1	-	owed
+P2	-	owed -> (oa | ob)
+P3	-	oa <-> ob
+P4	-	!(oa & ob)
+# why P1: Letting a child drown when anyone present could easily save it is plainly a failure of something owed, not merely a missed kindness.
+# why P2: A duty that binds no one in particular would leave no one at fault when it goes undone, so every duty must rest on some particular bearer.
+# why P3: a and b stand in exactly the same relation to the child, equally able and equally near, so nothing could make one of them obligated and not the other.
+# why P4: If each were fully obligated to rescue, then whenever a saved the child, b would have failed a duty by not saving it too, yet b did nothing wrong and the duty needed only one performer.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

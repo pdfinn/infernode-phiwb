@@ -14,6 +14,7 @@ like any other.
 | `phil/refine` | yes | where cases are torn, the fact the question wants |
 | `phil/ballot` | no | a blind sheet for people to judge the cases on, and the sheet read back: people go before models |
 | `phil/brief` | no | the question and its rulings in words, for a builder |
+| `phil/entails` | no | whether statements entail a formula, all and some among them: yes, no, contradictory, or undecided |
 | `phil/theorize` | yes | theories of a puzzle, each builder blind to the others; `-a` one that must differ from a theory held |
 | `phil/weigh` | no | what a theory does to a puzzle and to judged cases: derives, takes for granted, denies, leaves open; parts that do no work; a theory that only drops a claim |
 | `phil/rival` | no | two theories set against each other whatever their terms, and the case that parts them |
@@ -88,11 +89,22 @@ From [the first trials](../bench/RESULTS.md#building-theories-24-december-2026):
    judged another case. Judgement and facts are asked apart, and a
    fact as a question whose answer quotes the words that settle it.
 
+8. **What is hidden in an atom cannot be reasoned about.** Models put "each of them
+   is bound" and "some one of them is" as two plain claims, and the
+   whole difficulty is between those. A rule now sends such an atom back.
+
 ## What it cannot do yet
 
-- It compares theories in propositional logic only, by trying every
-  case. A theory about *every* promise wants quantifiers, and there a new
-  term need not be one that can be spelled out in the old.
+- Theories of all and some are compared by the cases of one individual, or
+  of two where an atom relates them, and by their postulates. Two that part only over
+  three are called alike.
+- A postulate with a some inside an all, over relations, can be beyond
+  deciding; the tools then say undecided. "Everyone relies on someone, and
+  reliance never comes round" is true only of endlessly many, which no
+  trying of cases finds.
+- Cases are judged about one situation at a time, in plain atoms
+  (`phil/vary`), so a theory of every promise is not yet held to rulings that the
+  judges made. Rulings with individuals in them are written by hand.
 - The judges are language models. They agree with themselves and largely
   with each other, which may be a habit they share. Until people have judged
   the same cases, a ruling is what these models would say.

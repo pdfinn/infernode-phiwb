@@ -1,0 +1,16 @@
+# theories of every and some: phil/entails where phil/prove -Q would
+# say yes for want of individuals to try (someall, self), and what no
+# trying decides (endless: P2 P3 P4 are true only of endlessly many;
+# finite: true of any number, and not of endlessly many); then a puzzle of
+# promises weighed and its theories compared, by cases and, where so
+# few individuals do not part them, by what each postulates; and an
+# atom that hides an each
+load std
+cd data/every
+phil/entails hard.q hard.logic
+phil/puzzled promise.logic
+phil/puzzled -f hides.logic
+phil/weigh -r rulings promise.logic held.logic direct.logic dies.logic listed.logic | grep -v ' [0-9]+$'
+phil/rival promise.logic held.logic direct.logic dies.logic listed.logic
+phil/weigh trust.logic endless.logic ends.logic | grep 'undecided|answers|coherent|derives:'
+phil/rival trust.logic endless.logic ends.logic | grep 'undecided'
