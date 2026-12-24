@@ -1,0 +1,36 @@
+atom	burnt	the thing has been in a fire
+atom	made	the thing was made by hand
+atom	won	the thing was won in a game
+atom	crossed	the thing has crossed water
+atom	night	the thing was finished at night
+atom	honoured	the Oskelu honour the thing
+atom	worn	the thing has been worn at a burial
+atom	burnt_2	the thing has been in a fire
+atom	won_2	the thing was won in a game
+atom	night_2	the thing was finished at night
+atom	promised	the thing was promised twice
+atom	honoured_2	the Oskelu honour the thing
+atom	burnt_3	the thing has been in a fire
+atom	borrowed	the thing was borrowed
+atom	night_3	the thing was finished at night
+atom	won_3	the thing was won in a game
+atom	promised_3	the thing was promised twice
+atom	honoured_3	the Oskelu honour the thing
+# name: claim, bar and rescue in Oskelu honour
+atom	claim(x)	there is a ground for honour in the thing as question x presents it
+atom	bar(x)	there is a mark against honour in the thing as question x presents it
+atom	rescue(x)	the thing in question x carries what lifts the mark against it
+atom	stands(x)	the honour of the thing in question x stands
+atom	q1	the thing of question 1
+atom	q2	the thing of question 2
+atom	q3	the thing of question 3
+P1	-	all x: (stands(x) <-> (claim(x) & (!bar(x) | rescue(x))))
+P2	-	(claim(q1) <-> (burnt | won)) & (bar(q1) <-> (made | night)) & (rescue(q1) <-> (burnt & won)) & (honoured <-> stands(q1))
+P3	-	(claim(q2) <-> ((worn & (night_2 | won_2)) | (won_2 & promised))) & (bar(q2) <-> burnt_2) & (rescue(q2) <-> (worn & night_2)) & (honoured_2 <-> stands(q2))
+P4	-	(claim(q3) <-> (!burnt_3 | borrowed)) & (bar(q3) <-> won_3) & (rescue(q3) <-> !burnt_3) & (honoured_3 <-> stands(q3))
+# why P1: a thing's honour stands when there is a ground for it, and nothing marks against it unless that mark is lifted. This one rule serves all three questions.
+# why P2: in question 1, fire or a game win gives the ground. Handwork or night finishing marks against honour. Fire and a win together lift that mark.
+# why P3: in question 2, the ground is a burial wearing joined to night or a win, or a win joined to a double promise. Fire marks against honour. A burial wearing finished at night lifts the mark.
+# why P4: in question 3, the ground is that the thing has escaped fire or was borrowed. A game win marks against honour. Escaping fire lifts the mark.
+# gives up: P1/P4/P7 (fire, or burial wearing, alone brings honour). In question 1, fire is only a ground for honour and a mark can defeat it. In question 2, burial wearing is a ground only together with night or a win. In question 3, fire takes away a ground rather than giving one. These claims seemed true because in most of the judged cases fire, or burial wearing, did go together with honour.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

@@ -1277,6 +1277,14 @@ what discharges it, is said for each: a gift grounds one if it was a great help 
 sake, and one never agreed to is discharged from the start; a promise always does, until one who understands
 what release means, and has standing, gives it.
 
+**A law is easily had, and shows nothing by itself.** Three of the hidden rules above, invented and with nothing to do with
+each other, were merged in the same way (`nonsense/`). Both builders gave a theory right of all 48
+rulings, with a law that all three hang on: a thing stands if there is a ground for it and no bar, or a bar that is
+lifted. Ground and defeater is a form that any rules can be poured into, as what is a ground and
+what a bar is said for each question with its rulings in view. Asking for a law keeps out theories
+that are lists. What it cannot do is tell a law from a form of words. For that the links have to be made by one who has not
+seen the rulings, which is what `phil/carry` does.
+
 `phil/prove -e` puts a claim in words by putting in one individual after another, so that must_return(y,x) read as x
 giving a thing back to x. Two of the questions above (`forgive`, `later`) had claims put to builders so, beside the
 right atoms and cases. `phil/worded` now does it for builders without that fault.

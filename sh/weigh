@@ -47,7 +47,8 @@
 # question's postulate and another in the next one's.  A law is a postulate
 # that speaks of none of the questions' atoms and of three notions
 # or more of the theory's own, and that rulings of two questions or more hang on: without
-# it they are not given.  A theory with no law is a patchwork: a theory for
+# it they are not given.  (Any rules can be given one, if what counts as its
+# terms is said with the rulings in view; phil/carry tries it without.)  A theory with no law is a patchwork: a theory for
 # each question, side by side.
 #
 # A bare theory has given up a claim and explained nothing: whatever new

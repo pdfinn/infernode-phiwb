@@ -166,6 +166,11 @@ question hang on: the prover takes it away and sees which are lost. One name for
 not a law, and theories asked only to cover several questions had just that
 ([results](../bench/RESULTS.md#what-carries-over-24-december-2026)). `phil/wander` ends so with two rounds or more.
 
+Having a law is needed and is not enough. Builders gave one just as readily for three invented rules that
+have nothing to do with each other: where there is a ground and nothing defeats it is a form that holds
+whatever is poured in, when whoever says what counts as a ground can see the rulings. What
+tells is a question whose rulings neither the builder nor whoever makes the links has seen (`phil/carry`).
+
 What a theory gets right of cases chosen because theories part there says
 nothing of how often it is right. The cases kept from the builders
 (`N.held`) are for that.
