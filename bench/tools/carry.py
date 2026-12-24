@@ -14,7 +14,7 @@ not asked for again.  LLM as for ./phil.
 With -t theories are of questions taken together: for each question a theory is
 built of the rulings of all the others that share a group with it (phil/merge, phil/theorize -n 2), and
 those two are carried to it, as they are and turned round, what a law of theirs (theory/law) decides turned too."""
-import collections, os, re, subprocess, sys
+import collections, os, re, signal, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 phil = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'phil')
 together = sys.argv[1] == '-t'
@@ -24,7 +24,12 @@ Q = {}
 for l in open(sys.argv[2]):
     if l.strip() and l[0] != '#':
         n, g, q, r, t = l.rstrip('\n').split('\t'); Q[n] = [set(g.split())] + [os.path.join(base, x) for x in (q, r, t)]
-def run(*a): return subprocess.run([phil, *a], cwd=d, capture_output=True, text=True, timeout=900).stdout
+def run(*a):
+    # one that has not ended in 40 minutes is stopped, with all it started, and has said nothing
+    p = subprocess.Popen([phil, *a], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, start_new_session=True)
+    try: return p.communicate(timeout=2400)[0]
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL); print('stopped: %s' % ' '.join(a[:3]), file=sys.stderr); return p.communicate()[0] or ''
 for n, (g, q, r, t) in Q.items():
     for s, f in (('q', q), ('r', r), ('t', t)): open('%s/%s.%s' % (d, n, s), 'w').write(open(f).read())
     open('%s/%s.s' % (d, n), 'w').write(run('rules', '-t', n + '.q', n + '.r'))
@@ -51,6 +56,8 @@ if together:
             t = open('%s/%s.t.%s' % (d, m, i)).read()
             for p in re.findall(r't\.%s: theory/law: (P\d+)' % i, s):
                 h = re.search(r'^%s\t-\t(?:all \w+: )*\(*(\w+)(?:\([^)]*\))? <->' % p, t, re.M)
+                if h: yield h[1]
+                h = re.search(r'^%s\t-\t.*<-> *(\w+)(?:\([^()]*\))?\)*$' % p, t, re.M)    # or after it, alone
                 if h: yield h[1]
         has = lambda i, j: re.search(r'^P\d+\t.*\b%s\b' % j, open('%s/%s.t.%s' % (d, m, i)).read(), re.M)
         return b, m, {i: [x for j in dict.fromkeys(turn[1::2] + list(law(i))) if has(i, j) for x in ('-x', j)] for i in '12'}

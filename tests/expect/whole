@@ -47,8 +47,8 @@ c205	late_2 & !small_2	owed_2
 c206	!late_2 & small_2	!owed_2
 == turned round
 P1	-	all x: ((!debt(x)) <-> (kept(x) & !paid(x)))
-P2	-	all x: (first(x) -> ((kept(x) <-> late_t) & !paid(x) & (owed_t <-> (!debt(x)))))
-P3	-	all x: (!first(x) -> ((kept(x) <-> late_2) & !paid(x) & (owed_2 <-> (!debt(x)))))
+P2	-	all x: (first(x) -> ((kept(x) <-> late_t) & !paid(x) & ((!owed_t) <-> (!debt(x)))))
+P3	-	all x: (!first(x) -> ((kept(x) <-> late_2) & !paid(x) & ((!owed_2) <-> (!debt(x)))))
 P4	-	some x: first(x)
 P5	-	some x: !first(x)
 == asked for the third

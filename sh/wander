@@ -186,16 +186,21 @@ fn turned {
 	at := $2
 	turn=()
 	for j in `{
-		sed -n 's/^# judged: *([a-zA-Z0-9_]+).*/\1/p' $at^.logic
+		sed -n 's/^# judged: *//p' $at^.logic | sed 's/[^a-zA-Z0-9_].*//'
 		if {ftest -f $at^.weighed} {
 			for p in `{sed -n 's|^'^$th^': theory/law: (P[0-9]+): .*|\1|p' $at^.weighed} {
 				sed -n 's/^'^$p^'	-	(all [a-z0-9]+: *)*\(*([a-zA-Z0-9_]+)(\([^)]*\))? <->.*/\2/p' $th
+				# or after it, alone
+				sed -n '/^'^$p^'	/s/^.*<-> *([a-zA-Z0-9_]+)(\([^()]*\))?\)*$/\1/p' $th
 			}
 		}
 	} {
 		if {grep -s '^P[0-9]+	.*[^a-zA-Z0-9_]'^$j^'([^a-zA-Z0-9_]|$)' $th} {
 			turn=($turn -x $j)
 		}
+	}
+	if {~ $#turn 0} {
+		echo 'phil/wander: '^$th^': nothing in it to turn round, so there is no control' >[1=2]
 	}
 }
 
@@ -208,7 +213,10 @@ fn try {
 		turned $th $account
 		rm -f $th^.carried $th^.turned
 		phil/carry $m -o $th^.carried $th $q
-		phil/carry $m $turn -o $th^.turned $th $q
+		# with nothing turned it would be the same theory again, and no control
+		if {! ~ $#turn 0} {
+			phil/carry $m $turn -o $th^.turned $th $q
+		}
 		for c in carried turned {
 			if {ftest -s $th^.^$c} {
 				phil/weigh -r $r $q $th^.^$c >> $account^.tried
