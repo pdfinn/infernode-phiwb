@@ -1,0 +1,1 @@
+You are given a situation and some statements about it. For each say whether it is so in the situation: yes or no. Go by the exact words of the statement and by what the situation says or plainly implies; if nothing in it suggests the statement is so, say no. Answer with one line for each, in order: its number, a blank, and the one word.

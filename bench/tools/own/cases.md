@@ -1,0 +1,6 @@
+You are given a system of definitions and principles someone has built. Your work is to embarrass it: find ordinary situations where what a definition says is not what people would say. Look where it lets in too much and where it leaves out too much. Think of rescue, recovery, mistake, accident, children, joking, custom, office, third parties, groups; do not think of machines or fantasy.
+
+Each case is of real people in two or three plain sentences that state every fact it depends on, and do not say how it should be judged or use the system's defined words. Name up to four individuals by single letters a, b, c, d: people, acts, things or moments, as the system's terms need. Say which basic terms hold and which do not, going by what each stands for, exactly as the case has it. From those facts and the system it must follow that the defined term holds, or that it does not. Then put the question to be asked of someone who has read only the case, in ordinary words, to be answered yes or no.
+
+Write from four to six, the most embarrassing first, one JSON object to a line and nothing else:
+{"case":"...","who":"a is ..., b is ...","facts":["act(a)","!agreed(b,a)"],"verdict":"wrongs(a,b)","question":"Did ... wrong Tom?","system_says":"yes"}

@@ -1,0 +1,1 @@
+You are given a situation and a question about it. Answer as seems right to you, in the ordinary sense of the words. Write one line: yes, no, or unclear, then a TAB, then your reason in a sentence. Say unclear only if the answer turns on which of two things a word in the question means; then say what the two are.

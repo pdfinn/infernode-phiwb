@@ -1,4 +1,4 @@
-import json,re,subprocess,sys,urllib.request,os
+import json,re,shutil,subprocess,sys,urllib.request,os
 from concurrent.futures import ThreadPoolExecutor as Ex
 here=os.path.dirname(os.path.abspath(__file__)); PH=os.path.join(here,'../../../phil')
 name,subject,gens,rounds=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); os.makedirs(name,exist_ok=True); log=open(name+'/log','a')
@@ -24,7 +24,75 @@ def norm(f):    # a some or an all after an operator goes in brackets, with its 
             out+='('+f[i:m.end()]+norm(f[m.end():j])+')'; i=j
         else: out+=f[i]; i+=1
     return out
-def entails(logic,qs):    # qs: [(names,formula)] -> verdicts
+def smt(f):    # a formula for Z3
+    t=re.findall(r'<->|->|[a-z_]\w*|[!&|():,]',f); p=[0]; consts=set()
+    def look(): return t[p[0]] if p[0]<len(t) else ''
+    def eat(x=None):
+        w=look(); p[0]+=1
+        if x and w!=x: raise ValueError('%s for %s in %s'%(w,x,f))
+        return w
+    def unary(b):
+        w=eat()
+        if w=='!': return '(not %s)'%unary(b)
+        if w=='(': e=iff(b); eat(')'); return e
+        if w in('all','some') and look()!='(' :
+            v=eat(); eat(':'); return '(%s ((%s U)) %s)'%('forall' if w=='all' else 'exists',v,unary(b|{v}))
+        if look()=='(':
+            eat(); a=[eat()]
+            while look()==',': eat(); a.append(eat())
+            eat(')'); consts.update(x for x in a if x not in b); return '(%s %s)'%(w,' '.join(a))
+        return w
+    def chain(sub,ops,name):
+        def go(b):
+            l=[sub(b)]
+            while look()==ops: eat(); l.append(sub(b))
+            return l[0] if len(l)==1 else '(%s %s)'%(name,' '.join(l))
+        return go
+    con=chain(unary,'&','and'); dis=chain(con,'|','or')
+    def imp(b):
+        l=dis(b)
+        if look()=='->': eat(); return '(=> %s %s)'%(l,imp(b))
+        return l
+    def iff(b):
+        l=imp(b)
+        while look()=='<->': eat(); l='(= %s %s)'%(l,imp(b))
+        return l
+    e=iff(frozenset())
+    if p[0]!=len(t): raise ValueError('left over in '+f)
+    return e,consts
+second={'asked':0,'settled':0,'disagree':0}
+def z3(logic,qs):    # the same questions, of another prover
+    pr={};st={}
+    for l in logic.splitlines():
+        a=l.split('\t')
+        if a[0]=='atom': pr[a[1].split('(')[0]]=a[1].count(',')+1 if '(' in a[1] else 0
+        elif len(a)>2 and re.fullmatch(r'[A-Z]\d+',a[0]): st[a[0]]=a[2]
+    def one(q):
+        try:
+            c=set(); body=[]
+            for i,f in [(k,st[k]) for k in q[0].split()]+[('',q[1])]:
+                e,k=smt(f); c|=k; body.append((i,e))
+            head='(set-option :timeout 5000)(declare-sort U 0)'+''.join('(declare-fun %s (%s) Bool)'%(n,' '.join(['U']*k)) for n,k in pr.items())+''.join('(declare-const %s U)'%x for x in sorted(c))
+            A=''.join('(assert %s)'%e for i,e in body if i); run=lambda x:subprocess.run(['z3','-in'],input=head+x+'(check-sat)',capture_output=True,text=True).stdout.split()
+            w=run(A)
+            if w==['unsat']: return 'inconsistent'
+            v=run(A+'(assert (not %s))'%body[-1][1])
+            return {'unsat':'yes' if w==['sat'] else 'undecided','sat':'no'}.get(v[-1] if v else '','undecided')
+        except (ValueError,KeyError,IndexError): return 'unread'
+    with Ex(4) as ex: return list(ex.map(one,qs))
+have=shutil.which('z3')
+def entails(logic,qs):
+    v,bad=ours(logic,qs)
+    if not have or not qs: return v,bad
+    w=z3(logic,qs)
+    for i,(a,b) in enumerate(zip(v,w)):
+        if b in('undecided','unread'): continue
+        if a in('yes','no','inconsistent'):
+            if a!=b: second['disagree']+=1; say('  THE PROVERS DISAGREE: %s %s: %s, %s'%(*qs[i],a,b))
+        else:
+            second['asked']+=1; second['settled']+=1; v[i]=b
+    return v,bad
+def ours(logic,qs):    # qs: [(names,formula)] -> verdicts
     num[0]+=1; f='%s/e%d'%(name,num[0]); open(f+'.logic','w').write(logic); open(f+'.q','w').write(''.join('q%d\t%s\t%s\n'%(i,n,g) for i,(n,g) in enumerate(qs)))
     out=subprocess.run([PH,'entails',f+'.q',f+'.logic'],capture_output=True,text=True).stdout
     a={l.split()[1]:l.split()[0][8:] for l in out.splitlines() if re.match(r'entails/(yes|no|inconsistent|undecided) ',l)}
@@ -87,6 +155,38 @@ def smuggled(s):    # basic terms with the dispute inside them, by one who sees 
     at,st=parse(s); d={re.match(r'(?:\s*all \w+:)*\s*\(\s*(\w+)',f)[1] for k,f in st.items() if k[0]=='D'}
     a=ask('plain.md','Subject: '+subject+'\n\nBasic terms:\n'+'\n'.join('%s: %s'%v for k,v in at.items() if k not in d))
     return [l.strip() for l in a.splitlines() if l.count('\t')>=2 and l.split('\t')[0].split('(')[0].strip() in at]
+def awkward(s):    # cases whose verdict follows from the system and which those who have not seen it judge otherwise
+    at,st=parse(s); D=[k for k in st if k[0]=='D']; o=[]; c={'proposed':0,'not what it says':0,'facts not in the case':0,'judged as it says':0,'unclear':0}
+    with Ex(2) as ex: got=list(ex.map(lambda m:ask('cases.md',s,m),['claude-opus-5-5','sonnet']))
+    C=[]
+    for g in got:
+        for l in g.splitlines():
+            if l.strip().startswith('{'):
+                try: d=json.loads(l)
+                except Exception: continue
+                if d.get('facts') and d.get('verdict') and d.get('question') and d.get('system_says') in('yes','no'): C.append(d)
+    c['proposed']=len(C)
+    if not C: return [],c
+    v,_=entails(logic(at,st),[(' '.join(D),'(%s) -> (%s)'%(' & '.join('(%s)'%safe(f) for f in d['facts']),safe(d['verdict']))) for d in C])
+    def one(x):
+        d,v=x
+        if v!='yes': return 'not what it says',d
+        T=[]
+        for f in d['facts']:
+            m=re.match(r'\s*(!?)\s*(\w+)\(([^)]*)\)',f)
+            if not m or m[2] not in at: return 'not what it says',d
+            T.append((m[1]!='!','%s, where %s'%(at[m[2]][1],' and '.join('%s is %s'%z for z in zip(re.findall(r'\w+',at[m[2]][0].split('(',1)[1]),[y.strip() for y in m[3].split(',')])))))
+        a=re.findall(r'^\s*(\d+)\W+(yes|no|unsaid)',ask('fair.md',d['case']+'\n\n'+'\n'.join('%d %s'%(i+1,t) for i,(b,t) in enumerate(T))+'\n\nThe letters stand for: '+d.get('who',''),'claude-opus-5-5').lower(),re.M)
+        if len(a)<len(T) or any((w=='yes')!=T[int(i)-1][0] for i,w in a if int(i)<=len(T)): return 'facts not in the case',d
+        J=[ask('judge.md',d['case']+'\n\n'+d['question'],m).strip().splitlines()[0] for m in('sonnet','haiku','claude-opus-5-5')]
+        d['judges']=J; w=[re.sub(r'\W.*','',j.lower()) for j in J]; other='no' if d['system_says']=='yes' else 'yes'
+        return ('awkward' if w.count(other)>=2 else 'judged as it says' if w.count(d['system_says'])>=2 else 'unclear'),d
+    with Ex(4) as ex: R=list(ex.map(one,zip(C,v)))
+    for k,d in R:
+        d['came']=k
+        if k!='awkward': c[k]+=1
+    json.dump([d for k,d in R],open('%s/cases.%d.json'%(name,num[0]),'w'),indent=1)
+    return [(k,d) for k,d in R if k in('awkward','unclear')],c
 def hunt(s,known):
     u=s+'\n\nProved already:\n'+('\n'.join('- '+k['says'] for k in known) or 'nothing yet')
     with Ex(3) as ex: got=list(ex.map(lambda m:ask('hunt.md',u,m),['claude-opus-5-5','claude-opus-5-5','sonnet']))
@@ -134,6 +234,7 @@ def hunt(s,known):
         return False
     for d in new: d['clear']=back(d)
     return new,cnt
+#main
 first=int(sys.argv[5]) if len(sys.argv)>5 else 1; s1=name+'/system.%d'%first
 if os.path.exists(s1): s=open(s1).read(); f=faults(s)
 else: s,f=build('define.md','Subject: '+subject,'system.1')
@@ -145,6 +246,8 @@ for g in range(first,gens+1):
     for r in range(rounds):
         new,cnt=hunt(s,known); known+=new; say('--- hunt %d: %s, kept %d'%(r+1,cnt,len(new)))
         for d in new: say(' %s %s [%s]%s\n     %s\n     %s'%(d['kind'],'says what is proved' if d['clear'] else 'WORDS DO NOT MATCH','+'.join(d['uses']),' by definition alone' if d.get('definitions_alone') else '',d['says'],d['formula']))
+    aw,cnt=awkward(s); say('--- awkward cases: %s, awkward %d; second prover %s'%(cnt,sum(k=='awkward' for k,d in aw),second))
+    for k,d in aw: say(' %s: %s %s The system says %s. Judges: %s'%(k.upper(),d['case'],d['question'],d['system_says'],' / '.join(d['judges'])))
     json.dump(known,open('%s/results.%d.json'%(name,g),'w'),indent=1)
-    if g<gens: s,f=build('revise.md',s+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+'\n\n'+open(here+'/define.md').read(),'system.%d'%(g+1))
+    if g<gens: s,f=build('revise.md',s+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+'\n\n'+open(here+'/define.md').read(),'system.%d'%(g+1))
 say('END')
