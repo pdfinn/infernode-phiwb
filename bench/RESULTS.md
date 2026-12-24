@@ -969,6 +969,8 @@ an earlier form of the poll), a judge gave the same judgement in 72 of 76.
   lost: it would take this one and leave the one for `fields`. The
   no-defeater condition is a known answer to Gettier, and the model has surely read
   it, so this shows that the loop can find a missing concept, not a new one.
+  (Seen later: `undefeated` goes with the judgement in all ten rulings by itself, so it may be near to
+  the judgement in other words. See [below](#trials-24-december-2026).)
 
 **Do theories foretell judgements they were not shown?**
 (`tools/folds.py`, two theories a fold.)
@@ -1140,6 +1142,23 @@ That is what the tools were to find: not a winner, but the place where the disag
 is, when everything that can be settled has been. It is a disagreement of
 three models, with nine theories by one, and says what these models would say;
 whether people part there is for people ([bench/review](review/README.md)).
+
+**A fact can hide the verdict, and a trial found it.** Of whether a choice can wrong people who owe
+their existence to it (`later/`), the question's writer made one fact "a gain that is small next to what it
+costs those who come later". In 27 rulings that went with "wrong" every time, and the
+theories built after the first trial came down to it: a choice is wrong just when its gain is
+trivial. That has the look of a discovery, that such a wrong is no harm to anyone, and
+is mostly the judge's weighing put in as a fact. The dissenter held out for a second ground, and
+the cases made for that broke the first: seven of eight came back alike in
+every fact and judged differently, so the question lacks a fact, and no theory in
+its terms will do.
+
+`phil/rulings` now says when one fact goes with the judgement every time
+(`rulings/alone`), with three rulings or more each way. Of the five questions here and
+under "Judged cases" with that many, it says so of three: `trivial_gain`, `loser_concedes` (`fields`) and
+`undefeated` (`knows`). It cannot say whether such a fact is what the matter turns on or the
+verdict renamed; its meaning has to be read. The instructions for writing questions now ask for the
+gain and the cost each as a fact.
 
 ## What next
 

@@ -1,0 +1,19 @@
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+# name: burden view: wrongs to the lot left, not to persons
+atom	burdens(x,y)	x leaves y a lot that is bad compared with what would have been there without x: fewer resources or harsher conditions than the alternative people would have had, or y worse off than y themselves would have been, or lives not worth living
+P1	-	all x: all y: (burdens(x,y) <-> (poorer(x,y) | worse_off(x,y) | !worth_living(y)))
+P2	-	all x: all y: ((burdens(x,y) & trivial_gain(x)) -> wrong(x))
+P3	-	all x: all y: ((lives_after(y,x) & worth_living(y) & !trivial_gain(x)) -> !wrong(x))
+# why P1: what makes a legacy bad is the state of the world handed on. That can be fewer resources, a person left worse off, or a life not worth living. It need not be a harm to any particular person.
+# why P2: imposing such a burden on those who come later, for a gain that is small beside its cost, is wrong. This holds whoever those later people turn out to be.
+# why P3: when the gain is weighty, a burden that still leaves later lives worth living can be justified. Examples are national survival, lives saved now, or the elderly kept alive.
+# gives up: puzzle claim P2, that a wrongful choice must leave the later people worse off than they themselves would have been. It seemed true because in the ordinary case the later people would have existed anyway. There, burdening them and making them worse off coincide, so the person-affecting harm looked like the source of the wrong rather than one form of the burden.
+# narrows: puzzle claim P3, that people who owe their existence to a choice and live worthwhile lives cannot be left worse off by it. Dependence on a choice rules out comparing their existence with their non-existence. It does not rule out a separate act harming them, such as the record that blocks a later cure in the sperm-bank case. So P3 holds only for the existence-giving effect itself, and the theory does not assert it in general.
+# keeps: puzzle claim P1 follows from P1 and P2. If a choice leaves later people poorer, it burdens them, and if the gain was trivial, the choice is wrong.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

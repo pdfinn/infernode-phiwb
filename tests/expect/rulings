@@ -68,3 +68,6 @@ c4	person:ana	!binds
 /tmp/verdicts: rulings/combinations 2
 /tmp/verdicts: rulings/yes 1
 /tmp/verdicts: rulings/no 1
+== one fact goes with the judgement each time
+alone.verdicts: rulings/alone: cheap: so in every case ruled yes, and in none ruled no
+alone.verdicts: rulings/cases 6

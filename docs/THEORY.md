@@ -96,6 +96,10 @@ From [the first trials](../bench/RESULTS.md#building-theories-24-december-2026):
 8. **What is hidden in an atom cannot be reasoned about.** Models put "each of them
    is bound" and "some one of them is" as two plain claims, and the
    whole difficulty is between those. A rule now sends such an atom back.
+9. **A fact can hide the verdict.** "A gain too small for what it costs" went with
+   "wrong" in 27 rulings of 27, and the theories shrank to it. `phil/rulings` says
+   when one fact goes with the judgement every time (`rulings/alone`): then read what it
+   stands for.
 
 ## Roles: holding "every" to a case
 

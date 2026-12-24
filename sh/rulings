@@ -17,9 +17,14 @@
 #	x.verdicts: rulings/unclear: c7: grasps: no more than half say it is so, or that it is not
 #	x.verdicts: rulings/torn: c2 c9: alike in every fact, and judged differently
 #
+#	x.verdicts: rulings/alone: cheap: so in every case ruled yes, and in none ruled no
+#
 # A dispute is for a person to settle.  Two cases torn show that the
 # question wants a fact it has no atom for, or that one was judged
-# wrongly: no theory in its terms could give both.  Then the counts:
+# wrongly: no theory in its terms could give both.  A fact that goes with the
+# judgement every time, three rulings or more each way, may be what it all turns on, or
+# the judgement in other words ("a gain too small for what it costs"), and
+# then a theory in its terms explains nothing: read what it stands for.  Then the counts:
 # rulings/cases, rulings, person (settled by people), disputed, unclear, torn,
 # combinations (of facts, that have a ruling), yes and no.
 #
@@ -101,7 +106,13 @@ awk -F '	' -v 'out='^$out '
 			}
 			print c "\t" given f "\t" (val[c] ? "" : "!") j > out
 			good++; if(val[c]) ny++
+			n = split(f, w, " & ")
+			for(k = 1; k <= n; k++) { g = w[k]; not = sub(/^!/, "", g); with[g] += (!not == val[c]) }
 			if(!(f in comb)) { comb[f] = 1; ncomb++ }
+		}
+		if(ny >= 3 && good-ny >= 3) for(i = 1; i <= na; i++) if(a[i] != j) {
+			if(with[a[i]] == good) say("alone", a[i] ": so in every case ruled yes, and in none ruled no")
+			else if(with[a[i]]+0 == 0) say("alone", a[i] ": so in every case ruled no, and in none ruled yes")
 		}
 		print ARGV[2] ": rulings/cases " nc+0
 		print ARGV[2] ": rulings/rulings " good+0

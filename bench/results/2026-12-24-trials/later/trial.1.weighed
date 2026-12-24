@@ -1,0 +1,67 @@
+later/1.theory.1: theory/derives: P1: from postulates none of which says it alone
+later/1.theory.1: theory/open: P2: neither it nor its denial follows
+later/1.theory.1: theory/open: P3: neither it nor its denial follows
+later/1.theory.1: theory/silent: c17: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c18: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c19: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c21: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c)
+later/1.theory.1: theory/silent: c22: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c)
+later/1.theory.1: theory/silent: c23: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c24: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c25: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c26: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c)
+later/1.theory.1: theory/silent: c28: in the case lives_after(f,c) & poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c29: in the case lives_after(f,c) & poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c30: in the case lives_after(f,c) & poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/silent: c32: in the case lives_after(f,c) & poorer(c,f) & !worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c) the ruling is !wrong(c)
+later/1.theory.1: theory/answers D??.............
+later/1.theory.1: theory/coherent 1
+later/1.theory.1: theory/postulates 3
+later/1.theory.1: theory/terms 1
+later/1.theory.1: theory/idle-terms 0
+later/1.theory.1: theory/derives 1
+later/1.theory.1: theory/takes 0
+later/1.theory.1: theory/denies 0
+later/1.theory.1: theory/open 2
+later/1.theory.1: theory/right 0
+later/1.theory.1: theory/wrong 0
+later/1.theory.1: theory/excludes 0
+later/1.theory.1: theory/silent 13
+later/1.theory.2: theory/open: P1: neither it nor its denial follows
+later/1.theory.2: theory/open: P2: neither it nor its denial follows
+later/1.theory.2: theory/open: P3: neither it nor its denial follows
+later/1.theory.2: theory/wrong: c21: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c), and the theory says not
+later/1.theory.2: theory/wrong: c22: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c), and the theory says not
+later/1.theory.2: theory/wrong: c26: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c), and the theory says not
+later/1.theory.2: theory/answers ???1110011101111
+later/1.theory.2: theory/coherent 1
+later/1.theory.2: theory/postulates 2
+later/1.theory.2: theory/terms 1
+later/1.theory.2: theory/idle-terms 0
+later/1.theory.2: theory/derives 0
+later/1.theory.2: theory/takes 0
+later/1.theory.2: theory/denies 0
+later/1.theory.2: theory/open 3
+later/1.theory.2: theory/right 10
+later/1.theory.2: theory/wrong 3
+later/1.theory.2: theory/excludes 0
+later/1.theory.2: theory/silent 0
+later/1.theory.other: theory/open: P1: neither it nor its denial follows
+later/1.theory.other: theory/open: P2: neither it nor its denial follows
+later/1.theory.other: theory/open: P3: neither it nor its denial follows
+later/1.theory.other: theory/wrong: c21: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c), and the theory says not
+later/1.theory.other: theory/wrong: c22: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c), and the theory says not
+later/1.theory.other: theory/wrong: c26: in the case lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & worth_living(f) & trivial_gain(c) the ruling is wrong(c), and the theory says not
+later/1.theory.other: theory/answers ???1110011101111
+later/1.theory.other: theory/coherent 1
+later/1.theory.other: theory/postulates 2
+later/1.theory.other: theory/terms 1
+later/1.theory.other: theory/idle-terms 0
+later/1.theory.other: theory/derives 0
+later/1.theory.other: theory/takes 0
+later/1.theory.other: theory/denies 0
+later/1.theory.other: theory/open 3
+later/1.theory.other: theory/right 10
+later/1.theory.other: theory/wrong 3
+later/1.theory.other: theory/excludes 0
+later/1.theory.other: theory/silent 0

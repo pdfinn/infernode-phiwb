@@ -28,3 +28,6 @@ cat verdicts /tmp/people > /tmp/verdicts
 phil/rulings -o /tmp/rulings question.logic /tmp/verdicts
 rm /tmp/sheet /tmp/ana /tmp/people
 rm /tmp/bad.logic /tmp/rulings /tmp/verdicts
+echo '== one fact goes with the judgement each time'
+phil/rulings -o /tmp/alone alone.logic alone.verdicts | sed 2q
+rm -f /tmp/alone

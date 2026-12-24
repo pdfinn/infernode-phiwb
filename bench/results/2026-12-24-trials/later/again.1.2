@@ -1,0 +1,17 @@
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+# name: wrong as an unjustified burden on whoever comes after
+P1	-	all x: all y: (lives_after(y,x) -> (trivial_gain(x) -> wrong(x)))
+P2	-	all x: all y: (lives_after(y,x) -> (wrong(x) -> trivial_gain(x)))
+# why P1: a choice whose makers took a small gain at a large cost to those who come later is wrong, whoever those later people turn out to be.
+# why P1 (continued): the cost counts whether it falls as poorer conditions, as lives not worth living, or as a passing harm such as a muddied stream or a brief disruption.
+# why P2: where the gain was not small next to the later cost, as with survival, saved lives or an averted plague, a choice is not wrong for what it leaves behind, even if later people are poorer, worse off or wretched.
+# gives up: claim P2, that a wrong choice must leave the later people worse off than they themselves would have been. It seemed true because in the ordinary case the same people exist either way, so a cost to "those who come later" always shows up as a harm to particular persons. When the choice fixes who exists, the cost remains but no person bears it comparatively, and the wrong stays with it (c1, c15).
+# gives up: claim P3 in its general form, which c10 refutes: a person who owes their existence to a choice can still be made worse off by it through a separate route. P3 seemed true because existence-dependence does block the one comparison that runs through bringing a person into being. That narrower point no longer matters, since wrongness never needed that comparison.
+# keeps: claim P1, which follows from the theory: poorer conditions bought for a small gain are a cost that the gain does not outweigh.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

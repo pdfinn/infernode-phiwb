@@ -1,0 +1,4 @@
+c5	lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & worth_living(f) & !trivial_gain(c)	!wrong(c)
+c8	lives_after(f,c) & poorer(c,f) & !worse_off(c,f) & dependent(c,f) & worth_living(f) & !trivial_gain(c)	!wrong(c)
+c11	lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & !trivial_gain(c)	!wrong(c)
+c14	lives_after(f,c) & poorer(c,f) & worse_off(c,f) & !dependent(c,f) & !worth_living(f) & trivial_gain(c)	wrong(c)

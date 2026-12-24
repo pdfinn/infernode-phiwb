@@ -1,0 +1,15 @@
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+# name: wrongness by squandered cost, not by harm to anyone
+P1	-	all x: all y: (lives_after(y,x) -> (wrong(x) <-> trivial_gain(x)))
+# why P1: a choice that bears on later people is wrong exactly when its makers bought a small gain at a larger cost to those who come later. The cost counts against the choice whoever bears it, whether they would have existed anyway or owe their existence to the choice. Being poorer, being worse off and having lives not worth living matter only through that cost. With a large gain the choice is not wrong, even if later people are worse off or their lives are not worth living. With a small gain the choice is wrong, even if no one alive later is worse off.
+# gives up: the puzzle's P2, that a wrong choice must leave later people worse off than they themselves would have been. It seemed true because, when the same people exist either way, a squandered cost lands on them as a personal loss. Wrongness tracks the cost, though, not that personal comparison. When the people would have existed anyway (c7) the two coincide. When they owe their existence to the choice (c1, c15), or the cost leaves no lasting loss (c21, c22), the two come apart, and the choice is still wrong.
+# gives up: the puzzle's P3 as a general law. It seemed true because the choice that brings someone into existence cannot be compared with a better life of their own; their only alternative is never existing. But the same choice can also harm them through some separate channel after they exist, as in c10, where the bank's filing blocks the child's cure. So existing because of a choice, with a life worth living, does not rule out being made worse off by it. The theory leaves open when this happens, and its verdicts never turn on it.
+# keeps: the puzzle's P1 as a consequence of P1. A small gain set against a cost to later people suffices for wrongness whenever someone lives under the choice's effects, and poorer conditions are one form that cost takes.
+# settles: a choice that causes later lives not worth living is not wrong if its gain was large (c23–c25, c32). It is wrong if its gain was small, whether or not those later people are poorer (c13). Whether the later people would have existed anyway never decides the verdict.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none
