@@ -1,0 +1,40 @@
+atom	act(x)	x is something a person did
+atom	lost(x,y)	because of act x, person y felt pain, or came to lack a bodily power or a thing y was holding or kept just before it
+atom	refused(y,x)	person y said no to act x before it was done, or would have said no if asked then and told what it was
+atom	reached(x,y)	act x physically touched, shut in, or took an image of person y's body, or physically touched a thing y was holding or kept
+# changed: reached now covers shutting a person in and taking an image of their body, not only touching. The shed and window cases made me do it. What those two cases share with touch is that the act lays hold of y's body itself, by holding it in place or by capturing it, and does not only act on the world around y. The rival shopkeeper still does none of these things, so his case (P3) still stands. Whether a door was bolted on someone, or a picture taken of them, is as plain a fact as whether they were touched.
+atom	belied(x,y)	in doing act x, the doer told person y, or told someone else about y, something the doer knew to be false, or did not do what the doer had earlier told y the doer would do
+atom	threatened(x,y)	in doing act x, the doer told person y that the doer would do something unless y did or did not do something
+atom	ended(x,y)	act x did no more than take back from person y, remove y from, or tell y to give back or leave, something y had got or kept by an earlier act that the person it goes back to had said no to or would have said no to
+# changed: two changes. First, "said no" became "said or would have said no", the same test refused uses. The book case made me do it: b never got the chance to refuse the lending to c, but she would have refused it, and that is enough. Second, telling y to give back now counts as well as taking back. The cafe threat made me do it. Demanding the price of a meal already eaten presses for the return of what b took against a's will, just as retaking a book does. The rule is the same in both cases: undoing what y did against another's will, by hand or by demand, is not a wrong to y. Third parties who return a thing to its owner, as Sam does, are covered too, because the owner's refusal counts.
+atom	harms(x,y)	act x harms person y, in the narrow sense of costing y pain, a power, or a held thing
+atom	wrongs(x,y)	act x wrongs person y: it is done against y's will by laying hold of y's body or things, or by word, and does not merely undo or demand back what y did against someone's will
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & lost(x,y)))
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & refused(y,x) & !ended(x,y) & (reached(x,y) | belied(x,y) | threatened(x,y))))
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	some x: some y: (act(x) & belied(x,y) & refused(y,x) & !ended(x,y) & !lost(x,y))
+# why P1: some unwanted lies and broken promises cost nothing held or felt, as when the liar is found out at once. Those who think every failed word takes something would deny it.
+P2	-	some x: some y: (act(x) & reached(x,y) & !refused(y,x) & !lost(x,y))
+# why P2: people are touched in ways they would gladly allow, like a tap to return a glove. Those who hold that every unasked touch is unwelcome would deny it.
+P3	-	some x: some y: (act(x) & lost(x,y) & refused(y,x) & !reached(x,y) & !belied(x,y) & !threatened(x,y))
+# why P3: a rival can take a shopkeeper's customers and leave him short, against his will, without laying hold of him and without any word. Those who think any unwanted loss is an injury would deny it.
+P4	-	some x: some y: (act(x) & ended(x,y) & reached(x,y) & refused(y,x) & lost(x,y))
+# why P4: an owner can take her book back off the desk of the man who lent it out against her will. He objects and loses what he kept. Those who think a wrongful keeper never really keeps anything would deny it.
+# changed: the example now comes from the book case, which the new ended covers. The bicycle case still fits as well.
+P5	-	all x: all y: ((belied(x,y) & lost(x,y)) -> refused(y,x))
+# why P5: nobody, asked beforehand and told what it was, would agree to a lie or broken word that would cost them. Those who think people can soberly accept costly deceptions, say for a game or an experiment, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> refused(y,x)), from D2: nothing welcome is a wrong.
+# T2: some x: some y: (wrongs(x,y) & !harms(x,y)), from P1, D1 and D2.
+# T3: some x: some y: (reached(x,y) & !wrongs(x,y)), from P2 and D2: laying hold of someone alone does not wrong them.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P3 and D1 to D3: being against one's will is not enough for a wrong.
+# T5: some x: some y: (mere_harm(x,y) & reached(x,y) & refused(y,x)), from P4 and D1 to D3: self-help against a wrong is a mere harm.
+# T6: all x: all y: ((belied(x,y) & harms(x,y) & !ended(x,y)) -> wrongs(x,y)), from P5, D1 and D2.
+# keeps: the arrest, the lifeguard's rescue, buckling Mia into her car seat, and Zed's vaccination all wrong the person they are done to. The common "no" in these cases is a judgement that the wrong is justified, by law, by need, or by a parent's care. That is a second question, and putting authority or justification into a basic term would hide the dispute inside it. The system says plainly that these acts override a will. It also says that whether that is right must be argued, not assumed.
+# keeps: the April Fool's joke wrongs b. The wrong is tiny, and friends forgive it in advance by custom. But she would have said no, and he told her something false. "Not a real wrong" here means "not worth complaining about", which is a different matter.
+# keeps: Pat's lie wrongs Greg, though it is clearly justified. Greg's plan does not make the lie a taking back, because it took nothing from him.
+# keeps: Ann wrongs Raj by honest mistake. "Wrongs" here means infringing a person's will, not acting blameworthily. The people who said "unclear" saw both senses, and the system takes the first.
+# keeps: a threat to do something lawful that is not a demand for something back, such as a fair offer in hard bargaining, still wrongs, if the person would have refused to hear it.
+# keeps: refused carries a counterfactual, so where a person's will is unclear, whether they were wronged is unclear too.
+# keeps: harm stays narrow. An undiscovered betrayal, or a posted photograph, need not harm, though each may wrong.
+# title: wronging as laying hold or failed word, short of taking back

@@ -7,11 +7,14 @@ bank,question,pred=sys.argv[1:4]; systems=sys.argv[4:]
 sys.argv=['own.py',os.path.splitext(bank)[0]+'.work',question,'0','0']
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'own.py')).read().split('\n#main\n')[0])
 if not os.path.exists(bank):
-    with Ex(2) as ex: C=[l.strip() for t in ex.map(lambda m:ask('bank.md','The question: '+question,m),['claude-opus-5-5','sonnet']) for l in t.splitlines() if len(l)>40]
+    where=['family and marriage','work and its bosses','buying, selling and lending','neighbours and strangers in the street','school, sport and games','friendship, secrets and promises','offices: police, judges, doctors, officials','groups, clubs and what is said of people']
+    with Ex(8) as ex: C=[l.strip() for t in ex.map(lambda i:ask('bank.md','The question: '+question+'\nTake them all from this part of life: '+where[i],['claude-opus-5-5','sonnet'][i%2]),range(8)) for l in t.splitlines() if len(l)>40]
+    words=lambda c:set(re.findall(r'[a-z]{5,}',c.lower())); seen=[words(b['case']) for f in os.environ.get('NOT','').split() for b in json.load(open(f))]    # NOT: banks this one is to be kept apart from
+    n=len(C); C=[c for c in C if not any(len(words(c)&w)>=0.4*min(len(words(c)),len(w)) for w in seen)]; print('%d of %d situations too like the other bank, left out'%(n-len(C),n))
     def j(c):
-        J=[re.sub(r'\W.*','',ask('judge.md',c+'\n\n'+question,m).strip().lower().splitlines()[0]) for m in('sonnet','haiku','claude-opus-5-5')]
-        return {'case':c,'judges':J}
-    with Ex(6) as ex: json.dump(list(ex.map(j,C)),open(bank,'w'),indent=1)
+        a=[ask('judge.md',c+'\n\n'+question,m).strip().splitlines()[0] for m in('sonnet','haiku','claude-opus-5-5')]
+        return {'case':c,'judges':[re.sub(r'\W.*','',x.lower()) for x in a],'why':a[2]}
+    with Ex(10) as ex: json.dump(list(ex.map(j,C)),open(bank,'w'),indent=1)
 B=json.load(open(bank)); B=[b for b in B if max(b['judges'].count(x) for x in('yes','no'))==3]
 print('%d situations all three judged alike: %d yes, %d no'%(len(B),sum(b['judges'][0]=='yes' for b in B),sum(b['judges'][0]=='no' for b in B)))
 goal=pred.replace('ACT','a').replace('A','p').replace('B','q')    # wrongs(ACT,B), free(A,ACT)
@@ -54,13 +57,13 @@ for f in systems:
         return F,holds(sx('(%s)'%' '.join(re.findall(r'\w+',goal))),{},F,defs)
     def fits(k,vs,g,c):
         for v,x in zip(vs,c):
-            m=re.search(r'(person|act|state|claim)\s+%s\b|\b%s\b[^,;]{0,12}\b(person|act|state|claim)\b'%(v,v),g); kind=(m[1] or m[2]) if m else ''
+            m=re.search(r'\b(person|act)\s+%s\b'%v,g); kind=m[1] if m else ''
             if kind=='person' and x in 'ao' or kind=='act' and x in 'pqr': return False
         return True
-    with Ex(6) as ex: R=list(ex.map(one,B))
+    with Ex(10) as ex: R=list(ex.map(one,B))
     right=0; miss=[]
     for b,(F,v) in zip(B,R):
         if ('yes' if v else 'no')==b['judges'][0]: right+=1
-        else: miss.append(('yes' if v else 'no',b['case'],sorted(' '.join(x) for x in F)))
+        else: miss.append(('yes' if v else 'no',b['case']+(' {%s}'%b['why'] if 'why' in b else ''),sorted(' '.join(x) for x in F)))
     print('%s: %d of %d'%(f,right,len(B)),flush=True)
     for w,c,F in miss: print('\tsays %s: %s [%s]'%(w,c,'; '.join(F)))

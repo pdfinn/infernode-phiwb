@@ -125,6 +125,8 @@ def faults(s):
             if w in df and order.index(df[w])>=order.index(k) and w!=seen[k][0]: o.append('%s uses %s, which is defined later (%s): circular or out of order'%(k,w,df[w]))
     for a,(h,g) in at.items():
         if a not in df:
+            n=len(g.split()); k=len(re.findall(r'\bor\b|;',g))
+            if n>30 or k>2: o.append('basic term %s says too much in one breath (%d words, %d ors): a list there is a theory hidden in the small print. Find the one plain thing its parts share and say that, or make them terms of their own and join them in a definition, in the open'%(a,n,k))
             for t in df:
                 if re.search(r'\b%s'%re.escape(t.split('_')[0][:6]),g.lower()) and len(t)>3: o.append('basic term %s is explained with the defined term %s: "%s"'%(a,t,g))
     for k,f in st.items():
@@ -234,6 +236,12 @@ def hunt(s,known):
         return False
     for d in new: d['clear']=back(d)
     return new,cnt
+train=sys.argv[6:9]    # a bank of ordinary situations, its question and what the system calls it: what this system gets wrong in them
+def ordinary(g):
+    if len(train)<3: return ''
+    o=subprocess.run([sys.executable,'-I',os.path.join(here,'score.py'),*train,'%s/system.%d'%(name,g)],capture_output=True,text=True).stdout; say('--- ordinary situations\n'+o)
+    m=[l.strip() for l in o.splitlines() if l.startswith('\t')]
+    return '' if not m else '\n\nThese are ordinary situations and the question "%s". Where the system goes against what everyone asked said, it is given here: what the system says, the situation {why people say otherwise}, [which basic terms held]. Look for what the ones it leaves out share, and what the ones it lets in share; one thing the theory has not seen may be behind several.\n'%train[1]+'\n'.join('- '+l for l in m)
 #main
 first=int(sys.argv[5]) if len(sys.argv)>5 else 1; s1=name+'/system.%d'%first
 if os.path.exists(s1): s=open(s1).read(); f=faults(s)
@@ -249,5 +257,5 @@ for g in range(first,gens+1):
     aw,cnt=awkward(s); say('--- awkward cases: %s, awkward %d; second prover %s'%(cnt,sum(k=='awkward' for k,d in aw),second))
     for k,d in aw: say(' %s: %s %s The system says %s. Judges: %s'%(k.upper(),d['case'],d['question'],d['system_says'],' / '.join(d['judges'])))
     json.dump(known,open('%s/results.%d.json'%(name,g),'w'),indent=1)
-    if g<gens: s,f=build('revise.md',s+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+'\n\n'+open(here+'/define.md').read(),'system.%d'%(g+1))
+    if g<gens: s,f=build('revise.md',s+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(),'system.%d'%(g+1))
 say('END')

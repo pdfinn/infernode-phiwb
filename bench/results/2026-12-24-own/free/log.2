@@ -1,0 +1,203 @@
+=== system 2 of free sound
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	warned(w,y)	person w told the doer of act y that w would do something unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+# changed: "threat" is replaced by the basic term "warned", and coercion is now defined from it. The prover showed that "harm" carries a baseline of entitlement, the disputed line between a threat and a hard offer. "Warned" uses only what was said and what the doer would sincerely say they did not want, so both sides of that dispute can agree whether it holds. The employer who says "work unpaid overtime or you're fired" now warns. That is a substantive choice, and it is stated openly below.
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone said they would do what x did not want unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: warned(w,y)))
+# changed: D2 now rests on "warned" rather than "threat". Its content is now a conditional announcement of something the doer does not want, not a "harm". Whether such pressure is also wrongful is left as a separate question.
+atom	owned(x,y)	x did y and wanted to, so the act is x's own
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & wants(x,y)))
+atom	free(x,y)	x chose y freely: it was x's own, x could have done otherwise, and no one pressed it on x by announcing an unwanted alternative
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & owned(x,y) & !coerced(x,y)))
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach; someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the person who hands over the wallet at gunpoint does want, given the gun, to hand it over; someone who thinks the coerced never want what they do would deny it.
+# keeps: P2 commits the system to (T), that everyone acting under a warning wants, in the circumstances, what they do, and so to (I). That rules out the view that coercion works by overriding the will. The price is worth paying, because that very claim is what lets the theorem locate coercion outside both the will and the alternatives. Without P2, the theorem would collapse into "coercion removes wanting", which is the familiar view the system exists to test.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise; only someone who denies that any such announcement ever moves anyone would deny it.
+# keeps: with "warned" in place of "threat", the hard offer and the threat fall on the same side. The employer's ultimatum, a landlord's "pay more or leave", and a mugger's gun all make the act unfree in the sense of D4. That costs the system the moral distinction between permissible and wrongful pressure. That distinction rests on entitlement, which nobody agrees on. Keeping it out lets the system say plainly what all these cases share. A later term for entitlement could mark which unfree acts are also wronged, without disturbing this result.
+# title: Pressure leaves the will and the alternatives intact
+
+The result is this. By P1 and D2, every coerced act is open. By P2 and D3, every coerced act is owned. By P3, some such act exists. So, by D4, some act is open and owned and yet not free. What unfreedom tracks is neither a lost alternative nor a lost want, but another person's conditional announcement shaping the circumstances one's wanting answers to. Because "warned" makes no reference to harm or rights, this holds even of offers commonly called fair. Unfreedom and wrongful coercion come apart: the first is fixed by what was said and unwanted, the second needs a baseline the system does not assume.
+--- hunt 1: {'proposed': 16, 'not proved': 0, 'padded': 1, 'trivial': 2, 'repeats': 9}, kept 4
+ I says what is proved [D1+D2+D3+D4+P1+P2+P3]
+     It cannot be that whenever someone does something they wanted to do while able to do otherwise, they chose it freely, meaning it was their own, they could have done otherwise, and no one pressed it on them by announcing something unwanted unless they did it.
+     !((all x: all y: ((open(x,y) & owned(x,y)) -> free(x,y))))
+ T says what is proved [D2+P2]
+     Anyone who does something after being told that something they did not want would happen unless they did it would sincerely say they wanted, as things stood, to do it.
+     all x: all y: ((does(x,y) & some w: warned(w,y)) -> wants(x,y))
+ T says what is proved [D1+D2+D3+P1+P2]
+     Whenever someone does something because they were told something they did not want would happen otherwise, they could have done otherwise and they wanted to do what they did.
+     all x: all y: (coerced(x,y) -> (open(x,y) & owned(x,y)))
+ I says what is proved [D1+D2+D4] by definition alone
+     It cannot be that one person did an act because they were told something unwanted would follow unless they did it, while another person did that very same act and chose it freely, meaning it was their own, they could have done otherwise, and no one pressed it on them by announcing an unwanted alternative.
+     !((some x: some u: some y: (coerced(x,y) & free(u,y))))
+--- awkward cases: {'proposed': 10, 'not what it says': 5, 'facts not in the case': 0, 'judged as it says': 0, 'unclear': 0}, awkward 5; second prover {'asked': 22, 'settled': 22, 'disagree': 0}
+ AWKWARD: A woman asks a baker for a loaf of bread. The baker tells her he will not hand over the loaf unless she pays, and she does not want to leave without it. She is glad to pay the posted price, could easily have walked out instead, and pays. Did the woman freely choose to pay for the bread? The system says no. Judges: yes	She was glad to pay the posted price, could easily have left instead, and faced only the ordinary condition of a fair sale, so her payment was a free choice rather than coerced. / yes	She was glad to pay the posted price and could have walked away, so the payment was her own choice, not coerced. / yes	She was glad to pay a fair posted price and could easily have walked away, so the baker's condition is just the ordinary terms of a sale, not coercion.
+ AWKWARD: A girl had already decided to study for tomorrow's test and wanted to. Her older brother then told her he would tell their mother she had been slacking unless she studied, which she did not want. She would have studied anyway, could have gone out instead, and studied. Did the girl freely choose to study? The system says no. Judges: yes	She had already decided to study and wanted to, and the brother's threat didn't change what she did; she acted on her own wish and could have gone out instead, so her studying was free. / unclear	"Freely" could mean either (1) not under coercion, in which case no, since the brother's threat pressured her, or (2) acting on her own will, in which case yes, since she had already decided to study and would have done so anyway. / yes	She had already decided and wanted to study, would have done so without the threat, and could have gone out, so the threat played no real role in her choice.
+ AWKWARD: At a pub a man's friend laughingly said he would sing loudly at the table unless the man bought the next round. The man did not want him to sing. He was happy to buy the round, could have refused, and bought it. Did the man buy the round of his own free will? The system says no. Judges: yes	The friend's joke was a trivial, playful pressure rather than real coercion, and the man was happy to buy the round, could have refused, and chose to buy it, so he acted voluntarily. / unclear	"Free will" could mean either having the option to refuse (he could have, so yes) or acting without coercion (the friend's threat pressured him, so no). / yes	The threat was a joking, trivial one, he could have refused, and he was happy to buy the round anyway, so the choice was his own.
+ AWKWARD: A man felt it was his duty to visit his sick uncle, though asked at the time he would have said he did not want to go. No one pressed him and he could easily have stayed home. He went. Did the man freely choose to visit his uncle? The system says no. Judges: yes	He acted on his own sense of duty with no pressure or coercion and could easily have stayed home, so his going was a free choice even though he didn't want to go. / yes	No one coerced him, he could easily have stayed home, and he chose to go even though his immediate inclination was against it. / yes	No one compelled him and he could easily have stayed home, so acting from a sense of duty against his inclination was still his own free choice.
+ AWKWARD: A father told his son there would be no dessert unless he ate his vegetables, and the boy did not want to miss dessert. The boy liked the vegetables well enough and wanted to eat them. He could have left them, and he ate them. Did the boy eat his vegetables freely? The system says no. Judges: yes	He liked the vegetables and wanted to eat them, and he could have left them, so the dessert condition was a mild incentive rather than coercion that overrode his own wishes. / unclear	"Freely" could mean either (a) without any external condition or threat, in which case no, since eating was the price of dessert, or (b) of his own will, in which case yes, since he liked the vegetables and could have left them. / yes	He wanted to eat them anyway and could have left them, so the dessert condition was not what made him eat; he chose freely.
+=== system 3 of free sound
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	warned(w,y)	person w told the doer of act y that w would do something w would not otherwise have done unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+# changed: "warned" now requires that the announced thing be something w would not otherwise have done. The baker case made me change it. The baker announced only that he would go on not handing over the loaf, which is what he would have done anyway. The employer who threatens to fire still warns, because firing is something he would not otherwise do. This draws the line between a threat and a hard offer from w's own course of conduct, a plain fact about w that both sides can check. It does not draw the line from entitlement, which is disputed. The baker's condition is no longer a warning, and her payment comes out free.
+atom	moved(w,y)	the doer of act y would not have done y had w not said what w said to them
+# changed: a new basic term for the "because" that the old gloss on coerced promised but its definition never contained. The sister who had already decided to study made me add it, and so did the boy who wanted his vegetables anyway. In both, an unwanted announcement was present but did nothing. Presence without effect cannot be what unfreedom is.
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone announced they would do something x did not want unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (warned(w,y) & moved(w,y))))
+# changed: coercion now needs the warning to make the difference. This answers the sister case, the vegetables case, and the pub case where the man would have bought the round anyway.
+atom	owned(x,y)	x did y and wanted to, so the act matches x's own inclination
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & wants(x,y)))
+atom	free(x,y)	x chose y freely: x could have done otherwise, and no one's announcement of something unwanted is what got x to do it
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & !coerced(x,y)))
+# changed: wanting is no longer part of freedom. The man who visited his sick uncle from duty against his inclination made me drop it. Everyone judged him free, and rightly so. Acting against one's present wants on one's own reasons is a central case of free choice, not a failure of it. Owned remains as a separate term, so that the system can now prove that ownership and freedom come apart in both directions.
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach. Someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the person who hands over the wallet at gunpoint does want, given the gun, to hand it over. Someone who thinks the coerced never want what they do would deny it.
+# keeps: P2 still commits the system to the claim that whoever acts because of a warning wants, as things stand, what they do. That rules out the view that coercion overrides the will. It is worth it, because it is what forces unfreedom to be located in the source of the act rather than in the will or the options.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise. Only someone who denies that such announcements ever move anyone would deny it.
+P4	-	some x: some y: (open(x,y) & !wants(x,y) & !(some w: (warned(w,y) & moved(w,y))))
+# why P4: people sometimes do, unpressed, what they would say they do not want, as when they act from duty. Someone who thinks every unpressed act is wanted would deny it.
+# changed: added so that the duty case is affirmed by the system rather than merely allowed. With P4 the system proves that some free act is not owned.
+# keeps: the pub case, where the man bought only because of his friend's joking threat, still comes out unfree, though trivially so. Common judgement called it free because the pressure was playful. But that judgement concerns another sense of the word: whether the pressure was serious or blameworthy. The system tracks whether the act came from another's announcement, and here it did. Seriousness is a matter of degree that the system does not measure.
+# keeps: the dessert condition, where it does move a child who would otherwise not eat, and the employer's ultimatum still both count as unfree. The system still leaves the wrongfulness of pressure to a later term.
+# title: Freedom is a matter of source, not of wanting or options
+
+The result is this. By P1, D1 and D2, every coerced act is open, and by P2 and D3 every coerced act is owned. By P3 some such act exists, so some open, owned act is not free. By P4 and D4, some act is free yet not owned. Owning an act and choosing it freely therefore come apart in both directions. Having alternatives is necessary for freedom but not sufficient for it. What settles freedom is whether another person's announcement of a departure from their own course made the difference. That is why the overdetermined threat leaves the act free, and why the plain terms of a sale leave it free. It is also why acting from duty against inclination is free.
+--- hunt 1: {'proposed': 17, 'not proved': 0, 'padded': 2, 'trivial': 0, 'repeats': 8}, kept 7
+ T says what is proved [P2+D4]
+     Anyone who does something while able to do otherwise, and would not sincerely say they want to do it, chose it freely, meaning that no one's announcement of something unwanted is what got them to do it.
+     all x: all y: ((open(x,y) & !wants(x,y)) -> free(x,y))
+ I says what is proved [D1+D2+D4+P1+P2+P3]
+     It cannot be that whoever does what they want while able to do otherwise always chose it freely, meaning that no one's announcement of something unwanted is what got them to do it.
+     !((all x: all y: ((open(x,y) & wants(x,y)) -> free(x,y))))
+ I says what is proved [D2+D3+D4+P4]
+     It cannot be that every act chosen freely, meaning done while able to do otherwise and not brought about by someone's announcement of something unwanted, is one the person wanted to do.
+     !((all x: all y: (free(x,y) -> owned(x,y))))
+ T WORDS DO NOT MATCH [D2+P1]
+     Anyone who does something when no other act was one they would have done had they tried was not coerced, meaning they did not do it because someone announced they would otherwise do something unwanted.
+     all x: all y: ((does(x,y) & !(some z: alt(y,z))) -> !coerced(x,y))
+ T says what is proved [D2+D3+P2]
+     Whenever someone does an act only because another person told them that otherwise that person would do something unwanted that they would not otherwise have done, the doer wanted to do that act.
+     all w: all x: all y: ((does(x,y) & warned(w,y) & moved(w,y)) -> owned(x,y))
+ T says what is proved [P1+P2+D1+D2+D3]
+     Whenever someone does something because another person announced they would otherwise do something unwanted, the doer could have acted otherwise and wanted to do what they did.
+     all x: all y: (coerced(x,y) -> (open(x,y) & owned(x,y)))
+ T says what is proved [D1+P1]
+     If someone was told by another person of an unwanted consequence that would follow unless they did an act, and they did it, then they were able to do otherwise, whether or not the announcement moved them.
+     all w: all x: all y: ((warned(w,y) & does(x,y)) -> open(x,y))
+--- awkward cases: {'proposed': 10, 'not what it says': 6, 'facts not in the case': 1, 'judged as it says': 1, 'unclear': 0}, awkward 2; second prover {'asked': 38, 'settled': 38, 'disagree': 0}
+ AWKWARD: Sam tells his friend Ann that if she does not come to the concert with him, he will give her ticket to his cousin, which he would not otherwise do. Ann would rather he did not give it away. She goes, and she would not have gone had he not said it, though she could easily have stayed home. Did Ann choose freely to go to the concert? The system says no. Judges: yes	Sam's threat is mild and she could easily have stayed home, so her going was an uncoerced choice made in response to an incentive, even though she'd not have gone without his statement. / no	Sam's threat made staying home costly in a way she didn't want, so she went under coercion, not freely, even though she chose to go. / yes	Sam pressured her with a mild threat, but the stakes were small and she could easily have stayed home, so going was still her own choice rather than one forced on her.
+ AWKWARD: Mia's father tells her she will get no pudding unless she finishes her peas. He would otherwise have served pudding as usual. Mia does not want to lose her pudding and finishes the peas only because of what he said. She could have left them. Did Mia choose to eat her peas? The system says no. Judges: yes	Mia weighed the threat against her wish for pudding and ate the peas because she preferred that to losing dessert; she could have left them, so the eating was her own choice even though it was made under pressure. / yes	Mia weighed the options and deliberately picked eating the peas over losing her pudding, and the scenario says she could have left them, though the pressure was heavy. / yes	Mia weighed the threat against what she wanted and, though she could have left the peas, she decided to eat them, so the incentive shaped her choice without removing it.
+=== system 4 of free sound
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	warned(w,y)	person w told the doer of act y that w would do something w would not otherwise have done unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+atom	moved(w,y)	the doer of act y would not have done y had w not said what w said to them
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone announced they would do something x did not want, and would not otherwise have done, unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (warned(w,y) & moved(w,y))))
+atom	chose(x,y)	x chose y: x did y while able to do otherwise, and wanted, as things stood, to do it
+D3	-	all x: all y: (chose(x,y) <-> (open(x,y) & wants(x,y)))
+# changed: "owned", which was doing and wanting, is replaced by "chose", which is having alternatives and wanting. The Mia case made me change it, and the Ann case confirmed the change. Asked whether Mia chose to eat her peas, everyone said yes, and they gave the same reason each time: she weighed the options and could have left them. That reason is exactly open plus wanting given the circumstances. The old system had no term for it, so it could only answer about freedom, and it seemed to deny that she chose. Now it says what they said: Mia chose to eat the peas. Owned added nothing that chose does not add, because an act done with no alternative and wanted is not what anyone means by acting on one's own inclination in this dispute.
+atom	free(x,y)	x chose y freely: x could have done otherwise, and no one's announcement of something unwanted is what got x to do it
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & !coerced(x,y)))
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach. Someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the person who hands over the wallet at gunpoint does want, given the gun, to hand it over. Someone who thinks the coerced never want what they do would deny it.
+# keeps: P2 still commits the system to the claim that whoever acts because of a warning wants, as things stand, what they do. With D3 this now yields that every coerced act is chosen. That is the point. Coercion does not bypass choice. It works through choice, and that is why it is wrong to locate unfreedom in the will.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise. Only someone who denies that such announcements ever move anyone would deny it.
+P4	-	some x: some y: (open(x,y) & !wants(x,y) & !(some w: (warned(w,y) & moved(w,y))))
+# why P4: people sometimes do, unpressed, what they would say they do not want, as when they act from duty. Someone who thinks every unpressed act is wanted would deny it.
+# keeps: Ann's going to the concert comes out chosen but not free. The people asked split on this, and their reasons show why. Those who said yes spoke of "her own choice rather than one forced on her" and of "an incentive". That is the sense captured by chose, and in that sense the system agrees with them. The one who said no spoke of coercion, which is the sense captured by free. Sam departed from his own course in order to get her to go, and his saying so is what made the difference. Calling the threat mild measures how much it cost her, not where her act came from. The system does not grade seriousness, and it should not, since a mild threat that works is still a threat that worked.
+# keeps: Mia's eating likewise comes out chosen and unfree. The father departed from his usual practice of serving pudding in order to get the peas eaten, and that is what got them eaten. Nobody was asked whether she ate freely in this sense. The judgement that she chose is now a theorem, so the case no longer conflicts with the system. The wrongfulness of such pressure is still left to a later term. Unfree is not the same as wronged.
+# keeps: the theorem that whoever acts with alternatives against their own wants acts freely. It follows from P2. It is worth keeping because it is the duty case generalized: going against one's present wants is never itself the mark of pressure, since pressure works by changing what one wants.
+# title: Coercion works through choice, so freedom is a matter of source
+
+The result is this. By P1, D1 and D2 every coerced act is open, and by P2 and D3 every coerced act is chosen. By P3 some chosen act is not free. By P4 and D4 some free act is not chosen. Choosing and choosing freely therefore come apart in both directions. The cases of Mia and Ann sit in the first gap: each weighed the options and chose, and neither did so freely, because another person's announced departure from their own course made the difference. The dutiful nephew sits in the second gap: he acted freely without choosing in the sense of wanting. Disputes over whether such people "chose freely" are disputes between these two terms, and the system separates them.
+--- hunt 1: {'proposed': 18, 'not proved': 0, 'padded': 2, 'trivial': 0, 'repeats': 12}, kept 4
+ T says what is proved [D1+D2+D3+D4+P1+P2+P3]
+     Someone has done an act while able to do otherwise and wanting, as things stood, to do it, yet did it because someone announced they would do something unwanted, which they would not otherwise have done, unless the act was done.
+     some x: some y: (chose(x,y) & !free(x,y))
+ T says what is proved [D2+P2]
+     Whoever does an act only because someone told them they would do something unwanted, which they would not otherwise have done, unless the act was done, would sincerely say they want to do that act as things stand.
+     all x: all y: all w: ((does(x,y) & warned(w,y) & moved(w,y)) -> wants(x,y))
+ T says what is proved [D2+D3+D4+P4]
+     Someone has done an act while able to do otherwise and without being got to do it by anyone's announcement of an unwanted consequence, yet did not both have alternatives and want to do it.
+     some x: some y: (free(x,y) & !chose(x,y))
+ T says what is proved [D1+D2+D3+P1+P2]
+     Whoever does something because someone announced they would do something unwanted, which they would not otherwise have done, unless it was done, also chose it, in the sense that they could have done otherwise and wanted to do it as things stood.
+     all x: all y: (coerced(x,y) -> chose(x,y))
+--- awkward cases: {'proposed': 11, 'not what it says': 7, 'facts not in the case': 1, 'judged as it says': 1, 'unclear': 0}, awkward 2; second prover {'asked': 52, 'settled': 52, 'disagree': 0}
+ AWKWARD: An elderly woman, Ann, cannot read small print. A salesman hands her a loan agreement and tells her that it is a receipt for a parcel. She signs it, though she could have declined. Nobody threatened her with anything. Did Ann freely agree to take out the loan? The system says yes. Judges: no	Ann was deceived about what she was signing, so although she wasn't threatened and could have declined, she never knowingly agreed to a loan; her signature was obtained by fraud and doesn't reflect free, informed consent. / no	In the ordinary sense, agreeing freely requires knowing what you are agreeing to, and the salesman's false description of the document meant Ann did not know she was taking out a loan, so her signature was not a free agreement even though no one coerced her. / no	She was deceived about what she was signing, so she never agreed to a loan at all, even though no one forced her to sign.
+ AWKWARD: Ann leaves a restaurant carrying a black umbrella from the stand. She thinks it is hers, but it is Bea's, and her own identical one is beside it. If she had tried, she would have taken her own. Asked at the time, she would say she wants to take the umbrella she is holding. Did Ann choose to take Bea's umbrella? The system says yes. Judges: no	Ann chose to take the umbrella she was holding, believing it was hers; she did not know it was Bea's, so she did not choose to take Bea's umbrella as such, though she intentionally took the umbrella that happens to be Bea's. / unclear	"Choose" could mean picking the umbrella she actually grabbed, which is Bea's, so yes, or intending to take Bea's umbrella as Bea's, which she did not do, so no. / no	Ann chose to take the umbrella she was holding, but she didn't choose to take Bea's umbrella as such, since she mistakenly thought it was her own and would have taken hers if she had known.
+=== system 5 of free sound
+atom	does(x,y)	person x performs act y, where acts are individuated by description, so that taking the umbrella in one's hand and taking Bea's umbrella count as two acts even when one movement does both
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	aware(x,y)	x, asked sincerely at the time what they were doing, would give a description that y fits
+# changed: added aware as a basic term. Both new cases forced it, and they have one thing in common. The woman who signed the loan did not know she was taking out a loan. The woman who took Bea's umbrella did not know it was Bea's. In each case the act the system judged under one description was done under another. The old system judged acts without asking under what description the doer saw them. Whether a description fits what someone would say they are doing is something two opponents can check. So it is plain enough to be basic.
+atom	warned(w,y)	person w told the doer of act y that w would do something w would not otherwise have done unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+atom	moved(w,y)	the doer of act y would not have done y had w not said what w said to them
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone announced they would do something x did not want, and would not otherwise have done, unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (warned(w,y) & moved(w,y))))
+atom	chose(x,y)	x chose y: x did y knowing it was y, while able to do otherwise, and wanting as things stood to do it
+D3	-	all x: all y: (chose(x,y) <-> (open(x,y) & aware(x,y) & wants(x,y)))
+# changed: chose now requires aware. This was forced by the umbrella case. Ann chose to take the umbrella she was holding, and that act is aware, open and wanted. She did not choose to take Bea's umbrella, because she would not have described what she was doing that way. The one answer of "unclear" separates the same two acts that the fine-grained individuation of acts separates, so it is not a disagreement with the system.
+atom	free(x,y)	x did y freely: knowing it was y, able to do otherwise, and not got to do it by anyone's announcement of something unwanted
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & aware(x,y) & !coerced(x,y)))
+# changed: free now requires aware. This was forced by the loan case. Ann was open and was not coerced, but she would not have described her act as taking out a loan, so she did not freely take out the loan. The fraud works on what she knew, while a threat works on what she wanted. That is why the defect is located in aware and not in a new clause about lies. I did not add a separate term for deception. If a lie is believed, aware fails, and that already covers it. If a lie is told but not believed, it does nothing to the act.
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach. Someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> (wants(x,y) & aware(x,y)))
+# why P2: the person who hands over the wallet at gunpoint wants, given the gun, to hand it over, and knows that handing it over is what they are doing. A threat must name what it demands. Someone who thinks the coerced never want what they do would deny it.
+# changed: P2 now also says that the coerced are aware of their act. Without this, the theorem that coercion works through choice would have been lost when chose came to require aware. The addition is true for the reason given above: a warning names the act it demands.
+# keeps: every coerced act is chosen. Coercion does not bypass choice. It works through choice, and that is why unfreedom belongs to the source of an act and not to the will.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise. Only someone who denies that such announcements ever move anyone would deny it.
+P4	-	some x: some y: (open(x,y) & aware(x,y) & !wants(x,y) & !(some w: (warned(w,y) & moved(w,y))))
+# why P4: people sometimes knowingly do, unpressed, what they would say they do not want, as when they act from duty. Someone who thinks every unpressed act is wanted would deny it.
+P5	-	some x: some y: (open(x,y) & !aware(x,y))
+# why P5: people sometimes do something they could have avoided without knowing that it is what they are doing, as when they take the wrong umbrella or sign the wrong paper. Only someone who thinks every act is transparent to its doer under every description would deny it.
+# changed: added P5, so that the new term does work. With P5, being open and uncoerced is no longer enough for freedom, and choosing is no longer just being open and wanting.
+# keeps: the theorem that whoever knowingly acts with alternatives and against their own wants, unpressed, acts freely. It is the duty case generalized.
+# keeps: Mia and the first Ann, the one who went to the concert, still come out chosen and unfree. Grading how serious a threat was measures how much it cost the person, not where their act came from.
+# title: Freedom fails by threat or by ignorance, choice only by ignorance or reluctance
+
+The result is this. Every coerced act is open, aware and chosen, so some chosen acts are not free. By P4 some free acts are not chosen. By P5 some open acts are neither free nor chosen. Being open and uncoerced was once enough for freedom; now an act must also be done knowingly. This shows that freedom can be defeated in two ways. Another person can change what the agent wants, by threat. Or something, whether a liar or a mistake, can separate the act from the description the agent would give of it. Choice is defeated by the second way but never by the first.
+--- hunt 1: {'proposed': 17, 'not proved': 0, 'padded': 2, 'trivial': 2, 'repeats': 9}, kept 4
+ T says what is proved [D1+D2+D3+D4+P1+P2]
+     A person did something knowingly, while able to do otherwise and wanting as things stood to do it, but not freely (where acting freely means knowingly, able to do otherwise, and not got to do it by someone's announcement of something unwanted) exactly when they did it because someone announced they would do something unwanted unless they did.
+     all x: all y: ((chose(x,y) & !free(x,y)) <-> coerced(x,y))
+ T says what is proved [D1+D2+D3+D4+P1+P2+P3]
+     Someone has done something knowingly, while able to do otherwise and wanting as things stood to do it, yet not freely, that is, not knowingly, able to do otherwise, and free of anyone's announcement of something unwanted all at once.
+     some x: some y: (chose(x,y) & !free(x,y))
+ T says what is proved [D2+D3+D4+P4]
+     Someone has done something knowingly, while able to do otherwise, and not because anyone announced something unwanted would follow otherwise, yet did not do it knowingly, able to do otherwise, and wanting to do it.
+     some x: some y: (free(x,y) & !chose(x,y))
+ T says what is proved [D3+D4+P5]
+     Someone has done something while able to do otherwise, yet neither did it knowingly, able to do otherwise, and free of any announcement of something unwanted, nor did it knowingly, able to do otherwise, and wanting to.
+     some x: some y: (open(x,y) & !free(x,y) & !chose(x,y))
+--- awkward cases: {'proposed': 10, 'not what it says': 6, 'facts not in the case': 1, 'judged as it says': 0, 'unclear': 0}, awkward 3; second prover {'asked': 66, 'settled': 66, 'disagree': 0}
+ AWKWARD: At dinner Lily's brother grins and says, as an obvious joke, that he will sing at the top of his voice unless she passes the salt. He would not have sung otherwise. Lily does not want to hear him sing, and she passes the salt only because of what he said. She could have refused, and she knew she was passing the salt. Did Lily pass the salt freely? The system says no. Judges: yes	The threat was a harmless joke, so there was no real coercion; she knew what she was doing and could have refused, so passing the salt was her own voluntary choice, even if motivated by not wanting to hear him sing. / unclear	"Freely" could mean either (a) she chose knowingly and could have refused, which the case stresses, or (b) she was not moved by a threat, since she passed the salt only because of the brother's conditional singing threat. / yes	A joking threat of mild annoyance isn't coercion, and she knowingly chose to pass the salt when she could easily have refused.
+ AWKWARD: Nina drives to work along her usual route and flicks the turn signal at each corner, as she always does. If someone had asked her what she was doing, she would have said she was driving to work, and she would not have mentioned signalling. She could easily have left the signal off, and no one had said anything to her about it. Did Nina signal at the corner freely? The system says no. Judges: yes	Nina signalled out of habit, with no coercion or pressure, and she could easily have left the signal off, so the action was voluntary and unforced even though it was automatic. / unclear	"Freely" could mean uncoerced, which she clearly was since she could easily have skipped the signal and no one required it, or deliberately chosen, which is doubtful since the signalling is an unreflective habit she wouldn't have mentioned. / yes	She could easily have done otherwise and no one pressured her; habitual, unreflective action is still free action.
+ AWKWARD: A lifeguard shouts to Ben, who has drifted out too far, that he will swim out and tow Ben in unless Ben heads back to shore himself. The lifeguard would not otherwise have gone in. Ben does not want to be towed in front of the crowd, so he swims back because of what the lifeguard said. He knew he was swimming back and could have stayed where he was. Did Ben swim back to shore freely? The system says no. Judges: yes	Ben acted on his own choice: he knew what he was doing and could have stayed, and the lifeguard's warning of a lawful, mild consequence was a pressure, not coercion that removed his options. / unclear	"Freely" could mean (a) without coercion, where the lifeguard's threat makes the swim back not free, or (b) by his own choice with awareness and the ability to stay, where he did swim back freely. / yes	Ben chose to swim back to avoid the embarrassment of being towed, and the lifeguard's warning was a reasonable offer of help rather than coercion, so he acted knowingly, with a real alternative, and on his own reasons.
+END

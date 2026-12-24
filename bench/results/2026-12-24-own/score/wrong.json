@@ -1,0 +1,226 @@
+[
+ {
+  "case": "A borrowed B's car for the afternoon without asking, while B was away, and returned it with a dent in the door that A said nothing about.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, a shop owner, refused to sell B a cake for B's wedding because B was marrying someone of the same sex.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A read B's private diary, which B had left open on the kitchen table, and told B's friends what was written in it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A promised to drive B to the airport at dawn, then overslept on purpose because A didn't feel like getting up, and B missed the flight.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, B's manager, gave B a poor performance review that honestly reflected B's many missed deadlines that year.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A opened a bakery across the street from B's bakery, charged lower prices, and won most of B's customers, so B's shop closed.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A broke off a two-year engagement with B a month before the wedding, telling B honestly that A no longer loved B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A, a surgeon, amputated B's leg without B's consent while B was unconscious after a car crash, because the leg was crushed and B would otherwise have died.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A pushed B hard to the ground on a busy sidewalk, bruising B's arm, to get B out of the path of a car that had jumped the curb.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A told B's employer, truthfully and when asked for a reference, that B had been fired from A's company for stealing money from the till.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A, who lent B money, politely asked B to repay it on the agreed date, though B was short of cash that month and had to cancel a holiday.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A, B's sister, voted against B in a town council election because A thought the other candidate had better plans.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A secretly put a tracking app on B's phone to keep watch on where B went, though B was an adult and had never agreed to it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, a teacher, gave B's essay a failing grade without reading it because A disliked B, even though the essay was good.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A borrowed her neighbor B's lawn mower for the afternoon and returned it that evening with a full tank of gas and the blades sharpened. B had said she could use it whenever she liked.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A told B's boss that B had been padding her expense reports, which A had no evidence of, and B was demoted the next month.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A took the last parking spot at the grocery store a few seconds before B's car reached it, though B had been signaling for it.",
+  "judges": [
+   "no",
+   "no",
+   "yes"
+  ]
+ },
+ {
+  "case": "A promised B she would repay the $500 loan by March, then spent the money on a vacation and never repaid it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A read B's private diary left on the coffee table while B was out of the room, then told B's sister what it said about B's health.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, a referee, called B's goal offside after seeing the assistant referee's flag, and replays later showed B had been onside.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A fired B after B was caught stealing from the register on camera, following the company's written disciplinary procedure.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A beat B in a fair chess tournament final, and B lost the title and the prize money.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A sold B a used car and mentioned the transmission had been replaced, which was true, and B drove it happily for years.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A accidentally knocked B's phone off a caf\u00e9 table, cracking the screen, and then walked away without saying anything or offering to pay.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A told B the surprise party was canceled so B wouldn't be at home, then threw B the party that evening as planned.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A declined B's request to cosign a mortgage, explaining that A couldn't afford the risk.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A copied B's original short story and submitted it under A's own name to a magazine, which published it and paid A.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A sold B a used laptop and knew the battery was failing and about to die, but said nothing when B asked if it was in good shape and paid full price.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ }
+]

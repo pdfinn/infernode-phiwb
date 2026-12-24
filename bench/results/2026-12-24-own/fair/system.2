@@ -1,0 +1,24 @@
+# changed: added the basic term addresses(y,x) and made "dismisses" require it. Three cases showed the old definition was too broad: the unconscious man and the surgeon, the bakery, and the babbling baby. In none of them had the person tried to say anything to the agent about the matter. You cannot brush off someone who made no approach, and that is what the three cases share. The foreman case now also comes out "no", because the second worker said nothing to him.
+# changed: replaced alike (same things done and same position) with same_deeds (same things done on the matter). The finding showed that "same position" contains the dispute about which differences are relevant. "Did the same things" can be checked by people who disagree.
+atom	person(x)	x is a human being
+atom	acts_on(x,y)	x does something that bears on y
+atom	addresses(y,x)	y says, or tries to say, something to x about the matter before x acts on it
+atom	listens(x,y)	x hears out what y says to x about the matter before x acts on it
+atom	same_deeds(x,y)	x and y did the same things on the matter at hand
+atom	better(x,y)	x comes away with more than y from what one and the same agent did
+atom	dismisses(x,y)	x acts on a person y who tried to speak to x about it, without hearing y out
+atom	contemns(x,y)	x dismisses y while hearing out someone who did just what y did
+atom	slighted(x,y)	x is a person whom y acts on while giving more to someone who did just what x did
+D1	-	all x: all y: (dismisses(x,y) <-> (person(y) & acts_on(x,y) & addresses(y,x) & !listens(x,y)))
+D2	-	all x: all y: (contemns(x,y) <-> (dismisses(x,y) & some z: (same_deeds(z,y) & acts_on(x,z) & listens(x,z))))
+D3	-	all x: all y: (slighted(x,y) <-> (person(x) & acts_on(y,x) & some z: (same_deeds(z,x) & acts_on(y,z) & better(z,x))))
+P1	-	all x: all y: all z: ((dismisses(x,y) & same_deeds(z,y) & acts_on(x,z) & listens(x,z)) -> better(z,y))
+# why P1: being heard when one has asked to be heard is itself something one is given, so of two who did the same and both spoke, the one heard gets more even if no goods move; someone who counts only material outcomes would deny it.
+P2	-	all x: all y: (better(x,y) -> !better(y,x))
+# why P2: coming away with more is a one-way comparison; someone who thinks each can gain more than the other at once, through incommensurable goods, would deny it.
+P3	-	some x: some y: contemns(x,y)
+# why P3: people do wave off some who ask to be heard and hear others who did the same; only an optimist about conduct would deny it.
+# keeps: P1 now counts only the deeds, so two people who did the same things are treated as owed the same hearing whatever else differs between them, nationality included. This takes a side in the dispute that "position" had hidden. It is stated openly here as a commitment, not buried in a basic term. The cost is that anyone who thinks other differences can justify an unequal hearing must deny P1, and they will know exactly where they part company.
+# keeps: the judge who mocks one defendant while hearing him out in full is not counted as contemning him. The system's "contempt" is contempt in treatment: refusing someone the hearing you give his like. Open scorn shown in manner is another sense of the word. It is real, but it is a matter of expression, not of what the person was given. Adding it would turn the definition into a list ("dismisses or mocks"), and nothing could be proved about it that does not already follow from the narrower sense.
+# keeps: whether a baby's babble counts as addressing is left to the basic term. Most would say it does not, so the case comes out "no". If an older child does say something and is not heard while being cared for, the system counts it as dismissal, and that seems right.
+# title: Contempt as unequal hearing of those who ask to be heard

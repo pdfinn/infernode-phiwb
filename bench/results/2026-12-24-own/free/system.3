@@ -1,0 +1,32 @@
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	warned(w,y)	person w told the doer of act y that w would do something w would not otherwise have done unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+# changed: "warned" now requires that the announced thing be something w would not otherwise have done. The baker case made me change it. The baker announced only that he would go on not handing over the loaf, which is what he would have done anyway. The employer who threatens to fire still warns, because firing is something he would not otherwise do. This draws the line between a threat and a hard offer from w's own course of conduct, a plain fact about w that both sides can check. It does not draw the line from entitlement, which is disputed. The baker's condition is no longer a warning, and her payment comes out free.
+atom	moved(w,y)	the doer of act y would not have done y had w not said what w said to them
+# changed: a new basic term for the "because" that the old gloss on coerced promised but its definition never contained. The sister who had already decided to study made me add it, and so did the boy who wanted his vegetables anyway. In both, an unwanted announcement was present but did nothing. Presence without effect cannot be what unfreedom is.
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone announced they would do something x did not want unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (warned(w,y) & moved(w,y))))
+# changed: coercion now needs the warning to make the difference. This answers the sister case, the vegetables case, and the pub case where the man would have bought the round anyway.
+atom	owned(x,y)	x did y and wanted to, so the act matches x's own inclination
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & wants(x,y)))
+atom	free(x,y)	x chose y freely: x could have done otherwise, and no one's announcement of something unwanted is what got x to do it
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & !coerced(x,y)))
+# changed: wanting is no longer part of freedom. The man who visited his sick uncle from duty against his inclination made me drop it. Everyone judged him free, and rightly so. Acting against one's present wants on one's own reasons is a central case of free choice, not a failure of it. Owned remains as a separate term, so that the system can now prove that ownership and freedom come apart in both directions.
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach. Someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the person who hands over the wallet at gunpoint does want, given the gun, to hand it over. Someone who thinks the coerced never want what they do would deny it.
+# keeps: P2 still commits the system to the claim that whoever acts because of a warning wants, as things stand, what they do. That rules out the view that coercion overrides the will. It is worth it, because it is what forces unfreedom to be located in the source of the act rather than in the will or the options.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise. Only someone who denies that such announcements ever move anyone would deny it.
+P4	-	some x: some y: (open(x,y) & !wants(x,y) & !(some w: (warned(w,y) & moved(w,y))))
+# why P4: people sometimes do, unpressed, what they would say they do not want, as when they act from duty. Someone who thinks every unpressed act is wanted would deny it.
+# changed: added so that the duty case is affirmed by the system rather than merely allowed. With P4 the system proves that some free act is not owned.
+# keeps: the pub case, where the man bought only because of his friend's joking threat, still comes out unfree, though trivially so. Common judgement called it free because the pressure was playful. But that judgement concerns another sense of the word: whether the pressure was serious or blameworthy. The system tracks whether the act came from another's announcement, and here it did. Seriousness is a matter of degree that the system does not measure.
+# keeps: the dessert condition, where it does move a child who would otherwise not eat, and the employer's ultimatum still both count as unfree. The system still leaves the wrongfulness of pressure to a later term.
+# title: Freedom is a matter of source, not of wanting or options
+
+The result is this. By P1, D1 and D2, every coerced act is open, and by P2 and D3 every coerced act is owned. By P3 some such act exists, so some open, owned act is not free. By P4 and D4, some act is free yet not owned. Owning an act and choosing it freely therefore come apart in both directions. Having alternatives is necessary for freedom but not sufficient for it. What settles freedom is whether another person's announcement of a departure from their own course made the difference. That is why the overdetermined threat leaves the act free, and why the plain terms of a sale leave it free. It is also why acting from duty against inclination is free.
