@@ -1,0 +1,22 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# name: the dependant's claim, held through the promisee
+atom	binding_waiver(x,y)	y has told x that x need not do the promised act for y, and y understands what giving up that claim means and is able to give it up
+atom	dependant_claim(x,y)	y depends on x's promised act, and no one with standing has let x off: the promisee has not released x, and y has not given the claim up with understanding
+P1	-	all x: all z: (binding_waiver(x,z) <-> (waived(x,z) & can_waive(z)))
+P2	-	all x: all y: all z: ((promised_to(x,y) & promised_for(x,z)) -> (dependant_claim(x,z) <-> (helpless(z) & !released(x,y) & !binding_waiver(x,z))))
+P3	-	all x: all z: (promised_for(x,z) -> (wrongs(x,z) <-> (fails(x) & dependant_claim(x,z))))
+# why P1: words of letting off count as giving up a claim only when the speaker understands what is being given up, so a child's or a confused person's "you needn't" is not a waiver.
+# why P2: the one the promise was for has a claim of their own only when they depend on the act. That claim is held under the promise, so the promisee can end it by releasing, and a capable dependant can end it by waiving.
+# why P3: the third party is wronged exactly when that live claim is let down by not doing the act. Failing someone who does not depend on the act, such as by not delivering a cake, a rattle or a book, wrongs only the promisee.
+# gives up: P2 is narrowed. Failing a helpless dependant wrongs them only while the promisee has not let the promiser off and no capable waiver has been given. It seemed true because in the usual case nobody has released the promiser, as in c2 and c11.
+# gives up: P3 is given up. It ran together saying "you needn't" (waived) with validly giving up the claim (binding_waiver). A child who refuses his inhaler has said the words, yet he is still wronged when the act is not done (c19, c20).
+# gives up: P4 is given up for the same reason. Someone who cannot waive can still say the words (c5, c17, c18). What such a person cannot do is make a binding_waiver.
+# keeps: the original P1 (a release by the promisee leaves the third party unwronged) follows from P2 and P3, because a release ends the dependant's claim.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

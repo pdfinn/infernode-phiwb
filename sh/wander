@@ -1,5 +1,5 @@
 #!/dis/sh.dis
-# phil/wander [-r rounds] [-n builders] [-m model] [-c] [-w] -o dir subject -
+# phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-c] [-w] -o dir subject -
 # philosophy with nobody asking the questions: from a subject, a file of
 # a line or more, a puzzle is found, theories of it built and held to
 # judged cases, and the next puzzle found in what the theories leave
@@ -16,6 +16,9 @@
 #	phil/theorize -a -r		one more, that must differ from the first
 #	phil/weigh -r			what each explains; and what it says of cases it was not shown
 #	phil/rival			which the puzzle cannot tell apart, and the case that parts the rest
+#	phil/trial			cases written where the theories part, judged, and the theories
+#					built again with those rulings; trials times, or until nothing parts them
+#	phil/crucial			where they still part: what the judges could not settle either
 #
 # Every third ruling is kept from the builders, to see whether a
 # theory says of new cases what the judges do.  -c leaves the cases out:
@@ -24,19 +27,21 @@
 #
 # Everything is kept in dir: N.puzzle.logic, N.question.logic, N.verdicts,
 # N.rulings (and N.told, N.held), N.puzzle.md (what a builder is given),
-# N.theory.1 ..., N.weighed, N.tested, N.rivals.  Nothing here says that a
+# N.theory.1 ..., N.weighed, N.tested, N.rivals; of trial K, N.trial.K.* and
+# the theories after it N.again.K.*; and N.left.  Nothing here says that a
 # theory is true.  The judges are models: a person who judges otherwise
 # adds a line to N.verdicts (phil/rulings), and the steps after it can
 # be run again.
 load std
 
 fn usage {
-	echo 'usage: phil/wander [-r rounds] [-n builders] [-m model] [-c] [-w] -o dir subject' >[1=2]
+	echo 'usage: phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-c] [-w] -o dir subject' >[1=2]
 	raise fail:usage
 }
 
 rounds=1
 n=2
+trials=1
 m=()
 bare=0
 dir=()
@@ -56,6 +61,8 @@ while {~ ${hd $args} -*} {
 		rounds=${hd $args}
 	} {~ $opt -n} {
 		n=${hd $args}
+	} {~ $opt -t} {
+		trials=${hd $args}
 	} {~ $opt -m} {
 		m=(-m ${hd $args})
 	} {~ $opt -o} {
@@ -105,6 +112,43 @@ fn mend {
 	}
 }
 
+# build p question words [-r rulings]: theories p.1 ..., each builder blind to the
+# others, and p.other, that must differ from the first; named in theories
+fn build {
+	p := $1
+	q := $2
+	given := $3
+	with := ${tl ${tl ${tl $*}}}
+	phil/theorize -n $n $m $with -o $p $given $q
+	if {~ $n 1} {
+		mv $p $p^.1
+	}
+	theories=()
+	for j in `{seq 1 $n} {
+		theories=($theories $p^.$j)
+	}
+	phil/theorize $m -a $p^.1 $with -o $p^.other $given $q
+	theories=($theories $p^.other)
+}
+
+# judge at question [-r rulings]: what is found of the theories, at.weighed,
+# at.rivals and at.tested, and said
+fn judge {
+	at := $1
+	q := $2
+	with := ${tl ${tl $*}}
+	phil/weigh $with $q $theories > $at^.weighed
+	phil/rival $q $theories > $at^.rivals
+	grep '^# (name|gives up)' $theories
+	grep 'answers|incoherent|bare' $at^.weighed
+	cat $at^.rivals
+	if {~ $bare 0} {
+		phil/weigh -r $d^.held $q $theories | grep '/(right|wrong|excludes|silent)' > $at^.tested
+		echo '#' cases the builders were not shown
+		grep '(right|wrong|excludes|silent) [0-9]+$' $at^.tested
+	}
+}
+
 mkdir -p $dir
 theories=()
 last=()
@@ -112,6 +156,7 @@ lastof=()
 lasttest=()
 for i in `{seq 1 $rounds} {
 	d=$dir^/^$i
+	before=`{echo $i^' - 1' | calc}
 	{
 		echo 'The subject:'
 		echo
@@ -129,6 +174,12 @@ for i in `{seq 1 $rounds} {
 				awk '
 					FILENAME == ARGV[1] && /(disputed|torn): / { gsub(/[:,()]/, " "); for(i = 1; i <= NF; i++) if($i ~ /^c[0-9]+$/) want[$i] = 1; next }
 					FILENAME == ARGV[2] && /^# case / { id = $3; sub(/:$/, "", id); if(id in want) print }' $last^.settled $lastof
+			}
+			if {ftest -s $dir^/^$before^.left} {
+				echo
+				echo 'Combinations of its facts of which the theories still say different things, and no judges have settled:'
+				echo
+				sed 's/	.*//' $dir^/^$before^.left
 			}
 			echo
 			echo 'The theories held of it:'
@@ -183,33 +234,48 @@ for i in `{seq 1 $rounds} {
 		sed -n 's/^# question: //p' $of
 		cat $d^.settled
 	}
-	phil/theorize -n $n $m $told -o $d^.theory $words $of
-	theories=()
-	if {~ $n 1} {
-		mv $d^.theory $d^.theory.1
-	}
-	for j in `{seq 1 $n} {
-		theories=($theories $d^.theory.$j)
-	}
-	phil/theorize $m -a $d^.theory.1 $told -o $d^.theory.other $words $of
-	theories=($theories $d^.theory.other)
-	phil/weigh $told $of $theories > $d^.weighed
-	phil/rival $of $theories > $d^.rivals
-	if {~ $bare 0} {
-		phil/weigh -r $d^.held $of $theories | grep '/(right|wrong|excludes|silent)' > $d^.tested
-	}
+	build $d^.theory $of $words $told
 	echo '#' theories $i
-	grep '^# (name|gives up)' $theories
-	grep 'answers|incoherent|bare' $d^.weighed
-	cat $d^.rivals
-	if {~ $bare 0} {
-		echo '#' cases the builders were not shown
-		grep '(right|wrong|excludes|silent) [0-9]+$' $d^.tested
-	}
+	judge $d $of $told
 	last=$d
 	lastof=$of
 	if {~ $bare 0} {
 		lasttest=$d^.tested
+		cp $d^.rulings $d^.ruled
+		> $d^.open
+		more=1
+		for k in `{seq 1 $trials} {
+			if {~ $more 1} {
+				t=$d^.trial.^$k
+				phil/trial $m -s $d^.open -o $t $of $d^.ruled $theories
+				if {! ftest -s $t^.crux} {
+					more=0
+				} {ftest -s $t^.logic} {
+					cat $t^.open >> $d^.open
+					cat $t^.rulings >> $d^.ruled
+					cat $t^.rulings >> $d^.told
+					of=$t^.logic
+					echo '#' trial $k of puzzle $i, on cases made where the theories part
+					cat $t^.settled
+					grep '(right|wrong|excludes|silent) [0-9]+$' $t^.weighed
+				}
+				if {~ $more 1 && ftest -s $t^.rulings} {
+					last=$d^.again.^$k
+					lastof=$of
+					lasttest=$last^.tested
+					phil/brief $of $d^.told > $words
+					build $last $of $words $told
+					cat $d^.settled $t^.settled > $last^.settled
+					echo '#' theories $i again, after trial $k
+					judge $last $of $told
+				}
+			}
+		}
+		phil/crucial -r $d^.ruled $of $theories > $d^.left
+		if {ftest -s $d^.left} {
+			echo '#' what the theories of puzzle $i still part on
+			cat $d^.left
+		}
 	}
 }
 exit

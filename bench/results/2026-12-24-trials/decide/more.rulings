@@ -1,0 +1,4 @@
+c17	needs(p,t) & !refused_earlier(p,t) & !asks_for(p,t) & enjoys(p) & distressing(t,p)	!withheld(p,t)
+c18	needs(p,t) & !refused_earlier(p,t) & !asks_for(p,t) & enjoys(p) & distressing(t,p)	!withheld(p,t)
+c19	needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & !enjoys(p) & !distressing(t,p)	withheld(p,t)
+c20	needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & !enjoys(p) & !distressing(t,p)	withheld(p,t)

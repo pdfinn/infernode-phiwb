@@ -1,0 +1,20 @@
+atom	made_to(x,y)	x was made to y
+atom	made_by(x,y)	x was made by y
+atom	clear(x)	x is clear-headed enough to know what giving the promise up would mean
+atom	released(x,y)	y has said that x need not be kept
+atom	binds(x)	x still gives the one who made it a reason to keep it
+P1	-	all x: all y: ((made_to(x,y) & released(x,y) & clear(y)) -> !binds(x))
+P2	-	all x: all y: ((made_by(x,y) & released(x,y)) -> binds(x))
+# question: When has a promise stopped binding the one who made it?
+# who p: the promise
+# who a: the one the promise was made to
+# who b: the one who made the promise
+# given: made_to(p,a)
+# given: made_by(p,b)
+# ask: released(p,a)
+# ask: released(p,b)
+# ask: clear(a)
+# judged: binds(p)
+# case c1: Pia promised Quin a cake. Quin, well and clear, wants it still; Pia says it need not be baked.
+# case c2: Rex promised Sue a ride. Sue, in a fever, says never mind. Rex has said nothing.
+# case c3: Tom promised Una a call. Una, quite herself, waits for it. Tom declares himself excused.

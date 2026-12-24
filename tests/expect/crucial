@@ -1,0 +1,36 @@
+made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
+made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & clear(a)	yes: holder.logic; silent: anyone.logic
+made_to(p,a) & made_by(p,b) & released(p,a) & !released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
+made_to(p,a) & made_by(p,b) & released(p,a) & released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
+== one is ruled
+      3
+== all are ruled
+== a trial
+# case c1
+# case c2
+# case c3
+# case c4
+# case c5
+# case c6
+# case c7
+# case c8
+# case c9
+# case c10
+# case c11
+
+c9	made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & clear(a)	binds(p)
+c11	made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & clear(a)	binds(p)
+holder.logic: theory/right 2
+holder.logic: theory/wrong 0
+holder.logic: theory/silent 0
+anyone.logic: theory/right 0
+anyone.logic: theory/wrong 0
+anyone.logic: theory/silent 2
+-- open
+made_to(p,a) & made_by(p,b) & !released(p,a) & released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
+made_to(p,a) & made_by(p,b) & released(p,a) & !released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
+made_to(p,a) & made_by(p,b) & released(p,a) & released(p,b) & !clear(a)	yes: holder.logic; silent: anyone.logic
+== those left out
+== nothing to decide
+phil/trial: nothing is left to decide between the theories
+v.crux

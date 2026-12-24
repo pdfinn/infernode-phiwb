@@ -1,0 +1,49 @@
+# where theories of a question part (phil/crucial), and a trial of them on cases
+# made of that (phil/trial), with no model: stand-ins for the writer of the
+# cases and their judges, who agree on two and not on the third.  The
+# new cases are numbered on from the question's; what was tried and not
+# settled is not tried again.
+load std
+cd data/roles
+phil/crucial question.logic holder.logic anyone.logic
+echo '== one is ruled'
+phil/rulings -o /tmp/ruled question.logic verdicts > /dev/null
+sed 2q /tmp/ruled > /tmp/ruled2
+phil/crucial -r /tmp/ruled2 question.logic holder.logic anyone.logic | wc -l
+echo '== all are ruled'
+phil/crucial -r /tmp/ruled question.logic holder.logic anyone.logic
+echo '== a trial'
+mkdir -p /tmp/stand /tmp/given
+cp ../trial/* /tmp/given
+d=/tmp/given
+fn stand {
+	does := $2
+	{
+		echo '#!/dis/sh.dis'
+		echo load std
+		echo $does
+		echo exit
+	} > /tmp/stand/^$1
+	chmod 755 /tmp/stand/^$1
+}
+stand vary 'a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; cp '^$d^'/more.logic ${hd ${tl $a}}'
+stand poll 'cat '^$d^'/verdicts'
+sed '/./d' /tmp/ruled > /tmp/unruled
+{
+	pctl forkns
+	bind -b /tmp/stand /dis/phil
+	phil/trial -o /tmp/t question.logic /tmp/unruled holder.logic anyone.logic
+	grep '^# case' /tmp/t.logic | sed 's/(c[0-9]+): .*/\1/' | tr '\n' ' '
+	echo
+	cat /tmp/t.rulings
+	grep '(right|wrong|silent) ' /tmp/t.weighed
+	echo '-- open'
+	cat /tmp/t.open
+	echo '== those left out'
+	phil/trial -s /tmp/t.open -o /tmp/u question.logic /tmp/t.rulings holder.logic anyone.logic
+	cat /tmp/u.crux
+	echo '== nothing to decide'
+	phil/trial -o /tmp/v question.logic /tmp/ruled holder.logic anyone.logic >[2=1]
+	ls /tmp/v.* >[2=1] | sed 's,.*/,,'
+}
+rm -rf /tmp/stand /tmp/given /tmp/unruled /tmp/ruled /tmp/ruled2 /tmp/t.* /tmp/u.* /tmp/v.*

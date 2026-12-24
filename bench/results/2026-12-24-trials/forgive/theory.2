@@ -1,0 +1,17 @@
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+# name: forgiveness as merited gift, never debt
+atom	merits_forgiveness(x,y)	x has made it fitting and admirable for y to forgive x, so that y has strong reason to forgive, though y wrongs no one by declining
+P1	-	all x: all y: ((wronged(x,y) & repented(x,y)) -> merits_forgiveness(x,y))
+P2	-	all x: all y: (merits_forgiveness(x,y) -> !owes_forgiveness(y,x))
+P3	-	all x: all y: ((wronged(x,y) & !repented(x,y)) -> !owes_forgiveness(y,x))
+# why P1: full repentance, apology and amends remove every ground the wrongdoer gave for resentment, so forgiving him becomes fitting and generous, and refusing it may be hard or unlovely.
+# why P2: what is merited is given as a gift, and a gift cannot also be a debt; when forgiveness is merited, the victim has reason to give it but does not wrong him if she withholds it.
+# why P3: an unrepentant wrongdoer has done nothing that could give him any claim on the victim, so she owes him no forgiveness.
+# gives up: the claim that full repentance and amends make forgiveness owed. It seemed true because repentance does change the moral situation. It makes forgiveness merited and fitting (merits_forgiveness), and that strong reason to forgive was run together with a debt whose withholding would wrong him.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

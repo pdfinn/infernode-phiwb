@@ -8,7 +8,7 @@ like any other.
 | Command | Model? | What it does |
 |---|---|---|
 | `phil/puzzled` | no | whether claims are a puzzle: they cannot all be true, and giving up any one saves the rest |
-| `phil/vary` | yes | the question behind a puzzle in general terms, the facts an answer might turn on, and sixteen cases; `-a` more cases, of combinations wanting |
+| `phil/vary` | yes | the question behind a puzzle in general terms, the facts an answer might turn on, and sixteen cases; `-a` more cases, of combinations wanting; `-x` cases of the combinations listed |
 | `phil/cast` | no | a question with roles in it, in the words its judges are asked |
 | `phil/poll` | yes | each case judged by several judges, alone, blind to the theory, the facts it turns on, the other cases and each other |
 | `phil/rulings` | no | rulings, by rule, from what the judges said; what they dispute; and cases torn: alike in every fact and judged differently |
@@ -19,7 +19,9 @@ like any other.
 | `phil/theorize` | yes | theories of a puzzle, each builder blind to the others; `-a` one that must differ from a theory held |
 | `phil/weigh` | no | what a theory does to a puzzle and to judged cases: derives, takes for granted, denies, leaves open; parts that do no work; a theory that only drops a claim |
 | `phil/rival` | no | two theories set against each other whatever their terms, and the case that parts them |
-| `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, then a puzzle in what is left unsettled |
+| `phil/crucial` | no | the combinations of a question's facts of which theories do not all say the same |
+| `phil/trial` | by the others | cases written where theories part, judged, and the theories weighed on them |
+| `phil/wander` | by the others | one order of the above, on its own: puzzle, theories, a dissenter, a trial and the theories built again, then a puzzle in what is left unsettled |
 
 `phil/read` does the asking in all of them: a builder is a reader, in a
 name space of its own, and what checks its work is a command (`-c`).
@@ -38,6 +40,7 @@ or by hand, from a puzzle:
     phil/theorize -n 3 -r rulings -o t q.md q.logic
     phil/weigh -r rulings q.logic t.1 t.2 t.3
     phil/rival q.logic t.1 t.2 t.3
+    phil/trial -o tr q.logic rulings t.1 t.2 t.3    # and build again with tr.rulings too
 
 From the host, `READERS` are the models that build and `JUDGES` those that
 judge (`./phil`); in InferNode, what is mounted at `/mnt/reader` and
@@ -118,6 +121,24 @@ made to has said that the promise need not be kept"), who never sees a letter.
 whether a theory of all x gives the ruling on p. A theory may not name
 p, a or b (`theory/names`): what is right of one must be right of whoever
 stands where that one does.
+
+## Trials: a case for where theories part
+
+Cases written before there are theories mostly do not tell the theories apart: several
+fit every ruling. `phil/crucial` finds, with no model, each combination
+of facts of which one theory says yes and another no, or has nothing to say, or
+holds impossible. `phil/trial` has cases written of those and judged. Neither the
+writer nor the judges are told what they are for, or that there are
+theories.
+
+The builders are then given the new rulings with the old. What is left at the
+end is short and is the point of it: the combinations on which theories that fit
+every ruling still part, and the judges do as well (`N.left`).
+`phil/wander` puts it to whoever finds the next puzzle.
+
+What a theory gets right of cases chosen because theories part there says
+nothing of how often it is right. The cases kept from the builders
+(`N.held`) are for that.
 
 ## What it cannot do yet
 

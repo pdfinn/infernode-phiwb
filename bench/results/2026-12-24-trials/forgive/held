@@ -1,0 +1,3 @@
+c4	wronged(w,v) & repented(w,v) & !irreparable(w) & !close(w,v) & repeat(w,v) & !still_harmed(v)	!owes_forgiveness(v,w)
+c8	wronged(w,v) & repented(w,v) & !irreparable(w) & close(w,v) & !repeat(w,v) & still_harmed(v)	!owes_forgiveness(v,w)
+c14	wronged(w,v) & !repented(w,v) & irreparable(w) & !close(w,v) & repeat(w,v) & still_harmed(v)	!owes_forgiveness(v,w)

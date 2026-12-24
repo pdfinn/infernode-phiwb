@@ -1092,6 +1092,55 @@ patient now wants and ends in death. Questions without roles are asked as they w
 
 **Judges dispute more here**: 13 cases of 48, six of them in `owe`.
 
+## Trials (24 December 2026)
+
+The rival theories above fit nearly every ruling, held out or not, and differ. `phil/crucial`
+lists where, with no model and in a second; `phil/vary -x` writes cases of those
+combinations, its writer not told why; the judges judge them as any others.
+On the three questions above (`results/2026-12-24-trials/`):
+
+| | combinations the theories part on | cases | ruled | disputed or unclear | right of the ruled: theories 1, 2, 3, dissenter |
+|---|---|---|---|---|---|
+| off | 5 | 10 | 9 | 1 | 2 2 4 4 |
+| decide | 5 | 10 | 4 | 6 | 2 2 2 4 |
+| owe | 4 | 8 | 3 | 5 | 3 3 1 2 |
+
+**The held-out rulings had flattered the theories.** They were right of 39 in 40
+there, and of 31 in 64 here. The second figure is low by design, as these cases are
+chosen where theories part, so one of two must fail or be silent. But in `off` all four
+fell, two by ruling out cases that then turned up (someone dependent who cannot waive a
+claim and says the words all the same) and two by finding a wrong where nobody needed what was
+promised. Sixteen cases with a third held back did not show it.
+
+**Every ruling was of a combination it was written for** (16 of 16), so the
+writer can be asked for one.
+
+**Built again with those rulings, theories agree.** Nine theories, three builders a question,
+blind to each other: all nine right of every ruling they were given, and of the ten
+still held out. In `off` all three answer every combination of facts alike:
+the one a promise was for is wronged if it is broken, the one promised has not let it go, that
+person depended on it, and has not waived it with the understanding to. In the others
+each question comes down to one combination:
+
+- `decide`: a refusal made in advance, by one who now does not ask for the treatment, is content, and
+  is not distressed by it. Two theories say the refusal holds and one that a
+  contented life outweighs it. The judges were two to one that it does, in both cases.
+- `owe`: a kindness agreed to that helped and cost the giver little. Two say it is
+  owed for and one that it is not. The judges were two to one that it is not, in both cases.
+
+**`phil/wander` now does this by itself** (`-t`, one trial unless told otherwise). Run on whether
+forgiveness is ever owed (`forgive/`), all fourteen rulings it had, ten before the trial and four in it,
+were that it is not, however repentant and close the wrongdoer; the theories built after
+hold forgiveness a gift, and the dissenter, right of every ruling too, keeps a debt for
+one combination: a first wrong between people who are close, repented and wholly put
+right. The judges had not settled that one. With every ruling a no, these rulings show little of
+the theories; they show the disagreement.
+
+That is what the tools were to find: not a winner, but the place where the disagreement
+is, when everything that can be settled has been. It is a disagreement of
+three models, with nine theories by one, and says what these models would say;
+whether people part there is for people ([bench/review](review/README.md)).
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

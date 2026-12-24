@@ -14,3 +14,4 @@ phil/weigh -r rulings promise.logic held.logic direct.logic dies.logic listed.lo
 phil/rival promise.logic held.logic direct.logic dies.logic listed.logic
 phil/weigh trust.logic endless.logic ends.logic | grep 'undecided|answers|coherent|derives:'
 phil/rival trust.logic endless.logic ends.logic | grep 'undecided'
+phil/entails crowd.q crowd.logic

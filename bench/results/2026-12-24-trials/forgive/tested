@@ -1,0 +1,13 @@
+forgive/1.theory.1: theory/right 3
+forgive/1.theory.1: theory/wrong 0
+forgive/1.theory.1: theory/excludes 0
+forgive/1.theory.1: theory/silent 0
+forgive/1.theory.2: theory/right 3
+forgive/1.theory.2: theory/wrong 0
+forgive/1.theory.2: theory/excludes 0
+forgive/1.theory.2: theory/silent 0
+forgive/1.theory.other: theory/wrong: c4: in the case wronged(w,v) & repented(w,v) & !irreparable(w) & !close(w,v) & repeat(w,v) & !still_harmed(v) the ruling is !owes_forgiveness(v,w), and the theory says not
+forgive/1.theory.other: theory/right 2
+forgive/1.theory.other: theory/wrong 1
+forgive/1.theory.other: theory/excludes 0
+forgive/1.theory.other: theory/silent 0

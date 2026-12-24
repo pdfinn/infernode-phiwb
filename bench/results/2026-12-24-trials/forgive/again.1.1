@@ -1,0 +1,15 @@
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+# name: forgiveness as a gift that no wrong can turn into a debt
+atom	claim_to_forgiveness(x,y)	x holds a right against y that y forgive him, one that y would violate by refusing, so that x may rightly demand forgiveness and protest its refusal
+P1	-	all x: all y: (owes_forgiveness(y,x) -> claim_to_forgiveness(x,y))
+P2	-	all x: all y: (wronged(x,y) -> !claim_to_forgiveness(x,y))
+# why P1: an owed forgiveness is a directed duty, and a directed duty to y's wrongdoer matches a right that he holds against y.
+# why P2: by wronging y, x has given up any standing to demand y's inner response to that wrong, and the wronged party keeps sole authority over whether to let it go. Repentance and amends pay what can be paid, but they do not buy a right to be released.
+# gives up: puzzle claim P1, that full repentance and amends make forgiveness owed. It seemed true because such repentance makes forgiving fitting and admirable, and refusing it can look ungracious. We mistake that falling short of grace for a wrong done to the wrongdoer. So forgiveness is owed to no wrongdoer, whatever the closeness, repetition, reparability or lasting harm.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

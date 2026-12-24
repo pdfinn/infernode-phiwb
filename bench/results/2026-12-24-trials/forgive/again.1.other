@@ -1,0 +1,18 @@
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+# name: the debt of a healed first breach within a bond of trust
+atom	restored(x,y)	the wrong x did to y has been wholly healed: x has fully repented and made amends, the harm could be and was undone, and y no longer suffers from it
+atom	bond_claim(x,y)	x holds a call on y's goodwill arising from close trust between them, which a wholly healed first breach of that trust leaves intact
+P1	-	all x: all y: (restored(x,y) <-> (repented(x,y) & !irreparable(x) & !still_harmed(y)))
+P2	-	all x: all y: (bond_claim(x,y) <-> (restored(x,y) & close(x,y) & !repeat(x,y)))
+P3	-	all x: all y: (wronged(x,y) -> (owes_forgiveness(y,x) <-> bond_claim(x,y)))
+# why P1: a wrong is healed only when the wrongdoer has done all he can, the harm can be undone, and the one wronged no longer bears any of it; while she still suffers, her resentment answers to a live injury, and she keeps her freedom to hold it.
+# why P2: close trust is a standing pledge of goodwill, and a first lapse that is wholly healed falls within what that pledge was made to bear; a repeated breach shows the pledge was not kept and voids the call on it.
+# why P3: forgiveness is owed only through such a claim; strangers have no pledge to call on, so between them forgiveness stays a gift however complete the repair.
+# gives up: the claim that full repentance and amends by themselves make forgiveness owed is narrowed. It seemed true because full repair removes every ground of grievance the wrongdoer can reach, but a debt of forgiveness needs a creditor's title, and repair alone supplies none: strangers who repair fully (c17), repair after a repeated breach (c23, c24, c25), and repair that leaves the victim still suffering are owed nothing. The claim that no wrong can ever make forgiveness owed is also narrowed. It seemed true because every judged case denies the debt, but none joined close trust, a first offense, reparable harm and a victim no longer harmed; where all four meet, withholding forgiveness wrongs him.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

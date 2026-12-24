@@ -1,0 +1,36 @@
+# question: When someone has wronged another, does the one wronged owe the wrongdoer forgiveness, so that withholding it would wrong him, and does full repentance and amends make that so?
+# who w: the wrongdoer
+# who v: the one wronged
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+# given: wronged(w,v)
+# ask: repented(w,v)
+# ask: irreparable(w)
+# ask: close(w,v)
+# ask: repeat(w,v)
+# ask: still_harmed(v)
+# judged: owes_forgiveness(v,w)
+P1	-	all x: all y: ((wronged(x,y) & repented(x,y)) -> owes_forgiveness(y,x))
+P2	-	all x: all y: (wronged(x,y) -> !owes_forgiveness(y,x))
+# case c1: Tomas, a lifelong friend of Ines, borrowed her car and scratched it, then lied about it; it was the first time he had done anything like this to her. He later confessed, apologized sincerely, and paid for a full repair, so the car is as it was. Ines suffers nothing from it now.
+# case c2: A driver, a stranger to the cyclist he hit, cost her the use of one leg for good; he had never harmed her before. He pleaded guilty, apologized sincerely, and paid every penny of compensation he could. She still lives with the injury every day.
+# case c3: Marta's husband had an affair, as he had once before early in their marriage, and she found out. He has neither apologized nor tried to make anything up to her, and their marriage could still be mended in principle. She remains deeply hurt.
+# case c4: A neighbor who barely knew Rafael again let his dog dig up Rafael's vegetable bed, as it had done the summer before. This time the neighbor apologized sincerely and replanted and replaced everything, so the garden fully recovered. Rafael is no worse off now.
+# case c5: A rival scholar, with no personal tie to Dr. Okafor and no earlier quarrel with her, destroyed her only copy of an unpublished archive transcription, which can never be recreated. He has never apologized or offered anything. Dr. Okafor has since moved to a different project and is untroubled by it.
+# case c6: Lena's business partner and best friend embezzled from their firm for the second time, and the firm went under and cannot be revived. He has since sincerely repented, apologized, and handed over everything he has. Lena is still struggling with debt from the collapse.
+# case c7: A stranger at a concert shoved Abdul out of his place once, a first offense against him and one easily set right. The stranger never apologized. Abdul shrugged it off and feels no ill effects.
+# case c8: A nurse who had cared for Mrs. Haldane for years, and whom she trusted fully, gave her a wrong dose once, making her ill for weeks; she can recover fully in time. The nurse admitted it, apologized sincerely, and has done all she can to help. Mrs. Haldane is still recovering.
+# case c9: Priya's brother, whom she trusted completely, sold their late mother's ring without asking, the first such thing he had done; the ring cannot be traced or recovered. He has not apologized or offered anything. Priya grieves the loss still.
+# case c10: A contractor Jun had hired once overcharged him, the first time they had dealt with each other. On realizing it, the contractor apologized sincerely and refunded the full amount with interest. Jun has suffered no lasting effect.
+# case c11: A colleague with no personal bond to Sofia leaked her private medical history to the office, which he had done once before with a smaller matter; what people learned cannot be unlearned. He has since sincerely apologized and done everything he can to correct the record. Sofia no longer suffers from it, having moved jobs and found peace.
+# case c12: Old school friend Dmitri mocked Kofi cruelly at a reunion, the first time he ever had; no lasting damage was done that could not be set right. Dmitri has never apologized. Kofi forgot about it within a week.
+# case c13: Hana's longtime roommate and close friend again ate food Hana had saved for a special occasion, as she had done months before. She apologized sincerely and replaced it with something better. Hana is not affected by it any longer.
+# case c14: A landlord who had no relationship with his tenant Elio beyond the lease, and who had earlier kept part of his deposit unfairly, this time threw out Elio's belongings, including irreplaceable family photographs. The landlord has never apologized or paid anything. Elio still mourns the loss.
+# case c15: A mentor whom young musician Clara trusted deeply took credit for her composition at its premiere, the first time he had wronged her; that night's recognition can never be given back to her. He has publicly confessed, apologized sincerely, and done all he can to restore her name. Clara's career has since flourished and she is untroubled.
+# case c16: A pharmacy clerk, a stranger to Walter, gave him the wrong medicine once, a first mistake toward him; with treatment he will fully recover. The clerk apologized sincerely and the pharmacy covered all his costs. Walter is still unwell for now.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=d0879837d2c3 date=2026-12-24 confined=namespace net=none

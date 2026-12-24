@@ -6,7 +6,7 @@ phil/varied -w question.logic
 sed 's/^# ask: clear\(a\)/# ask: clear(z)/; s/^# judged: .*/# judged: binds(p,a)/; s/^# given: made_by.*//' question.logic > /tmp/bad.logic
 phil/varied /tmp/bad.logic
 phil/varied -w ../ruling/question.logic
-phil/cast question.logic | sed 2,9p -n
+phil/cast question.logic | sed -n 1,9p
 phil/ballot question.logic | sed 2q
 phil/rulings -o /tmp/rulings question.logic verdicts
 cat /tmp/rulings

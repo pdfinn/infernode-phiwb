@@ -1,0 +1,2 @@
+gave(g,c) & !consented(c,g) & benefited(c,g) & !costly(c,g) & for_sake(c,g)	yes: 1.theory.other; no: 1.theory.1 1.theory.2 1.theory.3
+gave(g,c) & consented(c,g) & benefited(c,g) & !costly(c,g) & for_sake(c,g)	yes: 1.theory.1 1.theory.other; no: 1.theory.2 1.theory.3

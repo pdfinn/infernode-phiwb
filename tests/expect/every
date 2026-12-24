@@ -51,3 +51,11 @@ ends.logic: theory/answers ?-T?D
 ends.logic: theory/coherent 1
 endless.logic: rival/undecided: ends.logic: of some cases it was not settled whether it allows them
 rival/undecided 1
+entails/yes 1
+entails/yes 2
+entails/yes 3
+entails/yes 4
+entails/yes 5
+entails/yes 6
+entails/yes 7
+entails/yes 8

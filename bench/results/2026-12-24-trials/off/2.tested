@@ -1,0 +1,52 @@
+2.theory.1: theory/takes: P1: P1 says it
+2.theory.1: theory/open: P2: neither it nor its denial follows
+2.theory.1: theory/open: P3: neither it nor its denial follows
+2.theory.1: theory/open: P4: neither it nor its denial follows
+2.theory.1: theory/idle-term: discharged: without what is said of it every answer is the same
+2.theory.1: theory/answers T???1111
+2.theory.1: theory/coherent 1
+2.theory.1: theory/postulates 5
+2.theory.1: theory/terms 1
+2.theory.1: theory/idle-terms 1
+2.theory.1: theory/derives 0
+2.theory.1: theory/takes 1
+2.theory.1: theory/denies 0
+2.theory.1: theory/open 3
+2.theory.1: theory/right 4
+2.theory.1: theory/wrong 0
+2.theory.1: theory/excludes 0
+2.theory.1: theory/silent 0
+2.theory.2: theory/derives: P1: from postulates none of which says it alone
+2.theory.2: theory/open: P2: neither it nor its denial follows
+2.theory.2: theory/open: P3: neither it nor its denial follows
+2.theory.2: theory/open: P4: neither it nor its denial follows
+2.theory.2: theory/answers D???1111
+2.theory.2: theory/coherent 1
+2.theory.2: theory/postulates 3
+2.theory.2: theory/terms 2
+2.theory.2: theory/idle-terms 0
+2.theory.2: theory/derives 1
+2.theory.2: theory/takes 0
+2.theory.2: theory/denies 0
+2.theory.2: theory/open 3
+2.theory.2: theory/right 4
+2.theory.2: theory/wrong 0
+2.theory.2: theory/excludes 0
+2.theory.2: theory/silent 0
+2.theory.3: theory/derives: P1: from postulates none of which says it alone
+2.theory.3: theory/open: P2: neither it nor its denial follows
+2.theory.3: theory/open: P3: neither it nor its denial follows
+2.theory.3: theory/open: P4: neither it nor its denial follows
+2.theory.3: theory/answers D???1111
+2.theory.3: theory/coherent 1
+2.theory.3: theory/postulates 3
+2.theory.3: theory/terms 2
+2.theory.3: theory/idle-terms 0
+2.theory.3: theory/derives 1
+2.theory.3: theory/takes 0
+2.theory.3: theory/denies 0
+2.theory.3: theory/open 3
+2.theory.3: theory/right 4
+2.theory.3: theory/wrong 0
+2.theory.3: theory/excludes 0
+2.theory.3: theory/silent 0

@@ -1,0 +1,63 @@
+1.theory.1: theory/open: P1: neither it nor its denial follows
+1.theory.1: theory/open: P2: neither it nor its denial follows
+1.theory.1: theory/answers ??111
+1.theory.1: theory/coherent 1
+1.theory.1: theory/postulates 2
+1.theory.1: theory/terms 1
+1.theory.1: theory/idle-terms 0
+1.theory.1: theory/derives 0
+1.theory.1: theory/takes 0
+1.theory.1: theory/denies 0
+1.theory.1: theory/open 2
+1.theory.1: theory/right 3
+1.theory.1: theory/wrong 0
+1.theory.1: theory/excludes 0
+1.theory.1: theory/silent 0
+1.theory.2: theory/open: P1: neither it nor its denial follows
+1.theory.2: theory/open: P2: neither it nor its denial follows
+1.theory.2: theory/answers ??111
+1.theory.2: theory/coherent 1
+1.theory.2: theory/postulates 3
+1.theory.2: theory/terms 1
+1.theory.2: theory/idle-terms 0
+1.theory.2: theory/derives 0
+1.theory.2: theory/takes 0
+1.theory.2: theory/denies 0
+1.theory.2: theory/open 2
+1.theory.2: theory/right 3
+1.theory.2: theory/wrong 0
+1.theory.2: theory/excludes 0
+1.theory.2: theory/silent 0
+1.theory.3: theory/open: P1: neither it nor its denial follows
+1.theory.3: theory/open: P2: neither it nor its denial follows
+1.theory.3: theory/wrong: c23: in the case gave(g,c) & consented(c,g) & benefited(c,g) & costly(c,g) & !for_sake(c,g) the ruling is !owes(c,g), and the theory says not
+1.theory.3: theory/wrong: c24: in the case gave(g,c) & consented(c,g) & benefited(c,g) & costly(c,g) & !for_sake(c,g) the ruling is !owes(c,g), and the theory says not
+1.theory.3: theory/answers ??100
+1.theory.3: theory/coherent 1
+1.theory.3: theory/postulates 2
+1.theory.3: theory/terms 1
+1.theory.3: theory/idle-terms 0
+1.theory.3: theory/derives 0
+1.theory.3: theory/takes 0
+1.theory.3: theory/denies 0
+1.theory.3: theory/open 2
+1.theory.3: theory/right 1
+1.theory.3: theory/wrong 2
+1.theory.3: theory/excludes 0
+1.theory.3: theory/silent 0
+1.theory.other: theory/open: P1: neither it nor its denial follows
+1.theory.other: theory/open: P2: neither it nor its denial follows
+1.theory.other: theory/wrong: c19: in the case gave(g,c) & consented(c,g) & !benefited(c,g) & costly(c,g) & for_sake(c,g) the ruling is !owes(c,g), and the theory says not
+1.theory.other: theory/answers ??011
+1.theory.other: theory/coherent 1
+1.theory.other: theory/postulates 2
+1.theory.other: theory/terms 1
+1.theory.other: theory/idle-terms 0
+1.theory.other: theory/derives 0
+1.theory.other: theory/takes 0
+1.theory.other: theory/denies 0
+1.theory.other: theory/open 2
+1.theory.other: theory/right 2
+1.theory.other: theory/wrong 1
+1.theory.other: theory/excludes 0
+1.theory.other: theory/silent 0

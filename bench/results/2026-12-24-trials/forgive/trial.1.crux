@@ -1,0 +1,3 @@
+wronged(w,v) & repented(w,v) & !irreparable(w) & !close(w,v) & !repeat(w,v) & !still_harmed(v)	yes: forgive/1.theory.other; no: forgive/1.theory.1 forgive/1.theory.2
+wronged(w,v) & repented(w,v) & !irreparable(w) & close(w,v) & !repeat(w,v) & !still_harmed(v)	yes: forgive/1.theory.other; no: forgive/1.theory.1 forgive/1.theory.2
+wronged(w,v) & repented(w,v) & !irreparable(w) & close(w,v) & repeat(w,v) & !still_harmed(v)	yes: forgive/1.theory.other; no: forgive/1.theory.1 forgive/1.theory.2

@@ -1,0 +1,18 @@
+atom	affected(x,y)	y is among the people on whose lives x's results fall
+atom	worse(x,y)	x left y worse off than y would have been had x not been made
+atom	owes_existence(y,x)	y would never have existed had x not been made
+atom	good_life(y)	y's life is clearly worth living by y's own lights
+atom	harms_existing(x)	x also leaves worse off some people who would have existed whether or not x was made
+atom	wrong(x)	x was morally wrong
+# name: wrongness by setback, with a non-identity person wronged only when given a bad life
+atom	setback(x,y)	x leaves y either worse off than y would otherwise have been, or brought into a life y finds not worth living that y owes to x
+P1	-	all x: all y: ((affected(x,y) & (worse(x,y) | (owes_existence(y,x) & !good_life(y)))) <-> (affected(x,y) & setback(x,y)))
+P2	-	all x: all y: ((affected(x,y) & setback(x,y)) -> wrong(x))
+P3	-	all x: (harms_existing(x) -> wrong(x))
+P4	-	all x: all y: ((affected(x,y) & wrong(x) & !harms_existing(x) & !(owes_existence(y,x) & !good_life(y))) -> worse(x,y))
+P5	-	all x: all y: ((owes_existence(y,x) & good_life(y) & !harms_existing(x)) -> !worse(x,y))
+# why P1: it defines a setback as one of two ways a choice can bear against a person: by comparison with how that person would otherwise have fared, or, where there is no otherwise, by giving the person a life that person rejects.
+# why P2: a choice that sets back someone it touches is wrong.
+# why P3: a choice that leaves worse off people who would have existed anyway is wrong, whoever else it touches.
+# why P4: when no one who would have existed anyway is harmed, and the person was not given an unwanted life, the choice's wrongness must show up as that person being left worse off. This is the original first claim, narrowed.
+# why P5: someone who owes their existence to a choice, finds their life good, and lives where no one who would have existed anyway is harmed, has no baseline against which the choice made them worse off. This is the original second claim, narrowed.

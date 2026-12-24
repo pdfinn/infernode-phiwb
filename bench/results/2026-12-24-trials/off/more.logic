@@ -1,0 +1,35 @@
+# question: When someone promises one person to do something for the good of another, and the one promised lets the promiser off, does the promiser wrong the one the promise was for by then not doing it?
+# who a: the one who made the promise
+# who b: the one the promise was made to
+# who c: the one the promised act was for
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# given: promised_to(a,b)
+# given: promised_for(a,c)
+# ask: released(a,b)
+# ask: fails(a)
+# ask: helpless(c)
+# ask: can_waive(c)
+# ask: waived(a,c)
+# judged: wrongs(a,c)
+P1	-	all x: all y: all z: ((promised_to(x,y) & released(x,y) & promised_for(x,z)) -> !wrongs(x,z))
+P2	-	all x: all z: ((promised_for(x,z) & fails(x) & helpless(z)) -> wrongs(x,z))
+P3	-	all x: all z: (wrongs(x,z) -> !waived(x,z))
+P4	-	all x: all z: (!can_waive(z) -> !waived(x,z))
+# case c17: Marta promised a mother that she would bring a balloon to the mother's three-year-old daughter's birthday party. The mother never let her off. The girl, who was well cared for and in no need of the balloon, and who is far too young to understand what giving up a promised thing means, chirped "no balloon!" to Marta over the phone; Marta came without one.
+# case c18: Gideon promised the daughter of a man with moderate dementia, safely settled in a well-run care home, that he would bring the man his Sunday newspaper. The daughter did not let him off. The man, who lacks the understanding to give up anything he is owed and has everything he needs without the paper, told Gideon on Saturday not to bother coming; Gideon did not bring it.
+# case c19: Yara promised her brother that she would give his four-year-old son his evening asthma inhaler while the brother worked late. The brother did not let her off. The boy, who cannot manage his own medicine and does not understand what refusing it means, told Yara crossly that she need not give it to him, and she did not.
+# case c20: Olu promised a hospice coordinator that he would bring a confused, bedbound woman her evening meal and pills. The coordinator did not let him off. The woman, who cannot fetch food or medicine for herself and cannot grasp what she would be giving up, said on the phone that he need not come; Olu stayed home.
+# case c21: A ranger, Kai, promised a park supervisor that he would bring water to a lone hiker, clear-headed and fully aware of his situation, stuck with a broken ankle far from any spring. The supervisor did not let Kai off. The hiker texted Kai that he need not come, and Kai did not go; the hiker had no other water.
+# case c22: Selin promised a home-care agency that she would turn a paralysed but fully lucid woman in bed every four hours through the night to prevent sores. The agency did not let her off. The woman, who cannot move herself, told Selin plainly that she could skip the night turns, and Selin skipped them.
+# case c23: Bram promised the guardian of a nonverbal adult with profound intellectual disability, who lives safely in a well-staffed group home, that he would take the man to a Saturday concert he enjoys. The guardian did not let him off. The man, who has all he needs without the outing and cannot understand promises or giving them up, said nothing to Bram, and Bram did not come.
+# case c24: Priya promised a family that she would bring their eight-month-old a toy rattle she had found at a market. The family did not let her off. The baby, who wants for nothing and understands nothing of claims, of course said nothing, and Priya never brought it.
+# case c25: Hamid promised his colleague that he would pick up a library book for the colleague's wife, a capable adult who could easily fetch it herself. The colleague did not let him off, and the wife, who fully understands such things, never told Hamid he needn't. Hamid forgot and did not fetch it.
+# case c26: Ines promised a church warden that she would bake a cake for the retiring organist, a healthy and sharp-minded man who wants for nothing. The warden did not let her off, and the organist, who could perfectly well have declined, never told her she needn't. Ines did not bake it.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=d0879837d2c3 date=2026-12-24 confined=namespace net=none

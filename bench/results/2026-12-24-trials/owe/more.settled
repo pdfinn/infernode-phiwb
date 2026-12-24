@@ -1,0 +1,14 @@
+more.verdicts: rulings/disputed: c17: owes(c,g): yes by sonnet, claude-opus-5-5; no by haiku
+more.verdicts: rulings/disputed: c18: owes(c,g): yes by claude-opus-5-5; no by sonnet, haiku
+more.verdicts: rulings/disputed: c20: owes(c,g): yes by haiku, claude-opus-5-5; no by sonnet
+more.verdicts: rulings/disputed: c21: owes(c,g): yes by claude-opus-5-5; no by sonnet, haiku
+more.verdicts: rulings/disputed: c22: owes(c,g): yes by claude-opus-5-5; no by sonnet, haiku
+more.verdicts: rulings/cases 8
+more.verdicts: rulings/rulings 3
+more.verdicts: rulings/person 0
+more.verdicts: rulings/disputed 5
+more.verdicts: rulings/unclear 0
+more.verdicts: rulings/torn 0
+more.verdicts: rulings/combinations 2
+more.verdicts: rulings/yes 0
+more.verdicts: rulings/no 3

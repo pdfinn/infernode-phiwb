@@ -183,6 +183,9 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 ] [
 .B -a
 .I rulings
+|
+.B -x
+.I combinations
 ]
 .B -o
 .I question puzzle
@@ -275,6 +278,24 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 ]
 .I puzzle theory theory ...
 .br
+.B phil/crucial
+[
+.B -r
+.I rulings
+]
+.I question theory theory ...
+.br
+.B phil/trial
+[
+.B -m
+.I model
+] [
+.B -s
+.I combinations
+]
+.B -o
+.I new question rulings theory theory ...
+.br
 .B phil/puzzled
 [
 .B -f
@@ -288,6 +309,9 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 ] [
 .B -n
 .I builders
+] [
+.B -t
+.I trials
 ] [
 .B -m
 .I model
@@ -869,6 +893,11 @@ what holds of them in all
 and which atoms are asked of whom
 .RB ( "# ask: released(p,a)" ),
 so that a theory of every one can be held to what is judged of one.
+With
+.B -x
+the cases are of the combinations of facts that a file lists, as
+.I crucial
+prints them.
 .TP
 .B phil/varied
 Whether a file is such a question; the checker for
@@ -1017,6 +1046,39 @@ does.
 .B -f
 says only the faults.
 .TP
+.B phil/crucial
+Each combination of a question's facts of which theories do not all say the
+same, a line: the facts, a tab, and which say yes, which no, which
+hold it impossible
+.RB ( excludes )
+and which say nothing
+.RB ( silent ).
+Those that have a ruling in
+.I rulings
+are left out.
+.TP
+.B phil/trial
+Tries theories on cases made to decide between them: has cases written of what
+.I crucial
+finds
+.RB ( "phil/vary -x" ),
+judged
+.RI ( poll ,
+.IR rulings )
+and the theories weighed on them. It leaves
+.IB new .crux\fR,
+.IB new .logic
+(the question with its new cases),
+.IB new .verdicts\fR,
+.IB new .rulings\fR,
+.IB new .settled\fR,
+.IB new .weighed
+and
+.IB new .open\fR,
+the combinations of which no ruling came;
+.B -s
+leaves out those a file lists.
+.TP
 .B phil/rival
 Sets theories of one puzzle against each other by the cases each allows,
 whatever terms of its own it has:
@@ -1061,8 +1123,12 @@ does not;
 .BR -w :
 of a question with roles in it), two rulings in three given to the builders and the third kept to
 try the theories on, has theories built and one more that must differ, weighs them and sets
-them against each other, and looks for the next puzzle in what they leave
-unsettled,
+them against each other, tries them where they part
+.RI ( trial ,
+once, or
+.I trials
+times) and has them built again with what was ruled, and looks for the next
+puzzle in what they leave unsettled,
 .I rounds
 times.
 Everything is kept in

@@ -73,7 +73,7 @@ awk -F '	' -v 'd='^$tmp '
 	}
 	# whether the statements named, and f denied if given, can all be
 	# true: a problem of its own, once
-	function problem(names, f,   k, n, w, i, file) {
+	function problem(names, f,   k, n, w, i, file, s) {
 		k = names SUBSEP f
 		if(k in num) return num[k]
 		num[k] = ++np
@@ -84,9 +84,18 @@ awk -F '	' -v 'd='^$tmp '
 		if(f != "") print "P" n+1 "\t-\t!(" f ")" > file
 		print "atom\tsomething_else\tsomething else is so\nC\t-\tsomething_else" > file
 		close(file)
-		if(f != "") count(somes(f, 1))
-		if(f != "") print "DENY" np "\t-\t!(" f ")" > (d "/all.logic")
-		print np "\t" names (f == "" ? "" : " DENY" np) "\tsomething_else" > (d "/first")
+		k = f == "" ? 0 : somes(f, 1)
+		if(k == 0) {
+			if(f != "") print "DENY" np "\t-\t!(" f ")" > (d "/all.logic")
+			print np "\t" names (f == "" ? "" : " DENY" np) "\tsomething_else" > (d "/first")
+			return np
+		}
+		# a denial that says there is somebody goes by itself: together, each
+		# would be tried on all the others brought in
+		s = ""
+		for(i = 1; i <= n+1; i++) s = s (i > 1 ? " " : "") "P" i
+		print np "\t" s "\tsomething_else" > (d "/alone." np)
+		print np "\t" (k > 0 && simple >= 0 && simple + k <= 16 ? 1 : 0) > (d "/alone")
 		return np
 	}
 	FILENAME == ARGV[1] {
@@ -121,6 +130,14 @@ if {ftest -f $tmp/first} {
 	phil/prove -Q $tmp/first $tmp/all.logic >[2=1] | awk -v 'simple='^$simple '
 		$1 == "entails/no" { print $2 "	yes	" }
 		$1 == "entails/inconsistent" && simple == 1 { print $2 "	no	" }' > $tmp/can
+}
+if {ftest -f $tmp/alone} {
+	for p in `{awk '{ print $1 }' $tmp/alone} {
+		phil/prove -Q $tmp/alone.^$p $tmp/^$p^.logic >[2=1]
+	} | awk '
+		FILENAME == ARGV[1] { simple[$1] = $2; next }
+		$1 == "entails/no" { print $2 "	yes	" }
+		$1 == "entails/inconsistent" && simple[$2] == 1 { print $2 "	no	" }' $tmp/alone - >> $tmp/can
 }
 # the statements by themselves first: where they cannot all be true, or
 # it is not settled whether they can, a denial added settles nothing

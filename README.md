@@ -68,7 +68,9 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/theorize` | theories of a puzzle, each by a builder blind to the others, sent back until the prover finds no fault; `-a` one that must differ from a theory held |
 | `phil/weigh` | what a theory does to a puzzle and to judged cases: what it derives, takes for granted, denies and leaves open, the parts that do no work, and whether it only drops a claim |
 | `phil/rival` | theories in different terms set against each other: which the puzzle cannot tell apart, and the case that parts the rest |
-| `phil/wander` | philosophy with nobody asking the questions: a puzzle, cases judged, theories held to them, a dissenter, and the next puzzle in what they leave unsettled |
+| `phil/crucial` | the combinations of a question's facts on which theories part, by rule |
+| `phil/trial` | cases written where theories part, by a model not told why, and judged blind: what decides between theories that fit all that was ruled before |
+| `phil/wander` | philosophy with nobody asking the questions: a puzzle, cases judged, theories held to them, a dissenter, a trial of them on cases where they part, and the next puzzle in what they leave unsettled |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
 | `phil/quote` | a document's quotations held word by word to the edition quoted (`-e`, plain text) or, with none given, to the passage it is cited to (*Republic* 514a) in every edition of that work in `lib/phil/editions`: words left out with no ellipsis, put in or changed, parts out of order, words that are the work's but at another page, nothing like it there; no model, no network |
 | `phil/texts` | fills `lib/phil/editions` with Perseus's Greek and English of Plato and Aristotle (CC BY-SA 4.0; fetched, not kept here); your own editions go beside them |

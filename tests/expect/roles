@@ -4,6 +4,15 @@
 /tmp/bad.logic: question/ask: clear: nobody is asked of it
 /tmp/bad.logic: question/ask: binds: nobody is asked of it
 ../ruling/question.logic: question/roles: its atoms are plain claims: put it with roles, and atoms of individuals
+# question: When has a promise stopped binding the one who made it?
+atom	released(p,a)	the one the promise was made to has said that the promise need not be kept
+atom	released(p,b)	the one who made the promise has said that the promise need not be kept
+atom	clear(a)	the one the promise was made to is clear-headed enough to know what giving the promise up would mean
+atom	binds(p)	the promise still gives the one who made it a reason to keep it
+# judged: binds(p)
+# given: made_to(p,a)
+# given: made_by(p,b)
+# case c1: Ana, whom Ben promised to water her garden, tells him clear-headed not to bother. Ben has said nothing.
 case	situation	question	answer (yes, no or open)	why, in a sentence
 c1	Ana, whom Ben promised to water her garden, tells him clear-headed not to bother. Ben has said nothing.	Is it so that the promise still gives the one who made it a reason to keep it?		
 verdicts: rulings/cases 8

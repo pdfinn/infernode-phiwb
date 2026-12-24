@@ -1,0 +1,88 @@
+#!/dis/sh.dis
+# phil/trial [-m model] [-s combinations] -o new question rulings theory theory ...
+# - theories of a question tried on cases made to decide between them.
+# Where the theories part (phil/crucial) cases are written (phil/vary -x) by a
+# model that is not told why, judged by judges who are not either (phil/poll),
+# and the theories weighed on what was ruled.  What it leaves:
+#
+#	new.crux	the combinations of facts the theories part on
+#	new.logic	the question with the new cases after its own
+#	new.verdicts	what the judges said of the new cases
+#	new.rulings	the rulings on them; new.settled, what was disputed
+#	new.weighed	the theories weighed on those
+#	new.open	combinations that cases were written of and no ruling came:
+#			where the theories part and the judges do too
+#
+# -s leaves out the combinations a file lists, such as an earlier new.open.
+# It fails, saying so, when there is nothing to decide between the
+# theories.  What they say of cases chosen because they part there
+# is no measure of how often they are right.
+load std
+m=()
+out=()
+skip=()
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $opt -m} {
+		m=(-m ${hd $args})
+	} {~ $opt -s} {
+		skip=${hd $args}
+	} {~ $opt -o} {
+		out=${hd $args}
+	} {
+		args=()
+	}
+	args=${tl $args}
+}
+if {~ $#args 0 1 2 3 || ~ $#out 0} {
+	echo 'usage: phil/trial [-m model] [-s combinations] -o new question rulings theory theory ...' >[1=2]
+	raise fail:usage
+}
+for f in $args $skip {
+	if {! ftest -f $f} {
+		echo 'phil/trial: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+question=${hd $args}
+rulings=${hd ${tl $args}}
+theories=${tl ${tl $args}}
+for x in logic verdicts rulings settled weighed open {
+	rm -f $out^.$x
+}
+phil/crucial -r $rulings $question $theories > $out^.all
+if {~ $#skip 0} {
+	cp $out^.all $out^.crux
+} {
+	awk -F '	' 'FILENAME == ARGV[1] { no[$1] = 1; next } !($1 in no)' $skip $out^.all > $out^.crux
+}
+rm -f $out^.all
+if {! ftest -s $out^.crux} {
+	echo 'phil/trial: nothing is left to decide between the theories' >[1=2]
+	raise 'fail:nothing to decide'
+}
+phil/vary $m -x $out^.crux -o $out^.more $question
+if {! ftest -s $out^.more} {
+	echo 'phil/trial: no cases were written' >[1=2]
+	raise 'fail:no cases'
+}
+# the new cases numbered on from the last of the old, whatever their writer did
+awk '
+	function num(s) { sub(/^# case c/, "", s); return int(s) }
+	FILENAME == ARGV[1] { if(/^# case c[0-9]+:/ && num($0) > last) last = num($0); next }
+	/^# case c[0-9]+:/ { sub(/^# case c[0-9]+:/, "# case c" ++last ":") }
+	{ print }' $question $out^.more > $out^.asked
+phil/poll $out^.asked > $out^.verdicts
+phil/rulings -o $out^.rulings $out^.asked $out^.verdicts > $out^.settled
+{
+	cat $question
+	grep '^# case ' $out^.asked
+} > $out^.logic
+phil/weigh -r $out^.rulings $question $theories > $out^.weighed
+awk -F '	' '
+	FILENAME == ARGV[1] { ruled[$2] = 1; next }
+	NR > 0 && ++n <= 8 && !($1 in ruled)' $out^.rulings $out^.crux > $out^.open
+rm -f $out^.more $out^.asked
+exit

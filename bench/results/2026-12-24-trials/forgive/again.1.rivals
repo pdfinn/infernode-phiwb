@@ -1,0 +1,10 @@
+forgive/1.again.1.1: rival/alike: forgive/1.again.1.2: they allow the same cases: the puzzle cannot tell them apart
+forgive/1.again.1.1: rival/differs: forgive/1.again.1.other: it allows, and the other does not, the case where repented(w,v), close(w,v) true and irreparable(w), repeat(w,v), still_harmed(v), owes_forgiveness(v,w) false; the other allows, and it does not, the case where repented(w,v), close(w,v), owes_forgiveness(v,w) true and irreparable(w), repeat(w,v), still_harmed(v) false
+forgive/1.again.1.2: rival/differs: forgive/1.again.1.other: it allows, and the other does not, the case where repented(w,v), close(w,v) true and irreparable(w), repeat(w,v), still_harmed(v), owes_forgiveness(v,w) false; the other allows, and it does not, the case where repented(w,v), close(w,v), owes_forgiveness(v,w) true and irreparable(w), repeat(w,v), still_harmed(v) false
+rival/theories 3
+rival/kinds 2
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 2
