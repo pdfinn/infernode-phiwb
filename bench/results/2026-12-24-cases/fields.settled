@@ -1,0 +1,24 @@
+rulings/unclear: c3: distinct_standards: no more than half say it is so, or that it is not
+rulings/disputed: c7: yield_correct: yes by haiku; no by sonnet
+rulings/unclear: c12: distinct_standards: no more than half say it is so, or that it is not
+rulings/disputed: c13: yield_correct: yes by claude-opus-5-5; no by sonnet, haiku
+rulings/disputed: c15: yield_correct: yes by claude-opus-5-5; no by sonnet, haiku
+rulings/disputed: c16: yield_correct: too few would say
+rulings/unclear: c18: insider_standard: no more than half say it is so, or that it is not
+rulings/disputed: c21: yield_correct: too few would say
+rulings/disputed: c23: yield_correct: yes by sonnet, claude-opus-5-5; no by haiku
+rulings/disputed: c25: yield_correct: yes by haiku; no by sonnet
+rulings/disputed: c27: yield_correct: too few would say
+rulings/disputed: c32: yield_correct: yes by sonnet, claude-opus-5-5; no by haiku
+rulings/torn: c1 and c2 c24: alike in every fact (distinct_standards & insider_standard & !neutral_standard & !loser_concedes), and judged differently
+rulings/torn: c5 and c31: alike in every fact (distinct_standards & !insider_standard & neutral_standard & !loser_concedes), and judged differently
+rulings/torn: c9 and c29: alike in every fact (distinct_standards & !insider_standard & !neutral_standard & !loser_concedes), and judged differently
+rulings/cases 32
+rulings/rulings 13
+rulings/person 0
+rulings/disputed 9
+rulings/unclear 3
+rulings/torn 7
+rulings/combinations 9
+rulings/yes 10
+rulings/no 3

@@ -66,8 +66,8 @@ if {ftest -d /dis/veltro/tools} {
 # InferNode has none), for the readers' (/mnt/reader: another family's
 # model, or a directory of them, so that a text's readers, or a case's
 # author and its reader, are not one model), for the objector's
-# harness (/mnt/objector), and for the web (/mnt/web, webfs(4)).  See mnt/*/README.
-if {! ftest -d /mnt/llm || ! ftest -d /mnt/reader || ! ftest -d /mnt/objector || ! ftest -d /mnt/web} {
+# harness (/mnt/objector), for who judges a theory's cases (/mnt/judge), and for the web (/mnt/web, webfs(4)).  See mnt/*/README.
+if {! ftest -d /mnt/llm || ! ftest -d /mnt/reader || ! ftest -d /mnt/judge || ! ftest -d /mnt/objector || ! ftest -d /mnt/web} {
 	# -c: tools9p and veltrosrv make mount points of their own, and a
 	# union takes a new name only in a member bound so; they are made
 	# here (.gitignore has them), not in InferNode's tree

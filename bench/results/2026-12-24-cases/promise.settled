@@ -1,0 +1,18 @@
+rulings/unclear: c8: same_party: no more than half say it is so, or that it is not
+rulings/disputed: c11: binding: yes by haiku; no by claude-opus-5-5
+rulings/unclear: c12: sincere_wish: no more than half say it is so, or that it is not
+rulings/disputed: c14: binding: yes by haiku; no by sonnet, claude-opus-5-5
+rulings/disputed: c15: binding: yes by sonnet, haiku; no by claude-opus-5-5
+rulings/disputed: c16: binding: yes by haiku; no by sonnet, claude-opus-5-5
+rulings/disputed: c18: binding: yes by haiku; no by sonnet, claude-opus-5-5
+rulings/disputed: c23: binding: yes by haiku; no by sonnet, claude-opus-5-5
+rulings/disputed: c31: binding: yes by sonnet, haiku; no by claude-opus-5-5
+rulings/cases 32
+rulings/rulings 23
+rulings/person 0
+rulings/disputed 7
+rulings/unclear 2
+rulings/torn 0
+rulings/combinations 16
+rulings/yes 18
+rulings/no 5

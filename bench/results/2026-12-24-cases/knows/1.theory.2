@@ -1,0 +1,16 @@
+atom	knows	the person's belief, formed by adopting the source's answer, is knowledge
+atom	source_better	the source is reliably more accurate than the person on questions of this kind
+atom	can_spot_errors	the person is able, in this domain, to tell when the source's answer is wrong
+atom	good_reason	the person has good evidence, available to them, that the source is more accurate than they are on this kind of question
+atom	answer_true	the source's answer on this occasion is true
+# name: calibrated deference
+atom	warranted_deference	the person trusts the source because of evidence they hold of its track record, and that record is in fact borne out: the source really is more accurate on this kind of question
+P1	-	warranted_deference <-> (good_reason & source_better)
+P2	-	knows <-> (warranted_deference & answer_true)
+P3	-	source_better -> good_reason
+# why P1: deference gives knowledge only when two things line up: what the person has reason to believe about the source, and what is true of it. Accreditation that is not backed by real accuracy (c15) is not enough. Real accuracy that the person has no evidence of is not enough either.
+# why P2: adopting a source's answer is knowledge exactly when the deference is warranted and the answer this time is true. The person's knowledge rests on the source's reliability, which the person has tracked. It does not rest on the person's power to check the answer.
+# why P3: in the cases at issue, a source counts as reliably more accurate on this kind of question only if its record is open to the person, through logs, results, credentials or published work. This is the original first claim, kept as it stands.
+# gives up: the third claim, that knowing requires being able to tell when the source is wrong. It seemed true because we confuse two things. One is having grounds for trusting the source. The other is being able to check each of its answers. The farmer's logs are grounds of the first kind, and that kind is enough. The farmer fails to know only because the forecast was false that night.
+# gives up: the fourth claim, that a better source leaves the person unable to catch its errors. It seemed true because the person cannot catch those errors with the same skill in which the source is superior. Errors can still be caught by another route, such as the law student's databases, the shop owner's ruling service, or the historian's internal references in the letters. So superiority and error-detection can exist together. And since the theory does not require error-detection for knowledge, the puzzle loses its force either way.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

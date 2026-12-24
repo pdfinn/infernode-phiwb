@@ -1,0 +1,23 @@
+#!/dis/sh.dis
+# refine.inferno phildir wwbdir port - phil/refine against tests/fakellm.py,
+# answering with data/refine/replies in turn; run by tests/refine_test.sh.
+load std
+
+phil=$1
+wwb=${hd ${tl $*}}
+port=${hd ${tl ${tl $*}}}
+bind -a '#I' /net
+ndb/cs
+run $phil/philns $phil $wwb
+llmsrv -b openai -u http://127.0.0.1:^$port^/v1 -M fake-model
+cd $phil/tests
+mkdir -p out
+echo '#' ask 1
+phil/refine -o out/refined.logic data/refine/question.logic data/refine/verdicts
+echo '#' refined
+cat out/refined.logic
+echo '#' end 1
+echo '#' ask 2
+phil/refine -o out/unrefined.logic data/refine/question.logic data/ruling/verdicts
+echo '#' end 2
+echo halt > /dev/sysctl

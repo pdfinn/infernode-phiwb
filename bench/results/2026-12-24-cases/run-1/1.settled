@@ -1,0 +1,12 @@
+d/1.verdicts: rulings/disputed: c10: knows: yes by claude-opus-5-5; no by sonnet, haiku
+d/1.verdicts: rulings/torn: c1 c9 c14 and c13: alike in every fact (source_better & !can_spot_errors & good_reason & answer_true), and judged differently
+d/1.verdicts: rulings/torn: c4 c11 and c16: alike in every fact (source_better & !can_spot_errors & !good_reason & answer_true), and judged differently
+d/1.verdicts: rulings/cases 16
+d/1.verdicts: rulings/rulings 8
+d/1.verdicts: rulings/person 0
+d/1.verdicts: rulings/disputed 1
+d/1.verdicts: rulings/unclear 0
+d/1.verdicts: rulings/torn 7
+d/1.verdicts: rulings/combinations 5
+d/1.verdicts: rulings/yes 2
+d/1.verdicts: rulings/no 6

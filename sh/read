@@ -191,11 +191,7 @@ fn reader {
 		}
 		cd $empty
 		pctl nodevs
-		llmopen $rm
-		cat $prompt > $session/system
-		cat > $session/ask
-		cat $session/ask
-		echo close > $session/ctl
+		llmask $prompt -
 	} < $q > $a
 }
 

@@ -1,0 +1,2 @@
+c5	source_better & !can_spot_errors & good_reason & !answer_true	!knows
+c8	!source_better & !can_spot_errors & good_reason & answer_true	!knows

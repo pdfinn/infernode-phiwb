@@ -1,0 +1,17 @@
+a/1.theory.1: theory/wrong: c5: in the case !self_letdown & other_letdown & pref_gone & foresaw & told the ruling is binds, and the theory says not
+a/1.theory.1: theory/wrong: c16: in the case !self_letdown & other_letdown & pref_gone & !foresaw & told the ruling is binds, and the theory says not
+a/1.theory.1: theory/right 1
+a/1.theory.1: theory/wrong 2
+a/1.theory.1: theory/excludes 0
+a/1.theory.1: theory/silent 0
+a/1.theory.2: theory/wrong: c5: in the case !self_letdown & other_letdown & pref_gone & foresaw & told the ruling is binds, and the theory says not
+a/1.theory.2: theory/wrong: c16: in the case !self_letdown & other_letdown & pref_gone & !foresaw & told the ruling is binds, and the theory says not
+a/1.theory.2: theory/right 1
+a/1.theory.2: theory/wrong 2
+a/1.theory.2: theory/excludes 0
+a/1.theory.2: theory/silent 0
+a/1.theory.other: theory/wrong: c16: in the case !self_letdown & other_letdown & pref_gone & !foresaw & told the ruling is binds, and the theory says not
+a/1.theory.other: theory/right 2
+a/1.theory.other: theory/wrong 1
+a/1.theory.other: theory/excludes 0
+a/1.theory.other: theory/silent 0

@@ -1,0 +1,12 @@
+d/1.theory.1: theory/right 2
+d/1.theory.1: theory/wrong 0
+d/1.theory.1: theory/excludes 0
+d/1.theory.1: theory/silent 0
+d/1.theory.2: theory/right 2
+d/1.theory.2: theory/wrong 0
+d/1.theory.2: theory/excludes 0
+d/1.theory.2: theory/silent 0
+d/1.theory.other: theory/right 2
+d/1.theory.other: theory/wrong 0
+d/1.theory.other: theory/excludes 0
+d/1.theory.other: theory/silent 0

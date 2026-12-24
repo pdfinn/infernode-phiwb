@@ -1,0 +1,167 @@
+#!/dis/sh.dis
+# phil/poll [-k judges] [-m model] question - a question's cases judged.
+# phil/poll -a atom question verdicts - the same judges asked of one more fact.
+#
+# Each judge has two sessions for each case.  In one it is given the case and
+# the proposition to be judged, and nothing else (/lib/phil/poll): not
+# the facts the question turns on, which would tell it what is supposed to
+# matter.  In the other it is asked of each fact whether it is so in the
+# case, and answers with the words that settle it (/lib/phil/facts).  It
+# sees neither the question's claims, nor the other cases, so that it
+# cannot make a rule and follow it, nor what another said.  A line for each
+# judge is printed:
+#
+#	c3	claude-sonnet-5-5	!grasps suffers binding	why, in a sentence
+#
+# an atom for yes, ! before it for no, and left out if open; the
+# proposition judged is the last.
+# phil/rulings makes rulings of them, by rule; a line added by hand with
+# person for the judge has the last word there.
+#
+# With -a the judges of verdicts are asked of each case whether the
+# atom, a fact the question has been given since (phil/refine), is so, and
+# their lines are printed with what they say added.  Their judgements
+# stand: they are not asked again, nor told why they are asked this.
+#
+# The judges are the models at /mnt/judge, in turn (default: as many as
+# there are, or three of one); where nothing is mounted there, those at
+# /mnt/reader; else /mnt/llm's.  Judges of the model that built a theory share
+# its habits: mount others.
+load std
+run /lib/phil/llm
+k=()
+m=()
+only=()
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $opt -k} {
+		k=${hd $args}
+	} {~ $opt -a} {
+		only=${hd $args}
+	} {~ $opt -m} {
+		m=(-m ${hd $args})
+	} {
+		args=()
+	}
+	args=${tl $args}
+}
+if {! ~ $#args 1 && ~ $#only 0 || ! ~ $#args 2 && ! ~ $#only 0} {
+	echo 'usage: phil/poll [-k judges] [-m model] question' >[1=2]
+	echo '	phil/poll -a atom question verdicts' >[1=2]
+	raise fail:usage
+}
+question=${hd $args}
+verdicts=${tl $args}
+for f in $args {
+	if {! ftest -f $f} {
+		echo 'phil/poll: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+pctl forkns
+if {ftest -f /mnt/judge/new || ftest -f /mnt/judge/1/new} {
+	bind /mnt/judge /mnt/reader
+}
+llmreaders $m
+if {~ $#k 0} {
+	k=$#readers
+	if {~ $k 0 1} {
+		k=3
+	}
+}
+tmp=/tmp/phil.poll.^${pid}
+mkdir -p $tmp
+awk -F '	' -v 'facts='^$tmp^/facts -v 'judged='^$tmp^/judged -v 'name='^$tmp^/name -v 'only='^$"only '
+	/^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j) }
+	$1 == "atom" { a[++n] = $2; what[$2] = $3 }
+	END {
+		for(i = 1; i <= n; i++) if(a[i] != j && (only == "" || a[i] == only)) print a[i] ": is it so that " what[a[i]] "?" > facts
+		print "Is it so that " what[j] "?" > judged
+		print j ": " > name
+	}' $question
+cases=`{sed -n 's/^# case (c[0-9]+):.*/\1/p' $question}
+for c in $cases {
+	for what in facts judged {
+		{
+			sed -n 's/^# case '^$c^': *//p' $question
+			echo
+			cat $tmp/$what
+		} > $tmp/$c.$what
+	}
+}
+# ask case judge facts|judged: what the judge says, an atom
+# a word, the last it says of each; asked again if it says nothing in the form
+fn ask {
+	c := $1
+	i := $2
+	what := $3
+	f := $tmp^/^$c^.^$what
+	names := $tmp/facts
+	prompt := /lib/phil/facts
+	if {~ $what judged} {
+		names = $tmp/name
+		prompt = /lib/phil/poll
+	}
+	for try in 1 2 {
+		if {! ftest -s $f^.^$i} {
+			llmask $prompt $f > $f^.said.^$i
+			awk '
+				FILENAME == ARGV[1] { if($0 ~ /^[a-z_0-9]+: /) { sub(/:.*/, ""); known[$0] = 1; a[++n] = $0 }; next }
+				{ sub(/^[*]+/, ""); sub(/[.*]+ *$/, ""); sub(/:/, "", $1); if(n == 1 && $1 == "answer") $1 = a[1] }
+				($1 in known) && NF > 1 && tolower($NF) ~ /^(yes|no|open)$/ { got = 1; v[$1] = tolower($NF) }
+				/^why/ { why = $0; sub(/^why:? */, "", why); gsub(/	/, " ", why) }
+				END {
+					for(k = 1; k <= n; k++) s = s (v[a[k]] ~ /^yes$/ ? a[k] " " : v[a[k]] ~ /^no$/ ? "!" a[k] " " : "")
+					if(got) print s "	" why
+				}' $names $f^.said.^$i > $f^.^$i
+		}
+	}
+}
+
+# one judge at a time, all the cases at once: the pipe ends when the
+# last has answered
+whats=(facts judged)
+if {! ~ $#only 0} {
+	whats=facts
+}
+for i in `{seq 1 $k} {
+	who=`{llmwho $i}
+	{
+		for c in $cases {
+			for what in $whats {
+				{
+					pctl forkns
+					llmseat $i
+					ask $c $i $what
+				} &
+			}
+		}
+	} | cat
+	if {~ $#only 0} {
+		for c in $cases {
+			if {ftest -s $tmp/$c.facts.$i && ftest -s $tmp/$c.judged.$i} {
+				cat $tmp/$c.facts.$i $tmp/$c.judged.$i | awk -F '	' -v 'c='^$c -v 'who='^$"who '
+					{ s = s $1; why = $2 }
+					END { sub(/ $/, "", s); print c "	" who "	" (s == "" ? "-" : s) "	" why }'
+			} {
+				echo '# '^$c^': no judgement from '^$"who
+			}
+		}
+	} {
+		for c in $cases {
+			if {ftest -s $tmp/$c.facts.$i} {
+				awk -F '	' -v 'c='^$c -v 'who='^$"who '{ sub(/ *$/, "", $1); print c "	" who "	" $1 }' $tmp/$c.facts.$i >> $tmp/more
+			}
+		}
+	}
+}
+if {! ~ $#only 0} {
+	awk -F '	' '
+		FILENAME == ARGV[1] { say[$1, $2] = $3; next }
+		NF >= 3 && ($1, $2) in say && say[$1, $2] != "" { $3 = $3 " " say[$1, $2]; print $1 "	" $2 "	" $3 "	" $4; next }
+		{ print }' $tmp/more $verdicts
+}
+rm -rf $tmp
+exit

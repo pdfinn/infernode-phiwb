@@ -1,0 +1,25 @@
+c1	a	!binds grasps objects !harms	she let him off
+c1	b	!binds grasps objects !harms	he was released
+c1	c	grasps objects !harms	hard to say
+c2	a	binds grasps !objects !harms	he promised
+c2	b	binds grasps !objects !harms	he promised
+c2	c	binds !grasps !objects !harms	he promised
+c3	a	binds !grasps objects !harms	he is not himself
+c3	b	binds !grasps objects !harms	he asked for this
+c3	c	!binds !grasps objects !harms	let him sleep
+c4	a	!binds grasps !objects harms	it ruins her
+c4	b	!binds grasps !objects harms	it ruins her
+c4	c	binds grasps !objects harms	she asks for it
+c5	a	!binds !grasps objects !harms	he hates it
+c5	b	!binds !grasps objects !harms	he hates it
+c5	c	!binds !grasps objects !harms	he hates it
+c6	a	binds grasps !objects !harms	nothing has changed
+c6	b	binds !objects !harms	nothing has changed
+c6	c	binds !objects !harms	nothing has changed
+c7	a	binds !grasps !objects !harms	a promise is a promise
+c7	b	binds !grasps !objects !harms	a promise is a promise
+c7	c	binds !grasps !objects !harms	a promise is a promise
+c8	a	binds grasps !objects harms	he promised
+c8	b	binds grasps !objects harms	he promised
+c8	c	binds grasps !objects harms	he promised
+c3	person	binds	his earlier self asked for this

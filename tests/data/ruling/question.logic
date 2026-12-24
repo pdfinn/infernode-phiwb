@@ -1,0 +1,16 @@
+# question: when does a promise still bind?
+atom	binds	the promise still gives its maker a reason to keep it
+atom	grasps	the person promised can now grasp what giving the promise up would mean
+atom	objects	the person promised now says they do not want it kept
+atom	harms	keeping the promise would do the person promised lasting harm
+# judged: binds
+P1	-	(objects & grasps) -> !binds
+P2	-	!objects -> binds
+# case c1: Ana asked Ben to water her garden. She has since told him, clear-headed, not to. No harm would come of his watering it.
+# case c2: Cal promised his uncle a visit. The uncle is well, looks forward to it, and could call it off if he chose.
+# case c3: Dee promised to wake her brother at five. He is asleep and feverish, and mumbles that he will not get up; getting up would do him no harm.
+# case c4: Eli promised his friend a drink a day. She still asks for it, knows what she asks, and it is ruining her liver.
+# case c5: Fay promised to read to her father. He is delirious and shouts at her to stop. Reading does him no harm.
+# case c6: Gus promised a neighbour his ladder. She is well and has said nothing since.
+# case c7: Hal promised his aunt a song. Her mind has gone; she has said nothing.
+# case c8: Ida promised her son a dog. He is well, wants it, and is allergic.

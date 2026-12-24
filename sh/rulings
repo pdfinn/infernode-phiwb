@@ -1,0 +1,110 @@
+#!/dis/sh.dis
+# phil/rulings -o out question verdicts - rulings, for phil/theorize and
+# phil/weigh (-r), from what judges said of a question's cases
+# (phil/poll).  By rule, and no model.
+#
+# A case makes a ruling when more than half its judges say how each
+# fact stands, and more than half what the judgement is and none says
+# otherwise: what a story says is read, and one may misread it; what is
+# right of it is judged, and one who judges otherwise is not outvoted.
+# People go before models: where a line whose judge is person, or
+# person:name (phil/ballot), says anything of a case, its judgement is
+# settled among people's lines alone, in the same way, and so is any fact they
+# speak of.  A ruling is a line: the case, its facts, the judgement.
+# The rest is not counted, and is said:
+#
+#	x.verdicts: rulings/disputed: c4: binding: yes by a, b; no by c
+#	x.verdicts: rulings/unclear: c7: grasps: no more than half say it is so, or that it is not
+#	x.verdicts: rulings/torn: c2 c9: alike in every fact, and judged differently
+#
+# A dispute is for a person to settle.  Two cases torn show that the
+# question wants a fact it has no atom for, or that one was judged
+# wrongly: no theory in its terms could give both.  Then the counts:
+# rulings/cases, rulings, person (settled by people), disputed, unclear, torn,
+# combinations (of facts, that have a ruling), yes and no.
+load std
+out=()
+args=$*
+if {~ ${hd $args} -o} {
+	out=${hd ${tl $args}}
+	args=${tl ${tl $args}}
+}
+if {! ~ $#args 2 || ~ $#out 0} {
+	echo 'usage: phil/rulings -o out question verdicts' >[1=2]
+	raise fail:usage
+}
+for f in $args {
+	if {! ftest -f $f} {
+		echo 'phil/rulings: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+> $out {}
+awk -F '	' -v 'out='^$out '
+	function say(k, m) { print ARGV[2] ": rulings/" k ": " m }
+	# yes 1, no 0, split or open, among people if any has spoken
+	function settle(c, a,   g, y, n, of) {
+		g = "m"
+		if(a == j && judges["p", c] || ("p", c, a) in spoke) { g = "p"; byhand = 1 }
+		y = yes[g, c, a]+0; n = no[g, c, a]+0
+		if(a == j && y && n) return "split"
+		of = g == "p" && a != j ? y + n : judges[g, c]
+		if(2*y > of) return 1
+		if(2*n > of) return 0
+		return "open"
+	}
+	FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j); next }
+	FILENAME == ARGV[1] && $1 == "atom" { a[++na] = $2; next }
+	FILENAME == ARGV[1] && /^# case / { split($0, w, " "); id = w[3]; sub(/:$/, "", id); cs[++nc] = id; next }
+	FILENAME == ARGV[2] && NF >= 3 && $1 !~ /^#/ {
+		g = $2 ~ /^person(:|$)/ ? "p" : "m"
+		judges[g, $1]++
+		n = split($3, w, " ")
+		for(i = 1; i <= n; i++) {
+			v = w[i] !~ /^!/; x = w[i]; sub(/^!/, "", x)
+			if(x == "-") continue
+			spoke[g, $1, x] = 1
+			if(v) { yes[g, $1, x]++; ys[g, $1, x] = ys[g, $1, x] (ys[g, $1, x] == "" ? "" : ", ") $2 }
+			else { no[g, $1, x]++; ns[g, $1, x] = ns[g, $1, x] (ns[g, $1, x] == "" ? "" : ", ") $2 }
+		}
+	}
+	END {
+		for(k = 1; k <= nc; k++) {
+			c = cs[k]; f = ""; bad = ""; byhand = 0
+			for(i = 1; i <= na; i++) if(a[i] != j) {
+				v = settle(c, a[i])
+				if(v == "open") bad = bad (bad == "" ? "" : ", ") a[i]
+				f = f (f == "" ? "" : " & ") (v == 1 ? "" : "!") a[i]
+			}
+			v = settle(c, j)
+			who = judges["p", c] ? "p" : "m"
+			if(bad != "") { say("unclear", c ": " bad ": no more than half say it is so, or that it is not"); nu++; continue }
+			if(v == "split") { say("disputed", c ": " j ": yes by " ys[who, c, j] "; no by " ns[who, c, j]); nd++; continue }
+			if(v == "open") { say("disputed", c ": " j ": too few would say"); nd++; continue }
+			hand += byhand
+			r[++nr] = c; fact[c] = f; val[c] = v
+			if((f, 1-v) in at) torn[f] = 1
+			at[f, v] = at[f, v] " " c
+		}
+		for(i = 1; i <= nr; i++) {
+			c = r[i]; f = fact[c]
+			if(f in torn) {
+				nt++
+				if(!(f in said)) { said[f] = 1; say("torn",  substr(at[f, 1], 2) " and" at[f, 0] ": alike in every fact (" f "), and judged differently") }
+				continue
+			}
+			print c "\t" f "\t" (val[c] ? "" : "!") j > out
+			good++; if(val[c]) ny++
+			if(!(f in comb)) { comb[f] = 1; ncomb++ }
+		}
+		print ARGV[2] ": rulings/cases " nc+0
+		print ARGV[2] ": rulings/rulings " good+0
+		print ARGV[2] ": rulings/person " hand+0
+		print ARGV[2] ": rulings/disputed " nd+0
+		print ARGV[2] ": rulings/unclear " nu+0
+		print ARGV[2] ": rulings/torn " nt+0
+		print ARGV[2] ": rulings/combinations " ncomb+0
+		print ARGV[2] ": rulings/yes " ny+0
+		print ARGV[2] ": rulings/no " good-ny
+	}' $args
+exit

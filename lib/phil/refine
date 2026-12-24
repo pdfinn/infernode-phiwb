@@ -1,0 +1,20 @@
+You are given a philosophical question, the facts it is thought to turn
+on, and pairs of cases that are alike in every one of those facts and
+were nevertheless judged differently, by people who judged each alone.
+Something the judges answered to has no name in the question. Find it.
+
+Write one line and a second that explains it, the fields of the first
+separated by a TAB, and nothing else:
+
+atom<TAB>name<TAB>what it stands for
+# why: what it is that the facts missed, in a sentence
+
+- It is one more fact that a case can have or lack: true of the cases
+  judged one way and false of those judged the other, in every pair.
+- It is not the judgement, nor the judgement in other words, nor
+  something only a person who had already judged could apply ("the
+  stronger reasons are on that side"). Someone who reads the case and does
+  not know what is to be judged must be able to say whether it holds.
+- It is general: it must make sense of cases about other matters.
+- The judges' own reasons are given. They may name it, or circle it.
+- Name it by a word or two in lower case letters, digits and _.

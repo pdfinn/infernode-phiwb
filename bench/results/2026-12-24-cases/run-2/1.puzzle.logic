@@ -1,0 +1,16 @@
+# puzzle: Can a purely private resolution bind the person who made it, once she no longer wants what she resolved, when no one exists whom breaking it would let down?
+atom	r	Her private resolution gives her some reason, today, to do what she resolved even though she no longer wants to.
+atom	w	Her earlier self, the one who made the resolution, would be let down by her breaking it today.
+atom	o	Some person other than her, past or present, would be let down by her breaking the resolution.
+atom	d	The earlier self who wanted what was resolved no longer exists as a holder of that preference or of any present interests or claims.
+P1	-	r
+P2	-	r -> (w | o)
+P3	-	!o
+P4	-	d
+P5	-	d -> !w
+# why P1: Resolving is pointless unless a resolution gives some reason to follow through once the motivation behind it has faded, and we treat people who drop every resolution the moment they would rather not keep it as failing at something.
+# why P2: A commitment's binding force seems always to be owed to someone, since a reason to keep a commitment that no one would be let down by breaking looks like no commitment at all.
+# why P3: The resolution was private, told to no one and affecting no one else, so no other person is let down by her breaking it.
+# why P4: Yesterday's wanting is over; nothing today holds yesterday's preference except her memory of it, and she now prefers otherwise.
+# why P5: Only something that now has interests or claims can be let down or wronged by what is done now, and a self that no longer exists has none.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=fdbb40d41693 date=2026-12-24 confined=namespace net=none

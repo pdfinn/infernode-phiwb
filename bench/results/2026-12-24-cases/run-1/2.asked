@@ -1,0 +1,91 @@
+The subject:
+
+There is no subject. Choose one: whatever seems to you most worth thinking about and least well thought about so far.
+
+The last puzzle:
+
+# question: Can a person come to know something by adopting the answer of a source that is more accurate than they are, when that very superiority leaves them unable to catch the source's mistakes?
+atom	knows	the person's belief, formed by adopting the source's answer, is knowledge
+atom	source_better	the source is reliably more accurate than the person on questions of this kind
+atom	can_spot_errors	the person is able, in this domain, to tell when the source's answer is wrong
+atom	good_reason	the person has good evidence, available to them, that the source is more accurate than they are on this kind of question
+atom	answer_true	the source's answer on this occasion is true
+P1	-	source_better -> good_reason
+P2	-	(good_reason & source_better & answer_true) -> knows
+P3	-	knows -> can_spot_errors
+P4	-	source_better -> !can_spot_errors
+
+Cases of it on which the judges disagreed, or that its terms cannot tell apart:
+
+rulings/disputed: c10: knows: yes by claude-opus-5-5; no by sonnet, haiku
+rulings/torn: c1 c9 c14 and c13: alike in every fact (source_better & !can_spot_errors & good_reason & answer_true), and judged differently
+rulings/torn: c4 c11 and c16: alike in every fact (source_better & !can_spot_errors & !good_reason & answer_true), and judged differently
+# case c1: A retired schoolteacher asks a board-certified dermatologist whether a mole is benign, and is told it is. The dermatologist is far more accurate than she is at reading moles, she knows his credentials and his clinic's audited record, and she has no way to tell when his reading of a mole is mistaken. The mole is in fact benign.
+# case c4: A tourist asks a stranger at a bus stop which line goes to the old harbour, and is told line 7. The stranger, a lifelong local, is in fact far more accurate about the buses than the tourist, but the tourist has no evidence of this beyond the stranger's being there, and cannot tell when the stranger's directions are wrong. Line 7 does go to the harbour.
+# case c9: A pilot trusts the plane's automated collision-avoidance system, which instructs a climb. The system is more accurate than the pilot at judging conflicts in crowded airspace, the pilot has been trained on its validated performance, and the pilot cannot tell in the moment whether its instruction is wrong. The instruction is correct.
+# case c10: A carpenter asks an apprentice whether a beam is level, and the apprentice says yes. The apprentice is less accurate than the carpenter, the carpenter has no evidence that the apprentice is better, and the carpenter could easily tell when the apprentice is wrong by glancing at the level himself, though he does not look. The beam is level.
+# case c11: A patient asks a translation app what a pharmacy label in a foreign language says about dosage, and it says two tablets a day. The app is more accurate than the patient, who reads none of the language, but the patient has never heard anything about how reliable the app is, and cannot tell when it mistranslates. The translation is right.
+# case c13: A homeowner asks a structural engineer whether a crack in her wall is merely cosmetic, and is told it is. The engineer is more accurate than she is, she has his licence and references, and she cannot tell when he is wrong. Unknown to her, the engineer drew his conclusion from a misread survey of a different house, and only by chance is the crack in fact cosmetic.
+# case c14: A child asks an older sibling how many legs a spider has and is told eight. The sibling is more accurate than the child about animals, the child has good evidence of this from the sibling's being right many times before, and the child cannot tell when the sibling is wrong. Spiders do have eight legs.
+# case c16: A marathon runner asks a sports-science wearable whether she is overtrained and it says she is. The device is more accurate than her own sense of fatigue, but her only evidence on the matter, from a widely reported but mistaken study, says it is no better than guessing; she follows it anyway. She cannot tell when it is wrong; it is right this time.
+
+The theories held of it:
+
+atom	knows	the person's belief, formed by adopting the source's answer, is knowledge
+atom	source_better	the source is reliably more accurate than the person on questions of this kind
+atom	can_spot_errors	the person is able, in this domain, to tell when the source's answer is wrong
+atom	good_reason	the person has good evidence, available to them, that the source is more accurate than they are on this kind of question
+atom	answer_true	the source's answer on this occasion is true
+# name: Calibrated deference without error-detection
+P1	-	source_better -> good_reason
+P2	-	knows <-> (good_reason & source_better & answer_true)
+# why P1: when a source really is reliably better, that superiority shows up in a track record the person can see, as the farmer's logs and the archivist's publications do. So good evidence of it is available, though the person may not yet have used it.
+# why P2: deference knowledge has three parts: the source must actually be better, the person must have good evidence that it is, and the answer must be true. This is why the misled juror (no real superiority) and the novice birdwatcher (neither superiority nor evidence) lack knowledge. It is also why the farmer and the historian lack it when the answer is false, and why the student and the shop owner have it.
+# gives up: the original P3, that knowing by deference requires being able to tell when the source is wrong. It seemed true because in ordinary testimony we often can catch a speaker's errors, and that ability does make a belief safer. But what earns knowledge here is calibrated reliance on a source that really is better. Error-spotting only adds to that, so the farmer, on a night the forecast is right, does know there will be no frost.
+# gives up: the original P4 is left open rather than asserted. It seemed true because the person's own unaided judgement is, by hypothesis, worse than the source's, so that judgement cannot correct the source. But a check that does not run through either party's judgement, such as a database or a ruling service, can catch the source's errors while the source stays better.
+
+atom	knows	the person's belief, formed by adopting the source's answer, is knowledge
+atom	source_better	the source is reliably more accurate than the person on questions of this kind
+atom	can_spot_errors	the person is able, in this domain, to tell when the source's answer is wrong
+atom	good_reason	the person has good evidence, available to them, that the source is more accurate than they are on this kind of question
+atom	answer_true	the source's answer on this occasion is true
+# name: calibrated deference
+atom	warranted_deference	the person trusts the source because of evidence they hold of its track record, and that record is in fact borne out: the source really is more accurate on this kind of question
+P1	-	warranted_deference <-> (good_reason & source_better)
+P2	-	knows <-> (warranted_deference & answer_true)
+P3	-	source_better -> good_reason
+# why P1: deference gives knowledge only when two things line up: what the person has reason to believe about the source, and what is true of it. Accreditation that is not backed by real accuracy (c15) is not enough. Real accuracy that the person has no evidence of is not enough either.
+# why P2: adopting a source's answer is knowledge exactly when the deference is warranted and the answer this time is true. The person's knowledge rests on the source's reliability, which the person has tracked. It does not rest on the person's power to check the answer.
+# why P3: in the cases at issue, a source counts as reliably more accurate on this kind of question only if its record is open to the person, through logs, results, credentials or published work. This is the original first claim, kept as it stands.
+# gives up: the third claim, that knowing requires being able to tell when the source is wrong. It seemed true because we confuse two things. One is having grounds for trusting the source. The other is being able to check each of its answers. The farmer's logs are grounds of the first kind, and that kind is enough. The farmer fails to know only because the forecast was false that night.
+# gives up: the fourth claim, that a better source leaves the person unable to catch its errors. It seemed true because the person cannot catch those errors with the same skill in which the source is superior. Errors can still be caught by another route, such as the law student's databases, the shop owner's ruling service, or the historian's internal references in the letters. So superiority and error-detection can exist together. And since the theory does not require error-detection for knowledge, the puzzle loses its force either way.
+
+atom	knows	the person's belief, formed by adopting the source's answer, is knowledge
+atom	source_better	the source is reliably more accurate than the person on questions of this kind
+atom	can_spot_errors	the person is able, in this domain, to tell when the source's answer is wrong
+atom	good_reason	the person has good evidence, available to them, that the source is more accurate than they are on this kind of question
+atom	answer_true	the source's answer on this occasion is true
+# name: Safe deference: knowledge from a reliable source or from checking
+atom	safe_basis	the belief could not easily have been false given how it was formed, because either the source itself is reliable or the person's own checking would catch the source's errors
+P1	-	safe_basis <-> (source_better | can_spot_errors)
+P2	-	knows <-> (safe_basis & good_reason & answer_true)
+# why P1: What protects a belief from easily being false can come from the outside (a source more reliable than oneself) or from the inside (one's own ability to catch the source's mistakes), and either one is enough.
+# why P2: Adopting an answer gives knowledge when three things hold: the answer is true, the person has good evidence for deferring to the source, and the way the belief was formed is safe.
+# gives up: puzzle claim P3 (knowledge requires being able to spot the source's errors). It seemed true because the familiar cases of knowing by checking, like c3, c7 and c12, involve error-detection. But error-detection is only one way to make a belief safe; a reliable source can do the same job by itself (as in the farmer case if the forecast had been right). Puzzle claim P1 (superiority brings evidence of it) is not asserted: evidence of superiority is required as a separate condition, so a better source whose superiority the person cannot see gives no knowledge.
+# new verdict: a person with good evidence who can catch errors, consulting a source that is in fact not better than them, knows when the answer is true (!source_better & can_spot_errors & good_reason & answer_true -> knows). The existing theory denies this.
+
+What the prover says of them:
+
+theory/takes: P1: P1 says it
+theory/takes: P2: P2 says it
+theory/open: P3: neither it nor its denial follows
+theory/open: P4: neither it nor its denial follows
+theory/takes: P1: P3 says it
+theory/open: P3: neither it nor its denial follows
+theory/open: P4: neither it nor its denial follows
+theory/open: P1: neither it nor its denial follows
+theory/open: P3: neither it nor its denial follows
+theory/open: P4: neither it nor its denial follows
+rival/alike: d/1.theory.2: they allow the same cases: the puzzle cannot tell them apart
+rival/differs: d/1.theory.other: it allows, and the other does not, the case where can_spot_errors, good_reason, answer_true true and knows, source_better false; the other allows, and it does not, the case where source_better true and knows, can_spot_errors, good_reason, answer_true false
+rival/differs: d/1.theory.other: it allows, and the other does not, the case where can_spot_errors, good_reason, answer_true true and knows, source_better false; the other allows, and it does not, the case where source_better true and knows, can_spot_errors, good_reason, answer_true false

@@ -1,0 +1,25 @@
+== refined.verdicts
+# the question wanted a fact, and has it: undefeated
+/tmp/wd/1.refined.verdicts: rulings/rulings 10
+/tmp/wd/1.refined.verdicts: rulings/torn 0
+knows
+source_better
+can_spot_errors
+good_reason
+answer_true
+undefeated
+     10
+== parts.nothing
+# a fact was tried and parts too few: undefeated
+/tmp/wd/1.verdicts: rulings/rulings 8
+/tmp/wd/1.verdicts: rulings/torn 7
+knows
+source_better
+can_spot_errors
+good_reason
+answer_true
+      8
+== no puzzle
+nothing found
+phil/wander: a puzzle was not given: nothing to go on with
+1.asked

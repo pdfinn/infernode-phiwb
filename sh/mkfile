@@ -5,13 +5,18 @@
 SCRIPTS=\
 	agree\
 	argue\
+	ballot\
+	brief\
 	claims\
 	drive\
 	mend\
+	poll\
 	puzzled\
 	read\
 	readable\
+	refine\
 	rival\
+	rulings\
 	scope\
 	senses\
 	settle\
@@ -19,6 +24,8 @@ SCRIPTS=\
 	texts\
 	tree\
 	theorize\
+	varied\
+	vary\
 	wander\
 	weigh\
 

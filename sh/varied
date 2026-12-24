@@ -1,0 +1,24 @@
+#!/dis/sh.dis
+# phil/varied question - what is wrong with a question and its cases as
+# phil/vary asks for them; nothing printed means nothing is.  A question
+# is a logic file whose comments say what is to be judged (# judged:
+# atom) and give the cases (# case c1: text).
+load std
+if {! ~ $#* 1 2} {
+	echo 'usage: phil/varied question' >[1=2]
+	raise fail:usage
+}
+t=$1
+phil/readable -n $t
+awk -F '	' -v 'T='^$t '
+	function say(k, m) { print T ": question/" k ": " m }
+	$1 == "atom" { atom[$2] = 1; n++; if($2 ~ /\(/) say("places", $2 ": an atom is a plain claim here, with no places") }
+	/^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j); nj++ }
+	/^# case / { c = $3 = ""; split($0, w, " "); id = w[3]; if(id !~ /^c[0-9]+:$/) say("case", id " is not a case'^''''^'s name: # case c1: ..."); else if(id in seen) say("case", id " twice"); seen[id] = 1; nc++ }
+	END {
+		if(nj != 1) say("judged", "one line # judged: name is wanted")
+		else if(!(j in atom)) say("judged", j " is not an atom")
+		if(n < 4 || n > 6) say("atoms", n+0 " atoms: from three to five facts and the one to be judged")
+		if(nc < 8) say("cases", nc+0 " cases: too few to hold a theory to")
+	}' $t
+exit

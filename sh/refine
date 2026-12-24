@@ -1,0 +1,90 @@
+#!/dis/sh.dis
+# phil/refine [-m model] -o refined question verdicts - a question given
+# the fact it wants.  Where two cases alike in every fact were judged
+# differently (phil/rulings' torn), no theory in the question's terms
+# can be right of both.  A model is shown those cases and the judges'
+# reasons (/lib/phil/refine) and names one more fact, true of the one sort and
+# false of the other.  refined is the question with that atom; whether it does
+# part them is not the model's word but the judges', who are asked of
+# it in every case, and not told why:
+#
+#	phil/refine -o y.logic x.logic x.verdicts
+#	phil/poll -a atom y.logic x.verdicts > y.verdicts
+#	phil/rulings -o y.rulings y.logic y.verdicts
+#
+# With nothing torn it says so and fails.  The name of the atom is the
+# last atom line's.
+load std
+# phil/read's checker for the answer
+if {~ $1 -f && ~ $#* 2} {
+	if {! grep -s '^atom	[a-z][a-z0-9_]*	[^	]' $2} {
+		echo $2^': refine/form: no line atom, a TAB, the name in lower case letters, digits and _, a TAB, what it stands for'
+	}
+	exit
+}
+m=()
+out=()
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $opt -m} {
+		m=(-m ${hd $args})
+	} {~ $opt -o} {
+		out=${hd $args}
+	} {
+		args=()
+	}
+	args=${tl $args}
+}
+if {! ~ $#args 2 || ~ $#out 0} {
+	echo 'usage: phil/refine [-m model] -o refined question verdicts' >[1=2]
+	raise fail:usage
+}
+question=${hd $args}
+verdicts=${hd ${tl $args}}
+phil/rulings -o $out^.r $question $verdicts > $out^.settled
+rm -f $out^.r
+if {! grep -s 'rulings/torn: ' $out^.settled} {
+	rm -f $out^.settled
+	echo 'phil/refine: no cases are torn: the question''s facts tell apart all that is judged differently' >[1=2]
+	raise 'fail:nothing torn'
+}
+awk -F '	' '
+	FILENAME == ARGV[1] && /rulings\/torn: / { s = $0; sub(/^.*rulings\/torn: /, "", s); sub(/: alike in.*/, "", s); torn[++nt] = s; next }
+	FILENAME == ARGV[2] && /^# question: / { print; next }
+	FILENAME == ARGV[2] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j); next }
+	FILENAME == ARGV[2] && $1 == "atom" { a[++na] = $2; what[$2] = $3; next }
+	FILENAME == ARGV[2] && /^# case / { split($0, w, " "); id = w[3]; sub(/:$/, "", id); s = $0; sub(/^# case [^:]*: */, "", s); text[id] = s; next }
+	FILENAME == ARGV[3] && NF >= 3 {
+		if((" " $3 " ") ~ (" " j " ")) v = "yes"; else if(index(" " $3 " ", " !" j " ")) v = "no"; else next
+		said[$1] = said[$1] "  judged " v ": " $4 "\n"
+	}
+	END {
+		print "\nTo be judged: " what[j] "\n\nThe facts it is thought to turn on:\n"
+		for(i = 1; i <= na; i++) if(a[i] != j) print a[i] ": " what[a[i]]
+		for(i = 1; i <= nt; i++) {
+			print "\nAlike in all of those, and judged differently: " torn[i] "\n"
+			n = split(torn[i], w, " ")
+			for(k = 1; k <= n; k++) if(w[k] in text) print w[k] ": " text[w[k]] "\n" said[w[k]]
+		}
+	}' $out^.settled $question $verdicts > $out^.asked
+phil/read $m -c 'phil/refine -f' -o $out^.atom /lib/phil/refine $out^.asked
+if {! grep -s '^atom	[a-z][a-z0-9_]*	' $out^.atom} {
+	echo 'phil/refine: no fact was named' >[1=2]
+	raise 'fail:nothing named'
+}
+awk -F '	' '
+	FILENAME == ARGV[1] && $1 == "atom" && new == "" { new = $0; name = $2; next }
+	FILENAME == ARGV[1] && /^# why/ { why = $0; sub(/^# why:? */, "", why); next }
+	FILENAME == ARGV[1] { next }
+	$1 == "atom" { last = NR }
+	{ line[++n] = $0; if($1 == "atom") at = n }
+	END {
+		for(i = 1; i <= n; i++) {
+			print line[i]
+			if(i == at) { print new; print "# refined: " name ": " why }
+		}
+	}' $out^.atom $question > $out
+rm -f $out^.asked $out^.atom $out^.settled
+exit

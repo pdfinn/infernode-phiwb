@@ -1,0 +1,37 @@
+#!/dis/sh.dis
+# phil/brief question rulings - what the builders of a theory are given:
+# the question, its claims and the cases ruled on (phil/rulings), in
+# words, on the standard output, for phil/theorize.  A case not in
+# rulings is not mentioned.
+load std
+if {! ~ $#* 2} {
+	echo 'usage: phil/brief question rulings' >[1=2]
+	raise fail:usage
+}
+question=$1
+rulings=$2
+for f in $question $rulings {
+	if {! ftest -f $f} {
+		echo 'phil/brief: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+sed -n 's/^# question: //p' $question
+echo
+echo 'These claims are each hard to give up:'
+echo
+said=/tmp/phil.brief.^${pid}
+# (prove -e reads an argument: the first claim stands in for a conclusion)
+{
+	cat $question
+	awk -F '	' '$1 ~ /^P[0-9]+$/ { print "C	-	" $3; exit }' $question
+} > $said
+phil/prove -e $said | sed -n 's/^.*argue\/says: (P[0-9]+): reads "(.*)"$/\1: \2/p'
+rm -f $said
+echo
+echo 'These cases have been judged, each by several judges who saw no other case and no theory. A theory answers for every one:'
+echo
+awk -F '	' '
+	FILENAME == ARGV[1] && /^# case / { s = $0; sub(/^# case [^:]*: */, "", s); split($0, w, " "); id = w[3]; sub(/:$/, "", id); text[id] = s }
+	FILENAME == ARGV[2] && NF >= 3 && $1 !~ /^#/ { print "- " $1 ": " text[$1] "\n  The facts: " $2 ". The judgement: " $3 "." }' $question $rulings
+exit

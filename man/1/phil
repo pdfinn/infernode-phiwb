@@ -174,6 +174,61 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I document
 .I reading ...
 .br
+.B phil/vary
+[
+.B -m
+.I model
+] [
+.B -a
+.I rulings
+]
+.B -o
+.I question puzzle
+.br
+.B phil/varied
+[
+.B -f
+]
+.I question
+.br
+.B phil/poll
+[
+.B -k
+.I judges
+] [
+.B -m
+.I model
+]
+.I question
+.br
+.B phil/poll -a
+.I atom question verdicts
+.br
+.B phil/rulings
+.B -o
+.I rulings question verdicts
+.br
+.B phil/refine
+[
+.B -m
+.I model
+]
+.B -o
+.I refined question verdicts
+.br
+.B phil/ballot
+[
+.B -j
+.I name
+]
+.I question
+[
+.I sheet
+]
+.br
+.B phil/brief
+.I question rulings
+.br
 .B phil/theorize
 [
 .B -1
@@ -228,6 +283,8 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 ] [
 .B -m
 .I model
+] [
+.B -c
 ]
 .B -o
 .I dir subject
@@ -782,6 +839,75 @@ The answers are kept in
 .IB logicfile .senses ,
 with the model, the instructions' hash and the date.
 .TP
+.B phil/vary
+The question behind a
+.IR puzzle ,
+in general terms: a logic file of atoms, one of them what is to be judged
+.RB ( "# judged: name" )
+and the rest facts a case has or lacks, the puzzle's claims, and
+sixteen cases
+.RB ( "# case c1: ..." ).
+With
+.B -a
+the same question with new cases, of combinations that have no ruling first.
+.TP
+.B phil/varied
+Whether a file is such a question; the checker for
+.IR vary .
+.TP
+.B phil/poll
+Each case judged by each model at
+.B /mnt/judge
+(with none there, the one at
+.BR /mnt/llm ).
+A judge sees one case, and not the claims, the other cases, any theory or
+what the question is thought to turn on; whether each fact holds is asked
+apart.
+A line a judge a case: the case, the judge, the atoms it says hold
+and
+.RB ( ! )
+do not, and why, separated by tabs.
+A judge that did not answer has a comment.
+.B -a
+asks the judges of
+.I verdicts
+of one more fact, and adds it to their lines.
+.TP
+.B phil/rulings
+What the judges settle, by rule: a fact by most of them, the judgement
+only if none dissents and more than half speak.
+The rest is said:
+.BR rulings/disputed ,
+.B unclear
+(a fact is not settled) and
+.B torn
+(cases alike in every fact and judged differently, which no theory in the
+question's terms can get right).
+Where a line's judge is
+.B person
+or
+.BI person: name\fR,
+people settle that case and models do not count.
+.TP
+.B phil/refine
+Where cases are torn, a model names the fact they differ in, and
+.I refined
+is the question with that atom.
+Whether it does part them is for
+.B "phil/poll -a"
+to ask.
+.TP
+.B phil/ballot
+A sheet of the cases for a person to judge, tab-separated, for a
+spreadsheet, with nothing of what models said;
+.B -j
+reads one back as lines for
+.IR rulings .
+.TP
+.B phil/brief
+A question and its rulings in words, for
+.IR theorize .
+.TP
 .B phil/theorize
 Theories that resolve a puzzle: claims, in
 .IR puzzle.logic ,
@@ -868,7 +994,10 @@ From a
 .IR subject ,
 a file, finds a puzzle (the instructions are
 .BR /lib/phil/puzzle ),
-has theories built and one more that must differ, weighs them and sets
+has cases judged
+.RB ( -c :
+does not), two rulings in three given to the builders and the third kept to
+try the theories on, has theories built and one more that must differ, weighs them and sets
 them against each other, and looks for the next puzzle in what they leave
 unsettled,
 .I rounds
@@ -2620,6 +2749,10 @@ the model service
 .RI ( llmsrv ,
 or one mounted from another machine)
 .TP
+.B /mnt/judge
+the models that judge cases, as at
+.B /mnt/reader
+.TP
 .B /mnt/reader
 the readers' model service, or a directory of them, if they are to have
 others
@@ -2659,6 +2792,21 @@ reads what a document claims
 instructions to the model when
 .I theorize
 has a theory built
+.TP
+.B /lib/phil/vary
+instructions to the model when
+.I vary
+puts a question and its cases
+.TP
+.BR /lib/phil/poll , " /lib/phil/facts"
+instructions to a judge, for the judgement and for the facts, when
+.I poll
+asks
+.TP
+.B /lib/phil/refine
+instructions to the model when
+.I refine
+looks for the fact a question wants
 .TP
 .B /lib/phil/puzzle
 instructions to the model when

@@ -916,6 +916,95 @@ Earlier results are not touched: `phil/argue` keeps nothing there, and
 `phil/read` only an empty directory, so that a clash could have cost a
 reading and not changed one.
 
+## Judged cases (24 December 2026)
+
+A puzzle has cases put to it (`phil/vary`), three judges (`claude-opus-5-5`,
+`sonnet`, `haiku`) judge each alone (`phil/poll`), and what they agree on
+is a ruling (`phil/rulings`). Two questions, 32 cases each:
+whether a promise still binds (`promise`), and whether one field's answer
+should give way to another's (`fields`). Results:
+`results/2026-12-24-cases/`. The judges are all Claude, and one of them is the
+model that builds the theories, so nothing below says that a judgement is right.
+
+| | promise | fields |
+|---|---|---|
+| Rulings (all judges who said, alike) | 23 | 13 |
+| Disputed | 7 | 9 |
+| A fact unclear | 2 | 3 |
+| Torn: alike in every fact, judged differently | 0 | 7 |
+| Pairs of judges, same judgement | 78% to 88% | 59% to 78% |
+| Pairs of judges, same facts | 97% to 99% | 96% to 98% |
+
+Asked a second time (the first 16 cases of `promise` and 16 of an earlier form of `fields`, by
+an earlier form of the poll), a judge gave the same judgement in 72 of 76.
+
+- **`promise` turns on its four facts.** All sixteen combinations of them have a
+  ruling, seven have two, by different stories, and all seven pairs agree.
+- **`fields` wants a concept.** A chemist dates a logbook by its paper
+  against the archivists; a village elder dates a flood by testimony
+  against the geologists. In both the judgement is made by one side's
+  standard and the other does not concede. All three judges say that the
+  chemist is right and the elder not, for one reason: writing is no older than
+  its paper. The question had no fact for how the evidence bears on the
+  matter. `phil/refine` named it ("the field whose answer prevails is
+  the one whose evidence bears more directly on the object in
+  dispute"), and the judges, asked blind of each case whether it held,
+  gave no majority either way in any of 32 cases. The instructions for facts
+  were then loosened, to allow what anyone knows who knows of such things;
+  still none in 28 of 32. So the concept is seen and not yet a usable one.
+
+- **`knows`, a third question, found by `phil/wander` left to itself** (16
+  cases, `knows/`): does one know by taking the word of a source
+  better than oneself? A homeowner asks an engineer, who is better than she is and
+  whose references she has; he is right, but from a survey of another
+  house. It has every fact the question named, truth and good evidence
+  among them, and all three judges say she does not know. That is Gettier's
+  case, and seven cases were torn. But torn cases make no ruling, so the
+  builders were not shown it, and the theory it refutes (one knows what a better
+  source truly says, given good evidence that it is better) was right of
+  8 of 8 rulings. `phil/refine` named what was wanting, that nothing
+  undercuts the belief's grounds; the judges, asked blind, bore it out: torn
+  7 to 0, rulings 8 to 10, five cases left unclear. `phil/wander` now does this,
+  and keeps the new fact only if fewer cases are torn and no ruling is
+  lost: it would take this one and leave the one for `fields`. The
+  no-defeater condition is a known answer to Gettier, and the model has surely read
+  it, so this shows that the loop can find a missing concept, not a new one.
+
+**Do theories foretell judgements they were not shown?**
+(`tools/folds.py`, two theories a fold.)
+
+| | Theories from cases | From the claims alone | The commoner judgement, counted twice |
+|---|---|---|---|
+| promise, 11 rulings, 3 folds | 19 of 22 | 16 of 22 | 14 of 22 |
+| fields, 10 rulings, 3 folds, the question's first form | 12 of 20 | 4 of 20 | 12 of 20 |
+| promise, 23 rulings, 4 folds, no combination both told and held back | 35 of 46 | 24 of 32 | 36 of 46 |
+
+**Not shown.** The first line is encouraging and the last, the
+stricter and larger, says no better than guessing. Ten of its eleven errors are on the
+combinations where the promised person can release and wishes to, where the judgement turns: with one of those hidden, builders
+take the simplest rule that fits the rest, and it is the wrong one. (The
+last row's claims column lacks a fold: both its builders wrote a theory with no postulates.)
+The first two rows are from an earlier form of the poll.
+Few rulings go against the commoner judgement (5 of 23), so a better test wants cases
+gathered where theories differ (`phil/rival`), and people's judgements.
+
+`phil/wander`, left to itself for four rounds (`run-1` to `run-3`), kept every third ruling
+back. Its twelve theories were right of 31 of 42 judgements they had not been
+shown, wrong of 7, silent on 1 and excluded 3. The rounds are few and the commoner judgement was
+not reckoned, so that is a description and no evidence of skill. It is of use
+in the loop: two theories of what one owes oneself by a resolution were
+right of all they had been told, and refuted by the case of
+someone who had told others of it.
+
+**Faults found on the way.** Asked judgement and facts together, the
+weaker judges misread the case; asked for facts as statements, they
+affirmed them ("never meant for incapacity" read as meant for it). The poll
+was revised three times on the first 16 cases of `promise`, which gave 6, 8, 11 and then 10 rulings, so those
+cases are not a fresh test of it; the second 16 and all of `fields` were
+judged once, by its last form. A model service now and then took a question and
+never answered: `llmask` (`lib/phil/llm`) cancels after 300 s and asks once
+more, for `phil/read` and `phil/poll`.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

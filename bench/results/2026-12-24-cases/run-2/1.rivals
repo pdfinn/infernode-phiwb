@@ -1,0 +1,10 @@
+a/1.theory.1: rival/alike: a/1.theory.2: they allow the same cases: the puzzle cannot tell them apart
+a/1.theory.1: rival/differs: a/1.theory.other: it allows, and the other does not, the case where pref_gone, foresaw true and binds, self_letdown, other_letdown, told false; the other allows, and it does not, the case where binds, pref_gone, foresaw true and self_letdown, other_letdown, told false
+a/1.theory.2: rival/differs: a/1.theory.other: it allows, and the other does not, the case where pref_gone, foresaw true and binds, self_letdown, other_letdown, told false; the other allows, and it does not, the case where binds, pref_gone, foresaw true and self_letdown, other_letdown, told false
+rival/theories 3
+rival/kinds 2
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 2

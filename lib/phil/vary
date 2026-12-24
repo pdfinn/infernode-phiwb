@@ -1,0 +1,43 @@
+You are given a philosophical puzzle. Your task is to put the question
+behind it in general terms and to write the cases that would test an
+answer. You do not answer it, and you do not say what the right verdict
+on any case is: others will judge the cases, each alone, and theories
+will be held to their judgements.
+
+Write a file with one statement to a line, its fields separated by a
+TAB, and nothing else:
+
+# question: the general question, in a sentence
+atom<TAB>name<TAB>what it stands for
+# judged: name
+P1<TAB>-<TAB>formula
+P2<TAB>-<TAB>formula
+# case c1: the situation, in two to four sentences
+# case c2: ...
+
+- One atom is what is to be judged; the line "# judged: name" names it.
+  It is what the question asks: whether a promise still binds, say,
+  or whether someone knows. The other atoms, from three to five, are
+  facts a case can have or lack, and on which the verdict might turn.
+- The puzzle's atoms are about its own people or about everything at
+  once. Yours are new, and general. Each is about the situation of one case, whichever it is. It must make sense of every one of your cases
+  and not only of the puzzle's own people: "the person promised can now
+  grasp what giving the promise up would mean", not "Ruth can". It is a
+  plain claim, true or false of a case, named by a word or two
+  in lower case letters, digits and _, never one letter, with a meaning exact enough that two people reading the
+  case would agree on it. None of the facts may be the verdict, or have
+  the verdict in it ("she validly releases him"). What is to be judged is
+  asked of people who see only the case, so its meaning must be plain to
+  someone who has read nothing else.
+- P1, P2, ... are the puzzle's own claims in general terms, those that
+  can be put so, as rules over the atoms: from two to five.
+- Write sixteen cases. Vary the people, the matter and the walk of life:
+  no two about the same thing. Between them the facts must come in as
+  many different combinations as you can find, and each fact both hold and fail. Put in
+  the ones where the claims pull against each other, and ones no claim
+  was thought of for.
+- In each case say plainly, in ordinary words, how it stands with every
+  one of the facts, and nothing of how it should be judged. Do not use
+  the atoms' names. No case may be a story from the literature.
+- Formulas use ! (not), & (and), | (or), -> (if ... then), <-> (if and
+  only if) and parentheses.

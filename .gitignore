@@ -14,6 +14,7 @@ __pycache__/
 /mnt/*
 !/mnt/llm/
 !/mnt/reader/
+!/mnt/judge/
 !/mnt/objector/
 !/mnt/web/
 # the editions phil/texts fetched, and your own

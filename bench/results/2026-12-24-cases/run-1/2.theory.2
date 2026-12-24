@@ -1,0 +1,16 @@
+atom	source_reliable	the source the person's belief comes from is in fact reliably more accurate on this kind of question than the person's own unaided judgement
+atom	source_right	what the source says on this occasion is true
+atom	evidence_against	the person's only evidence about the source's accuracy says it is no better than guessing, and she has nothing that outweighs that evidence
+atom	own_agrees	the person's own unaided judgement, formed independently of the source, points to the same answer the source gives
+atom	knows	the person's belief, formed by following the source, is knowledge
+# name: reliability plus undefeated entitlement
+atom	entitled	the person has no undefeated evidence that the source is no better than guessing, so relying on it is not unreasonable by her own lights
+atom	safe_success	the belief comes from a source that is in fact more reliable than her own judgement, and the source is right this time
+P1	-	entitled <-> !evidence_against
+P2	-	safe_success <-> (source_reliable & source_right)
+P3	-	knows <-> (safe_success & entitled)
+# why P1: Being entitled to rely on a source just is not having an undefeated reason to think it no better than guessing; validation studies or a good record don't remove entitlement, and a defeating review does.
+# why P2: The outside side of knowledge is a belief that is both reliably formed and correct; luck without reliability, or reliability that misfires, falls short.
+# why P3: Knowledge needs both the outside success and the inside entitlement; neither is enough alone. Agreement with her own judgement neither creates nor restores entitlement, which is why own_agrees plays no role.
+# gives up: P4, narrowed to "reliable and right and not defeated by her evidence gives knowledge". It seemed true because in ordinary cases (c5) a reliable, correct source does give knowledge, and in those cases the missing condition, no undefeated counter-evidence, is quietly met. P5 is kept and follows from P1 and P3.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

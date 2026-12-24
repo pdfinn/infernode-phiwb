@@ -111,6 +111,14 @@ jobs:
       working-directory: infernode-phiwb
       run: tests/theorize_test.sh
 
+    - name: phil/poll, judges blind to what a case is for
+      working-directory: infernode-phiwb
+      run: tests/poll_test.sh
+
+    - name: phil/refine, the fact a question wants
+      working-directory: infernode-phiwb
+      run: tests/refine_test.sh
+
     - name: phil/claims, what a source claims
       working-directory: infernode-phiwb
       run: tests/claims_test.sh

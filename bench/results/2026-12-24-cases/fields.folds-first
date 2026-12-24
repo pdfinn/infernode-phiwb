@@ -1,0 +1,15 @@
+cases.0.t.1 told right=6 wrong=0 excludes=0 silent=0 held right=3 wrong=1 excludes=0 silent=0
+cases.0.t.2 told right=6 wrong=0 excludes=0 silent=0 held right=1 wrong=3 excludes=0 silent=0
+cases.1.t.1 told right=7 wrong=0 excludes=0 silent=0 held right=2 wrong=1 excludes=0 silent=0
+cases.1.t.2 told right=7 wrong=0 excludes=0 silent=0 held right=2 wrong=1 excludes=0 silent=0
+cases.2.t.1 told right=7 wrong=0 excludes=0 silent=0 held right=2 wrong=1 excludes=0 silent=0
+cases.2.t.2 told right=7 wrong=0 excludes=0 silent=0 held right=2 wrong=0 excludes=1 silent=0
+claims.0.t.1 told right=0 wrong=0 excludes=0 silent=0 held right=1 wrong=1 excludes=2 silent=0
+claims.0.t.2 told right=0 wrong=0 excludes=0 silent=0 held right=1 wrong=1 excludes=2 silent=0
+claims.1.t.1 told right=0 wrong=0 excludes=0 silent=0 held right=1 wrong=0 excludes=2 silent=0
+claims.1.t.2 told right=0 wrong=0 excludes=0 silent=0 held right=1 wrong=0 excludes=2 silent=0
+claims.2.t.1 told right=0 wrong=0 excludes=0 silent=0 held right=0 wrong=2 excludes=1 silent=0
+claims.2.t.2 told right=0 wrong=0 excludes=0 silent=0 held right=0 wrong=0 excludes=3 silent=0
+held cases right=12 wrong=7 excludes=1 silent=0 of 20
+held claims right=4 wrong=4 excludes=12 silent=0 of 20
+held commoner right=6 wrong=4 excludes=0 silent=0 of 10

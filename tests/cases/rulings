@@ -1,0 +1,30 @@
+# phil/varied, phil/rulings and phil/brief: what is wrong with a
+# question; what judges agree on made rulings, a dispute, a case that
+# does not say, a person's word the last, two cases alike in every fact and judged
+# differently; what a builder is told of them; and the sheet people judge on,
+# whose answers go before the models'
+load std
+cd data/ruling
+phil/varied question.logic
+grep -v '(^# judged)|c[678]:' question.logic > /tmp/bad.logic
+echo '# case 9: x' >> /tmp/bad.logic
+phil/varied /tmp/bad.logic
+phil/rulings -o /tmp/rulings question.logic verdicts
+cat /tmp/rulings
+{
+	cat verdicts
+	echo 'c3	person	binds	his earlier self asked for this'
+	echo 'c4	person	!binds'
+} > /tmp/verdicts
+phil/rulings -o /tmp/rulings question.logic /tmp/verdicts
+cat /tmp/rulings
+phil/brief question.logic /tmp/rulings
+phil/ballot question.logic > /tmp/sheet
+sed 3q /tmp/sheet
+awk -F '	' '{ OFS = "	" } $1 == "c3" { $4 = "Yes"; $5 = "\"asked for, \"\"then\"\"\"" } $1 == "c4" { $4 = "no." } $1 == "c5" { $4 = "maybe" } $1 == "c2" { $4 = "open" } { print }' /tmp/sheet > /tmp/ana
+phil/ballot -j ana question.logic /tmp/ana > /tmp/people
+cat /tmp/people
+cat verdicts /tmp/people > /tmp/verdicts
+phil/rulings -o /tmp/rulings question.logic /tmp/verdicts
+rm /tmp/sheet /tmp/ana /tmp/people
+rm /tmp/bad.logic /tmp/rulings /tmp/verdicts

@@ -1,0 +1,13 @@
+b/1.verdicts: rulings/disputed: c2: wronged: yes by sonnet, claude-opus-5-5; no by haiku
+b/1.verdicts: rulings/disputed: c3: wronged: yes by sonnet, haiku; no by claude-opus-5-5
+b/1.verdicts: rulings/disputed: c13: wronged: yes by sonnet, haiku; no by claude-opus-5-5
+b/1.verdicts: rulings/disputed: c16: wronged: yes by sonnet, claude-opus-5-5; no by haiku
+b/1.verdicts: rulings/cases 16
+b/1.verdicts: rulings/rulings 12
+b/1.verdicts: rulings/person 0
+b/1.verdicts: rulings/disputed 4
+b/1.verdicts: rulings/unclear 0
+b/1.verdicts: rulings/torn 0
+b/1.verdicts: rulings/combinations 10
+b/1.verdicts: rulings/yes 11
+b/1.verdicts: rulings/no 1

@@ -1,0 +1,35 @@
+#!/dis/sh.dis
+# poll.inferno phildir wwbdir port hangport - phil/poll against
+# tests/fakellm.py, which answers everything with data/poll/reply, and
+# against a server that takes a question and does not answer; run by
+# tests/poll_test.sh.
+load std
+
+phil=$1
+wwb=${hd ${tl $*}}
+port=${hd ${tl ${tl $*}}}
+hang=${hd ${tl ${tl ${tl $*}}}}
+bind -a '#I' /net
+ndb/cs
+run $phil/philns $phil $wwb
+mkdir -p /tmp/poll.judges/1 /tmp/poll.judges/2
+bind /tmp/poll.judges /mnt/judge
+llmsrv -m /mnt/judge/1 -b openai -u http://127.0.0.1:^$port^/v1 -M judge-a
+llmsrv -m /mnt/judge/2 -b openai -u http://127.0.0.1:^$port^/v1 -M judge-b
+cd $phil/tests
+echo '#' ask 1
+phil/poll data/poll/question.logic
+echo '#' end 1
+echo '#' ask 3
+for a in harms objects {
+	phil/poll -a $a data/poll/question.logic data/poll/verdicts
+}
+echo '#' end 3
+unmount /mnt/judge
+llmsrv -b openai -u http://127.0.0.1:^$hang^/v1 -M judge-c
+echo '#' ask 2
+phildeadline=2
+phil/poll -k 1 data/poll/question.logic
+echo '#' end 2
+rm -rf /tmp/poll.judges
+echo halt > /dev/sysctl

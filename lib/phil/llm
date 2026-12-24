@@ -9,6 +9,13 @@
 #	cat $session/ask > answer
 #	echo close > $session/ctl
 #
+# or, for all but the first, llmask instructions question (- is the
+# standard input): the answer on the standard output, the session
+# closed.  A service can take a question and never answer; after
+# $phildeadline seconds (300) llmask cancels it and asks once more in a
+# new session, and if that is not answered either says so and gives
+# nothing.
+#
 # llmopen [-m model] opens a session, names it in $session, chooses
 # the model if one is given, and lets the answer be long (maxtokens
 # 8192); with nothing at /mnt/llm it says so and fails.  llmname prints
@@ -53,6 +60,59 @@ fn llmopen {
 	if {ftest -f $session/maxtokens} {
 		echo 8192 > $session/maxtokens
 	}
+}
+
+fn llmask {
+	prompt := $1
+	question := $2
+	seconds := 300
+	if {! ~ $#phildeadline 0} {
+		seconds = $phildeadline
+	}
+	said := /tmp/phil.said.^${pid}
+	if {~ $question -} {
+		question = $said^.q
+		cat > $question
+	}
+	done := 0
+	for try in 1 2 {
+		if {~ $done 0} {
+			llmopen $rm
+			cat $prompt > $session/system
+			cat $question > $session/ask
+			late := $said^.late
+			rm -f $late
+			# the timer looks every two seconds whether it is wanted:
+			# killed, it would be told of on the standard error
+			fin := $said^.fin
+			rm -f $fin
+			{
+				for t in `{seq 2 2 $seconds} {
+					if {! ftest -f $fin} {
+						sleep 2
+					}
+				}
+				if {! ftest -f $fin} {
+					> $late {}
+					echo cancel > $session/ctl
+				}
+			} &
+			cat $session/ask > $said
+			> $fin {}
+			echo close > $session/ctl
+			if {! ftest -f $late} {
+				done = 1
+			} {
+				rm -f $said $late
+			}
+		}
+	}
+	if {~ $done 1} {
+		cat $said
+	} {
+		echo 'phil: the model did not answer in '^$seconds^' seconds, twice' >[1=2]
+	}
+	rm -f $said $said^.q
 }
 
 fn llmname {

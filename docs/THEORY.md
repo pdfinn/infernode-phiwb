@@ -8,6 +8,12 @@ like any other.
 | Command | Model? | What it does |
 |---|---|---|
 | `phil/puzzled` | no | whether claims are a puzzle: they cannot all be true, and giving up any one saves the rest |
+| `phil/vary` | yes | the question behind a puzzle in general terms, the facts an answer might turn on, and sixteen cases; `-a` more cases, of combinations wanting |
+| `phil/poll` | yes | each case judged by several judges, alone, blind to the theory, the facts it turns on, the other cases and each other |
+| `phil/rulings` | no | rulings, by rule, from what the judges said; what they dispute; and cases torn: alike in every fact and judged differently |
+| `phil/refine` | yes | where cases are torn, the fact the question wants |
+| `phil/ballot` | no | a blind sheet for people to judge the cases on, and the sheet read back: people go before models |
+| `phil/brief` | no | the question and its rulings in words, for a builder |
 | `phil/theorize` | yes | theories of a puzzle, each builder blind to the others; `-a` one that must differ from a theory held |
 | `phil/weigh` | no | what a theory does to a puzzle and to judged cases: derives, takes for granted, denies, leaves open; parts that do no work; a theory that only drops a claim |
 | `phil/rival` | no | two theories set against each other whatever their terms, and the case that parts them |
@@ -20,9 +26,30 @@ A theory is a logic file: the puzzle's atoms, its own, and postulates
 and change the order.
 
     phil/wander -r 3 -n 2 -m claude-opus-5-5 -o dir subject
-    phil/theorize -n 3 -r rulings -o t puzzle.md puzzle.logic
-    phil/weigh -r rulings puzzle.logic t.1 t.2 t.3
-    phil/rival puzzle.logic t.1 t.2 t.3
+
+or by hand, from a puzzle:
+
+    phil/vary -o q.logic puzzle.logic
+    phil/poll q.logic > verdicts
+    phil/rulings -o rulings q.logic verdicts
+    phil/brief q.logic rulings > q.md
+    phil/theorize -n 3 -r rulings -o t q.md q.logic
+    phil/weigh -r rulings q.logic t.1 t.2 t.3
+    phil/rival q.logic t.1 t.2 t.3
+
+From the host, `READERS` are the models that build and `JUDGES` those that
+judge (`./phil`); in InferNode, what is mounted at `/mnt/reader` and
+`/mnt/judge`.
+
+## People's judgements
+
+    phil/ballot q.logic > ana.tsv               # a person fills in answer and why
+    phil/ballot -j ana q.logic ana.tsv >> verdicts
+    phil/rulings -o rulings q.logic verdicts
+
+A case any person has judged is settled among the people. A single line
+`c3`, tab, `person`, tab, `!binding` overrules the models on one case. Two
+sheets are ready for reviewers in [bench/review](../bench/review/README.md).
 
 ## What has been learnt
 
@@ -44,14 +71,34 @@ From [the first trials](../bench/RESULTS.md#building-theories-24-december-2026):
    give different reasons and part over a case the puzzle has no word
    for.
 
+5. **Held to cases, theories say something.** The same builder given the same
+   puzzle and its rulings wrote principles: a promise gives a reason
+   "exactly when someone still holds it and that holder has not released
+   it". That they are right of cases they have not seen is
+   [not shown](../bench/RESULTS.md#judged-cases-24-december-2026).
+6. **A torn pair is worth more than an agreement.** Two cases alike in
+   every fact the question had were judged differently by all three
+   judges, for a reason they gave alike and the question had no word for.
+   No theory in its terms could have been right, however elegant.
+   And a torn case must not be dropped quietly: a run left to itself made a
+   Gettier case, set it aside as torn, and passed the theory it refutes.
+   `phil/wander` now asks for the missing fact first.
+7. **A judge must not see what is supposed to matter.** Shown the facts'
+   list beside the case, weaker models took it for a list of truths and
+   judged another case. Judgement and facts are asked apart, and a
+   fact as a question whose answer quotes the words that settle it.
+
 ## What it cannot do yet
 
 - It compares theories in propositional logic only, by trying every
   case. A theory about *every* promise wants quantifiers, and there a new
   term need not be one that can be spelled out in the old.
-- The puzzles it finds have no judged cases. Next: a finder of cases
-  that differ in the features a theory turns on, judged by a person, or
-  by readers apart from the builders and marked as such.
+- The judges are language models. They agree with themselves and largely
+  with each other, which may be a habit they share. Until people have judged
+  the same cases, a ruling is what these models would say.
+- `phil/refine` names a missing fact, and in one of its two trials the judges, asked
+  blind, mostly could not say whether it held. A concept that only one
+  who knows the answer can apply is not a fact yet.
 - Nothing says that a theory is new to the world, only that it is not
   one of those held.
 - Nothing says that a theory is true.

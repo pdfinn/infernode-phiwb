@@ -25,9 +25,13 @@ echo "$out" | grep -q 'C (S5)' || no "a name with a blank and a quote: $out"
 # model's file is proved; LLM naming no backend is refused
 out=$(LLM='os claude -p' "$here/phil" argue data/argue/sample.md 2>&1) && no 'LLM naming no backend succeeded'
 echo "$out" | grep -q 'LLM is anthropic' || no "LLM naming no backend: $out"
+# the caller's own models are not what is tested
+unset READERS JUDGES PHILAUDIT
 for r in 'openai llama3.1' 'os claude'; do
 	out=$(LLM='openai http://127.0.0.1:1/v1' READERS=$r "$here/phil" argue data/argue/sample.md 2>&1) && no "READERS='$r' succeeded"
 	echo "$out" | grep -q 'a line of READERS is' || no "READERS='$r': $out"
+	out=$(LLM='openai http://127.0.0.1:1/v1' JUDGES=$r "$here/phil" poll data/ruling/question.logic 2>&1) && no "JUDGES='$r' succeeded"
+	echo "$out" | grep -q 'a line of JUDGES is' || no "JUDGES='$r': $out"
 done
 if command -v python3 > /dev/null; then
 	port=$(python3 -I -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')

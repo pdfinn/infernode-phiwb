@@ -56,11 +56,17 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/judge` | a reader of a problem's case apart from its author: a model session given only the case's text and the atoms' meanings says whether it could happen and what is true in it, and where the case's logic says more than its text |
 | `phil/drive` | an agent working a problem until the rules, not the model, say it is done: rounds of the philosopher, an objector attacking what stands, the agenda held to a policy (`lib/phil/done`) after each |
 | `phil/verdict` | which of two positions (or, with `-a`, any pair) the rules refute, and a certificate for each refutation: the argument, each premise traced to its sentence, `prove`'s tableau proof, TPTP, and the clauses with `phil/sat`'s DRAT proof checked by `phil/drat`; `tools/verify-certificate` checks a certificate outside InferNode, by Z3 and a proof check of its own, trusting nothing of `prove`'s |
-| `phil/puzzled` | whether claims are a puzzle: they cannot all be true, and giving up any one saves the rest ([docs/THEORY.md](docs/THEORY.md) for this and the next four) |
+| `phil/puzzled` | whether claims are a puzzle: they cannot all be true, and giving up any one saves the rest ([docs/THEORY.md](docs/THEORY.md) for this and those down to `phil/wander`) |
+| `phil/vary` | the question behind a puzzle in general terms, the facts an answer might turn on, and cases to hold it to |
+| `phil/poll` | those cases judged by several judges, each alone and blind to the theory, the facts it turns on and each other |
+| `phil/rulings` | rulings, by rule, from what the judges said; what they dispute; and cases alike in every fact and judged differently, which show a concept is wanting |
+| `phil/refine` | the fact such cases show the question wants |
+| `phil/ballot` | a blind sheet for people to judge the cases on, and the sheet read back: people go before models ([bench/review](bench/review/README.md) has two ready) |
+| `phil/brief` | a question and its rulings in words, for a builder |
 | `phil/theorize` | theories of a puzzle, each by a builder blind to the others, sent back until the prover finds no fault; `-a` one that must differ from a theory held |
 | `phil/weigh` | what a theory does to a puzzle and to judged cases: what it derives, takes for granted, denies and leaves open, the parts that do no work, and whether it only drops a claim |
 | `phil/rival` | theories in different terms set against each other: which the puzzle cannot tell apart, and the case that parts the rest |
-| `phil/wander` | philosophy with nobody asking the questions: a puzzle, theories, a dissenter, and the next puzzle in what they leave unsettled |
+| `phil/wander` | philosophy with nobody asking the questions: a puzzle, cases judged, theories held to them, a dissenter, and the next puzzle in what they leave unsettled |
 | `phil/canon` | canonical citations (Stephanus, Bekker, KrV A/B, Akademie, the Summa, Diels-Kranz) resolved against a table of works built from PerseusDL, or refused: no such passage, or an abbreviation it does not know |
 | `phil/quote` | a document's quotations held word by word to the edition quoted (`-e`, plain text) or, with none given, to the passage it is cited to (*Republic* 514a) in every edition of that work in `lib/phil/editions`: words left out with no ellipsis, put in or changed, parts out of order, words that are the work's but at another page, nothing like it there; no model, no network |
 | `phil/texts` | fills `lib/phil/editions` with Perseus's Greek and English of Plato and Aristotle (CC BY-SA 4.0; fetched, not kept here); your own editions go beside them |
@@ -490,6 +496,8 @@ ROOT=/path/to/infernode tests/run.sh             # the golden cases, in an emula
 ROOT=/path/to/infernode tests/argue_test.sh      # phil/argue calling a fake model's API directly
 ROOT=/path/to/infernode tests/read_test.sh       # phil/read's readers blinded: what they cannot see, by name or device
 ROOT=/path/to/infernode tests/theorize_test.sh   # phil/theorize over a scripted model: theories sent back, and one that must differ
+ROOT=/path/to/infernode tests/poll_test.sh       # phil/poll: what a judge is told and is not, and a model that never answers
+ROOT=/path/to/infernode tests/refine_test.sh     # phil/refine over a scripted model
 ROOT=/path/to/infernode tests/format_test.sh     # every logic file rewritten and proved the same; countermodels checked; tableaux close
 ROOT=/path/to/infernode tests/prove_z3_test.sh   # prove's verdicts against Z3 (pip install z3-solver)
 ROOT=/path/to/infernode tests/typeset_test.sh    # tableau set by the troff package (infernode-troff beside this tree)
