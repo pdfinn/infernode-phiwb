@@ -1,0 +1,16 @@
+# puzzle: Can breaking a deathbed promise wrong the dead friend it was made to, if nothing can now touch her?
+atom	wronged	Ana, who died last year, is wronged by my breaking today the promise I made her on her deathbed to scatter her ashes at sea
+atom	setback	my breaking that promise today sets back some interest of Ana's
+atom	exists	Ana exists at the time I break the promise
+atom	experiences	my breaking the promise makes some difference to what Ana experiences
+P1	-	wronged
+# why P1: nearly everyone feels that breaking a deathbed promise betrays the person who asked, not merely that it is a bad act with no victim.
+P2	-	wronged -> setback
+# why P2: to wrong someone, as opposed to merely acting badly, seems to require that it go worse for them in some respect.
+P3	-	setback -> (exists | experiences)
+# why P3: an interest has to be someone's, and it seems nothing can go worse for a person unless she is there for it to go worse or it reaches her experience.
+P4	-	!exists
+# why P4: on the ordinary view death is the end of the person, and Ana is not anywhere now.
+P5	-	!experiences
+# why P5: whatever happens at the sea, a dead woman feels and learns nothing of it.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

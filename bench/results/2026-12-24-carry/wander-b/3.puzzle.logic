@@ -1,0 +1,15 @@
+# puzzle: Does giving a person with dementia something she now happily wants, and that is good for her, wrong her when she firmly refused it in advance while still competent?
+atom	refused(x)	x is a case of care given to a patient who, while still competent, explicitly and firmly refused that very care in writing for the time she would lose capacity
+atom	wants(x)	x is a case of care that the patient, now lacking capacity through dementia, presently and contentedly asks for or welcomes
+atom	benefits(x)	x is a case of care that serves the patient's present wellbeing, as her doctors and carers judge it
+atom	same(x)	the patient in case x is the same person as the one who, while competent, made the advance decision about x
+atom	wrongs(x)	giving the care in case x wrongs the patient
+P1	-	all x: ((refused(x) & same(x)) -> wrongs(x))
+P2	-	all x: ((wants(x) & benefits(x)) -> !wrongs(x))
+P3	-	some x: (refused(x) & wants(x) & benefits(x))
+P4	-	all x: ((refused(x) & wants(x)) -> same(x))
+# why P1: a person's settled, competent refusal of care for her own future is hers to make, and overriding it once she can no longer object treats her earlier decision as void just because she has forgotten it.
+# why P2: giving someone what she now welcomes and what is good for her, without force or deceit, cannot be a wrong done to her; she is the one who would have to be wronged, and she is content.
+# why P3: such cases occur, for instance a woman who wrote that she wanted no antibiotics if demented, who now enjoys her days, asks for the pills that ease an infection, and is plainly helped by them.
+# why P4: dementia changes memory and character but does not replace one person with another; the woman in the bed is the woman who signed the directive, which is why her family still calls her mother.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,14 @@
+# puzzle: Can burying poison that sickens a child born a century later wrong that child, when the child held nothing against anyone at the time of the burying?
+atom	wrongs(x,y)	the act x wrongs the person y
+atom	claim(x,y)	at the time act x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time act x is done
+atom	sickens(x,y)	act x causes y to suffer a serious illness
+P1	-	sickens(d,c) & wrongs(d,c)
+P2	-	all x: all y: (wrongs(x,y) -> claim(x,y))
+P3	-	all x: all y: (claim(x,y) -> exists(x,y))
+P4	-	!exists(d,c)
+# why P1: a company that buries toxins it knows will leak in a hundred years does something to the child who is poisoned by them, not merely something bad in general, and that child may rightly complain.
+# why P2: to wrong someone, rather than merely to cause something bad, is to act against a claim that person held against you, and an act is right or wrong when it is done.
+# why P3: a claim must be held by someone, and no one can hold anything at a time when they are nowhere at all.
+# why P4: the child d sickens is conceived some ninety years after the burying, so no such person existed when it was done.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

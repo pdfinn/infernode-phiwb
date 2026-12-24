@@ -1,0 +1,54 @@
+atom	confided(x,y)	x is something y told to one person on the understanding that it would go no further
+atom	revealed(x,y)	the person y told x to has passed x on to someone else, without y's leave
+atom	touches(x,y)	the passing on of x makes some difference, at any time, to what y experiences, to how anyone treats y, or to what y is able to do or get
+atom	learns(x,y)	y at some time comes to know that x was passed on
+atom	died_before(x,y)	y had already died when x was passed on
+atom	known_already(x)	whoever x was passed on to already knew x before it was passed on
+atom	wrongs(x,y)	the passing on of x wrongs y
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs_t(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+atom	given_to(x,y)	x is given to y
+atom	refused(x,y)	y, at an earlier time when she was able to decide about her own care, explicitly and firmly refused x in writing for a later time when she might be unable to decide
+atom	welcomes(x,y)	y presently asks for x or contentedly accepts it
+atom	benefits(x,y)	x serves the present wellbeing of y, as those caring for y judge it
+atom	lacks_capacity(y)	y is at present unable to make decisions about her own care
+atom	keeps_self(y)	y still has the memories of her earlier life and holds the values she held when she earlier made decisions about her care
+atom	wrongs_3(x,y)	giving x wrongs y
+atom	overrides(x,y)	x goes against a say that y holds over whether x be done: a promise made to y, a right vested in y, or y's present competent refusal
+atom	imperils(x,y)	x lays serious harm or its likely risk on y, culpably or while y cannot guard herself by deciding
+atom	wronged(x,y)	y is wronged by x
+# name: wrong as override or imperilment, carried over
+P1	-	all x: all y: ((!wronged(x,y)) <-> (overrides(x,y) | imperils(x,y)))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> overrides(x,y))
+P3	-	all x: all y: (made_to(x,y) -> ((!wrongs_t(x,y)) <-> (!wronged(x,y))))
+P4	-	all x: all y: (overrides(x,y) <-> claim(x,y))
+P5	-	all x: all y: (imperils(x,y) <-> foreseen(x,y))
+P6	-	all x: all y: ((!wrongs_2(x,y)) <-> (!wronged(x,y)))
+P7	-	all x: all y: (given_to(x,y) -> (overrides(x,y) <-> (!lacks_capacity(y) & !welcomes(x,y))))
+P8	-	all x: all y: (given_to(x,y) -> (imperils(x,y) <-> (lacks_capacity(y) & !benefits(x,y))))
+P9	-	all x: all y: (given_to(x,y) -> ((!wrongs_3(x,y)) <-> (!wronged(x,y))))
+# links from a theory to a question
+A1	-	confided(s,c) -> made_to(s,c)
+A2	-	revealed(s,c) <-> broken(s)
+A3	-	wrongs(s,c) <-> wrongs_t(s,c)
+A4	-	alive(c) <-> !died_before(s,c)
+A5	-	felt(s,c) -> touches(s,c)
+A6	-	!given_to(s,c)
+# why A1: a secret told to one person on the understanding that it would go no further carries an undertaking from the listener to the teller, so it counts as something made to her.
+# why A2: the listener made that undertaking, so the listener passing the secret on without the teller's leave is the one who made it breaking it.
+# why A3: both say that passing on the secret, which is breaking what was made to her, wrongs her; this joins what the theory decides to what the question asks.
+# why A4: she is alive at the time of the breaking exactly when she had not already died when the secret was passed on.
+# why A5: a difference to what she experiences is one of the differences that touching her includes, so felt implies touches but not the other way about.
+# why A6: the secret is not something given to her as care, so the theory's terms about giving do not apply to it.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/carry prompthash=0ae752d05d90 date=2026-12-24 confined=namespace net=none

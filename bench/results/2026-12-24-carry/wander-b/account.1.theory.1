@@ -1,0 +1,21 @@
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+# name: wronging is the violation of a directed claim, not a setback
+atom	claim(x,y)	y holds a directed claim to the keeping of x, so that y alone may waive it or call its maker to account
+P1	-	all x: all y: (made_to(x,y) -> claim(x,y))
+P2	-	all x: all y: ((claim(x,y) & broken(x)) -> wrongs(x,y))
+P3	-	all x: all y: (wrongs(x,y) -> (claim(x,y) & broken(x)))
+P4	-	all x: all y: ((setback(x,y) & !alive(y) & !felt(x,y)) -> concerned(x,y))
+# why P1: making a promise to someone hands that person a claim to its keeping, and the claim stands whatever later becomes of them.
+# why P2: breaking a promise violates the claim, and violating a directed claim is what wronging its holder consists in.
+# why P3: wronging always runs through a violated claim, so every wrong has a definite victim, the claim's holder, even when no harm follows.
+# why P4: an interest can outlast both life and experience only where it is tied to the person's own body, remains, belongings or name, since these remain theirs to be harmed.
+# gives up: the claim that wronging requires a setback to some interest. It seemed true because most wrongs also harm, so the harm was taken for the ground of the wrong. Cases c1, c4, c5, c8 and c13 show wrongs with no setback at all.
+# gives up: the claim that a setback requires life or experience, narrowed to P4. It seemed true because most interests are interests in how one's life goes. Interests in one's remains, belongings and good name reach past death and past awareness, as c2 shows.
+# gives up: the claim that the dead experience nothing. It seemed true because it is how things actually are, but it is a contingent fact and not a conceptual one. Cases c17 to c24 suppose otherwise, and the theory needs no such claim.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

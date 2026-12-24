@@ -1,0 +1,57 @@
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+atom	given_to(x,y)	x is given to y
+atom	refused(x,y)	y, at an earlier time when she was able to decide about her own care, explicitly and firmly refused x in writing for a later time when she might be unable to decide
+atom	welcomes(x,y)	y presently asks for x or contentedly accepts it
+atom	benefits(x,y)	x serves the present wellbeing of y, as those caring for y judge it
+atom	lacks_capacity(y)	y is at present unable to make decisions about her own care
+atom	keeps_self(y)	y still has the memories of her earlier life and holds the values she held when she earlier made decisions about her care
+atom	wrongs_3(x,y)	giving x wrongs y
+atom	confided(x,y)	x is something y told to one person on the understanding that it would go no further
+atom	revealed(x,y)	the person y told x to has passed x on to someone else, without y's leave
+atom	touches(x,y)	the passing on of x makes some difference, at any time, to what y experiences, to how anyone treats y, or to what y is able to do or get
+atom	learns(x,y)	y at some time comes to know that x was passed on
+atom	died_before(x,y)	y had already died when x was passed on
+atom	known_already(x)	whoever x was passed on to already knew x before it was passed on
+atom	wrongs_4(x,y)	the passing on of x wrongs y
+# name: wrongs as overridden titles
+atom	title(x,y)	y holds a standing title over the matter that x touches: an entitlement whose content is fixed by y's word, by what is owed to whoever comes to stand in y's position, or by y's authority over her own care
+atom	crosses(x,y)	x goes against what y's title over that matter secures: x is the very thing the title rules out
+atom	licensed(x,y)	y, as holder of the title, has given leave for x, so x is authorised by her
+atom	violates(x,y)	x overrides y's title: x does what the title rules out, without y's leave
+P1	-	all x: all y: (violates(x,y) <-> (title(x,y) & crosses(x,y) & !licensed(x,y)))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> (title(x,y) & crosses(x,y) & !licensed(x,y)))
+P3	-	all x: all y: ((made_to(x,y) & violates(x,y)) -> wrongs(x,y))
+P4	-	all x: all y: ((claim(x,y) | foreseen(x,y)) -> (title(x,y) & crosses(x,y) & !licensed(x,y)))
+P5	-	all x: all y: ((!claim(x,y) & !foreseen(x,y)) -> !violates(x,y))
+P6	-	all x: all y: (wrongs_2(x,y) <-> violates(x,y))
+P7	-	all x: all y: (given_to(x,y) -> (title(x,y) & !licensed(x,y) & (crosses(x,y) <-> ((!lacks_capacity(y) & !welcomes(x,y)) | (lacks_capacity(y) & !benefits(x,y) & (!welcomes(x,y) | refused(x,y)))))))
+P8	-	all x: all y: (given_to(x,y) -> (wrongs_3(x,y) <-> violates(x,y)))
+P9	-	all x: all y: (confided(x,y) -> (title(x,y) & crosses(x,y) & (licensed(x,y) <-> !revealed(x,y))))
+P10	-	all x: all y: (confided(x,y) -> (wrongs_4(x,y) <-> violates(x,y)))
+# why P1: this is the law. To wrong someone is to override a title she holds, which means doing what it rules out without her leave. Harm, experience and existence at the time come into it only where they fix what a title covers.
+# why P2: a promise gives the one it was made to a title over its keeping. Breaking it crosses that title, and the breaker had no leave to break it.
+# why P3: in promising, a wrong to the promisee is just the overriding of the title the promise created.
+# why P4: an enforceable instrument can vest a title in whoever will come to stand in a position, and so can the agent's knowledge that this position will very probably be seriously harmed. The holder's existence at the time is not needed, and a waiver of claims does not reach what is owed through foreseen harm.
+# why P5: where there is neither a vested claim nor foreseen serious harm, nothing that is done to a person overrides any title of hers in the sense that matters, even if it sickens her or brings her into being.
+# why P6: an act wrongs a later or present person just when it overrides a title of hers.
+# why P7: a person always holds a title over her own care. If she can decide, the title follows her present choice. If she cannot, it follows her good, and her earlier written refusal governs only when the care does not serve her good.
+# why P8: giving care wrongs the patient just when it overrides her title over her care.
+# why P9: a confidence gives the confider a title over the secret's going further. Passing it on crosses that title, and it is licensed just when she gave leave.
+# why P10: passing on a secret wrongs the confider just when it overrides that title.
+# gives up: P2 and P3 of Question 1, that a wrong must set back an interest the person has while alive or can feel. They seemed true because most overridden titles also harm their holders, but the wrong lies in the overriding itself.
+# gives up: P6 of Question 2, that a wrong requires a claim held at the time of the act. It seemed true because claims are the usual vehicle of titles, but foreseen serious harm vests a title in whoever comes to fill the endangered position.
+# gives up: P8 of Question 3, narrowed. An advance refusal binds only where the care fails the incapable patient's good. It seemed absolute because it is her own decision, but once she cannot choose, her title over her care tracks her good.
+# gives up: P12 of Question 4, that a wrong must make a difference to the confider's life. It seemed true because betrayals usually do make such a difference, but what is overridden is the confidence itself.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

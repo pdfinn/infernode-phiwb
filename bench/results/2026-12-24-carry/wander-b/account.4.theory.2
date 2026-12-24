@@ -1,0 +1,58 @@
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+atom	given_to(x,y)	x is given to y
+atom	refused(x,y)	y, at an earlier time when she was able to decide about her own care, explicitly and firmly refused x in writing for a later time when she might be unable to decide
+atom	welcomes(x,y)	y presently asks for x or contentedly accepts it
+atom	benefits(x,y)	x serves the present wellbeing of y, as those caring for y judge it
+atom	lacks_capacity(y)	y is at present unable to make decisions about her own care
+atom	keeps_self(y)	y still has the memories of her earlier life and holds the values she held when she earlier made decisions about her care
+atom	wrongs_3(x,y)	giving x wrongs y
+atom	confided(x,y)	x is something y told to one person on the understanding that it would go no further
+atom	revealed(x,y)	the person y told x to has passed x on to someone else, without y's leave
+atom	touches(x,y)	the passing on of x makes some difference, at any time, to what y experiences, to how anyone treats y, or to what y is able to do or get
+atom	learns(x,y)	y at some time comes to know that x was passed on
+atom	died_before(x,y)	y had already died when x was passed on
+atom	known_already(x)	whoever x was passed on to already knew x before it was passed on
+atom	wrongs_4(x,y)	the passing on of x wrongs y
+# name: wrong as infringement of a standing claim
+atom	stands(x,y)	y holds a standing claim on the agent of x, regarding x: an entitlement whose force does not depend on y's present experience, interests or existence
+atom	infringes(x,y)	x goes against what y's standing claim regarding x requires
+atom	violates(x,y)	x violates a claim that y holds
+P1	-	all x: all y: (violates(x,y) <-> (stands(x,y) & infringes(x,y)))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> (stands(x,y) & infringes(x,y)))
+P3	-	all x: all y: (wrongs(x,y) <-> violates(x,y))
+P4	-	all x: all y: ((claim(x,y) | foreseen(x,y)) -> (stands(x,y) & infringes(x,y)))
+P5	-	all x: all y: ((!claim(x,y) & !foreseen(x,y)) -> !infringes(x,y))
+P6	-	all x: all y: (wrongs_2(x,y) <-> violates(x,y))
+P7	-	all x: all y: (given_to(x,y) -> stands(x,y))
+P8	-	all x: all y: (given_to(x,y) -> (infringes(x,y) <-> ((!lacks_capacity(y) & !welcomes(x,y)) | (lacks_capacity(y) & !benefits(x,y)))))
+P9	-	all x: all y: (wrongs_3(x,y) <-> violates(x,y))
+P10	-	all x: all y: (confided(x,y) -> (stands(x,y) & (infringes(x,y) <-> revealed(x,y))))
+P11	-	all x: all y: (wrongs_4(x,y) <-> violates(x,y))
+# why P1: to wrong someone is to violate a claim they hold. The claim must stand, and the act must go against it. Nothing about harm or experience enters into it.
+# why P2: a promise creates a standing claim in its promisee, and breaking the promise goes against that claim.
+# why P3: in the promise question, being wronged by a breaking is just having one's claim violated.
+# why P4: a claim may stand ahead of existence. It may be vested by an instrument, or it may be the claim of whoever will occupy a foreseeably endangered position not to be knowingly put at serious risk. An act done against either kind of claim infringes it.
+# why P5: an act goes against no one's claim unless that person holds a claim against the agent, in the broad sense covering promises, confidences and care, or the agent knowingly endangers that person's position. Bad outcomes alone do not infringe anything.
+# why P6: the future-persons question asks the same thing as the law.
+# why P7: anyone given care holds a standing claim about the care she receives.
+# why P8: while she can decide, that claim is a claim to consent. When she cannot decide, it is a claim to be served in her present wellbeing. A past written refusal does not govern either way.
+# why P9: the care question asks the same thing as the law.
+# why P10: a confidence creates a standing claim, and passing the secret on without leave infringes it.
+# why P11: the confidence question asks the same thing as the law.
+# gives up: P2 of Q1 (wronging needs a setback). It seemed true because claims usually guard interests, but what is violated is the claim, not the interest.
+# gives up: P6 of Q2, narrowed. A foreseen-risk claim belongs to the position, not to a person existing at the time, so it is not a claim held when the act is done. It seemed true because claims usually come with existing claimants.
+# gives up: P8 of Q3. An advance refusal binds only through a present claim, and a capable person's present consent or an incapable person's wellbeing supersedes it. It seemed true because advance refusals usually express the very claim that still stands.
+# gives up: P12 of Q4. Passing on a confidence violates the confider's claim whether or not anything in her life changes. It seemed true because breaches usually do make a difference.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none
