@@ -118,22 +118,28 @@ for t in ${tl $args} {
 	} {
 		# the questions: each claim and its denial, each ruling and its
 		# denial and its facts denied, of all the postulates, of each
-		# alone, of all but one, and of those that do not use a term
-		awk -F '	' -v 'sets='^$sets '
+		# alone, of all but one, and of those that do not use a term.
+		# What fewer of them give all of them do, so the last are asked in a second
+		# turn, and only of what the first found to follow
+		> $tmp/a
+		for turn in 1 2 {
+		awk -F '	' -v 'sets='^$sets -v 'turn='^$turn '
 		function uses(f, a,   g) {
 			g = " " f " "
 			gsub(/[^a-z0-9_]/, " ", g)
 			return index(g, " " a " ") > 0
 		}
 		function q(id, who, f) { if(who != "") print id "\t" who "\t" f }
+		function may(id) { return ans[id] == "entails/yes" || ans[id] == "entails/undecided" }
+		FILENAME == ARGV[3] { split($0, w, " "); ans[w[2]] = w[1]; next }
 		FILENAME == ARGV[1] && $1 == "atom" { a = $2; sub(/\(.*/, "", a); old[a] = 1 }
 		FILENAME == ARGV[1] && $1 ~ /^[PA][0-9]+$/ { cl[++nc] = $1; cf[nc] = $3 }
 		FILENAME == ARGV[2] && $1 == "atom" { a = $2; sub(/\(.*/, "", a); if(!(a in old)) { new[++nn] = a; old[a] = 1; own[a] = 1 } }
 		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p[++np] = $1; pf[np] = $3 }
-		FILENAME == ARGV[3] && NF >= 3 && $1 !~ /^#/ { cl[++nc] = "=" $1; cf[nc] = "(" $2 ") -> (" $3 ")"; cn[nc] = "(" $2 ") -> !(" $3 ")" ; cx[nc] = "!(" $2 ")" }
+		FILENAME == ARGV[4] && NF >= 3 && $1 !~ /^#/ { cl[++nc] = "=" $1; cf[nc] = "(" $2 ") -> (" $3 ")"; cn[nc] = "(" $2 ") -> !(" $3 ")" ; cx[nc] = "!(" $2 ")" }
 		END {
 			for(i = 1; i <= np; i++) all = all (i > 1 ? " " : "") p[i]
-			for(i = 1; i <= nc; i++) {
+			for(i = 1; turn == 1 && i <= nc; i++) {
 				q("y." cl[i], all, cf[i])
 				q("n." cl[i], all, cl[i] ~ /^=/ ? cn[i] : "!(" cf[i] ")")
 				if(cl[i] ~ /^=/) q("x." cl[i], all, cx[i])
@@ -142,25 +148,32 @@ for t in ${tl $args} {
 			for(j = 1; j <= np; j++) {
 				s = ""
 				for(i = 1; i <= np; i++) if(i != j) s = s (s == "" ? "" : " ") p[i]
-				q("i." p[j], s, pf[j])
+				if(turn == 1) q("i." p[j], s, pf[j])
 				# a law, if it is one: what hangs on it
 				k = 0; m = 0
 				for(a in old) if(uses(pf[j], a)) { if(a in own) m++; else k++ }
-				if(sets > 1 && k == 0 && m >= 3) for(i = 1; i <= nc; i++) if(cl[i] ~ /^=/) q("l." p[j] "." cl[i], s, cf[i])
+				if(turn == 2 && sets > 1 && k == 0 && m >= 3) {
+					print "law\t" p[j] > "/fd/2"
+					for(i = 1; i <= nc; i++) if(cl[i] ~ /^=/ && may("y." cl[i])) q("l." p[j] "." cl[i], s, cf[i])
+				}
 			}
-			for(k = 1; k <= nn; k++) {
+			for(k = 1; turn == 2 && k <= nn; k++) {
 				s = ""; used = 0
 				for(i = 1; i <= np; i++) if(uses(pf[i], new[k])) used = 1; else s = s (s == "" ? "" : " ") p[i]
 				print "term\t" new[k] "\t" used > "/fd/2"
 				if(used) for(i = 1; i <= nc; i++) {
-					q("ty." new[k] "." cl[i], s, cf[i])
-					q("tn." new[k] "." cl[i], s, cl[i] ~ /^=/ ? cn[i] : "!(" cf[i] ")")
+					if(may("y." cl[i])) q("ty." new[k] "." cl[i], s, cf[i])
+					if(may("n." cl[i])) q("tn." new[k] "." cl[i], s, cl[i] ~ /^=/ ? cn[i] : "!(" cf[i] ")")
 				}
 			}
-		}' $puzzle $t $rulings > $tmp/q >[2] $tmp/terms
-		phil/entails $tmp/q $t > $tmp/a >[2=1]
+		}' $puzzle $t $tmp/a $rulings > $tmp/q >[2] $tmp/terms
+		if {ftest -s $tmp/q} {
+			phil/entails $tmp/q $t >> $tmp/a >[2=1]
+		}
+		}
 		awk -F '	' -v 'T='^$t -v 'faults='^$faults -v 'sets='^$sets '
 		function say(r, m) { if(!faults || r ~ /incoherent|wrong|excludes|silent|idle|hidden|names|patchwork/ || r == "undecided" && m !~ /^[PA][0-9]/) print T ": theory/" r ": " m }
+		FILENAME == ARGV[1] && $1 == "law" { lawlike[$2] = 1; next }
 		FILENAME == ARGV[1] && $1 == "term" { if($3) { term[++nt] = $2; mine[$2] = 1 } next }
 		FILENAME == ARGV[4] && $1 == "atom" && $2 !~ /\(/ && $2 in mine {
 			m = tolower($3)
@@ -224,7 +237,7 @@ for t in ${tl $args} {
 				for(i = 1; i <= sets; i++) if(i in at) { s = s " " i; m++ }
 				if(m > 1) { nsh++; if(sets > 1) say("shared", term[k] ": it does work in questions" s) }
 			}
-			for(j = 1; coherent > 0 && sets > 1 && j <= np; j++) if(("l." p[j] "." cl[nc]) in ans) {
+			for(j = 1; coherent > 0 && sets > 1 && j <= np; j++) if(p[j] in lawlike) {
 				split("", at); s = ""; m = 0
 				for(i = 1; i <= nc; i++) if(i in set && yes("y." cl[i]) && !yes("l." p[j] "." cl[i])) at[set[i]] = 1
 				for(i = 1; i <= sets; i++) if(i in at) { s = s " " i; m++ }
