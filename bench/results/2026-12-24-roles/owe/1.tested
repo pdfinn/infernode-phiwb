@@ -1,0 +1,17 @@
+owe/1.theory.1: theory/right 3
+owe/1.theory.1: theory/wrong 0
+owe/1.theory.1: theory/excludes 0
+owe/1.theory.1: theory/silent 0
+owe/1.theory.2: theory/right 3
+owe/1.theory.2: theory/wrong 0
+owe/1.theory.2: theory/excludes 0
+owe/1.theory.2: theory/silent 0
+owe/1.theory.3: theory/right 3
+owe/1.theory.3: theory/wrong 0
+owe/1.theory.3: theory/excludes 0
+owe/1.theory.3: theory/silent 0
+owe/1.theory.other: theory/wrong: c4: in the case gave(g,c) & !consented(c,g) & !benefited(c,g) & costly(c,g) & for_sake(c,g) the ruling is !owes(c,g), and the theory says not
+owe/1.theory.other: theory/right 2
+owe/1.theory.other: theory/wrong 1
+owe/1.theory.other: theory/excludes 0
+owe/1.theory.other: theory/silent 0

@@ -1,0 +1,17 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# name: the beneficiary's claim rides on the promisee's
+P1	-	all x: all y: all z: ((promised_to(x,y) & promised_for(x,z)) -> (wrongs(x,z) <-> (fails(x) & !released(x,y) & !(waived(x,z) & can_waive(z)))))
+P2	-	all x: all z: (!can_waive(z) -> !(wrongs(x,z) & waived(x,z) & !fails(x)))
+# why P1: the one the act is for has a claim only through the promise. So the promiser wrongs him exactly when the promisee has not let the promiser off, the beneficiary has not given up the claim by a real waiver, and the promiser does not do the act.
+# why P2: someone who cannot waive may still say "you may go", but those words neither create a wrong nor cancel one; whether there is a wrong turns on the promise alone.
+# gives up: the puzzle's P2 is narrowed to cases where the promisee has not released the promiser. It seemed true because in the usual cases of dependence nobody has released anyone. But need does not make the claim, as c1 shows.
+# gives up: the puzzle's P4 is narrowed. Someone unable to waive can still say the words, as in c5. Such words just do not count as a waiver.
+# new verdicts: suppose the promisee has not released the promiser, the beneficiary is dependent and capable, and he waives, and the promiser fails. Then the beneficiary is not wronged, where the held theory makes this case impossible. Suppose instead the promisee has not released the promiser, the beneficiary is capable and not dependent, and the promiser fails. Then the beneficiary is wronged.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

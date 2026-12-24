@@ -1,0 +1,25 @@
+# question: When has a promise stopped binding the one who made it?
+# who p: the promise
+# who a: the one the promise was made to
+# who b: the one who made the promise
+atom	made_to(x,y)	x was made to y
+atom	made_by(x,y)	x was made by y
+atom	clear(x)	x is clear-headed enough to know what giving the promise up would mean
+atom	released(x,y)	y has said that x need not be kept
+atom	binds(x)	x still gives the one who made it a reason to keep it
+# given: made_to(p,a)
+# given: made_by(p,b)
+# ask: released(p,a)
+# ask: released(p,b)
+# ask: clear(a)
+# judged: binds(p)
+P1	-	all x: all y: ((made_to(x,y) & released(x,y) & clear(y)) -> !binds(x))
+P2	-	all x: all y: ((made_by(x,y) & released(x,y)) -> binds(x))
+# case c1: Ana, whom Ben promised to water her garden, tells him clear-headed not to bother. Ben has said nothing.
+# case c2: Cal promised his uncle a visit. The uncle, quite himself, looks forward to it. Cal tells people that he need not go.
+# case c3: Dee promised her father a song. In fever he says she need not sing. Dee has said nothing.
+# case c4: Eve promised Flo a loan. Flo, sober, says to forget it, and Eve says so too.
+# case c5: Gil promised Hal a lift. Neither has said a word since, and Hal is well.
+# case c6: Ira promised Jo a letter. Jo is delirious and has said nothing. Ira says he need not write it.
+# case c7: Kit promised Lee a book. Lee is confused, and has not spoken of it, nor has Kit.
+# case c8: Mo promised Ned a meal. Ned, raving, says it need not be. Mo is glad and says so too.

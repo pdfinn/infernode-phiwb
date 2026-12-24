@@ -1,5 +1,5 @@
 #!/dis/sh.dis
-# phil/wander [-r rounds] [-n builders] [-m model] [-c] -o dir subject -
+# phil/wander [-r rounds] [-n builders] [-m model] [-c] [-w] -o dir subject -
 # philosophy with nobody asking the questions: from a subject, a file of
 # a line or more, a puzzle is found, theories of it built and held to
 # judged cases, and the next puzzle found in what the theories leave
@@ -19,7 +19,8 @@
 #
 # Every third ruling is kept from the builders, to see whether a
 # theory says of new cases what the judges do.  -c leaves the cases out:
-# theories of the puzzle alone, which need explain nothing.
+# theories of the puzzle alone, which need explain nothing.  -w has the
+# question put with roles (phil/vary -w).
 #
 # Everything is kept in dir: N.puzzle.logic, N.question.logic, N.verdicts,
 # N.rulings (and N.told, N.held), N.puzzle.md (what a builder is given),
@@ -30,7 +31,7 @@
 load std
 
 fn usage {
-	echo 'usage: phil/wander [-r rounds] [-n builders] [-m model] [-c] -o dir subject' >[1=2]
+	echo 'usage: phil/wander [-r rounds] [-n builders] [-m model] [-c] [-w] -o dir subject' >[1=2]
 	raise fail:usage
 }
 
@@ -39,6 +40,7 @@ n=2
 m=()
 bare=0
 dir=()
+w=()
 args=$*
 while {~ ${hd $args} -*} {
 	opt=${hd $args}
@@ -47,6 +49,9 @@ while {~ ${hd $args} -*} {
 	if {~ $opt -c} {
 		bare=1
 		args=(-c $args)
+	} {~ $opt -w} {
+		w=-w
+		args=(-w $args)
 	} {~ $opt -r} {
 		rounds=${hd $args}
 	} {~ $opt -n} {
@@ -163,7 +168,7 @@ for i in `{seq 1 $rounds} {
 	if {~ $bare 0} {
 		of=$d^.question.logic
 		words=$d^.brief.md
-		phil/vary $m -o $of $d^.puzzle.logic
+		phil/vary $m $w -o $of $d^.puzzle.logic
 		found $of 'a question'
 		phil/poll $of > $d^.verdicts
 		phil/rulings -o $d^.rulings $of $d^.verdicts > $d^.settled

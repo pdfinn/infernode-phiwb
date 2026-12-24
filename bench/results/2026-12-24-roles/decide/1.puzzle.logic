@@ -1,0 +1,14 @@
+# puzzle: When a person's earlier competent refusal and her present contented wish to be treated conflict, whose decision does the guardian carry out?
+atom	directive	Margaret, while competent, made a clear, informed written directive refusing life-prolonging treatment should she become demented
+atom	wants	Margaret, now demented, says she wants the antibiotics that would cure her pneumonia
+atom	benefits	Being cured would give Margaret more of a life she now plainly enjoys
+atom	withhold	Margaret's guardian withholds the antibiotics
+P1	-	directive -> withhold
+P2	-	(wants & benefits) -> !withhold
+P3	-	directive
+P4	-	wants & benefits
+# why P1: A guardian's authority comes only from speaking for the person, and a competent person's considered choice about her own future is the clearest expression of her will, which later incapacity cannot cancel.
+# why P2: Refusing a person a cure she asks for and that would give her a life she enjoys, in the name of someone she no longer remembers being, looks like letting the past override the person actually present.
+# why P3: Such directives are exactly what we urge people to write, and Margaret wrote hers carefully, foreseeing just this case.
+# why P4: Many people with dementia are cheerful and say they want to go on; this is an ordinary and well-documented situation, not a contrivance.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

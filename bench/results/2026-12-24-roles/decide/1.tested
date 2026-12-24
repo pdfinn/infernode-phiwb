@@ -1,0 +1,16 @@
+decide/1.theory.1: theory/right 3
+decide/1.theory.1: theory/wrong 0
+decide/1.theory.1: theory/excludes 0
+decide/1.theory.1: theory/silent 0
+decide/1.theory.2: theory/right 3
+decide/1.theory.2: theory/wrong 0
+decide/1.theory.2: theory/excludes 0
+decide/1.theory.2: theory/silent 0
+decide/1.theory.3: theory/right 3
+decide/1.theory.3: theory/wrong 0
+decide/1.theory.3: theory/excludes 0
+decide/1.theory.3: theory/silent 0
+decide/1.theory.other: theory/right 3
+decide/1.theory.other: theory/wrong 0
+decide/1.theory.other: theory/excludes 0
+decide/1.theory.other: theory/silent 0

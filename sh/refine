@@ -43,10 +43,11 @@ if {! ~ $#args 2 || ~ $#out 0} {
 }
 question=${hd $args}
 verdicts=${hd ${tl $args}}
+phil/cast $question > $out^.cast
 phil/rulings -o $out^.r $question $verdicts > $out^.settled
 rm -f $out^.r
 if {! grep -s 'rulings/torn: ' $out^.settled} {
-	rm -f $out^.settled
+	rm -f $out^.settled $out^.cast
 	echo 'phil/refine: no cases are torn: the question''s facts tell apart all that is judged differently' >[1=2]
 	raise 'fail:nothing torn'
 }
@@ -57,7 +58,7 @@ awk -F '	' '
 	FILENAME == ARGV[2] && $1 == "atom" { a[++na] = $2; what[$2] = $3; next }
 	FILENAME == ARGV[2] && /^# case / { split($0, w, " "); id = w[3]; sub(/:$/, "", id); s = $0; sub(/^# case [^:]*: */, "", s); text[id] = s; next }
 	FILENAME == ARGV[3] && NF >= 3 {
-		if((" " $3 " ") ~ (" " j " ")) v = "yes"; else if(index(" " $3 " ", " !" j " ")) v = "no"; else next
+		if(index(" " $3 " ", " " j " ")) v = "yes"; else if(index(" " $3 " ", " !" j " ")) v = "no"; else next
 		said[$1] = said[$1] "  judged " v ": " $4 "\n"
 	}
 	END {
@@ -68,7 +69,7 @@ awk -F '	' '
 			n = split(torn[i], w, " ")
 			for(k = 1; k <= n; k++) if(w[k] in text) print w[k] ": " text[w[k]] "\n" said[w[k]]
 		}
-	}' $out^.settled $question $verdicts > $out^.asked
+	}' $out^.settled $out^.cast $verdicts > $out^.asked
 phil/read $m -c 'phil/refine -f' -o $out^.atom /lib/phil/refine $out^.asked
 if {! grep -s '^atom	[a-z][a-z0-9_]*	' $out^.atom} {
 	echo 'phil/refine: no fact was named' >[1=2]
@@ -78,13 +79,13 @@ awk -F '	' '
 	FILENAME == ARGV[1] && $1 == "atom" && new == "" { new = $0; name = $2; next }
 	FILENAME == ARGV[1] && /^# why/ { why = $0; sub(/^# why:? */, "", why); next }
 	FILENAME == ARGV[1] { next }
-	$1 == "atom" { last = NR }
+	/^# who / { roles = 1 }
 	{ line[++n] = $0; if($1 == "atom") at = n }
 	END {
 		for(i = 1; i <= n; i++) {
 			print line[i]
-			if(i == at) { print new; print "# refined: " name ": " why }
+			if(i == at) { print new; if(roles) print "# ask: " name; print "# refined: " name ": " why }
 		}
 	}' $out^.atom $question > $out
-rm -f $out^.asked $out^.atom $out^.settled
+rm -f $out^.asked $out^.atom $out^.settled $out^.cast
 exit

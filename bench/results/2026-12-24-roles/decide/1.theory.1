@@ -1,0 +1,17 @@
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+# name: present asking outranks a past directive
+atom	objection(x,y)	something on x's own side counts against giving y to x: either x refused y earlier by directive, or y would cause x considerable pain or distress
+P1	-	all x: all y: (objection(x,y) <-> (refused_earlier(x,y) | distressing(y,x)))
+P2	-	all x: all y: ((needs(x,y) & asks_for(x,y)) -> !withheld(x,y))
+P3	-	all x: all y: ((needs(x,y) & !asks_for(x,y)) -> (withheld(x,y) <-> objection(x,y)))
+# why P1: an earlier refusal and a present burden are the two ways the person herself can stand against a treatment, one by her past judgement and one by what she would now undergo.
+# why P2: when a person who needs a treatment now says she wants it, her present wish defeats both her past directive and the burden, whether or not she seems to enjoy her life.
+# why P3: when she does not ask, the treatment she needs is given unless something on her own side counts against it, and then it is withheld.
+# gives up: P1 is narrowed so that a directive binds only when the person does not now ask for the treatment. It seemed true because in the usual case there is no present wish against the directive, so the directive is the only voice she has.
+# gives up: P2 is kept in a stronger form, because asking is enough and enjoying her life is not needed. It seemed to need enjoyment only because the cases that come to mind put the two together.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

@@ -31,7 +31,8 @@
 # some, a case is one individual, or two where an atom relates them (-i n
 # for n; those the puzzle names are among them), and all that is so of them
 # in the puzzle's atoms, whatever else there may be; ten such facts or
-# fewer.  Theories no such case parts are asked of each other's postulates, those
+# fewer.  Of a question with roles in it (phil/cast) a case is what it asks,
+# with what it gives.  Theories no such case parts are asked of each other's postulates, those
 # in the puzzle's own atoms: one that does not say what the other
 # postulates differs from it, though it takes more individuals to show.
 load std
@@ -79,7 +80,19 @@ awk -F '	' -v 'about='^$"about -v 'people='^$people '
 		next
 	}
 	$1 ~ /^[PAC][0-9]*$/ { said = said " " $3 }
+	/^# (ask|judged|given): / {
+		g = $0; sub(/^# [a-z]+: */, "", g); gsub(/ /, "", g)
+		if(/^# given/) given = given " & " g; else asked[++nq] = g
+		if(/^# ask/) roles = 1
+		next
+	}
 	END {
+		# a question with roles in it says what its cases are made of
+		if(roles && about == "" && people == 0) {
+			for(i = 1; i <= nq; i++) print "atom\t" asked[i] "\t-"
+			if(given != "") print "given\t" given
+			exit
+		}
 		# the individuals the puzzle names: what its atoms are of, and no all or some binds
 		gsub(/[∀∃]/, " all ", said)
 		n = split(said, w, /[^a-z0-9_(),]+/)
@@ -118,6 +131,7 @@ for t in ${tl $args} {
 	n=`{echo $n^' + 1' | calc}
 	awk -F '	' '
 		FILENAME == ARGV[1] && $1 == "atom" { a[++na] = $2 }
+		FILENAME == ARGV[1] && $1 == "given" { given = $2 }
 		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p = p (p == "" ? "" : " ") $1 }
 		FILENAME == ARGV[3] { say[++ns] = $1; what[ns] = $2 }
 		END {
@@ -129,7 +143,7 @@ for t in ${tl $args} {
 					row = row b
 					f = f (i > 1 ? " & " : "") (b ? "" : "!") a[i]
 				}
-				print row "\t" p "\t!(" f ")"
+				print row "\t" p "\t!(" f given ")"
 			}
 			for(k = 1; k <= ns; k++) print "says." say[k] "\t" p "\t" what[k]
 		}' $tmp/atoms $t $tmp/plain > $tmp/q

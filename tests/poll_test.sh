@@ -43,6 +43,7 @@ part() { sed -n "/^# ask $1\$/,/^# end $1\$/p" "$tmp/out" > "$tmp/ask$1"; }
 part 1
 part 2
 part 3
+part 4
 if [ "$(grep -c '^c[12]	judge-[ab]	grasps objects !binds	she let him off$' "$tmp/ask1")" != 4 ]; then
 	echo 'FAIL: two judges of two cases, a line for each'
 	fail=1
@@ -56,21 +57,23 @@ while i < len(s.rstrip()):
 bad = 0
 def no(m):
     global bad; print('FAIL:', m); bad = 1
-if len(asked) != 16: no('%d questions, not 16: 8 for the poll, and 4 each time one fact is asked' % len(asked))
+if len(asked) != 20: no('%d questions, not 20: 8 for the poll, 4 each time one fact is asked, and 4 for a case with roles' % len(asked))
 judged = [a for a in asked if 'You are asked to judge a case' in a]
-if len(judged) != 4: no('%d for a judgement, not 4' % len(judged))
+if len(judged) != 6: no('%d for a judgement, not 6' % len(judged))
 for a in asked:
     if a in judged:
         if 'grasp what' in a or 'lasting harm' in a: no('a judge is told the facts the question turns on')
         if 'Is it so that the promise still gives' not in a: no('a judge is not asked the question')
     elif 'still gives' in a: no('a reader of facts is told what is to be judged')
     if ('Ana' in a) == ('Cal' in a): no('one case, and one only, is put at a time')
+    if '(p' in a or 'made_to' in a: no('a judge is shown the letters of the roles')
     if '->' in a: no('a claim is shown')
 sys.exit(bad)
 P
 want 'c1	judge-b	grasps binds	still owed' 'a fact left open adds nothing (-a)' ask3
 want 'c1	judge-b	grasps binds objects	still owed' 'what a judge says of one more fact is added to its line' ask3
 want 'c2	person:ana	binds' 'and a person'"'"'s line is as it was' ask3
+want 'c1	judge-a	released(p,a) !released(p,b) clear(a) !binds(p)	she let him off' 'a judge asked by plain names answers for the roles' ask4
 want '# c1: no judgement from judge-c' 'a model that never answers is given up' ask2
 if [ $fail != 0 ]; then
 	cat "$tmp/out"

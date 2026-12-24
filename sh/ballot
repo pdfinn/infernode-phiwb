@@ -30,6 +30,8 @@ for f in $args {
 		raise 'fail:no file'
 	}
 }
+cast=/tmp/phil.ballot.^${pid}
+phil/cast ${hd $args} > $cast
 if {~ $#name 0} {
 	awk -F '	' '
 		/^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j) }
@@ -38,7 +40,8 @@ if {~ $#name 0} {
 		END {
 			print "case\tsituation\tquestion\tanswer (yes, no or open)\twhy, in a sentence"
 			for(i = 1; i <= n; i++) print c[i] "\t" text[c[i]] "\tIs it so that " what[j] "?\t\t"
-		}' $args
+		}' $cast
+	rm -f $cast
 } {
 	awk -F '	' -v 'name='^$name '
 		FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j) }
@@ -51,6 +54,7 @@ if {~ $#name 0} {
 			if(a == "") next
 			if(a !~ /^(yes|no|open)$/) { print "# " $1 ": an answer is yes, no or open, not " $4; next }
 			print $1 "\tperson:" name "\t" (a == "yes" ? j : a == "no" ? "!" j : "-") "\t" $5
-		}' $args
+		}' $cast ${tl $args}
+	rm -f $cast
 }
 exit

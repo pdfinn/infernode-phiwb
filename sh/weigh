@@ -19,6 +19,7 @@
 #	t.logic: theory/silent: r9
 #	t.logic: theory/undecided: r9: neither a case nor a proof was found
 #	t.logic: theory/hidden: shared_duty: what it stands for says each: the prover cannot see into it
+#	t.logic: theory/names: P2: it names a, who is only in the cases
 #	t.logic: theory/idle: P6: the other postulates give it
 #	t.logic: theory/idle-term: fitting: without what is said of it every answer is the same
 #	t.logic: theory/bare: P3: it says of the puzzle's atoms what the puzzle does without P3, and no more
@@ -53,7 +54,8 @@
 # phil/read -c can send a theory back to who built it: one that cannot
 # be read or cannot be true, denies a ruling or says nothing of
 # one, cannot be decided of its rulings, hides an every or a some in an
-# atom of its own, is not new, or has a postulate or a
+# atom of its own, names those a question's cases are about (phil/cast),
+# is not new, or has a postulate or a
 # term that does no work.
 load std
 faults=0
@@ -134,7 +136,7 @@ for t in ${tl $args} {
 		}' $puzzle $t $rulings > $tmp/q >[2] $tmp/terms
 		phil/entails $tmp/q $t > $tmp/a >[2=1]
 		awk -F '	' -v 'T='^$t -v 'faults='^$faults '
-		function say(r, m) { if(!faults || r ~ /incoherent|wrong|excludes|silent|idle|hidden/ || r == "undecided" && m !~ /^[PA][0-9]/) print T ": theory/" r ": " m }
+		function say(r, m) { if(!faults || r ~ /incoherent|wrong|excludes|silent|idle|hidden|names/ || r == "undecided" && m !~ /^[PA][0-9]/) print T ": theory/" r ": " m }
 		FILENAME == ARGV[1] && $1 == "term" { if($3) { term[++nt] = $2; mine[$2] = 1 } next }
 		FILENAME == ARGV[4] && $1 == "atom" && $2 !~ /\(/ && $2 in mine {
 			m = tolower($3)
@@ -145,6 +147,15 @@ for t in ${tl $args} {
 			next
 		}
 		FILENAME == ARGV[2] { split($0, w, " "); ans[w[2]] = w[1]; if(w[1] !~ /^entails\/(yes|no|inconsistent|undecided)$/) bad = bad $0 "\n"; next }
+		FILENAME == ARGV[3] && /^# who / { r = $0; sub(/^# who /, "", r); sub(/:.*/, "", r); who[r] = 1; next }
+		FILENAME == ARGV[4] && $1 ~ /^[PA][0-9]+$/ {
+			# its places, less what an all or a some of its own binds
+			g = $3
+			while(match(g, /\([a-z0-9_, ]+\)/)) {
+				k = split(substr(g, RSTART+1, RLENGTH-2), w, /[, ]+/); g = substr(g, RSTART+RLENGTH)
+				for(i = 1; i <= k; i++) if(w[i] in who && $3 !~ ("(all|some|every|each|forall|exists|∀|∃) *" w[i] " *[:.]")) named[$1] = w[i]
+			}
+		}
 		FILENAME == ARGV[3] && $1 ~ /^[PA][0-9]+$/ { cl[++nc] = $1; next }
 		FILENAME == ARGV[4] && $1 ~ /^[PA][0-9]+$/ { p[++np] = $1; next }
 		FILENAME == ARGV[5] && NF >= 3 && $1 !~ /^#/ { cl[++nc] = "=" $1; rul[nc] = $1 ": in the case " $2 " the ruling is " $3; next }
@@ -178,6 +189,7 @@ for t in ${tl $args} {
 				else { say("open", c ": neither it nor its denial follows"); no++; sig = sig "?" }
 			}
 			for(j = 1; coherent > 0 && j <= np; j++) if(yes("i." p[j])) say("idle", p[j] ": the other postulates give it")
+			for(j = 1; j <= np; j++) if(p[j] in named) say("names", p[j] ": it names " named[p[j]] ", who is only in the cases: a postulate is of all or some")
 			for(i = 1; i <= nh; i++) say("hidden", hid[i] ": what it stands for says " how[i] ", and the prover cannot see into it: an atom of individuals would let it (all x: ... or some x: ...)")
 			for(k = 1; coherent > 0 && k <= nt; k++) {
 				same = 1

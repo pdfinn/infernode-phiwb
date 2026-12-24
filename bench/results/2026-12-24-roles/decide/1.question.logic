@@ -1,0 +1,34 @@
+# question: When a person who can no longer decide for herself once competently refused a treatment, and now wants it or is content in her life, should the one who decides for her withhold that treatment?
+# who p: the person who is no longer competent to decide
+# who t: the treatment in question
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+# given: needs(p,t)
+# ask: refused_earlier(p,t)
+# ask: asks_for(p,t)
+# ask: enjoys(p)
+# ask: distressing(t,p)
+# judged: withheld(p,t)
+P1	-	all x: all y: (refused_earlier(x,y) -> withheld(x,y))
+P2	-	all x: all y: ((asks_for(x,y) & enjoys(x)) -> !withheld(x,y))
+# case c1: Dorothy, a retired teacher with advanced dementia, has a kidney infection that a short course of antibiotic pills would cure. Years ago, while competent, she signed a careful, informed directive refusing antibiotics if she became demented. She now asks for "the pills that make it stop hurting" and spends her days happily painting. The pills cause her no pain or distress.
+# case c2: Tomasz, a former miner with dementia, has a blocked bowel that surgery would fix. While competent he signed a clear, informed directive refusing surgery should he become demented. He now asks to have the operation, and he cheerfully enjoys his visits to the allotment; but the surgery and recovery would cause him considerable pain and confusion.
+# case c3: Aiko, once a pharmacist, has dementia and diabetes controlled by daily insulin. While competent she wrote an informed directive refusing all life-prolonging medication if demented. She asks for her injections, which do not trouble her, but she is withdrawn and takes no visible pleasure in anything.
+# case c4: Reginald, a former bus driver with dementia, has a heart rhythm problem that a pacemaker would control. While competent he signed a clear, informed directive refusing such devices if demented. He keeps saying he wants the machine, though he seems joyless and fearful most days, and the fitting and checks would frighten and hurt him considerably.
+# case c5: Fatima, a former seamstress with dementia, has pneumonia that oral antibiotics would cure. While competent she wrote a careful, informed directive refusing antibiotics if she became demented. She says nothing about wanting the medicine either way, enjoys singing with the staff every afternoon, and the tablets cause her no distress.
+# case c6: Henrik, a retired farmer with dementia, has a broken hip that surgery would mend. While competent he signed an informed directive refusing surgery if demented. He does not ask for the operation, he plainly enjoys feeding the home's chickens, and the surgery would cause him considerable pain and agitation.
+# case c7: Lucia, once a nurse, has dementia and a thyroid condition controlled by a daily tablet. While competent she signed a clear, informed directive refusing life-sustaining medication if demented. She expresses no wish for the tablet, takes it without any discomfort, and shows no enjoyment of her days.
+# case c8: Okonkwo, a former engineer with dementia, has kidney failure that dialysis would control. While competent he made a clear, informed written directive refusing dialysis if demented. He does not ask for it, seems unhappy and empty most of the time, and each session leaves him in considerable pain and distress.
+# case c9: Beatrice, a former shopkeeper with dementia, has a bladder infection that antibiotics would cure. She never made any directive about treatment. She asks for the medicine, takes it without distress, and plainly enjoys her garden walks.
+# case c10: Samir, a retired accountant with dementia, has a tumour that surgery would remove. He never made any directive about treatment. He asks to have it out and enjoys watching football, but the surgery and recovery would cause him considerable pain and bewilderment.
+# case c11: Greta, a former librarian with dementia, has pneumonia that antibiotics would cure. She never wrote any directive. She asks for the medicine, which does not trouble her, but she takes no evident pleasure in her life.
+# case c12: Viktor, a former sailor with dementia, has heart failure that a course of intravenous drugs would control. He never wrote any directive. He says he wants the drugs, though he seems joyless, and the drips and needles cause him considerable distress.
+# case c13: Mei, a former cook with dementia, has a skin infection that cream and tablets would cure. She never made any directive. She says nothing either way about the treatment, laughs and enjoys mealtimes, and the treatment causes her no distress.
+# case c14: Desmond, a retired postman with dementia, has a gangrenous foot that amputation would deal with. He never made any directive. He does not ask for the operation, he enjoys his music, and the amputation would cause him considerable pain and terror.
+# case c15: Ingrid, a former violinist with dementia, has anaemia that monthly iron infusions would control. She never made any directive. She does not ask for the infusions, which cause her no distress, and she shows no enjoyment in anything.
+# case c16: Paolo, a former baker with dementia, has a lung infection that hospital treatment with a ventilator would cure. He never made any directive. He does not ask for treatment, seems miserable most days, and the ventilation would cause him considerable fear and pain.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=d0879837d2c3 date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,63 @@
+#!/dis/sh.dis
+# phil/cast question - a question with roles in it, as its judges are asked it.
+#
+# A question (phil/vary) may have atoms of individuals, so that a theory
+# of every promise can be held to what is judged of one.  Its cases then have
+# the same roles, each with a letter for a name, and it says which atoms
+# are asked of whom:
+#
+#	# who p: the promise
+#	# who a: the one the promise was made to
+#	atom	made_to(x,y)	x was made to y
+#	atom	released(x,y)	y has let the maker of x off it
+#	atom	binds(x)	x gives its maker a reason to keep it
+#	# given: made_to(p,a)
+#	# ask: released(p,a)
+#	# judged: binds(p)
+#
+# This prints it with a plain atom for each thing asked, the roles
+# in words in what it stands for:
+#
+#	atom	released(p,a)	the one the promise was made to has let the maker of the promise off it
+#
+# and the judged line, what is given and the cases.  A question with no roles is
+# printed as it is.  phil/poll, rulings, ballot and refine read a
+# question through this.
+load std
+if {! ~ $#* 1} {
+	echo 'usage: phil/cast question' >[1=2]
+	raise fail:usage
+}
+if {! grep -s '^# who ' $1} {
+	cat $1
+} {
+	awk -F '	' '
+		# the text with each word that is a place replaced by who is in it
+		function fill(s, places, args,   np, p, w, i, out, t) {
+			np = split(places, p, ","); split(args, w, ",")
+			while(match(s, /[A-Za-z0-9_]+/)) {
+				t = substr(s, RSTART, RLENGTH)
+				for(i = 1; i <= np; i++) if(t == p[i]) { t = who[w[i]]; break }
+				out = out substr(s, 1, RSTART-1) t
+				s = substr(s, RSTART+RLENGTH)
+			}
+			return out s
+		}
+		function inside(s) { if(s !~ /\(/) return ""; sub(/^[^(]*\(/, "", s); sub(/\).*/, "", s); return s }
+		function name(s) { sub(/\(.*/, "", s); return s }
+		function put(g) { print "atom\t" g "\t" fill(what[name(g)], places[name(g)], inside(g)) }
+		function rest(s) { sub(/^# [a-z]+: */, "", s); gsub(/ /, "", s); return s }
+		/^# who / { r = $0; sub(/^# who /, "", r); n = r; sub(/:.*/, "", n); sub(/^[^:]*: */, "", r); who[n] = r; next }
+		$1 == "atom" { gsub(/ /, "", $2); what[name($2)] = $3; places[name($2)] = inside($2); next }
+		/^# ask: / { ask[++na] = rest($0); next }
+		/^# judged: / { j = rest($0); next }
+		/^# (question|given|case|refined)/ { line[++nl] = $0 }
+		END {
+			for(i = 1; i <= nl; i++) if(line[i] ~ /^# question/) print line[i]
+			for(i = 1; i <= na; i++) put(ask[i])
+			put(j)
+			print "# judged: " j
+			for(i = 1; i <= nl; i++) if(line[i] !~ /^# question/) print line[i]
+		}' $1
+}
+exit

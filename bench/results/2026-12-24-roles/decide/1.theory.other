@@ -1,0 +1,13 @@
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+# name: a flourishing present self outweighs both a past refusal and passing distress
+P1	-	all x: all y: (needs(x,y) -> (withheld(x,y) <-> ((refused_earlier(x,y) & !(asks_for(x,y) & enjoys(x))) | (distressing(y,x) & !asks_for(x,y) & !enjoys(x)))))
+# why P1: A needed treatment ought to be withheld exactly when one of two things holds. The first is that an earlier competent refusal stands with no asking, flourishing present self to override it. The second is that the treatment would cause great distress to someone who neither asks for it nor has a life she plainly enjoys. An earlier self speaks for a later one only when the later self lacks a settled will and good of her own, and a life worth continuing justifies passing pain.
+# gives up: claim P1 is narrowed, so that a directive binds unless the person now asks for the treatment and plainly enjoys her life. It seemed true without exception because in most cases the demented person neither asks nor flourishes, so nothing contests the directive.
+# keeps: claim P2 follows for needed treatments, because asking together with enjoyment defeats both the refusal and the weight of distress.
+# new verdict: someone who made no directive, does not ask, plainly enjoys her life, and would find the treatment distressing ought not to have it withheld, because her flourishing life outweighs the distress; the rival withholds it. Someone who refused by directive, now asks, and is joyless ought to have it withheld.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

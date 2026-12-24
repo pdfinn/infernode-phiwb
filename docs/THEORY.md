@@ -9,6 +9,7 @@ like any other.
 |---|---|---|
 | `phil/puzzled` | no | whether claims are a puzzle: they cannot all be true, and giving up any one saves the rest |
 | `phil/vary` | yes | the question behind a puzzle in general terms, the facts an answer might turn on, and sixteen cases; `-a` more cases, of combinations wanting |
+| `phil/cast` | no | a question with roles in it, in the words its judges are asked |
 | `phil/poll` | yes | each case judged by several judges, alone, blind to the theory, the facts it turns on, the other cases and each other |
 | `phil/rulings` | no | rulings, by rule, from what the judges said; what they dispute; and cases torn: alike in every fact and judged differently |
 | `phil/refine` | yes | where cases are torn, the fact the question wants |
@@ -93,6 +94,31 @@ From [the first trials](../bench/RESULTS.md#building-theories-24-december-2026):
    is bound" and "some one of them is" as two plain claims, and the
    whole difficulty is between those. A rule now sends such an atom back.
 
+## Roles: holding "every" to a case
+
+A theory says what holds of every promise; a judge judges one. A question can
+join them (`phil/vary -w`, or its writer's choice): its atoms are of
+individuals, and it says who is in every case, what is given of them, and what
+is asked of whom.
+
+    # who p: the promise
+    # who a: the one the promise was made to
+    # who b: the one who made the promise
+    atom	made_to(x,y)	x was made to y
+    atom	released(x,y)	y has said that x need not be kept
+    atom	binds(x)	x still gives the one who made it a reason to keep it
+    # given: made_to(p,a)
+    # ask: released(p,a)
+    # ask: released(p,b)
+    # judged: binds(p)
+
+`phil/cast` puts the words together for a judge ("the one the promise was
+made to has said that the promise need not be kept"), who never sees a letter.
+`phil/rulings` puts the letters back, and `phil/weigh` asks the prover
+whether a theory of all x gives the ruling on p. A theory may not name
+p, a or b (`theory/names`): what is right of one must be right of whoever
+stands where that one does.
+
 ## What it cannot do yet
 
 - Theories of all and some are compared by the cases of one individual, or
@@ -102,9 +128,8 @@ From [the first trials](../bench/RESULTS.md#building-theories-24-december-2026):
   deciding; the tools then say undecided. "Everyone relies on someone, and
   reliance never comes round" is true only of endlessly many, which no
   trying of cases finds.
-- Cases are judged about one situation at a time, in plain atoms
-  (`phil/vary`), so a theory of every promise is not yet held to rulings that the
-  judges made. Rulings with individuals in them are written by hand.
+- A question with roles in it has the same roles in every case, four at most. What
+  a theory says of a case with another party in it is not yet asked.
 - The judges are language models. They agree with themselves and largely
   with each other, which may be a habit they share. Until people have judged
   the same cases, a ruling is what these models would say.

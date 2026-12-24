@@ -179,6 +179,8 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .B -m
 .I model
 ] [
+.B -w
+] [
 .B -a
 .I rulings
 ]
@@ -187,8 +189,11 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .br
 .B phil/varied
 [
-.B -f
+.B -w
 ]
+.I question
+.br
+.B phil/cast
 .I question
 .br
 .B phil/poll
@@ -288,6 +293,8 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I model
 ] [
 .B -c
+] [
+.B -w
 ]
 .B -o
 .I dir subject
@@ -853,10 +860,34 @@ sixteen cases
 With
 .B -a
 the same question with new cases, of combinations that have no ruling first.
+With
+.B -w
+the question has roles in it: atoms of individuals, who is in every case
+.RB ( "# who p: the promise" ),
+what holds of them in all
+.RB ( "# given: made_to(p,a)" ),
+and which atoms are asked of whom
+.RB ( "# ask: released(p,a)" ),
+so that a theory of every one can be held to what is judged of one.
 .TP
 .B phil/varied
 Whether a file is such a question; the checker for
 .IR vary .
+With
+.BR -w ,
+one without roles is at fault.
+.TP
+.B phil/cast
+A question with roles, as its judges are asked it: a plain atom for each thing asked,
+the roles in words in what it stands for.
+A question without roles is printed as it is.
+.IR Poll ,
+.IR rulings ,
+.IR ballot ,
+.I refine
+and
+.I vary
+read a question through it.
 .TP
 .B phil/poll
 Each case judged by each model at
@@ -973,6 +1004,9 @@ is what neither a case nor a proof settled, and
 .B theory/hidden
 an atom of its own whose meaning has an every or a some in it, which the
 prover cannot see into.
+.B theory/names
+is a postulate that names one of those a question's cases are about, where
+a theory is of all or some.
 .B theory/bare
 is one that says of the puzzle's atoms what the puzzle does with one claim
 struck out, and no more.
@@ -1023,7 +1057,9 @@ a file, finds a puzzle (the instructions are
 .BR /lib/phil/puzzle ),
 has cases judged
 .RB ( -c :
-does not), two rulings in three given to the builders and the third kept to
+does not;
+.BR -w :
+of a question with roles in it), two rulings in three given to the builders and the third kept to
 try the theories on, has theories built and one more that must differ, weighs them and sets
 them against each other, and looks for the next puzzle in what they leave
 unsettled,

@@ -58,6 +58,7 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/verdict` | which of two positions (or, with `-a`, any pair) the rules refute, and a certificate for each refutation: the argument, each premise traced to its sentence, `prove`'s tableau proof, TPTP, and the clauses with `phil/sat`'s DRAT proof checked by `phil/drat`; `tools/verify-certificate` checks a certificate outside InferNode, by Z3 and a proof check of its own, trusting nothing of `prove`'s |
 | `phil/puzzled` | whether claims are a puzzle: they cannot all be true, and giving up any one saves the rest ([docs/THEORY.md](docs/THEORY.md) for this and those down to `phil/wander`) |
 | `phil/vary` | the question behind a puzzle in general terms, the facts an answer might turn on, and cases to hold it to |
+| `phil/cast` | a question whose cases have roles in them (the one promised, the promise), in the words its judges are asked, so that a theory of every promise can be held to rulings on one |
 | `phil/poll` | those cases judged by several judges, each alone and blind to the theory, the facts it turns on and each other |
 | `phil/rulings` | rulings, by rule, from what the judges said; what they dispute; and cases alike in every fact and judged differently, which show a concept is wanting |
 | `phil/refine` | the fact such cases show the question wants |

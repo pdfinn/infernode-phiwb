@@ -39,5 +39,26 @@ P2<TAB>-<TAB>formula
 - In each case say plainly, in ordinary words, how it stands with every
   one of the facts, and nothing of how it should be judged. Do not use
   the atoms' names. No case may be a story from the literature.
+- Where the puzzle is about every one or some one of a kind, or about
+  what people owe or are to one another, put the question so that a
+  theory can speak of all of them: atoms of individuals, and roles.
+  Every case then has the same roles, each a letter:
+  # who p: the promise
+  # who a: the one the promise was made to
+  atom<TAB>made_to(x,y)<TAB>x was made to y
+  atom<TAB>released(x,y)<TAB>y has said that x need not be kept
+  atom<TAB>binds(x)<TAB>x gives its maker a reason to keep it
+  # given: made_to(p,a)
+  # ask: released(p,a)
+  # judged: binds(p)
+  P1<TAB>-<TAB>all x: all y: ((made_to(x,y) & released(x,y)) -> !binds(x))
+  "# given:" is what holds of the roles in every case. "# ask:" lines,
+  from three to six, are the facts a case can have or lack, and what is
+  said of facts above goes for them; one atom may be asked of two of
+  the roles. Every atom must be given, asked or judged. The words of a
+  role are put into those of an atom for the ones who judge ("the one
+  the promise was made to has said that the promise need not be kept"), so
+  write them to read well together. The cases do not use the letters, but it
+  must be plain in each who has which role.
 - Formulas use ! (not), & (and), | (or), -> (if ... then), <-> (if and
   only if) and parentheses.

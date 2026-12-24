@@ -22,6 +22,9 @@
 # wrongly: no theory in its terms could give both.  Then the counts:
 # rulings/cases, rulings, person (settled by people), disputed, unclear, torn,
 # combinations (of facts, that have a ruling), yes and no.
+#
+# What a question with roles gives of every case (# given: made_to(p,a))
+# is put with the facts of each ruling.
 load std
 out=()
 args=$*
@@ -40,6 +43,8 @@ for f in $args {
 	}
 }
 > $out {}
+cast=/tmp/phil.rulings.^${pid}
+phil/cast ${hd $args} > $cast
 awk -F '	' -v 'out='^$out '
 	function say(k, m) { print ARGV[2] ": rulings/" k ": " m }
 	# yes 1, no 0, split or open, among people if any has spoken
@@ -54,6 +59,7 @@ awk -F '	' -v 'out='^$out '
 		return "open"
 	}
 	FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j); next }
+	FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); given = given g " & "; next }
 	FILENAME == ARGV[1] && $1 == "atom" { a[++na] = $2; next }
 	FILENAME == ARGV[1] && /^# case / { split($0, w, " "); id = w[3]; sub(/:$/, "", id); cs[++nc] = id; next }
 	FILENAME == ARGV[2] && NF >= 3 && $1 !~ /^#/ {
@@ -93,7 +99,7 @@ awk -F '	' -v 'out='^$out '
 				if(!(f in said)) { said[f] = 1; say("torn",  substr(at[f, 1], 2) " and" at[f, 0] ": alike in every fact (" f "), and judged differently") }
 				continue
 			}
-			print c "\t" f "\t" (val[c] ? "" : "!") j > out
+			print c "\t" given f "\t" (val[c] ? "" : "!") j > out
 			good++; if(val[c]) ny++
 			if(!(f in comb)) { comb[f] = 1; ncomb++ }
 		}
@@ -106,5 +112,6 @@ awk -F '	' -v 'out='^$out '
 		print ARGV[2] ": rulings/combinations " ncomb+0
 		print ARGV[2] ": rulings/yes " ny+0
 		print ARGV[2] ": rulings/no " good-ny
-	}' $args
+	}' $cast ${tl $args}
+rm -f $cast
 exit

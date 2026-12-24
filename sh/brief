@@ -29,6 +29,15 @@ said=/tmp/phil.brief.^${pid}
 phil/prove -e $said | sed -n 's/^.*argue\/says: (P[0-9]+): reads "(.*)"$/\1: \2/p'
 rm -f $said
 echo
+if {grep -s '^# who ' $question} {
+	echo 'In every case, the letters stand for:'
+	echo
+	sed -n 's/^# who /- /p' $question
+	sed -n 's/^# given: /- in every case: /p' $question
+	echo
+	echo 'A theory says what holds of all and some, and does not name them.'
+	echo
+}
 echo 'These cases have been judged, each by several judges who saw no other case and no theory. A theory answers for every one:'
 echo
 awk -F '	' '

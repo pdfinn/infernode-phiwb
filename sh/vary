@@ -1,5 +1,5 @@
 #!/dis/sh.dis
-# phil/vary [-m model] -o question puzzle
+# phil/vary [-m model] [-w] -o question puzzle
 # phil/vary [-m model] -a rulings -o more question - the question behind a puzzle, in
 # general terms, and cases to hold an answer to.  The puzzle is a logic
 # file (phil/puzzled) or a text.  The question is a logic file: atoms, one
@@ -14,17 +14,24 @@
 #	phil/poll more >> verdicts
 #	grep '^# case' more >> question
 #
+# -w has it put with roles (phil/cast), so that theories can be of every one
+# and some one; without it that is left to who writes it.
+#
 # It gives no verdicts: phil/poll has the cases judged.
 load std
 m=()
 out=()
 rulings=()
+w=()
 args=$*
 while {~ ${hd $args} -*} {
 	opt=${hd $args}
 	args=${tl $args}
 	if {~ $opt -m} {
 		m=(-m ${hd $args})
+	} {~ $opt -w} {
+		w=-w
+		args=(-w $args)
 	} {~ $opt -a} {
 		rulings=${hd $args}
 	} {~ $opt -o} {
@@ -35,10 +42,19 @@ while {~ ${hd $args} -*} {
 	args=${tl $args}
 }
 if {! ~ $#args 1 || ~ $#out 0} {
-	echo 'usage: phil/vary [-m model] [-a rulings] -o question puzzle' >[1=2]
+	echo 'usage: phil/vary [-m model] [-w] [-a rulings] -o question puzzle' >[1=2]
 	raise fail:usage
 }
+wants=()
+if {~ $w -w} {
+	wants=' -w'
+}
+phil/cast $args > $out^.cast
 {
+	if {~ $w -w} {
+		echo 'Put this one with atoms of individuals and roles.'
+		echo
+	}
 	grep -v '^# read ' $args
 	if {! ~ $#rulings 0} {
 		awk -F '	' '
@@ -53,10 +69,10 @@ if {! ~ $#args 1 || ~ $#out 0} {
 					for(i = m; i >= 1; i--) { s = (x % 2 ? "" : "!") f[i] (s == "" ? "" : " & ") s; x = int(x / 2) }
 					if(had[s] < 2) print (had[s] ? "one: " : "wanting: ") s
 				}
-			}' $args $rulings
+			}' $out^.cast $rulings
 	}
 } > $out^.asked
-phil/read $m -c phil/varied -o $out /lib/phil/vary $out^.asked
+phil/read $m -c 'phil/varied'^$"wants -o $out /lib/phil/vary $out^.asked
 s=$status
-rm -f $out^.asked
+rm -f $out^.asked $out^.cast
 exit $s

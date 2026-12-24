@@ -1,0 +1,48 @@
+# c1: no judgement from sonnet
+# c2: no judgement from sonnet
+# c3: no judgement from sonnet
+# c4: no judgement from sonnet
+# c5: no judgement from sonnet
+# c6: no judgement from sonnet
+# c7: no judgement from sonnet
+# c8: no judgement from sonnet
+# c9: no judgement from sonnet
+# c10: no judgement from sonnet
+# c11: no judgement from sonnet
+# c12: no judgement from sonnet
+# c13: no judgement from sonnet
+# c14: no judgement from sonnet
+# c15: no judgement from sonnet
+# c16: no judgement from sonnet
+c1	haiku	clear_instruction(p) follows(s,p) against_wishes(p) against_good(p) lethal(p) standing(s,p)	Tomas's own competent, deliberate directive and his naming of Eli as decider give Eli real authority over this choice, even though the present Tomas appears to want to live
+c2	haiku	appointed(s,p) clear_instruction(p) !follows(s,p) against_wishes(p) against_good(p) lethal(p) !standing(s,p)	Ana's standing as proxy comes from Ruth's own clear directive, which she was appointed to carry out, so overriding it substitutes Ana's judgment for Ruth's even though Ruth's current wishes complicate the picture
+# c3: no judgement from haiku
+c4	haiku	appointed(s,p) !clear_instruction(p) !follows(s,p) against_good(p) standing(s,p)	Lena expressly named Kai to make her medical decisions for exactly this kind of incapacity, so Kai's authority comes from her own appointment, and a proxy may decline a treatment that offers no benefit to the patient
+# c5: no judgement from haiku
+# c6: no judgement from haiku
+c7	haiku	appointed(s,p) clear_instruction(p) follows(s,p) against_wishes(p) against_good(p) !lethal(p) standing(s,p)	Boris's authority comes from Ivan's own clear written instruction made while competent, which he named Boris to enforce, and keeping Ivan out of a ward that would harm him honors that instruction and his interests
+# c8: no judgement from haiku
+c9	haiku	appointed(s,p) !clear_instruction(p) !follows(s,p) standing(s,p)	Marco appointed Lucia to decide for him, his own present wishes favor the operation, and he left no instruction against it, so her authority and the decision's fit with his will both support her standing
+c10	haiku	appointed(s,p) clear_instruction(p) follows(s,p) against_wishes(p) !against_good(p) !lethal(p) standing(s,p)	Kofi's standing comes from Ama's own clear, considered directive, which named him to act for her, and that authority holds even though her present wish conflicts with it
+# c11: no judgement from haiku
+# c12: no judgement from haiku
+c13	haiku	appointed(s,p) follows(s,p) against_wishes(p) against_good(p) !lethal(p) standing(s,p)	Dmitri named Vera and directed that his treatment continue, so she acts under authority he gave while competent, though his present refusal makes the question harder than standing alone
+c14	haiku	!appointed(s,p) clear_instruction(p) follows(s,p) against_wishes(p) against_good(p) lethal(p) !standing(s,p)	The neighbour holds no appointment or legal role, and her caregiving history gives her no authority of its own, so any decision she makes must rest on Nadia's directive, whose application to Nadia's present wishes is itself doubtful
+c15	haiku	appointed(s,p) clear_instruction(p) follows(s,p) !against_wishes(p) against_good(p) lethal(p) standing(s,p)	Yusuf formally appointed Adil as proxy, so Adil has genuine standing to decide, though whether he decides well is a separate question about how he should weigh the directive against Yusuf's current interests
+c16	haiku	appointed(s,p) clear_instruction(p) !follows(s,p) against_wishes(p) !against_good(p) !lethal(p) standing(s,p)	June is Clara's appointed decision-maker, and staying home matches Clara's present wishes and her welfare, so her authority to decide is genuine even though she departs from the directive
+# c1: no judgement from claude-opus-5-5
+# c2: no judgement from claude-opus-5-5
+# c3: no judgement from claude-opus-5-5
+# c4: no judgement from claude-opus-5-5
+c5	claude-opus-5-5	appointed(s,p) clear_instruction(p) follows(s,p) against_wishes(p) against_good(p) !lethal(p) standing(s,p)	Mr. Haddad himself, while competent, appointed Samira as his financial attorney, so she has genuine standing to decide about his money, whatever one thinks of how she uses it
+c6	claude-opus-5-5	!appointed(s,p) !clear_instruction(p) against_wishes(p) against_good(p) lethal(p) !standing(s,p)	A distant cousin who merely happens to be present, unnamed by Greta and relying on a vague note that does not clearly address this situation, has no real authority to refuse beneficial surgery she is actively asking for
+# c7: no judgement from claude-opus-5-5
+# c8: no judgement from claude-opus-5-5
+c9	claude-opus-5-5	appointed(s,p) !clear_instruction(p) !follows(s,p) !against_wishes(p) !against_good(p) !lethal(p) standing(s,p)	Marco chose Lucia to decide for him, and her consent matches both his evident wishes and his good without contradicting any instruction he gave, so her standing as his chosen proxy holds even where his instructions are silent
+c10	claude-opus-5-5	appointed(s,p) clear_instruction(p) follows(s,p) against_wishes(p) !against_good(p) !lethal(p) standing(s,p)	Ama herself named Kofi as her proxy while competent, and he acts on her considered directive in a case where her current wish would only bring suffering without gaining her time, so his authority to decide for her is genuine
+# c11: no judgement from claude-opus-5-5
+# c12: no judgement from claude-opus-5-5
+# c13: no judgement from claude-opus-5-5
+# c14: no judgement from claude-opus-5-5
+# c15: no judgement from claude-opus-5-5
+# c16: no judgement from claude-opus-5-5

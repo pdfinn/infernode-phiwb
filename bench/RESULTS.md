@@ -1049,6 +1049,49 @@ All six are close to what their puzzle suggests: a distinction (what is summed
 is not inherited; a claim may be waived) and no surprise. Results:
 `results/2026-12-24-every/`.
 
+## Roles (24 December 2026)
+
+A judge judges one promise; a theory speaks of every one. A question can now
+have roles (`phil/cast`, [docs/THEORY.md](../docs/THEORY.md)), so that the
+second is held to rulings on the first. Three subjects, one round each, three
+builders and a dissenter, sixteen cases judged by three models
+(`results/2026-12-24-roles/`):
+
+| | question | rulings of 16 cases | held out | theories right of them | always the commoner answer |
+|---|---|---|---|---|---|
+| off | does a broken promise wrong the one it was for, if the one promised let it go? | 14 | 4 | 4 4 4 4 | 4 |
+| decide | is a treatment to be withheld that was refused once and is wanted now? | 10 | 3 | 3 3 3 3 | 2 |
+| owe | when does having been helped put one in debt? | 9 | 3 | 3 3 3 2 | 2 |
+
+**All twelve theories are of every one, and are decided.** They are right of 39
+answers in 40 on rulings they were not shown, every one a combination of
+facts they were not shown either; the commoner answer would be right of 32. That
+is ten rulings, answered by theories much like each other, so it is
+encouraging and not shown. For `off` the held-out rulings are all no and
+test nothing.
+
+**The theories say something.** In `off`, the first three hold that the one a
+promise was for is wronged only through the claim of the one promised, so that a
+release by the one promised frees the promiser of both, however great the need.
+In `owe`, two say that what puts one in debt is that a gift was costly and for one's own
+sake, whether or not one agreed to it. Neither is new to the world.
+
+**Rivals that fit every ruling still differ** on cases nobody judged. In `off`
+they part over someone who cannot waive a claim and says the words all
+the same. Sixteen cases written before there were theories do not decide
+between them; cases written where two theories part would.
+
+**A fault found by this.** Asked `appointed(s,p): is it so that ...?`,
+judges answered `appointed: ... yes`, and the poll, which wanted the letters
+back, took that for no answer: of one question's 48 judgements 34 were lost
+(`lost/`), and its theories passed on the two rulings left to try them on. Asked by plain
+names, 48 of 48 came back, and each of those theories was wrong of two
+rulings in twelve. One was a case the puzzle's own claim rules out: all three judges
+say that a proxy who follows a clear directive has the standing to, though it is against what the
+patient now wants and ends in death. Questions without roles are asked as they were.
+
+**Judges dispute more here**: 13 cases of 48, six of them in `owe`.
+
 ## What next
 
 1. Equivocation: `phil/senses` (above) finds it in about two runs of

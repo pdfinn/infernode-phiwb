@@ -1,0 +1,17 @@
+atom	gave(x,y)	x gave y something, whether care, work or goods
+atom	owes(x,y)	x owes y something in return for what y gave x
+atom	consented(x,y)	x agreed, before receiving it, to receive what y gave x
+atom	benefited(x,y)	what y gave x helped x greatly
+atom	costly(x,y)	giving x what y gave cost y a great deal of time, money or effort
+atom	for_sake(x,y)	y gave what y gave mainly for x's own good rather than for y's own ends
+# name: owed gratitude as answer to costly kindness
+atom	kindness(x,y)	y gave x something at real cost to y, mainly for x's own good: y set out to help x and paid a great deal in time, money or effort to do it
+P1	-	all x: all y: (kindness(x,y) <-> (for_sake(x,y) & costly(x,y)))
+P2	-	all x: all y: (owes(x,y) -> (benefited(x,y) & kindness(x,y)))
+P3	-	all x: all y: ((gave(y,x) & benefited(x,y) & kindness(x,y)) -> owes(x,y))
+# why P1: a kindness takes two things together: the giver aimed at the receiver's good, and the giver paid heavily to reach it.
+# why P2: a return is owed only for a kindness that actually reached its aim. A giver who served their own ends, who gave cheaply, or whose aim missed has no claim, however welcome or agreed-to the gift was.
+# why P3: a costly kindness that greatly helped the receiver calls for a return even if it was never asked for. Refusing to answer it treats real sacrifice made for one's sake as nothing.
+# gives up: claim P1, that consent is necessary. It seemed true because it holds in exchanges between self-interested parties, such as sellers, offers and trials, where nothing but agreement could ground a debt. P2 already denies a debt in such cases on other grounds.
+# gives up: claim P2 is kept only in a narrower form, which adds that the gift was given for the receiver's sake. It seemed true because great help bought at great cost is usually given out of care. Where it is not, as with the council's kerb or the drug trial, no debt is felt.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

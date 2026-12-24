@@ -25,6 +25,11 @@ for a in harms objects {
 	phil/poll -a $a data/poll/question.logic data/poll/verdicts
 }
 echo '#' end 3
+echo '#' ask 4
+sed '/^# case c[2-9]/d' data/roles/question.logic > /tmp/poll.roles
+phil/poll /tmp/poll.roles
+rm -f /tmp/poll.roles
+echo '#' end 4
 unmount /mnt/judge
 llmsrv -b openai -u http://127.0.0.1:^$hang^/v1 -M judge-c
 echo '#' ask 2
