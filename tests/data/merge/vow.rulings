@@ -1,0 +1,2 @@
+c1	vowed(v,w) & !released(v,w)	held(v,w)
+c3	vowed(v,w) & released(v,w)	!held(v,w)

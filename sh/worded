@@ -1,0 +1,36 @@
+#!/dis/sh.dis
+# phil/worded logicfile - its claims (P1, P2, ...) in words, a line each, from
+# what its atoms stand for:
+#
+#	P1: for every X, for every Y, if X lent Y a thing, then Y must give the thing back to X
+#
+# by phil/prove -e, with the individuals a claim is of all or some of (x, y, z) in
+# capitals: what an atom stands for says x and y too, for its places, and
+# prove -e puts one in after the other, so that must_return(y,x) came out as
+# x giving the thing back to x.
+load std
+if {! ~ $#* 1} {
+	echo 'usage: phil/worded logicfile' >[1=2]
+	raise fail:usage
+}
+file=$1
+said=/tmp/phil.worded.^${pid}
+# (prove -e reads an argument: the first claim stands in for a conclusion)
+awk -F '	' '
+	$1 ~ /^P[0-9]+$/ {
+		f = $3; o = ""
+		while(match(f, /[A-Za-z0-9_]+/)) {
+			w = substr(f, RSTART, RLENGTH)
+			o = o substr(f, 1, RSTART - 1) (w ~ /^[xyz]$/ ? toupper(w) : w)
+			f = substr(f, RSTART + RLENGTH)
+		}
+		f = o f
+		print $1 "\t" $2 "\t" f
+		if(first == "") first = f
+		next
+	}
+	{ print }
+	END { if(first != "") print "C\t-\t" first }' $file > $said
+phil/prove -e $said | sed -n 's/^.*argue\/says: (P[0-9]+): reads "(.*)"$/\1: \2/p'
+rm -f $said
+exit

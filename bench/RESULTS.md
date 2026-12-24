@@ -1202,7 +1202,7 @@ the rulings as a theory. Scored on the same cases:
 
 | sixteen rulings, chosen | theories | the shortest rule | rules that some theory had exactly | that the shortest rule was |
 |---|---|---|---|---|
-| where the theories part | 79% | 84% | 8 of 18 | 10 of 18 |
+| where the theories part | 79% | 85% | 8 of 18 | 10 of 18 |
 | at random | 87% | 95% | 12 of 18 | 15 of 18 |
 | two of each | 94% | 100% | 16 of 18 | 18 of 18 |
 
@@ -1226,6 +1226,60 @@ does beside what the theories do.
 **Choosing cases by rules that may miss a ruling is not worth having.** In a simulation with no model, 200 rules and 20 rulings, it
 gained under half a case in 32 at any rate of wrong rulings. The wrong rulings themselves
 cost far more: with none the shortest rule was the hidden one 99 times in 100, with one ruling in ten wrong 35.
+
+**With wrong rulings the choice of cases still helps.** Ten more rules with about one ruling in ten wrong
+(`WRONG=10`): with sixteen rulings the theories were right of 79% where half the cases
+were chosen by `phil/rules`, and of 72% with random ones, better on eight rules and worse on two; the shortest
+rule of 82% and 77%.
+
+## What carries over (24 December 2026)
+
+A rule that sorts one question's cases can be found by search, and does as well on rulings held
+out. It has nothing to say of another question. So the test of a theory's
+reasons is a question it was not made for. `phil/carry` shows a model the theory and the new question's
+terms, with no case, and has it write only links between the two. Links that
+answer the question by themselves are sent back, by the prover, and what the theory then says of
+cases already judged is the prover's to find. As a control the theory is also carried turned round, saying the contrary of what it
+did of its own question: a model that bends the links until the answers please it would do so for that one too.
+
+Ten questions, 34 pairs of related ones (`tools/carry.py`, `results/2026-12-24-carry/`), 425 rulings:
+
+| carried | right | wrong | nothing to say | pairs it spoke in |
+|---|---|---|---|---|
+| the theory | 35 | 8 | 382 | 8 of 34 |
+| the theory turned round | 10 | 23 | 392 | 5 of 34 |
+| the shortest rule in its place | 50 | 8 | 367 | 6 of 34 |
+
+**The test measures something.** Turned round, a theory is mostly wrong where it speaks. The translator does not make
+it say what pleases: asked to apply a theory of gratitude to broken promises it linked what there was to link, and the prover
+found it silent.
+
+**A theory of one question says nothing of its neighbours,** in 26 pairs of 34, and where it speaks it does no better than the shortest rule.
+Most of what carried is between two near versions of a question, whether one can know by trusting a better
+source (19 of the 35).
+
+**Theories of many questions were patchworks.** `phil/merge` makes several questions one. Asked for a theory of seven of eight
+questions at a time, builders gave sixteen, right of every ruling (78 to 92), in 8 to 16
+postulates, and with a notion of their own, a claim or a bond, used in several questions. That looks like unity and was not: in
+the two looked at, no postulate did any work in more than one question. The notion was a name for what each settled separately. Carried to the
+eighth question they were right of 6 rulings, wrong of 1 and silent of 195, and turned round 11, 4 and 187.
+
+So `phil/weigh` now looks for a law: a postulate that speaks only of the theory's own notions, three or
+more, and that rulings of two questions or more hang on. A theory with none is a patchwork and goes back to its builder.
+Asked for that, a builder gave this of three questions, whether the one a promise was for is wronged when it
+is let go, when a kindness is owed for, and whether a promise binds one who can no longer
+release it (`theory.off-owe-promise`):
+
+> P1: one has a live claim on another if and only if the claim has a ground and has not been discharged.
+
+It is right of all 46 rulings, and rulings of all three questions hang on P1. What grounds a claim, and
+what discharges it, is said for each: a gift grounds one if it was a great help at great cost for the receiver's own
+sake, and one never agreed to is discharged from the start; a promise always does, until one who understands
+what release means, and has standing, gives it.
+
+`phil/prove -e` puts a claim in words by putting in one individual after another, so that must_return(y,x) read as x
+giving a thing back to x. Two of the questions above (`forgive`, `later`) had claims put to builders so, beside the
+right atoms and cases. `phil/worded` now does it for builders without that fault.
 
 ## What next
 

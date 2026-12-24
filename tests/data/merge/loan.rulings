@@ -1,0 +1,2 @@
+c1	lent(l,b) & released(l,b)	!must_return(b,l)
+c2	lent(l,b) & !released(l,b)	must_return(b,l)

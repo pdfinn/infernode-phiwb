@@ -1,0 +1,38 @@
+# phil/carried: what is wrong with links between a theory and a question it was
+# not made for; and phil/carry with a stand-in for the reader: the terms
+# both have by one name kept apart, the theory turned round, and what the
+# prover finds the theory says of the question's cases
+load std
+d=data/carry
+{phil/carry -o /tmp/ca.out $d/none $d/question.logic} >[2=1]
+{
+	mkdir -p /tmp/stand
+	pctl forkns
+	{
+		echo '#!/dis/sh.dis'
+		echo load std
+		echo 'a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; cp /tmp/ca.good ${hd ${tl $a}}'
+		echo exit
+	} > /tmp/stand/read
+	chmod 755 /tmp/stand/read
+	cp $d/good /tmp/ca.good
+	bind -b /tmp/stand /dis/phil
+	phil/carry -o /tmp/ca.out $d/theory $d/question.logic
+	phil/carry -x owes -o /tmp/ca.turned $d/theory $d/question.logic
+}
+{phil/carry -x nothing -o /tmp/ca.nothing $d/theory $d/question.logic} >[2=1]
+cat /tmp/ca.out.asked
+echo '== put'
+grep '^(P|A|# name)' /tmp/ca.out
+echo '== turned'
+grep '^P' /tmp/ca.turned
+for t in out turned {
+	phil/weigh -r $d/rulings $d/question.logic /tmp/ca.^$t | grep '/(answers|coherent|right|wrong|silent) [^ ]*$'
+}
+echo '== links'
+for l in good none postulate unread answers excludes incoherent {
+	echo '..' $l
+	phil/carried /tmp/ca.out.theory $d/question.logic $d/$l
+}
+rm -rf /tmp/stand
+rm -f /tmp/ca.*

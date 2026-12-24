@@ -1,0 +1,27 @@
+# phil/merge: two questions as one, an atom both have by one name kept apart, the
+# cases and claims numbered through; and phil/weigh with rulings of
+# several questions: which law does work in more than one; a notion with one name and a
+# meaning in each question, and two theories side by side, are no law
+load std
+d=data/merge
+phil/merge -o /tmp/mg $d/loan.logic $d/loan.rulings $d/vow.logic $d/vow.rulings
+cat /tmp/mg.logic
+for i in 1 2 {
+	echo '..' $i
+	cat /tmp/mg.^$i^.rulings
+}
+echo '== given to a builder'
+cat /tmp/mg.md
+for t in one bond patch {
+	echo '==' $t
+	{
+		grep '^atom' /tmp/mg.logic
+		cat $d/$t
+	} > /tmp/mg.^$t
+	phil/weigh -r /tmp/mg.1.rulings -r /tmp/mg.2.rulings /tmp/mg.logic /tmp/mg.^$t | grep 'shared|law|patchwork|idle|answers|coherent|right|wrong'
+	echo '.. faults'
+	phil/weigh -f -r /tmp/mg.1.rulings -r /tmp/mg.2.rulings /tmp/mg.logic /tmp/mg.^$t
+}
+{phil/merge -o /tmp/mg $d/loan.logic $d/loan.rulings} >[2=1]
+{phil/merge -o /tmp/mg $d/loan.logic $d/loan.rulings $d/vow.logic $d/no} >[2=1]
+rm -f /tmp/mg.*

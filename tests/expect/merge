@@ -1,0 +1,120 @@
+# question: when must a borrower give a thing back?
+# who b: the borrower
+# who l: the lender
+atom	lent(x,y)	x lent y a thing
+atom	released(x,y)	x has told y that y may keep it
+atom	must_return(x,y)	x must give the thing back to y
+# given: lent(l,b)
+# ask: released(l,b)
+# judged: must_return(b,l)
+P1	-	all x: all y: (lent(x,y) -> must_return(y,x))
+# case c101: a spade.
+# case c102: a book.
+# question: when is one held to a vow?
+# who v: who made it
+# who w: who heard it
+atom	vowed(x,y)	x vowed something to y
+atom	released_2(x,y)	y has let x off
+atom	held(x,y)	x is held to it by y
+# given: vowed(v,w)
+# ask: released_2(v,w)
+# judged: held(v,w)
+P2	-	all x: all y: (vowed(x,y) -> held(x,y))
+P3	-	all x: all y: (released_2(x,y) -> !held(x,y))
+# case c201: to fast.
+# case c203: to write.
+.. 1
+c101	lent(l,b) & released(l,b)	!must_return(b,l)
+c102	lent(l,b) & !released(l,b)	must_return(b,l)
+.. 2
+c201	vowed(v,w) & !released_2(v,w)	held(v,w)
+c203	vowed(v,w) & released_2(v,w)	!held(v,w)
+== given to a builder
+Here are several questions. Build one theory that answers them all, and not a theory for each put side by side. Find what they have in common and say it once, in a law: a postulate that speaks only of notions of your own, three or more of them, and of none of the questions' atoms, and that answers in more than one question hang on. A prover takes each law away and looks whether cases of two questions go unanswered. One name for what is settled separately in each question is no law.
+
+Then say for each question, in as few postulates as its cases allow, what its facts come to in the notions of the law, and what the law's outcome comes to in what that question asks. The judgement has to come by way of the law wherever it can. Give the notions places (a claim of one on another, a thing of someone's to give up), so that one law can speak of all the questions. The law and the rest are all postulates, P1, P2 and so on, and no line has another name.
+
+--- Question 1
+
+when must a borrower give a thing back?
+
+These claims are each hard to give up:
+
+P1: for every X, for every Y, if X lent Y a thing, then Y must give the thing back to X
+
+In every case, the letters stand for:
+
+- b: the borrower
+- l: the lender
+- in every case: lent(l,b)
+
+A theory says what holds of all and some, and does not name them.
+
+These cases have been judged, each by several judges who saw no other case and no theory. A theory answers for every one:
+
+- c101: a spade.
+  The facts: lent(l,b) & released(l,b). The judgement: !must_return(b,l).
+- c102: a book.
+  The facts: lent(l,b) & !released(l,b). The judgement: must_return(b,l).
+
+--- Question 2
+
+when is one held to a vow?
+
+These claims are each hard to give up:
+
+P2: for every X, for every Y, if X vowed something to Y, then X is held to it by Y
+P3: for every X, for every Y, if Y has let X off, then it is not so that X is held to it by Y
+
+In every case, the letters stand for:
+
+- v: who made it
+- w: who heard it
+- in every case: vowed(v,w)
+
+A theory says what holds of all and some, and does not name them.
+
+These cases have been judged, each by several judges who saw no other case and no theory. A theory answers for every one:
+
+- c201: to fast.
+  The facts: vowed(v,w) & !released_2(v,w). The judgement: held(v,w).
+- c203: to write.
+  The facts: vowed(v,w) & released_2(v,w). The judgement: !held(v,w).
+== one
+/tmp/mg.one: theory/shared: bond: it does work in questions 1 2
+/tmp/mg.one: theory/shared: taken_on: it does work in questions 1 2
+/tmp/mg.one: theory/shared: let_go: it does work in questions 1 2
+/tmp/mg.one: theory/law: P1: it does work in questions 1 2
+/tmp/mg.one: theory/answers ???1111
+/tmp/mg.one: theory/coherent 1
+/tmp/mg.one: theory/idle-terms 0
+/tmp/mg.one: theory/shared-terms 3
+/tmp/mg.one: theory/laws 1
+/tmp/mg.one: theory/right 4
+/tmp/mg.one: theory/wrong 0
+.. faults
+== bond
+/tmp/mg.bond: theory/shared: bond: it does work in questions 1 2
+/tmp/mg.bond: theory/patchwork: it has no law: no postulate that speaks only of its own notions, three or more, and that rulings of two questions hang on
+/tmp/mg.bond: theory/answers ???1111
+/tmp/mg.bond: theory/coherent 1
+/tmp/mg.bond: theory/idle-terms 0
+/tmp/mg.bond: theory/shared-terms 1
+/tmp/mg.bond: theory/laws 0
+/tmp/mg.bond: theory/right 4
+/tmp/mg.bond: theory/wrong 0
+.. faults
+/tmp/mg.bond: theory/patchwork: it has no law: no postulate that speaks only of its own notions, three or more, and that rulings of two questions hang on
+== patch
+/tmp/mg.patch: theory/patchwork: it has no law: no postulate that speaks only of its own notions, three or more, and that rulings of two questions hang on
+/tmp/mg.patch: theory/answers ??D1111
+/tmp/mg.patch: theory/coherent 1
+/tmp/mg.patch: theory/idle-terms 0
+/tmp/mg.patch: theory/shared-terms 0
+/tmp/mg.patch: theory/laws 0
+/tmp/mg.patch: theory/right 4
+/tmp/mg.patch: theory/wrong 0
+.. faults
+/tmp/mg.patch: theory/patchwork: it has no law: no postulate that speaks only of its own notions, three or more, and that rulings of two questions hang on
+usage: phil/merge -o out question rulings question rulings ...
+phil/merge: no file data/merge/no

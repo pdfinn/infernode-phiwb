@@ -69,6 +69,10 @@ Xenith and acme open it with button 3 and wwb's `gate`, `delta` and
 | `phil/weigh` | what a theory does to a puzzle and to judged cases: what it derives, takes for granted, denies and leaves open, the parts that do no work, and whether it only drops a claim |
 | `phil/rival` | theories in different terms set against each other: which the puzzle cannot tell apart, and the case that parts the rest |
 | `phil/crucial` | the combinations of a question's facts on which theories part, by rule |
+| `phil/carry` | what a theory says of a question it was not made for: a model writes only links between the terms of the two, the prover finds what follows; `-x` with the theory turned round, the control |
+| `phil/carried` | what is wrong with such links: that they answer the question by themselves, or rule a case out |
+| `phil/merge` | several questions and their rulings as one, for a theory of them all; `phil/weigh` with a `-r` for each says whether it has a law that several of them hang on |
+| `phil/worded` | a logic file's claims in words |
 | `phil/rules` | the shortest rules that give a set of rulings, by trying them all: what a theory has to do better than; `-d` the cases that would tell most between them, `-t` the shortest as a theory |
 | `phil/trial` | cases written where theories part, and where the short rules do, by a model not told why, and judged blind: what decides between theories that fit all that was ruled before, and shows them wrong together |
 | `phil/wander` | philosophy with nobody asking the questions: a puzzle, cases judged, theories held to them, a dissenter, a trial of them on cases where they part, and the next puzzle in what they leave unsettled |

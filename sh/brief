@@ -29,14 +29,7 @@ sed -n 's/^# question: //p' $question
 echo
 echo 'These claims are each hard to give up:'
 echo
-said=/tmp/phil.brief.^${pid}
-# (prove -e reads an argument: the first claim stands in for a conclusion)
-{
-	cat $question
-	awk -F '	' '$1 ~ /^P[0-9]+$/ { print "C	-	" $3; exit }' $question
-} > $said
-phil/prove -e $said | sed -n 's/^.*argue\/says: (P[0-9]+): reads "(.*)"$/\1: \2/p'
-rm -f $said
+phil/worded $question
 echo
 if {grep -s '^# who ' $question} {
 	echo 'In every case, the letters stand for:'

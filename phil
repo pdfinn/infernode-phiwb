@@ -143,7 +143,7 @@ cite|texts)
 	echo 'webs=1' > "$tmp/setup"
 	proxies
 	;;
-argue|senses|claims|read|settle|theorize|wander|vary|poll|refine)
+argue|senses|claims|read|settle|theorize|wander|vary|poll|refine|trial|carry)
 	(
 	umask 077
 	: > "$tmp/setup"

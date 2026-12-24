@@ -18,7 +18,7 @@
 load std
 
 fn usage {
-	echo 'usage: phil/theorize [-1] [-n builders] [-m model] [-r rulings] [-a held ...] -o out puzzle.md puzzle.logic' >[1=2]
+	echo 'usage: phil/theorize [-1] [-n builders] [-m model] [-r rulings ...] [-a held ...] -o out puzzle.md puzzle.logic' >[1=2]
 	raise fail:usage
 }
 
@@ -43,7 +43,7 @@ while {~ ${hd $args} -*} {
 		m=(-m ${hd $args})
 		args=${tl $args}
 	} {~ $opt -r} {
-		r=(-r ${hd $args})
+		r=($r -r ${hd $args})
 		args=${tl $args}
 	} {~ $opt -a} {
 		held=($held ${hd $args})

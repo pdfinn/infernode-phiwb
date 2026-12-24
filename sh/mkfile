@@ -7,12 +7,15 @@ SCRIPTS=\
 	argue\
 	ballot\
 	brief\
+	carried\
+	carry\
 	cast\
 	crucial\
 	claims\
 	drive\
 	entails\
 	mend\
+	merge\
 	poll\
 	puzzled\
 	read\
@@ -32,6 +35,7 @@ SCRIPTS=\
 	vary\
 	wander\
 	weigh\
+	worded\
 
 DISBIN=../dis/phil
 

@@ -1,0 +1,37 @@
+off to decide	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+off to owe	theory 0 right 0 wrong 9 silent	turned 0 right 0 wrong 9 silent	rule 0 right 0 wrong 9 silent
+off to forgive	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+off to later	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+off to promise	theory 3 right 0 wrong 20 silent	turned 0 right 0 wrong 23 silent	rule 0 right 0 wrong 23 silent
+off to self	theory 0 right 0 wrong 9 silent	turned 0 right 0 wrong 9 silent	rule 0 right 0 wrong 9 silent
+off to absent	theory 0 right 0 wrong 12 silent	turned 0 right 0 wrong 12 silent	rule 0 right 0 wrong 12 silent
+decide to off	theory 1 right 0 wrong 13 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+decide to owe	theory 0 right 0 wrong 9 silent	turned 0 right 0 wrong 9 silent	rule 0 right 0 wrong 9 silent
+decide to forgive	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+decide to later	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+owe to off	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+owe to decide	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+owe to forgive	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+owe to later	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+forgive to off	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+forgive to decide	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+forgive to owe	theory 0 right 0 wrong 9 silent	turned 0 right 0 wrong 9 silent	rule 0 right 0 wrong 9 silent
+forgive to later	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+later to off	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+later to decide	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+later to owe	theory 0 right 0 wrong 9 silent	turned 0 right 0 wrong 9 silent	rule 0 right 0 wrong 9 silent
+later to forgive	theory 0 right 0 wrong 10 silent	turned 0 right 0 wrong 10 silent	rule 0 right 0 wrong 10 silent
+promise to off	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+promise to self	theory 1 right 0 wrong 8 silent	turned 1 right 3 wrong 5 silent	rule 0 right 0 wrong 9 silent
+promise to absent	theory 0 right 0 wrong 12 silent	turned 0 right 0 wrong 12 silent	rule 4 right 1 wrong 7 silent
+self to off	theory 0 right 0 wrong 14 silent	turned 4 right 2 wrong 8 silent	rule 0 right 0 wrong 14 silent
+self to promise	theory 0 right 0 wrong 23 silent	turned 0 right 3 wrong 20 silent	rule 6 right 0 wrong 17 silent
+self to absent	theory 1 right 4 wrong 7 silent	turned 0 right 0 wrong 12 silent	rule 0 right 0 wrong 12 silent
+absent to off	theory 0 right 0 wrong 14 silent	turned 0 right 0 wrong 14 silent	rule 0 right 0 wrong 14 silent
+absent to promise	theory 5 right 0 wrong 18 silent	turned 0 right 0 wrong 23 silent	rule 12 right 3 wrong 8 silent
+absent to self	theory 5 right 0 wrong 4 silent	turned 5 right 0 wrong 4 silent	rule 7 right 2 wrong 0 silent
+source to trust	theory 11 right 4 wrong 0 silent	turned 0 right 15 wrong 0 silent	rule 13 right 2 wrong 0 silent
+trust to source	theory 8 right 0 wrong 0 silent	turned 0 right 0 wrong 8 silent	rule 8 right 0 wrong 0 silent
+sum	theory	right 35	wrong 8	silent 382	spoke in 8 of 34 pairs	no links 0
+sum	turned	right 10	wrong 23	silent 392	spoke in 5 of 34 pairs	no links 0
+sum	rule	right 50	wrong 8	silent 367	spoke in 6 of 34 pairs	no links 0

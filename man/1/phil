@@ -288,6 +288,27 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 ]
 .I question theory theory ...
 .br
+.B phil/merge
+.B -o
+.I out question rulings question rulings ...
+.br
+.B phil/carry
+[
+.B -m
+.I model
+] [
+.B -x
+.I judged ...
+]
+.B -o
+.I out theory question
+.br
+.B phil/carried
+.I theory question links
+.br
+.B phil/worded
+.I logicfile
+.br
 .B phil/rules
 [
 .B -d
@@ -1075,6 +1096,50 @@ and which say nothing
 Those that have a ruling in
 .I rulings
 are left out.
+.TP
+.B phil/merge
+Several questions and their rulings as one: the question
+.IR out .logic,
+what a builder is given
+.RI ( out .md),
+and the rulings of each,
+.IR out .1.rulings
+and so on.
+An atom that two have by one name is given the question's number.
+.I Weigh
+and
+.I theorize
+take a
+.B -r
+for each, and
+.B theory/shared
+is then a notion of the theory's own that does work in several,
+.B theory/law
+a postulate in such notions alone that answers in several questions hang on, and
+.B theory/patchwork
+a theory with no law.
+.TP
+.B phil/carry
+What a theory says of a question it was not made for. A model is shown the terms of both and the
+theory's postulates, and no case, and writes links between them;
+.I out
+is the theory with its links, for
+.I weigh
+to judge by rulings on that question.
+With
+.B -x
+the theory is made to say the contrary of what it did of the atom
+.IR judged :
+the control, as links bent to please would please in either case.
+.TP
+.B phil/carried
+What is wrong with such links: that by themselves they answer the question in some case, or say there is none such,
+or cannot be true with the theory. It is
+.IR carry 's
+checker.
+.TP
+.B phil/worded
+The claims of a logic file in words.
 .TP
 .B phil/rules
 The shortest rules that give a question's rulings, of all that speak of four

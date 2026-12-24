@@ -1,0 +1,8 @@
+atom	owes(x,y)	x owes y something in return
+atom	helped(x,y)	y helped x
+atom	asked(x)	x asked for it
+atom	real_gift(x,y)	y gave x something x took as given
+# name: gifts taken
+P1	-	all x: all y: (real_gift(x,y) <-> (helped(x,y) & asked(x)))
+P2	-	all x: all y: (owes(x,y) <-> real_gift(x,y))
+# why P1: a gift nobody asked for binds nobody.

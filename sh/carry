@@ -1,0 +1,142 @@
+#!/dis/sh.dis
+# phil/carry [-m model] [-x judged ...] -o out theory question - what a theory says of a
+# question it was not made for.  A model is shown the theory's terms and
+# postulates and the question and its terms, no case, no ruling and not that there
+# are any, and writes only links between the two (A1, A2, ...); links that answer
+# the question by themselves go back (phil/carried).  Out is the
+# theory and its links, a theory of the question, and what it says is the
+# prover's to find:
+#
+#	phil/carry -o owe.at.forgive owe.theory.1 forgive.question.logic
+#	phil/weigh -r forgive.rulings forgive.question.logic owe.at.forgive
+#
+# A rule that only sorts one question's cases has nothing to say of another's.
+# A theory should, and rulings that nobody had when it was built are a
+# test of its reasons that its fit to its own rulings is not (phil/rules -t).
+#
+# -x carries the theory turned round: wherever it says what its question judges it is
+# made to say that is not so.  It is the control.  A model that bends the links until
+# the answers please it does so for either; one that translates has the
+# theory turned round wrong where the theory is right.  The judged
+# atom is the one the theory's own question is of, and has to be named, -x wrongs;
+# for a theory of several questions, each of them, with a -x for each.
+#
+# A term both have by one name is the question's; the theory's is given
+# as name_t.  What was asked is kept in out.asked, and the theory as it was
+# put in out.theory.
+load std
+fn usage {
+	echo 'usage: phil/carry [-m model] [-x judged ...] -o out theory question' >[1=2]
+	raise fail:usage
+}
+m=()
+turn=()
+out=()
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $#args 0} {usage}
+	if {~ $opt -m} {
+		m=(-m ${hd $args})
+	} {~ $opt -x} {
+		turn=($turn ${hd $args})
+	} {~ $opt -o} {
+		out=${hd $args}
+	} {
+		usage
+	}
+	args=${tl $args}
+}
+if {! ~ $#args 2 || ~ $#out 0} {usage}
+(theory question) := $args
+for f in $args {
+	if {! ftest -f $f} {
+		echo 'phil/carry: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+for j in $turn {
+	if {! grep -s '^[PA][0-9]+	.*[^a-zA-Z0-9_]'^$j^'([^a-zA-Z0-9_]|$)' $theory} {
+		echo 'phil/carry: '^$theory^' says nothing of '^$j >[1=2]
+		raise 'fail:nothing to turn'
+	}
+}
+awk -F '	' -v 'turn='^$"turn '
+	BEGIN { n = split(turn, w, " "); for(i = 1; i <= n; i++) deny[w[i]] = 1; n = 0 }
+	function name(s) { sub(/\(.*/, "", s); return s }
+	# f with each atom that clashes given its new name, and turn denied
+	function put(f,   o, w, r, d, i, c) {
+		o = ""
+		while(match(f, /[A-Za-z_][A-Za-z0-9_]*/)) {
+			w = substr(f, RSTART, RLENGTH)
+			o = o substr(f, 1, RSTART - 1)
+			f = substr(f, RSTART + RLENGTH)
+			if(w in deny) {
+				r = ""
+				if(substr(f, 1, 1) == "(") { i = index(f, ")"); r = substr(f, 1, i); f = substr(f, i + 1) }
+				o = o "(!" (w in new ? new[w] : w) r ")"
+			} else o = o (w in new ? new[w] : w)
+		}
+		return o f
+	}
+	FNR == 1 { pass++ }
+	pass == 1 && $1 == "atom" { has[name($2)] = 1; next }
+	pass == 1 { next }
+	pass == 2 && $1 == "atom" { a = name($2); mine[a] = 1; if(a in has) new[a] = a "_t"; next }
+	pass == 2 { next }
+	$1 == "atom" { a = name($2); if(a in new) sub(a, new[a], $2); print "atom\t" $2 "\t" $3; next }
+	$1 ~ /^[PA][0-9]+$/ { print "P" ++n "\t-\t" put($3) }
+	' $question $theory $theory > $out^.theory
+if {! grep -s '^P[0-9]+	' $out^.theory} {
+	echo 'phil/carry: '^$theory^': no postulates' >[1=2]
+	raise 'fail:no postulates'
+}
+{
+	echo 'The theory''s atoms:'
+	echo
+	grep '^atom' $out^.theory
+	echo
+	echo 'Its postulates:'
+	echo
+	grep '^P' $out^.theory
+	echo
+	echo 'The new question:'
+	echo
+	sed -n 's/^# question: //p' $question
+	if {grep -s '^# who' $question} {
+		echo
+		echo 'Those its cases are about:'
+		echo
+		sed -n 's/^# who /- /p' $question
+	}
+	echo
+	echo 'Its atoms:'
+	echo
+	grep '^atom' $question
+	if {grep -s '^# given' $question} {
+		echo
+		echo 'True in every case of it:'
+		echo
+		sed -n 's/^# given: /- /p' $question
+	}
+	echo
+	echo 'What it asks of each case is whether this holds:'
+	echo
+	sed -n 's/^# judged: /- /p' $question
+} > $out^.asked
+cat $question $out^.theory | grep '^atom' > $out^.atoms
+rm -f $out^.links
+check='phil/carried '^$out^.theory^' '^$question
+phil/read $m -c $check -K $out^.atoms -H 'links from a theory to a question' -o $out^.links /lib/phil/carry $out^.asked
+s=$status
+if {ftest -s $out^.links} {
+	{
+		cat $out^.atoms
+		sed -n 's/^# name: (.*)/# name: \1, carried over/p' $theory
+		grep '^P' $out^.theory
+		grep '^(A|#)' $out^.links
+	} > $out
+}
+rm -f $out^.atoms
+exit $s

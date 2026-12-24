@@ -1,0 +1,12 @@
+atom	fed(x,y)	x gave y a meal
+atom	asked(x)	x was asked to come
+atom	came(x)	x came of x's own accord, having sought the meal
+atom	bound(x,y)	x is bound to thank y
+atom	owes(x,y)	x owes y something in return
+atom	helped(x,y)	y helped x
+atom	asked_t(x)	x asked for it
+atom	real_gift(x,y)	y gave x something x took as given
+A1	-	all x: all y: (fed(y,x) -> helped(x,y))
+A2	-	all x: (came(x) <-> asked_t(x))
+A3	-	all x: all y: (owes(x,y) <-> bound(x,y))
+A4	-	some x: some y: (real_gift(x,y) & !helped(x,y))

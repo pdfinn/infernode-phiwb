@@ -1,0 +1,72 @@
+phil/carry: data/carry/none: no postulates
+phil/carry: data/carry/theory says nothing of nothing
+The theory's atoms:
+
+atom	owes(x,y)	x owes y something in return
+atom	helped(x,y)	y helped x
+atom	asked_t(x)	x asked for it
+atom	real_gift(x,y)	y gave x something x took as given
+
+Its postulates:
+
+P1	-	all x: all y: (real_gift(x,y) <-> (helped(x,y) & asked_t(x)))
+P2	-	all x: all y: (owes(x,y) <-> real_gift(x,y))
+
+The new question:
+
+when is a guest bound to thank a host?
+
+Those its cases are about:
+
+- g: the guest
+- h: the host
+
+Its atoms:
+
+atom	fed(x,y)	x gave y a meal
+atom	asked(x)	x was asked to come
+atom	came(x)	x came of x's own accord, having sought the meal
+atom	bound(x,y)	x is bound to thank y
+
+True in every case of it:
+
+- fed(h,g)
+
+What it asks of each case is whether this holds:
+
+- bound(g,h)
+== put
+# name: gifts taken, carried over
+P1	-	all x: all y: (real_gift(x,y) <-> (helped(x,y) & asked_t(x)))
+P2	-	all x: all y: (owes(x,y) <-> real_gift(x,y))
+A1	-	all x: all y: (fed(y,x) -> helped(x,y))
+A2	-	all x: (came(x) <-> asked_t(x))
+A3	-	all x: all y: (owes(x,y) <-> bound(x,y))
+== turned
+P1	-	all x: all y: (real_gift(x,y) <-> (helped(x,y) & asked_t(x)))
+P2	-	all x: all y: ((!owes(x,y)) <-> real_gift(x,y))
+/tmp/ca.out: theory/answers ??111
+/tmp/ca.out: theory/coherent 1
+/tmp/ca.out: theory/right 3
+/tmp/ca.out: theory/wrong 0
+/tmp/ca.out: theory/silent 0
+/tmp/ca.turned: theory/answers ??000
+/tmp/ca.turned: theory/coherent 1
+/tmp/ca.turned: theory/right 0
+/tmp/ca.turned: theory/wrong 3
+/tmp/ca.turned: theory/silent 0
+== links
+.. good
+.. none
+data/carry/none: carry/none: no link (A1, A2, ...)
+.. postulate
+data/carry/postulate: carry/postulate: a link is an A (A1, A2, ...), and the theory's postulates are not to be written again
+.. unread
+data/carry/unread:12: argue/syntax: A4: the formula ends too soon
+.. answers
+data/carry/answers: carry/answers: in the case fed(h,g) & !asked(g) & came(g) the links alone say bound(g,h): the theory has to
+data/carry/answers: carry/answers: in the case fed(h,g) & asked(g) & came(g) the links alone say bound(g,h): the theory has to
+.. excludes
+data/carry/excludes: carry/excludes: the links alone say there is no case fed(h,g) & asked(g) & !came(g)
+.. incoherent
+data/carry/incoherent: carry/incoherent: the theory and the links cannot all be true

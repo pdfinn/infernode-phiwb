@@ -1,0 +1,13 @@
+# question: when is a guest bound to thank a host?
+# who g: the guest
+# who h: the host
+atom	fed(x,y)	x gave y a meal
+atom	asked(x)	x was asked to come
+atom	came(x)	x came of x's own accord, having sought the meal
+atom	bound(x,y)	x is bound to thank y
+# given: fed(h,g)
+# ask: asked(g)
+# ask: came(g)
+# judged: bound(g,h)
+P1	-	fed(h,g) -> bound(g,h)
+P2	-	asked(g) -> !bound(g,h)

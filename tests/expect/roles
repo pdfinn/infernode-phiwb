@@ -36,8 +36,8 @@ When has a promise stopped binding the one who made it?
 
 These claims are each hard to give up:
 
-P1: for every x, for every y, if (x was made to y and y has said that x need not be kept and y is clear-headed enough to know what giving the promise up would mean), then it is not so that x still gives the one who made it a reason to keep it
-P2: for every x, for every y, if (x was made by y and y has said that x need not be kept), then x still gives the one who made it a reason to keep it
+P1: for every X, for every Y, if (X was made to Y and Y has said that X need not be kept and Y is clear-headed enough to know what giving the promise up would mean), then it is not so that X still gives the one who made it a reason to keep it
+P2: for every X, for every Y, if (X was made by Y and Y has said that X need not be kept), then X still gives the one who made it a reason to keep it
 
 In every case, the letters stand for:
 
