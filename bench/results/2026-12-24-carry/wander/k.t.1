@@ -1,0 +1,35 @@
+atom	made(x,y)	x made y
+atom	made_to(x,y)	x was made to y
+atom	broken_by(x,y)	x has been broken by y
+atom	wrongs(x,y)	x wrongs y by breaking the promise x made to y
+atom	exists_then(y)	y exists at the time the promise is broken
+atom	worse_off(y)	the breaking of the promise makes things go worse for y, either in what y experiences or in y's bodily, mental or material condition
+atom	learns(y)	y at some time learns that the promise was broken
+atom	for_own_ease(x)	x broke the promise only to spare x some cost or trouble, with no other reason
+atom	others_hurt(x)	the breaking of x makes things go worse for at least one person other than the one who made it and the one it was made to
+atom	made_to_2(x,y)	x was made to y
+atom	made_by(x,z)	x was made by z
+atom	broken(x)	x was not kept to the letter
+atom	alive(y)	y was alive when the promise fell due
+atom	released(x,y)	y had said, before the promise fell due, that x need not be kept
+atom	sound_reason(x)	the maker of x had a reason, other than sparing themself effort or cost, not to do exactly what x said
+atom	set_back(y)	y is worse off, in experience or in bodily, mental or material condition, because of what was done about the promise
+atom	learned(y)	y knows exactly what was done in place of, or in keeping, what was promised
+atom	wronged(z,y)	z wronged y in what z did about the promise
+atom	deceived	the maker knowingly led or left the one the promise was made to believing something false about what was done
+# name: standing claims and unexcused departure
+atom	holds_claim(y,x)	y holds an unwaived claim against x that x do what x promised y
+atom	departs(x,y)	x did not do, or misled y about doing, what x promised y
+atom	justified(x,y)	x's departure from the promise to y serves a reason beyond x's own ease, and it sets back no living interest: not y's, since y is beyond harm, and no one else's
+atom	wrong_done(x,y)	x wrongs y in what x did about the promise to y
+P1	-	all x: all y: (wrong_done(x,y) <-> (holds_claim(y,x) & departs(x,y) & !justified(x,y)))
+P2	-	all x: all y: all z: ((made(x,z) & made_to(z,y)) -> (holds_claim(y,x) & (departs(x,y) <-> broken_by(z,x)) & (justified(x,y) <-> (!for_own_ease(x) & !others_hurt(z) & !exists_then(y) & !worse_off(y))) & (wrongs(x,y) <-> wrong_done(x,y))))
+P3	-	all p: all y: all z: ((made_to_2(p,y) & made_by(p,z)) -> ((holds_claim(y,z) <-> (!released(p,y) | deceived)) & (departs(z,y) <-> (broken(p) | deceived)) & (justified(z,y) <-> (sound_reason(p) & !alive(y) & !set_back(y) & !deceived)) & (wronged(z,y) <-> wrong_done(z,y))))
+# why P1: a wrong is done exactly when someone departs from a claim that still stands and has no excuse for doing so; this law is shared by both questions.
+# why P2: in the first question every promisee keeps the claim, since no one releases anyone. A breach is excused only when it has a reason beyond ease, the promisee no longer exists, and no one else is hurt.
+# why P3: in the second question release waives the claim, but deceit does not. Deceit also counts as departing from the promise and can never be excused. A sound reason excuses only when the promisee is dead and not set back.
+# gives up: P2 of Q1 (wronging needs making worse off). It seemed true because a set-back is the usual sign that a claim has been infringed, but the wrong is the infringed claim itself.
+# gives up: P4 of Q2 in its full form. It holds only when the reason was mere convenience or someone living was set back. It seemed true because living promisees almost always have an interest in how a promise is kept.
+# gives up: P5 of Q2 for living promisees. A sound reason excuses only once no living claimant remains.
+# gives up: P6 of Q2 where there was deceit. Keeping the letter of a promise while misleading the promisee about it still departs from what was promised.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

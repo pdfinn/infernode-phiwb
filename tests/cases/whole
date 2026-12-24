@@ -27,8 +27,10 @@ echo thanks > /tmp/subject
 	bind -b /tmp/stand /dis/phil
 	phil/wander -r 2 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/one theory of/,$p'
 	echo '== the last of three kept'
-	phil/wander -r 3 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/one theory of/,$p'
+	phil/wander -b -r 3 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/one theory of/,$p'
 }
 cat /tmp/wd/whole.2.rulings
 grep '^P' /tmp/wd/whole.theory.1.turned
+echo '== asked for the third, with -b'
+sed -n '/^These puzzles/,$p' /tmp/wd/3.asked
 rm -rf /tmp/wd /tmp/stand /tmp/given /tmp/subject

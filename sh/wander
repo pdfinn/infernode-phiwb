@@ -1,5 +1,5 @@
 #!/dis/sh.dis
-# phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-c] [-w] -o dir subject -
+# phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-b] [-c] [-w] -o dir subject -
 # philosophy with nobody asking the questions: from a subject, a file of
 # a line or more, a puzzle is found, theories of it built and held to
 # judged cases, and the next puzzle found in what the theories leave
@@ -34,6 +34,11 @@
 # (phil/carry), as it is and turned round, which is the control: only a theory that does
 # much better than itself turned round has said anything of a question it was not made for.
 #
+# With -b each puzzle after the first is to come from another part of the subject, where the
+# theories held would have to say something if they are right and might say it
+# wrongly.  Without it the next puzzle is in what they leave unsettled, and tends to be the last one
+# put a little otherwise: good for settling a question, and no trial of a theory.
+#
 # Everything is kept in dir: N.puzzle.logic, N.question.logic, N.verdicts,
 # N.rulings (and N.told, N.held), N.puzzle.md (what a builder is given),
 # N.theory.1 ..., N.weighed, N.tested, N.rivals, N.rule; of trial K, N.trial.K.* and
@@ -45,7 +50,7 @@
 load std
 
 fn usage {
-	echo 'usage: phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-c] [-w] -o dir subject' >[1=2]
+	echo 'usage: phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-b] [-c] [-w] -o dir subject' >[1=2]
 	raise fail:usage
 }
 
@@ -56,12 +61,16 @@ m=()
 bare=0
 dir=()
 w=()
+broad=0
 args=$*
 while {~ ${hd $args} -*} {
 	opt=${hd $args}
 	args=${tl $args}
 	if {~ $#args 0} {usage}
-	if {~ $opt -c} {
+	if {~ $opt -b} {
+		broad=1
+		args=(-b $args)
+	} {~ $opt -c} {
 		bare=1
 		args=(-c $args)
 	} {~ $opt -w} {
@@ -210,6 +219,16 @@ for i in `{seq 1 $rounds} {
 			echo 'What the prover says of them:'
 			echo
 			grep '(denies|open|takes|bare|wrong):|rival/(alike|stronger|weaker|contrary|differs):' $last^.weighed $last^.rivals $lasttest | sed 's/^[^ ]*: ([^ ]*: )?(theory|rival)/\2/'
+		}
+		if {~ $broad 1 && ! ~ $#last 0} {
+			echo
+			echo 'These puzzles have been put already:'
+			echo
+			for j in `{seq 1 $before} {
+				sed -n 's/^# puzzle: /- /p' $dir^/^$j^.puzzle.logic
+			}
+			echo
+			echo 'That a theory answers for its own question shows little. Do not look this time in what these leave unsettled. Find the next puzzle in another part of the subject: about other people, other acts and another relation between them than in the puzzles above, where these theories, if they are right, would have to say something, and might say it wrongly. Do not mention the theories in it.'
 		}
 	} > $d^.asked
 	phil/read $m -c 'phil/puzzled -f' -o $d^.puzzle.logic /lib/phil/puzzle $d^.asked

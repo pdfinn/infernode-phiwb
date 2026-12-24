@@ -351,6 +351,8 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .B -m
 .I model
 ] [
+.B -b
+] [
 .B -c
 ] [
 .B -w
@@ -1223,6 +1225,8 @@ a file, finds a puzzle (the instructions are
 has cases judged
 .RB ( -c :
 does not;
+.BR -b :
+each puzzle after the first from another part of the subject;
 .BR -w :
 of a question with roles in it), two rulings in three given to the builders and the third kept to
 try the theories on, has theories built and one more that must differ, weighs them and sets

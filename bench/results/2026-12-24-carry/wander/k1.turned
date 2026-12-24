@@ -1,0 +1,22 @@
+# name: standing claims and unexcused departure, carried over
+P1	-	all x: all y: ((!wrong_done(x,y)) <-> (holds_claim(y,x) & departs(x,y) & !justified(x,y)))
+P2	-	all x: all y: all z: ((made(x,z) & made_to_t(z,y)) -> (holds_claim(y,x) & (departs(x,y) <-> broken_by(z,x)) & (justified(x,y) <-> (!for_own_ease(x) & !others_hurt(z) & !exists_then(y) & !worse_off(y))) & ((!wrongs(x,y)) <-> (!wrong_done(x,y)))))
+P3	-	all p: all y: all z: ((made_to_2(p,y) & made_by_t(p,z)) -> ((holds_claim(y,z) <-> (!released_t(p,y) | deceived)) & (departs(z,y) <-> (broken_t(p) | deceived)) & (justified(z,y) <-> (sound_reason(p) & !alive_t(y) & !set_back_t(y) & !deceived)) & ((!wronged_t(z,y)) <-> (!wrong_done(z,y)))))
+# links from a theory to a question
+A1	-	all x: all y: (made_to_2(x,y) <-> made_to(x,y))
+A2	-	all x: all z: (made_by_t(x,z) <-> made_by(x,z))
+A3	-	all x: (broken_t(x) <-> broken(x))
+A4	-	all y: (alive_t(y) <-> alive(y))
+A5	-	all x: all y: (released_t(x,y) <-> released(x,y))
+A6	-	all y: (set_back_t(y) <-> set_back(y))
+A7	-	all y: (learned_t(y) -> learned(y))
+A8	-	all z: all y: (wronged_t(z,y) <-> wronged(z,y))
+# why A1: both atoms say that the promise was made to that person.
+# why A2: both atoms say that the promise was made by that person.
+# why A3: both atoms say that the promise was not kept to the letter.
+# why A4: both atoms say that the person was alive when the promise fell due.
+# why A5: both atoms say that the person had said, before the promise fell due, that it need not be kept.
+# why A6: both atoms say that the person is worse off, in experience or in bodily, mental or material condition, because of what was done about the promise.
+# why A7: knowing exactly what was done means the person came to know what was done, but coming to know it does not mean knowing it exactly, so the link runs one way only.
+# why A8: the theory's verdict and the new question's question are the same thing: that the maker wronged the one the promise was made to in what they did about it.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/carry prompthash=0ae752d05d90 date=2026-12-24 confined=namespace net=none

@@ -1310,6 +1310,19 @@ and say nothing of owing for a kindness, of forgiveness, of those who come later
 answers from five theories are not fifteen independent trials. And the rulings are of models, as the
 builder and the translator are.
 
+**An agent's own theory, refuted by its own next question.** `phil/wander -w -r 3`, on what we owe those who cannot answer us
+(`wander/`). It put three puzzles; at the second its judges split on cases alike in every fact, and it found the one they wanted,
+whether the one promised was deceived. The first two questions were then given one theory, twice. Both have a law, and are right of all
+35 rulings. The first says one wrongs another just when one departs from a claim the other holds and nothing justifies it.
+Of the third question's 15 rulings that theory has 8 right, and is wrong of 4 and rules out 2 (turned round, 4, 8 and 2). All six are of promises
+let off: it says that a promise always gives a claim, and the first question had never mentioned release.
+The second theory had 2 right and was silent of 13 (turned round, 2 wrong). So a theory with nothing wrong at home was found wrong by a
+question of the agent's own.
+
+The three puzzles were nearly one, all of broken promises and two of them to the dead, though the subject was
+wider. The next puzzle was asked for in what the theories left unsettled. With `-b` it is
+asked for from another part of the subject, where the theories would have to say something if they are right.
+
 Until this date a dissenter to a question with roles could be told that its theory judged every case as
 the one held already when it did not: `phil/weigh -n` had `phil/rival` try every atom of every pair of individuals, and past ten
 facts it compared nothing and found them alike. A dissenter so refused was asked again, twice at most,
