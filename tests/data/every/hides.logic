@@ -1,0 +1,5 @@
+atom	bound	each bystander is under a duty
+atom	saved	the child is saved
+P1	-	bound
+P2	-	bound -> saved
+P3	-	!saved

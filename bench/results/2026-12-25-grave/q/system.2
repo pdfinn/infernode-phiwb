@@ -1,0 +1,38 @@
+# title: leave to act on body and holdings
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x physically contacts or changes the body of person y
+atom	uses(x,y)	act x acts physically on a thing that the standing rules where it lies put in person y's keeping, and that y has not handed on or given up
+atom	agrees(x,y)	person y is not the one who performs act x, and before x was done y said or signed to its doer words granting that x be done
+atom	hurts(x,y)	act x leaves person y's body in a worse state than it would otherwise have been
+atom	spoils(x,y)	act x leaves a thing it acts on, which person y has, in a worse state than it would otherwise have been
+atom	harms(x,y)	act x sets person y back in body or holdings
+atom	urgent(x,y)	act x is done on the instant to stop death or bodily injury about to befall someone, with no time to ask person y first
+atom	needless(x,y)	some act less damaging than x was at hand to x's doer and would have stopped that death or injury as well, whether or not it reached person y's domain
+atom	shifts(x,y)	act x stops death or injury by turning it onto person y, who was not its source
+atom	averts(x,y)	act x is a rescue that lifts person y's say for want of time
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what the standing rules put in y's keeping
+atom	custom(x,y)	act x is of a kind that people in y's place ordinarily let others do to them unasked
+atom	promised(x,y)	before act x was done, its doer gave words, or joined a body whose stated rules said, that acts like x wait on person y's leave
+atom	threatened(x,y)	when x's doer gave those words or joined that body, person y was threatening x's doer with harm
+atom	pledged(x,y)	x's doer is bound by a word to wait on person y's leave for acts like x
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D5	-	all x: all y: (harms(x,y) <-> (hurts(x,y) | (uses(x,y) & spoils(x,y))))
+D6	-	all x: all y: (pledged(x,y) <-> (promised(x,y) & !threatened(x,y)))
+D7	-	all x: all y: (averts(x,y) <-> (urgent(x,y) & !needless(x,y) & !shifts(x,y)))
+D2	-	all x: all y: (yours(x,y) <-> (((within(x,y) & !custom(x,y)) | pledged(x,y)) & !averts(x,y) & !does(x,y)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D4	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y) & !does(x,y)) -> within(x,y))
+# why P1: another can set you back against your will only by reaching your body or what the standing rules put in your keeping; this is denied by those who count lost custom or lost reputation as a harm that another does to you.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave; it would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur; it would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: What is yours to decide, beyond your body, is what the standing rules of your place put in your keeping, not what you won by first taking or by a holder's gift. This mends the fault I put first, Ben's inherited house, where the stranger needed his leave. With the same root it mends Tom's home-grown carrots, Ruth's borrowed ladder, the borrowed bicycle, the tenant whose landlord slept in the bed, the coworker reading the lent phone, and Lena's lamp thrown in the bin, which is no longer hers. It also mends the faults that "nobody's" was not plain, since the taking and giving terms are gone and two basic terms become one. The costs are these. Holdings now rest on convention, so where the rules are unjust, such as rules that let people be owned, the system follows them, and it has nothing of its own to say against them. "Given up" will need judgment at its edges. The four lost theorems are still not won back. They were lost because pledged reaches beyond the domain, which was a deliberate earlier choice and not part of this idea.
+# changed: Leave that cannot be asked in time is not needed, whether the say comes from the domain or from a pledge, but only for the least damaging act at hand that stops imminent death or injury without shifting it onto a bystander. The three conditions are now plain terms of their own, urgent, needless and shifts, joined openly in D7, which mends the checker's fault that averts hid a list in its small print. This is one idea with the passed-over change that let necessity lift pledges, and it explains more, so it stands in that change's place. It mends Dan shoving Kim into the truck, which shifts the injury onto a bystander and so needs her leave. It mends Sam smashing Tom's violin with a stool beside him, which was needless. It mends Mia carrying the baby from the fire and nurse Nora's thrusts, where the pledge no longer binds. It keeps Ann's grab, the lifeguard, the bus shove, Lea from the pond, Ella twisting the knife from her attacker, who was the source of the danger and not a bystander, and Leo's mother locking his knife away. The costs: "less damaging" and "source" call for judgment at their edges. A pledge written for emergencies, such as a hospital's undertaking to honour a do-not-resuscitate order, is overridden too, and a split-second act still overrides a known refusal. Those who hold promises sacred even when a life is at stake would dispute it. It adds three basic terms.
+# changed: A threatener cannot gain a say by the very threat that wrongs the person threatened, so words given to someone who was then threatening the speaker give that person no say. The giving of the word (promised) and the threat (threatened) are two plain terms joined openly in D6. This is one idea with the passed-over change that wrote the threat into the words of pledged, and the open form is taken because it does not pack two things into one basic term. It mends Sue, whose knife-point promise no longer makes her call to the police the robber's to decide, and it leaves every kept-secret case as it was, since none was given under threat. Those who hold with Hobbes that a covenant made from fear still binds would dispute it. The costs: only the hearer's own threat voids the word, so promises wrung out by a third party, by economic pressure or by starvation still bind. That sits uneasily beside rules under which a forced sale still passes title. Joking and game promises, such as Tom's sandwich, Tom's sneeze, Kim's and Max's, still bind. It adds two basic terms.
+
+Left out: the change that gave the say over a lent thing to the borrower. The standing-rules account already in the system supersedes it and mends the same tenant, bicycle, ladder and phone cases. The chain-of-first-taking account of holdings is left out for the same reason. The hurts/spoils split, custom as advance leave, and pledged from one's own word are already in the system.

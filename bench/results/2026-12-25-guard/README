@@ -1,0 +1,31 @@
+Does it help to hold every change to cases the agent is not told of?
+
+Twice a system had gained on practice and lost on cases not seen. So own.py was given a guard (GUARD=bank): a change is kept only if it does better
+on the cases the agent learns from and no worse on a second bank, of which it is told nothing. Tried against the same loop without it, from the
+same start (system.1: ../2026-12-25-wrong/ideas/pair, its two ideas renamed infringes and wrongs, and wrongs held to the question).
+Practice 117 cases and what the attackers added; guard 170; exam 172 (95 yes, 77 no), of which 64 newly written, 30 of four kinds newly written, and
+78 of the old test3, which system.1 had been scored on but neither agent was shown. Scored twice:
+				exam		guard bank
+	system.1		148, 147	157, 161 of 170
+	guarded, system 4	149, 148	164, 164
+	not guarded, system 5	155, 161	158, 160
+It did not help. The guarded one gained on the guard and nowhere else: picking by a bank fits that bank too, and one already near its top has little to
+say. The one left free did better on the exam than its start (mends 11 and loses 4; again 15 and 1). One run of each; the guarded had one step fewer when
+it was stopped. The guard stays in own.py, off.
+
+But the free one paid for its score. Its basic term "crossed" went from "reached into what y keeps for y alone" to "invaded or held back something to
+which y had a claim against the doer": and what a person has a claim to is much of what a theory of wronging is asked to say. The reader who looks for
+such things (SMUGGLED in the logs) said so at once; nothing in the loop acts on it, and the change was kept for its score. With the old wording put back in
+system 5 (exam/f5.noclaim) it is right of 152 and 152. So 3 and 9 of its gain of 7 and 14 come of that word. The score rewards hiding the question in
+a basic term, since whoever says which basic terms hold then answers it by ear. No system here should be taken for the better theory on its score alone.
+
+Other things found:
+- The arrest again, on new cases: acts of office by the rules, 9 of 10 agreed no and none agreed yes; office abused, 10 of 10 yes. system.1 is right of 8 of
+  the 9, both later ones of 9.
+- What free/system.5 proves that system.1 denied: one can wrong a person and infringe nothing, as when one willingly risks doing what they would refuse
+  and by luck they did not mind.
+- The second prover, asked about a term the system never declares, left that line out and answered what remained. That could make a yes into a no and never
+  a no into a yes. Mended. Of 24,198 questions kept from all runs it could have touched 5, all in free/ here.
+The judges are models, and one of them writes the systems.
+
+Later: the old wording of "crossed" hides the dispute as much as the new (../2026-12-25-claim), so f5.noclaim is no clean measure of what hiding is worth.

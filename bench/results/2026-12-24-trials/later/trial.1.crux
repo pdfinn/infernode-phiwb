@@ -1,0 +1,10 @@
+lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & worth_living(f) & trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & !poorer(c,f) & !worse_off(c,f) & dependent(c,f) & worth_living(f) & trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & !poorer(c,f) & worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & !poorer(c,f) & worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & poorer(c,f) & !worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & poorer(c,f) & !worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & poorer(c,f) & worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1
+lives_after(f,c) & poorer(c,f) & worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c)	no: later/1.theory.2 later/1.theory.other; silent: later/1.theory.1

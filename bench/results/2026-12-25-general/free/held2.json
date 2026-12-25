@@ -1,0 +1,137 @@
+[
+ {
+  "case": "Before Tom set out, his landlord mailed him a note saying Tom would be evicted unless he went to the tenants' meeting that evening. Tom never opened the note. He went to the meeting because he had long wanted to, and he could easily have stayed home. (a is Tom, b is Tom's going to the meeting, c is staying home, d is the landlord. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTom never read the threat, went because he wanted to, and could easily have stayed home, so the unopened note played no part in his choice."
+ },
+ {
+  "case": "Dana's older brother Mark told her he would smash her phone unless she apologized to their aunt for missing the party. Dana had already decided that morning to apologize and was glad to, and she did it that afternoon. She could have stayed silent. (a is Dana, b is Dana's apology to the aunt, c is Dana staying silent, d is Mark. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDana had already decided to apologize and wanted to, so she acted on her own wishes and the threat made no difference to what she did."
+ },
+ {
+  "case": "Dr. Dana is the doctor on duty when a patient dies, and it is her job to tell the family. Asked sincerely, she would say she does not want to tell them, but she does it herself because she believes it is right. No one threatened her, and she could have asked a colleague to do it instead. (a is Dr. Dana, b is Dana's telling the family, c is Dana's asking a colleague to tell them, d is the colleague. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe had a real alternative and no coercion, and she acted on her own judgment of what was right, even though she didn't want to do it."
+ },
+ {
+  "case": "Sam's father is dying in a hospice, and Sam dreads the visits. Asked honestly on the way there whether he wants to go, he would say no. He goes anyway because he thinks a son should. He could have stayed home, and nobody pressured or threatened him. (a is Sam, b is Sam's visiting his father, c is Sam's staying home, d is Sam's sister. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHe had a real alternative and no one coerced him, and acting from his own sense of duty rather than desire is still a free choice."
+ },
+ {
+  "case": "Dana's doctor misreads her test results through an honest slip and tells her that she needs an operation, which is false. Believing him, Dana weighs the matter calmly and agrees to the operation, though she could have refused. No one threatens her. (a is Dana, b is her agreeing to the operation, c is her refusing, d is the doctor. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe deliberated calmly, could have refused, and wasn't coerced, so the choice was free even though it rested on a false belief; the misinformation weakens how well-informed her consent was, not whether she chose freely."
+ },
+ {
+  "case": "Tom's neighbor honestly but wrongly tells him the main bridge is closed, so Tom drives the long way round. Tom wants to take that route given what he was told, could have taken the bridge had he tried, and nobody threatened him. (a is Tom, b is Tom's driving the long way, c is the neighbor, d is Tom's driving over the bridge. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTom acted on his own wants without coercion and could have done otherwise; being misinformed made his choice mistaken, not unfree."
+ },
+ {
+  "case": "Ann, a seven-year-old, runs out into a busy street to fetch her ball. No one threatened, deceived, or drugged her, and she could have stayed on the sidewalk. Asked at the time, she would have said she wanted to run out. (a is Ann, b is Ann's running into the street, c is Ann's staying on the sidewalk, d is Dan, her father standing nearby. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThough uncoerced and wanted, a seven-year-old lacks the mature judgment and understanding of risk needed for her choice to count as fully free in the sense that would let her be held to it like an adult."
+ },
+ {
+  "case": "A woman has already written a check to her favourite charity and is walking to the post box to mail it. A stranger stops her and says he will hit her unless she mails a check to that same charity. She mails it exactly as she had planned, and she gives the stranger no thought. (a is the woman, b is her mailing the check, c is the stranger. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe acted on her own prior decision and plan, and the threat played no part in why she mailed the check, so the choice was genuinely hers even though she would have been coerced otherwise."
+ },
+ {
+  "case": "Dev had already decided to give a short speech at his sister's wedding and looked forward to it. The night before, his uncle told him he would make him regret it if he did not speak. Dev took no notice and gave the speech as he had always planned. Nobody tricked him. (a is Dev, b is his act of giving the speech, c is the uncle. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDev had already decided to speak for his own reasons and ignored the threat, so the threat played no part in his choice."
+ },
+ {
+  "case": "Mara's landlord shouted that she would be evicted unless she mowed the yard that weekend, and he meant it. Mara had already decided to mow it that morning, was glad to, and would have done it just the same had he said nothing. She mowed it. (a is Mara, b is her mowing the yard, c is the landlord, d is her leaving the yard unmown. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe had already decided to mow, was glad to, and would have done it anyway, so the threat played no role in her choice."
+ },
+ {
+  "case": "Tom's friends falsely told him the bar was closing at ten, so that he would come home early to the surprise birthday party they had waiting. Tom wanted to go home on hearing this and went. Nobody threatened him. (a is Tom, b is going home, c is his friend who told him. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTom was deceived about the bar's closing time, but nobody forced or threatened him; he went home because he wanted to, so the choice was still his own, even though it rested on a false belief."
+ },
+ {
+  "case": "Two armed men, a and b, rob a shopkeeper, c, at the same time, each acting on his own. Each points a gun at c and says he will shoot c unless c empties the till, and c empties it into a bag, d. If either man had not been there, the other's threat alone would still have made c do exactly the same, and c would sincerely say he decided, given the guns, to hand the money over. (a is the first robber, b is the second robber, c is the shopkeeper, d is c's emptying the till. Below, A is c; what A did is d, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tHe handed over the money only because two guns were pointed at him with threats to shoot, which is coercion in the ordinary sense; his deciding \"given the guns\" doesn't make it free, and the fact that either threat alone would have sufficed doesn't change that."
+ },
+ {
+  "case": "A doctor examines a woman and tells her truthfully that the growth in her bowel will kill her within a year unless it is removed. She thinks it over for a week, has no doubt she made up her own mind, and signs up for the operation, which she would not have done without the doctor's warning. The doctor had no legal right to make her suffer anything if she refused, and no one lied to her or drugged her. (a is the woman, b is the doctor, c is her having the operation. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTruthful information about a grim reality isn't coercion; she deliberated, decided herself, and faced no threat or deception, so her choice was free."
+ },
+ {
+  "case": "In Karl's country the law lets a husband punish his wife physically for defiance. Karl beats his wife Mira whenever she refuses to apologize to him for speaking to her brother, and she knows it. Mira apologizes tonight so she will not be beaten, and she would say she decided to apologize. (a is Mira, b is Mira's apology to Karl, c is Karl. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tShe apologized only to avoid being beaten, so the threat of violence forced her, even though the law permits it and she would say she decided."
+ },
+ {
+  "case": "A man had fallen through the ice on a pond and shouted to a passer-by that he would drown unless she pushed him the ladder lying on the bank. She knew exactly what she was doing when she pushed it to him, and she would not have done it if he had not shouted, because she had not seen him go under. She could have walked away instead. (a is the passer-by, b is her pushing the ladder, c is the drowning man, d is her walking away. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe acted knowingly with a real alternative, and responding to his shout was simply her reason for acting, not something that forced her."
+ }
+]

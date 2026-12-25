@@ -1,0 +1,14 @@
+# the argument of aquinas-economy-objection.md as claude-opus-5-5 read it: check that it says what the text says
+atom	few_suffice	everything in the world can be accounted for by other principles than God (a few principles), supposing God did not exist
+atom	superfluous_god	it is superfluous to suppose God's existence (there is no need to suppose God's existence)
+atom	natural_reduced	all natural things can be reduced to one principle which is nature
+atom	voluntary_reduced	all voluntary things can be reduced to one principle which is human reason, or will
+# S2 is a general principle; instantiated propositionally for God.
+P1	S2	few_suffice → superfluous_god	kind conceptual
+P2	S4	natural_reduced
+P3	S4	voluntary_reduced
+# The step from S4 to S3 relies on natural and voluntary things exhausting what we see.
+A1	-	natural_reduced ∧ voluntary_reduced → few_suffice
+C1	S3	few_suffice	from P2 P3 A1
+C	S5	superfluous_god	from P1 C1
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

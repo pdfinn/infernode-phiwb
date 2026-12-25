@@ -1,0 +1,21 @@
+# the argument of aquinas-ontological-objection.md as claude-opus-5-5 read it: check that it says what the text says
+atom	known_on_terms(x)	x is known as soon as its terms are known
+atom	self_evident(x)	x is self-evident
+atom	first_principle(x)	x is a first principle of demonstration
+atom	whole_greater	every whole is greater than its part
+atom	god_signifies_greatest	by the word "God" is signified that thing than which nothing greater can be conceived
+atom	actual_greater	that which exists actually and mentally is greater than that which exists only mentally
+atom	god_mental	as soon as the word "God" is understood, God exists mentally
+atom	god_actual	God exists actually
+atom	god_exists_prop	the proposition "God exists"
+P1	S2	∀x (known_on_terms(x) → self_evident(x))	kind conceptual
+P2	S2	∀x (first_principle(x) → known_on_terms(x))	says aristotle
+P3	S5	god_signifies_greatest	kind conceptual
+P4	S6	actual_greater
+P5	S7	god_mental
+A1	-	god_signifies_greatest ∧ actual_greater ∧ god_mental → god_actual
+C1	S7	god_actual	from P3 P4 P5 A1
+A2	-	god_actual → known_on_terms(god_exists_prop)
+C2	S4	known_on_terms(god_exists_prop)	from C1 A2
+C	S8	self_evident(god_exists_prop)	from P1 C2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,16 @@
+#!/dis/sh.dis
+# entails.inferno phildir wwbdir dir n - phil/entails on the n files
+# tests/entails_z3.py wrote in dir, its answers in dir/ours; run by
+# tests/entails_z3_test.sh.
+load std
+phil=$1
+wwb=${hd ${tl $*}}
+dir=${hd ${tl ${tl $*}}}
+n=${hd ${tl ${tl ${tl $*}}}}
+run $phil/philns $phil $wwb
+bind -c $dir^/tmp /tmp
+cd $dir
+for i in `{seq 1 $n} {
+	phil/entails q$i t$i.logic >[2=1] >> /tmp/ours
+}
+echo halt > /dev/sysctl

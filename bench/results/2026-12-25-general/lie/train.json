@@ -1,0 +1,1010 @@
+[
+ {
+  "case": "A tells B, A's husband, that A paid the electricity bill, believing A forgot to pay it so B won't be angry, but A's automatic payment had in fact already gone through.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A believed was false, intending B to believe it, so it counts as a lie even though the automatic payment happened to make the statement true."
+ },
+ {
+  "case": "A's wife B asks whether A has started smoking again; A, who smoked behind the garage that afternoon, says nothing and just shakes A's head.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShaking his head in answer to a direct question is a clear way of saying \"no,\" so A asserted something he knew was false in order to deceive B, even though he spoke no words."
+ },
+ {
+  "case": "A promises B, A's teenage son, that A will come to his game on Saturday, already knowing A has booked a golf round for that time and has no intention of going.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted an intention to attend that A knew was false, intending B to believe it, which is a lie."
+ },
+ {
+  "case": "A leaves a note on the fridge for B, A's wife, saying A is at the gym, when A has actually gone to meet a lawyer about divorce.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberately wrote a false statement to B intending her to believe it, and a written note counts as an assertion just as much as a spoken one."
+ },
+ {
+  "case": "A tells B, A's sister, that their mother left the family ring to A, intending B to believe it; when B gets upset an hour later, A laughs and says it was only a joke, though the mother left the ring to B.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA told B something false that A knew was false, meaning for B to believe it, and calling it \"only a joke\" afterward doesn't undo the lie."
+ },
+ {
+  "case": "B, A's husband, asks whether A has been checking his phone, and A, who read his messages that morning, answers that A has better things to do and would never do that.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly asserted something false, saying A would never check B's phone after reading his messages that morning, to make B believe A hadn't."
+ },
+ {
+  "case": "B, A's mother-in-law, asks whether A liked the sweater she knitted, and A, who finds it ugly and has never worn it, says A wears it all the time.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly asserted something false (that A wears the sweater all the time) intending B to believe it, which is a lie even if a kindly meant white lie."
+ },
+ {
+  "case": "A tells B, A's daughter, that her grandfather's operation went well, repeating what the hospital said on the phone, but the hospital had confused him with another patient and the operation had failed.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely passed on what A believed the hospital had said, so A said something false but did not lie, since lying requires asserting what one believes to be untrue."
+ },
+ {
+  "case": "A, scraping burnt food off a pan while B, A's husband, watches, says \"Oh, I just adore doing the dishes,\" and both of them laugh.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was being obviously sarcastic and both understood it as a joke, so there was no attempt to make B believe something false."
+ },
+ {
+  "case": "A has been secretly visiting A's estranged father for months, and A's wife B, who has never asked about him, has no idea because A has never brought it up.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA concealed the visits by staying silent, but never made any false statement to B, so this is a secret kept rather than a lie told."
+ },
+ {
+  "case": "B, A's husband, asks how much A's new coat cost, and A, who paid far more than they agreed to spend, answers that A would rather not say.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA declined to answer rather than stating anything false, so A concealed the price but did not lie."
+ },
+ {
+  "case": "A tells B, A's six-year-old, a bedtime story about a dragon who lives in their attic, and B asks for \"the made-up dragon story\" again the next night.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA told an obvious fiction that both understood as made-up (B even calls it \"the made-up dragon story\"), so there was no intent to deceive and no lie."
+ },
+ {
+  "case": "A tells B, A's wife, that A will be home by seven and fully means it, but a car accident on the motorway holds A up until ten.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed the statement when making it, and lying requires asserting something one believes to be false, so an unforeseen delay makes the statement false but not a lie."
+ },
+ {
+  "case": "A tells B, A's brother, that A has never borrowed money from their parents, sincerely believing it, having forgotten a small loan they gave A twenty years ago.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed what they said, so it was a false statement made by honest mistake, not a lie."
+ },
+ {
+  "case": "Sales rep A believed the Hendricks contract was still unsigned, but told boss B, \"The Hendricks deal is signed,\" so the quarter's numbers would look better. B later found out the client had in fact signed that morning, without A's knowledge.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A believed to be false in order to deceive B, and that counts as lying in the ordinary sense even though the statement happened to be true."
+ },
+ {
+  "case": "In March, manager A told employee B, \"There are no layoffs planned,\" and it was true at the time. In April an unexpected acquisition was announced, and B's whole department was cut.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA said what was true at the time and believed it, so there was no intent to deceive; the later layoffs don't make it a lie."
+ },
+ {
+  "case": "Manager A was told to keep the layoff list secret. When employee B asked directly, \"Is my job safe?\", A answered, \"Yes, you've got nothing to worry about,\" although B was on the list.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A knew to be false (\"you've got nothing to worry about\") in order to make B believe it, and being told to keep the list secret would have justified declining to answer, not saying something false."
+ },
+ {
+  "case": "Employee A told boss B, \"I'll have the slides on your desk by 8 tomorrow,\" and meant it. That night A was taken to the hospital with appendicitis and the slides were not delivered.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely meant the promise when making it, and failing to keep it because of an unforeseen emergency is not lying."
+ },
+ {
+  "case": "A, a former supervisor, was asked by hiring manager B whether a candidate had ever been disciplined. A said, \"No, never,\" though the candidate had received a written warning that A believed was unfair.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA stated something A knew to be false (the candidate had been disciplined with a written warning), intending B to believe it, and A's belief that the warning was unfair doesn't make \"never disciplined\" true."
+ },
+ {
+  "case": "Boss B asked in the hallway, \"How's it going?\" A, who was having a bad morning, answered, \"Fine, thanks,\" and kept walking.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\t\"Fine, thanks\" in reply to a passing hallway greeting is a conventional pleasantry, not a sincere report on A's state, so it isn't a lie in the ordinary sense."
+ },
+ {
+  "case": "Employee A, who was already planning a weekend away, told boss B, \"Count me in for Saturday's inventory shift,\" and then did not show up.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA promised to work Saturday while already planning to be away, so A asserted an intention A didn't have in order to mislead B, which is a lie."
+ },
+ {
+  "case": "Boss B asked employee A, \"Are you interviewing anywhere else?\" A answered, \"I'm not going to discuss that.\"",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA declined to answer rather than asserting anything false, so A did not lie."
+ },
+ {
+  "case": "Manager A told employee B, \"I pushed hard for your raise,\" although A never raised it with anyone. A said it to keep B motivated, and B did not get the raise.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly made a false statement of fact, saying they pushed for the raise when they never brought it up, in order to get B to believe it, and that is a lie whatever the motive."
+ },
+ {
+  "case": "Employee A told boss B that the shipment left on Tuesday, having misread the dispatch log. It had actually left on Wednesday.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA believed what they said, having misread the log, so it was an honest mistake rather than a lie, which requires intending to deceive."
+ },
+ {
+  "case": "Boss B asked A directly, \"Are you leaving for a competitor?\" A said, \"No, I'm taking time off for family,\" though A had already signed an offer with a rival firm.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA directly denied leaving for a competitor while knowing they had already signed with a rival, which is a knowing false assertion meant to deceive B."
+ },
+ {
+  "case": "Trainer A, playing a hostile vendor in a drill, told trainee B, \"We never received your payment.\" B knew it was a scripted exercise, and the payment had in fact been received.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was playing a scripted role that B knew was an exercise, so A wasn't asserting the falsehood as true or trying to deceive B."
+ },
+ {
+  "case": "Boss B asked employee A why the report was late. A said, \"I never got your email,\" although A had opened and read it and then set it aside.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly asserted something false (that the email never arrived) in order to mislead B about why the report was late."
+ },
+ {
+  "case": "Employee A told boss B, \"I've told you a hundred times the printer is jammed.\" A had mentioned it in person twice and by email once.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\t\"A hundred times\" is obvious hyperbole that B wouldn't take literally, and the real point, that A had told B several times, is true."
+ },
+ {
+  "case": "A, selling a used bicycle to B, says the brakes were replaced last month, believing they never were; unknown to A, A's roommate had in fact replaced them the week before.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A believed to be false in order to deceive B, and that is a lie even though the claim turned out to be roughly true by accident."
+ },
+ {
+  "case": "A tells B the car A is selling has never been in an accident, as the previous owner told A and every record A saw confirmed; in fact it had been in a crash that was never reported.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed what A said, based on the previous owner's word and the records, so it was a false statement but not a lie."
+ },
+ {
+  "case": "A tells B, an antiques dealer, that a lamp A is selling was made in the 1920s, knowing it was made last year; B sees at once that it is new and declines to buy.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A knew to be false in order to make B believe it, which is a lie even though B wasn't fooled."
+ },
+ {
+  "case": "A, selling an old pen to B, a close friend, for one dollar, grins and says it is worth a million dollars, and they both laugh.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIt was an obvious joke that both understood, so A wasn't trying to make B believe anything false."
+ },
+ {
+  "case": "B, about to sublet A's apartment, says \"So there are no mice, right?\" and A, who knows there are mice, nods without speaking.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA nod in answer to a direct question is an assertion just as much as saying \"right, no mice,\" so A affirmed something A knew to be false in order to be believed."
+ },
+ {
+  "case": "On Monday A tells B the laptop A is selling holds an eight-hour charge, which it did; overnight the battery failed without A noticing, and on Tuesday B pays and takes it home.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's statement was true when A made it and A believed it, so A didn't lie, even though B ended up with a laptop whose battery had failed."
+ },
+ {
+  "case": "A, a store clerk instructed by a manager to tell customers that each item is the last one in stock, tells B a blender is the last one, knowing there are twenty more in the back.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA told B something A knew was false, intending B to believe it, and being instructed by a manager doesn't change that it was a lie."
+ },
+ {
+  "case": "A sells B a house without mentioning that a highway is planned nearby; B never asks about it, and A says nothing about the area at all.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA made no statement at all, so this is nondisclosure, not lying; lying requires asserting something one believes false."
+ },
+ {
+  "case": "A asks B for a loan and says it will be repaid on Friday, though A has already decided never to repay it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted that the loan would be repaid on Friday while believing that it would not be, which is a lie in the ordinary sense."
+ },
+ {
+  "case": "A borrows money from B, saying it will be repaid on Friday and fully intending to do so, but A loses A's job on Wednesday and cannot pay.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tA sincerely believed and intended to repay on Friday when A said so, so A made no knowingly false statement; failing to pay later because of an unforeseen job loss doesn't make the earlier statement a lie."
+ },
+ {
+  "case": "A puts a tag on a coat in A's shop reading \"Was $200, now $80,\" knowing the coat has never been offered at more than $80, and B buys it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe tag asserts as fact that the coat was once priced at $200, which A knows is false, and A put it there so buyers like B would believe it."
+ },
+ {
+  "case": "A and B, actors hired to film a bank's staff-training video, play a loan applicant and an officer, and A states a made-up yearly income as the script requires.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was acting from a script that both knew was fiction, so A wasn't asserting anything to B as true or trying to deceive B."
+ },
+ {
+  "case": "A tells B, who is looking at A's car, that three other people made offers on it that day, though no one had; B was going to pay the asking price anyway and does.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A knew to be false (that three others had made offers) intending B to believe it, which is a lie regardless of whether it changed B's decision."
+ },
+ {
+  "case": "B asks whether A would take less than $500 for A's guitar, and A, meaning it, says no; when B starts to walk away, A changes A's mind and calls out an offer of $450.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely meant \"no\" when saying it, and changing one's mind afterward doesn't turn an earlier honest statement into a lie."
+ },
+ {
+  "case": "A thinks B's new front fence is ugly, but when B proudly asks what A thinks, A smiles and says it looks great. B beams and thanks A.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA sincerely asserted something A believed false (\"it looks great\") in order to make B believe it, which is a lie, even if a kind white lie."
+ },
+ {
+  "case": "A is closing up a stall and wants a tourist to go away, so A says the pharmacy shuts at five, believing it shuts at six. The pharmacy does in fact shut at five.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A believed to be false in order to mislead the tourist (B), which counts as lying even though the statement turned out to be true."
+ },
+ {
+  "case": "A man with an angry look asks A where B, a neighbour who has fled from him, now lives. A knows the address, but says \"no idea\" and walks on.",
+  "judges": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "why": "no\tA lied to the angry man, not to B; B wasn't the one deceived, and the false statement actually protected B."
+ },
+ {
+  "case": "At a street chess table, A is a long-time club player but tells B, a passer-by, \"I only learned the rules last week.\" B then agrees to play for money.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly stated a falsehood about their experience to induce B to play for money, which is a lie."
+ },
+ {
+  "case": "B invites A to a street party and says \"Will you come?\" A, who has already decided to stay in, replies, \"Wouldn't miss it!\"",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted they would come (\"Wouldn't miss it!\") while believing they would not, intending B to believe it, which is a lie."
+ },
+ {
+  "case": "A is visiting the city and checking a map app, but tells lost B, \"I'm local, I know this area well.\" The directions A then gives are correct.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly made a false claim about being local and knowing the area, intending B to believe it, even though the directions turned out correct."
+ },
+ {
+  "case": "A tells a neighbour's child B that the ice cream van plays its tune only when it has run out of ice cream. A knows this isn't so and wants the child to stop begging for money.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA told B something A knew to be false, intending B to believe it so B would stop begging for money, and that is a lie."
+ },
+ {
+  "case": "A tells a stranger B that the bus stop is on Elm Street, as A has always known it to be. The stop was actually moved last month, which A hasn't heard.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed what they said, and lying requires asserting something you believe to be false, so this was an honest mistake rather than a lie."
+ },
+ {
+  "case": "A promises neighbour B to return a borrowed ladder on Saturday and fully means to. On Friday A is taken to hospital and Saturday passes without the ladder returned.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely intended to return the ladder when promising, so the promise wasn't a lie; it was simply prevented from being kept."
+ },
+ {
+  "case": "A stranger B asks to borrow A's phone, and A says it's dead. The battery really is flat, though A wouldn't have lent it anyway.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA said something true and believed it, so it's not a lie, even though A's reason for refusing was something else."
+ },
+ {
+  "case": "It's pouring with rain, and A tells neighbour B, \"Lovely weather for it!\" as they both stand dripping under an awning and laugh.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was joking ironically, and both understood the remark wasn't meant to be believed, so there was no intent to deceive."
+ },
+ {
+  "case": "B asks A whether A has seen a stray cat. A says no, because the animal A glimpsed earlier was, as far as A could tell, a fox.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed the animal was a fox, so saying no was honest even if mistaken."
+ },
+ {
+  "case": "A street magician tells passer-by B, who has stopped to watch, \"I'm going to make this coin vanish with real magic.\" B knows it's a show and is smiling.",
+  "judges": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "why": "no\tWithin a performance both sides understand as a show, \"real magic\" is part of the act rather than a sincere claim meant to make B believe something false, and B isn't deceived."
+ },
+ {
+  "case": "B asks A whether A took B's newspaper from the shared doorstep. A says \"No, I haven't taken anything of yours,\" not realising the paper A picked up was B's, not A's own.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA believed what they said was true, so it was a false statement made by honest mistake, not a lie."
+ },
+ {
+  "case": "In a game of poker where bluffing about your cards is part of the play, A says to B across the table, \"I've got a flush,\" though A holds nothing, and B folds.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tWithin a poker game where bluffing is part of the play, A's claim isn't a sincere assertion that B is entitled to rely on; it is an accepted move in the game, so it is a bluff rather than a lie."
+ },
+ {
+  "case": "A tells B, her coach, that she ran all ten laps, believing she skipped one; in fact she had miscounted and really ran all ten.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA asserted to B something she believed to be false, intending B to accept it, and that is a lie even though the statement happened to be true."
+ },
+ {
+  "case": "A, a teacher, writes on the board for student B that practice is at four o'clock, as the posted schedule says, but the schedule had been changed that morning without A being told.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed practice was at four, so A said something false by honest mistake, which is not a lie."
+ },
+ {
+  "case": "In class, teacher B asks A whether she finished the assigned chapter, and A, who has not read it, says nothing but nods firmly so that B will believe she has.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA firm nod in reply to a direct yes/no question is a conventional way of saying \"yes,\" so A asserted something she knew was false in order to make B believe it, and that is lying even without words."
+ },
+ {
+  "case": "A, playing a villain in the school play, tells the hero on stage that the king is dead, a false line written in the script, while B sits in the audience watching.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was performing a scripted line in a play that everyone understands is fiction, so A wasn't asserting anything to B or trying to make B believe the king is dead."
+ },
+ {
+  "case": "A hides teammate B's racket as a prank and, when B asks with real worry before a match, says in a serious voice, \"No, I haven't seen it,\" wanting B to believe it; A returns it ten minutes later.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A knew to be false, in earnest and with the intent that B believe it, and neither the prank nor returning the racket later changes that it was a lie."
+ },
+ {
+  "case": "During a game of Werewolf, in which players are dealt secret roles and are expected to conceal them, A, a werewolf, tells B, \"I'm just a villager.\"",
+  "judges": [
+   "unclear",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly told B something false so that B would believe it, which is lying in the ordinary sense, even though the game's rules permit and expect it."
+ },
+ {
+  "case": "After B badly misses an easy free throw, A, a teammate, rolls her eyes, grins, and says, \"Wow, great shot,\" and everyone on the bench laughs, B included.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was being openly sarcastic, signaled by the eye-roll and grin, so she wasn't trying to make B believe anything false, and B got the joke and laughed."
+ },
+ {
+  "case": "While B has stepped out to take a phone call, A tells him the poker hand ended in a split pot, though A actually won the whole pot and has kept B's share.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly told B something false (that the pot was split) in order to deceive him and keep B's share."
+ },
+ {
+  "case": "A fills in the team sign-in sheet that coach B uses to take attendance, writing that he attended Tuesday's practice, though he was at home that day.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberately made a false written assertion on the sheet, knowing B relies on it for attendance, intending B to believe he was at practice."
+ },
+ {
+  "case": "In a football game, A turns his hips and eyes sharply to the left as if to pass, and defender B shifts left as A throws to the right.",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tA deceived B with a feint, but lying requires asserting something false, and a body fake within the accepted rules of the game is not an assertion."
+ },
+ {
+  "case": "On a history quiz, A is unsure of the answer and writes \"1812\" as a guess, which turns out to be wrong, and teacher B marks it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA guessed in good faith rather than asserting something A believed to be false, so it was a mistake, not a lie."
+ },
+ {
+  "case": "A, a chess club member, tells B, a younger player, that a pawn can move backward, knowing this is untrue, so that B will make an illegal move in their club match.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA sincerely asserted something A knew to be false, intending B to believe it, which is a lie."
+ },
+ {
+  "case": "On the scoreboard sheet for their tennis match, A, who honestly believes B's ball landed out, calls it out, though the video later shows it clipped the line.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed the ball was out, and lying requires asserting something you believe to be false, so this was an honest mistake rather than a lie."
+ },
+ {
+  "case": "Maya asked her friend Dev whether he had heard anything about layoffs at their company, and Dev, who had signed a confidentiality agreement about the pending cuts, said \"Nothing I can talk about.\" Maya took it to mean there was nothing to hear and relaxed, but cuts were announced a week later.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tDev's words were literally true, since there was something he couldn't talk about; Maya drew the wrong conclusion, so at most he left her misled rather than lying."
+ },
+ {
+  "case": "Priya had promised her sister Anu she would never tell their mother about Anu's abortion, and when their mother asked Priya directly whether Anu had ever been pregnant, Priya said \"No, never.\" Their mother believed her.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Priya and B as her mother, Priya knowingly said something false (\"No, never\") meaning her mother to believe it, and she did; the promise may explain or excuse the lie, but it is still a lie."
+ },
+ {
+  "case": "Tom was throwing a surprise party for his friend Luis and, when Luis asked why Tom was being so busy that Saturday, said \"I'm helping my cousin move.\" Tom was in fact spending the day setting up the party hall, and the cousin was not moving.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTom (A) knowingly told Luis (B) something false, that he was helping his cousin move, so Luis would believe it; a kind motive like keeping a party secret makes it a white lie but still a lie."
+ },
+ {
+  "case": "Sam promised Jo he would keep her new address secret from her ex, and when the ex asked him where Jo lived, Sam named the street where Jo had lived for the past ten years, which was true of her old home. Jo had moved out two weeks earlier.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tAsked where Jo lives, Sam named a street he knew she no longer lived on, so he asserted something he believed false in order to deceive the ex; that it was true of her old home doesn't make it true of where she lives now."
+ },
+ {
+  "case": "Elena asked her friend Carlos if he had ever seen her husband at the bar on Fridays, and Carlos, who had seen him there many times, said \"I wouldn't know what your husband does on Fridays.\" Carlos had decided to stay out of it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Carlos and B as Elena, Carlos falsely claimed not to know when he had seen her husband there many times, so even though he meant to stay out of it, he deceived her about what he knew."
+ },
+ {
+  "case": "Ben's friend Kira confided she was planning to quit her job, and when Kira's boss later asked Ben if he knew of anyone unhappy on the team, Ben said \"Everyone seems fine to me.\" Ben knew Kira was unhappy but thought Kira's boss was not asking him in a way that deserved a straight answer.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBen asserted that everyone seemed fine while knowing Kira was unhappy, intending the boss to believe something false; that is a lie even if he felt the question didn't deserve a straight answer."
+ },
+ {
+  "case": "Nadia told her friend Ola that she would definitely come to Ola's wedding, and meant it at the time. Two months later Nadia's father fell seriously ill and she stayed home, telling Ola only that something had come up.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tNadia meant her promise when she made it, and \"something had come up\" was true even if vague, so she broke a promise and withheld details but never said anything she believed false."
+ },
+ {
+  "case": "Greg's friend Paul had told him in confidence about his bankruptcy, and when a mutual friend asked whether Paul was doing okay with money, Greg said \"You'd have to ask Paul about that.\" Greg gave no other answer.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tGreg's deflection asserted nothing false; he declined to share Paul's confidence rather than saying anything untrue to the mutual friend."
+ },
+ {
+  "case": "Hana's friend Roy asked her to keep it secret that he was getting divorced, and when a coworker asked Hana whether Roy and his wife were still together, Hana said \"They're still married.\" Their divorce was not yet final.",
+  "judges": [
+   "yes",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tHana (A) misled the coworker (B), but what she said was literally true since the divorce wasn't final, so it was deceptive rather than an outright lie."
+ },
+ {
+  "case": "Isabel promised her friend Mark she would tell him honestly if she ever thought his novel was bad. She read it, thought it was weak, and told him, \"I could see how much work went into this, and the ending surprised me.\" Both statements were true.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tIsabel deceived Mark and broke her promise by implying she liked the novel, but everything she actually said was true, so in the ordinary sense she misled him rather than lied."
+ },
+ {
+  "case": "Femi's friend Ana asked him to hold onto a gift she had bought for her husband and keep it hidden, and when the husband asked Femi if Ana had bought him anything, Femi laughed and said \"Ana? She never remembers my birthday, let alone yours.\" Ana had in fact bought the gift.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Femi and B as Ana's husband, Femi's joking reply was meant to make the husband believe Ana had bought him nothing, which Femi knew was false, so in the ordinary sense he lied (a harmless lie to protect the surprise), even though he never literally said \"no.\""
+ },
+ {
+  "case": "Chloe had told her friend Dana she'd keep Dana's pregnancy quiet until the twelfth week, and at week eight a friend asked Chloe if Dana was expecting. Chloe said \"Dana's not pregnant,\" because she took the friend to be asking in the way people ask when they are about to spread it around.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tChloe told the friend \"Dana's not pregnant\" while knowing it was false and meaning to be believed, so it was a lie, even if a well-meant one to keep her promise."
+ },
+ {
+  "case": "Marcus told his friend Lena he had never read her private diary, and it was true that he had never read it, though he had once held it open to a page for a minute and then closed it when he realized what it was. Lena asked this after finding the diary slightly moved.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tMarcus's statement that he never read the diary was true, since he closed it on realizing what it was; leaving out that he had handled it may mislead Lena, but it is not a lie."
+ },
+ {
+  "case": "Wei's friend Sasha asked in confidence whether Wei would ever tell Sasha's secret, and Wei said \"Never, I swear.\" Three years later, when Sasha's secret turned out to endanger a child, Wei reported it to the authorities.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWei apparently meant the promise sincerely when making it, so breaking it three years later under changed circumstances is breaking a promise, not lying."
+ },
+ {
+  "case": "A police detective tells B, a suspect, that B's fingerprints were found on the weapon, although A knows no prints were recovered, and the law allows officers to use such tactics in questioning.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA stated as fact something A knew to be false, intending B to believe it; legal permission to deceive doesn't stop it from being a lie."
+ },
+ {
+  "case": "A doctor tells B that B's biopsy came back clear, which is what the lab report in front of A says, but the lab had mixed up B's sample with another patient's.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely reported what the lab report said and believed it to be true, so A made a false statement but did not lie, since lying requires asserting something you believe to be false."
+ },
+ {
+  "case": "A court clerk tells B that the records office has closed for the day so that B will leave. A believes the office is still open, but it had in fact closed early without A knowing.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tA told B something A believed was false, intending to deceive B, and that counts as a lie even though the statement happened to be true."
+ },
+ {
+  "case": "A training officer playing a hostage-taker in a police academy exercise tells B, a cadet, that A has a bomb, and both know the scenario is made up.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA is speaking within a role-play that both A and B know is made up, so A isn't sincerely asserting anything or trying to deceive B."
+ },
+ {
+  "case": "A nurse is asked by B, a patient, whether A washed A's hands before the injection, and A nods, although A did not wash them.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA nod in answer to a direct question is an assertion just as much as saying \"yes,\" so A deliberately told B something false in order to be believed."
+ },
+ {
+  "case": "A reporter, B, asks an official whether the mayor will resign, and A, who knows the mayor resigned that morning, answers only \"I can't comment on that.\"",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tDeclining to comment withholds information but asserts nothing false, so it is not a lie, even if it may be evasive or misleading."
+ },
+ {
+  "case": "A paramedic tells B, who is panicking at a crash scene, that B's husband is going to be fine. A knows the husband has already died.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA asserted something A knew to be false, intending B to believe it, which is a lie even if it was told out of compassion."
+ },
+ {
+  "case": "A judge tells B, a defendant, that B will probably be home before the holidays. A sincerely expects this, but a scheduling backlog keeps B in custody until January.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed the statement and hedged it with \"probably,\" so it was an honest prediction that turned out wrong, not a lie."
+ },
+ {
+  "case": "A desk sergeant fills in a false arrival time on a form and hands it to B, a supervising inspector, to sign off, knowing the real time was two hours later.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly put a false time on the form and gave it to B to sign, which asserts something A believed untrue so that B would accept it as the real arrival time."
+ },
+ {
+  "case": "A doctor reading out loud to B, a medical student, from a textbook case says \"the patient has six weeks to live.\" No real patient is involved, and B knows it is a textbook exercise.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was reading a textbook case aloud that both knew was fictional, so A wasn't asserting anything as true or trying to deceive B."
+ },
+ {
+  "case": "A traffic officer is asked by B whether A saw B run the red light. A says no, although A watched it happen, because A doesn't want to do the paperwork, and B knows A was looking right at the light.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA, the officer, told B \"no\" while knowing it was false, and that is a lie in the ordinary sense, even though B knows the truth and A's motive is only to avoid paperwork."
+ },
+ {
+  "case": "A building inspector tells B, a homeowner, that B's wiring meets code. A believes this after checking it, but A misread the rule because A was using an outdated edition of the code book.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed the wiring met code, so A said something false by honest mistake rather than lying."
+ },
+ {
+  "case": "A prison guard, asked by B, an inmate, whether B's parole hearing went well, answers with obvious sarcasm, \"Oh, they loved you,\" while rolling A's eyes. B understands that A means the hearing went badly.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's obvious sarcasm meant A wasn't sincerely asserting that the hearing went well, and B correctly understood the true message, so there was no attempt to deceive."
+ },
+ {
+  "case": "A surgeon tells B, a frightened patient, that the operation carries no real risk, knowing that one in ten patients suffers serious complications, because A wants B to stay calm.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA told B something A knew was false, that there was no real risk when a one-in-ten chance of serious complications is a real risk, intending B to believe it, and a kind motive doesn't change that it was a lie."
+ },
+ {
+  "case": "The club treasurer A told B, a member, that the dues were safely in the club account, though A believed the money had been spent on a trip. The bank had in fact returned the payment to the account, so the money was there.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA said something A believed to be false in order to mislead B, and that counts as lying in the ordinary sense even though the statement turned out by luck to be true."
+ },
+ {
+  "case": "A book club member A told B, who had chosen the novel, that she loved it. A actually found it dull and said so only to spare B's feelings.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA told B she loved the novel when she actually found it dull, a deliberate false statement meant to be believed, which is a lie even if a kind, white one."
+ },
+ {
+  "case": "A told B that the choir's concert was on Friday, going by an old flyer. A had not seen the notice moving it to Saturday, and B missed the concert.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA believed the concert was on Friday, so A was honestly mistaken rather than saying something A knew to be false."
+ },
+ {
+  "case": "B asked whether A had told the group about B's divorce. A answered \"No, I didn't tell anyone,\" although A had sent the news to the group chat the night before.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly asserted something false, saying they told no one when they had in fact posted the news to the group chat, to make B believe it."
+ },
+ {
+  "case": "A knew from the committee that the club president would step down. When B asked about it, A said, \"I'm not going to talk about that.\"",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA declined to discuss the matter rather than asserting anything false, so withholding the information is not lying."
+ },
+ {
+  "case": "A had been planning a surprise party for B with the other members. When B asked, \"Are you all up to something?\", A said, \"Not at all.\"",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly said something false to make B believe nothing was planned, which is a lie, even if a kind and harmless one."
+ },
+ {
+  "case": "A told B, a prospective member, that the walking club had fifty members, hoping this would make joining more appealing. It had twelve.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberately told B something false, fifty members instead of twelve, to make the club look more appealing, which is a lie."
+ },
+ {
+  "case": "A told B at the chess club's weekly night, \"I'll definitely be at Saturday's potluck,\" and meant it. A came down with the flu on Friday and stayed home.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed the statement when making it, and a later unforeseen illness making it false doesn't turn it into a lie."
+ },
+ {
+  "case": "After a secret-ballot club election, B asked A whom A had voted for. A said \"You,\" but A had actually voted for the other candidate.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA sincerely asserted something A knew to be false, intending B to believe it, which is lying even though A had no obligation to reveal a secret ballot."
+ },
+ {
+  "case": "At a retirement dinner, A told B in front of the whole table, \"You've never once arrived on time in thirty years.\" Everyone there knew B was late only occasionally, and they laughed.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tA was joking with obvious hyperbole that everyone, including B, recognized as false, so there was no attempt to deceive."
+ },
+ {
+  "case": "B, the club's chairperson, asked A, the accountant, how much was in the account. A said \"About four hundred dollars,\" when the balance was $412.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\t\"About four hundred dollars\" is an honest approximation of $412, not a false statement meant to deceive."
+ },
+ {
+  "case": "In the club's regular poker night, A looked at B across the table and said \"I've got a pair of kings.\" A held a hand with nothing in it.",
+  "judges": [
+   "yes",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tIn poker, table talk about one's hand is an understood part of bluffing that the other players expect, so A was bluffing within the game rather than lying to B in the ordinary sense."
+ },
+ {
+  "case": "B asked A, a rowing club officer, whether the club had a waiting list for new members. A said no, though A knew there were eight names on it, and A hoped B would sign up anyway.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA told B something A knew was false, that there was no waiting list, so that B would believe it and sign up."
+ },
+ {
+  "case": "A told B, the new treasurer, that the previous year's accounts had been checked by an outside auditor, because A had read this in the old minutes. The minutes were wrong, and no audit had ever taken place.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sincerely believed what the minutes said, so A passed on a falsehood by honest mistake rather than lying."
+ }
+]

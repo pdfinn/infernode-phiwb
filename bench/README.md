@@ -62,6 +62,8 @@ bench/pairs.sh bench/pairs results/pairs        # then results/pairs/*/corpus.ou
 are rebuilt from the Gutenberg texts by `tools/` (`fetch.sh`, then
 `build.py`, `breadth.py`, `pairs.py`, with `PG` naming the texts'
 directory); `tools/gold.py` is the gold set's specification.
+`tools/recover.py` sets the theory-building loop hidden rules to find, which have a right answer
+([results](RESULTS.md#finding-a-hidden-rule-24-december-2026)).
 
 Results, with the model, the prompt's hash and the date, are in
 [RESULTS.md](RESULTS.md).
@@ -71,15 +73,48 @@ Results, with the model, the prompt's hash and the date, are in
 What the bench lacks to be a test rather than a development result, in
 the order each closes the most (STATUS.md, items 5 and 6).
 
-1. **A second judge.** `results/gold-judged.tsv` and `kind/sample.tsv`
-   judged by a second person who did not write the gold; agreement
-   reported as Krippendorff's alpha with the number and the band, not a
-   pass; disagreements kept as a third column.
-2. **Two model families in one run.** `run.sh` takes two `$WWBMODEL`s
-   and binds each in turn at `/mnt/llm`, so each gold passage has
-   readings from both; `score.py` and RESULTS.md report agreement
-   within a model and across models apart, and a fault found by one
-   family only is listed.
+1. **A judge who did not make it.** What a judge is given, and told, is
+   in [judge/](judge/): no logic to read, no word of which model or run a
+   report is, and the step each fault is about.
+
+       bench/judge.sh -n 1 packet bench/gold results/gold bench/heldout results/heldout
+       python3 -I bench/alpha.py theirs.tsv ours.tsv
+
+   makes the packet from a finished run (it refuses one with a run
+   missing) and measures agreement. `-n 1` puts one run of each passage
+   in it, drawn by lot: 25 reports and 18,000 words, some two hours,
+   where all three runs are 40,000 and much alike. `judge/kind.tsv` is ready; the packet
+   waits for the run it should be made from. In order:
+
+   - [x] instructions two readers can follow alike, tried on passages
+     they were not worded on (RESULTS.md, "Before a judge")
+   - [x] the gold the runs showed to be wrong set aside (`disputed`)
+   - [x] the prover's counterexample to "every ... some", which was a
+     world with nothing in it and told a reader nothing, has individuals
+   - [x] a run by readers of two families (item 2)
+   - [x] the tools and prompts frozen (RESULTS.md, "Frozen for a judge")
+   - [x] the packet made: `judge/packet/`, beside `judge/kind.tsv`
+   - [ ] the judge
+   - [x] each reference in a gold file looked up in catalogues
+     (RESULTS.md, "Quotations and references"): six are left to a person
+   - [ ] each reference in a gold file looked up in the book it names; the
+     judge is not shown them, and answers whether each fault is fair
+
+   `again.sh` scores readings already made with the tools as they are.
+
+2. **Two model families in one run.** `run.sh` passes `$READERS` on to
+   `./phil` (a line a model), so each passage's three readings are by
+   them in turn, and each `.out` counts their agreement within a model
+   and across (`phil/agree`). Over a run:
+
+       cat results/*.logic.r?.out | awk '/: agree\/(within|across) / {
+           split($3, p, "="); split($4, a, "="); split($5, d, "=")
+           n[$2] += p[2]; s[$2] += a[2]; t[$2] += d[2] }
+           END { for(k in n) print k, n[k], "pairs", s[k], "of", s[k] + t[k], "sentences alike" }'
+
+   Done on the gold and held-out sets, with Claude alone as control
+   (RESULTS.md, "Two model families"). Still to do: a fault found by
+   one family only listed by `score.py`.
 3. **Canon and held-out scored apart.** Each `gold/<id>.gold` says
    whether its fault is in the standard literature (Kenny, Geach,
    Moore, the commentaries named) or planted here; RESULTS.md gives

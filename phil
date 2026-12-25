@@ -19,13 +19,24 @@
 # in, built (mk install).  PHILFLAGS adds emulator flags (default -c1,
 # compiled).
 #
-# argue, senses and claims reach a language model (through InferNode's
-# ask(1)): for them the emulator is given the network, and a factotum
-# holding $ANTHROPIC_API_KEY and $OPENAI_API_KEY if they are set here;
-# the keys go to factotum, not to InferNode's environment.  LLM (or
-# WWBMODEL, its old name) is passed on as $llm (openai
-# http://localhost:11434/v1, say, or os claude -p), and https_proxy and
+# argue, senses, claims, read and settle reach a language model
+# through /mnt/llm: for them the emulator is given the network, a
+# factotum holding $ANTHROPIC_API_KEY and $OPENAI_API_KEY if they are
+# set here (the keys go to factotum, not to InferNode's environment),
+# and an llmsrv(4) for the backend LLM (or WWBMODEL, its old name)
+# names: anthropic, the default, or anthropic url, or openai url
+# (openai http://localhost:11434/v1 for Ollama, say); https_proxy and
 # no_proxy as they are.
+#
+# READERS gives a text's readers other models than LLM's, one a line,
+# each a backend as LLM has it and the model's name last:
+#	READERS='anthropic claude-opus-5-5
+#	openai http://localhost:11434/v1 llama3.1' ./phil argue -k 3 x.md
+# Each is served at /mnt/reader/1, /mnt/reader/2, ..., and the readers
+# take them in turn; what they differ on is settled by LLM's.
+#
+# JUDGES names those who judge cases (phil poll) in the same way, at
+# /mnt/judge/1, /mnt/judge/2, ...: others than those that build theories.
 #
 # PHILAUDIT names a host file to keep an audit log in (auditfs(4)): each
 # command serves it again, so the chain runs on from one to the next,
@@ -63,8 +74,12 @@ cmd=$1
 shift
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/phil.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
+mkdir "$tmp/tmp"
 cat > "$tmp/run" <<'E'
 load std
+# a /tmp of its own: every emulator of one ROOT has the same one, and
+# the same process numbers to name its files by
+bind -c $4/tmp /tmp
 run $1/philns $1 $2
 cd $3
 t=$4
@@ -77,7 +92,7 @@ if {ftest -f $t/audit} {
 	mount -c {auditfs -f `{cat $t/audit}} $a
 	philaudit=$a/log
 }
-# a model's way: the network, factotum and its keys, $llm
+# a model's way: the network, factotum and its keys, llmsrv
 if {ftest -f $t/setup} {
 	bind -a '#I' /net >[2] /dev/null
 	ndb/cs
@@ -92,6 +107,20 @@ if {ftest -f $t/setup} {
 	if {~ $serve 1} {
 		llmsrv $serveargs
 	}
+	# the web as files, for cite and texts
+	if {~ $webs 1} {
+		webfs
+	}
+	# the readers' models, a directory of them
+	if {ftest -f $t/readers.run} {
+		bind $t/readers /mnt/reader
+		run $t/readers.run
+	}
+	# the judges', for poll
+	if {ftest -f $t/judges.run} {
+		bind $t/judges /mnt/judge
+		run $t/judges.run
+	}
 }
 {phil/^$cmd $args} >[2=1]
 echo $status > $t/status
@@ -103,8 +132,18 @@ if [ -n "$PHILAUDIT" ]; then
 fi
 # rc's quoting: in quotes, a quote is doubled
 q() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/''/g")"; }
+proxies() {
+	for v in https_proxy HTTPS_PROXY no_proxy NO_PROXY; do
+		eval "val=\${$v:-}"
+		if [ -n "$val" ]; then echo "$v=$(q "$val")" >> "$tmp/setup"; fi
+	done
+}
 case $cmd in
-argue|senses|claims)
+cite|texts)
+	echo 'webs=1' > "$tmp/setup"
+	proxies
+	;;
+argue|senses|claims|read|settle|theorize|wander|vary|poll|refine|trial|carry)
 	(
 	umask 077
 	: > "$tmp/setup"
@@ -118,20 +157,37 @@ argue|senses|claims)
 	done
 	echo "keys=($keys)" >> "$tmp/setup"
 	# LLM (or WWBMODEL, its old name): a backend for llmsrv to serve at
-	# /mnt/llm (anthropic [url], the default; openai url), or a command,
-	# which becomes ask(1)'s $llm
+	# /mnt/llm (anthropic [url], the default; openai url)
 	model=${LLM:-${WWBMODEL:-}}
 	case $model in
 	''|llm|anthropic)	echo 'serve=1' >> "$tmp/setup";;
 	'anthropic '*)	printf 'serve=1\nserveargs=(-u %s)\n' "$(q "${model#anthropic }")" >> "$tmp/setup";;
 	'openai '*)	printf 'serve=1\nserveargs=(-b openai -u %s)\n' "$(q "${model#openai }")" >> "$tmp/setup";;
-	*)		echo "llm=$(q "$model")" >> "$tmp/setup";;
+	*)		echo "phil: LLM is anthropic, anthropic url or openai url, not $model" >&2; exit 2;;
 	esac
-	for v in https_proxy HTTPS_PROXY no_proxy NO_PROXY; do
-		eval "val=\${$v:-}"
-		[ -n "$val" ] && echo "$v=$(q "$val")" >> "$tmp/setup"
-	done
-	)
+	proxies
+	# services list name dir: an llmsrv for each line of a list of models,
+	# at /mnt/dir/1, /mnt/dir/2, ...
+	services() {
+		n=0
+		printf '%s\n' "$1" | while read -r kind url name; do
+			[ -n "$kind" ] || continue
+			# the model's name is the last word, a url before it optional
+			if [ -z "$name" ]; then name=$url url=; fi
+			case $kind:$url:$name in
+			anthropic:*:?*)	args=;;
+			openai:?*:?*)	args="-b openai ";;
+			*)	echo "phil: a line of $2 is anthropic [url] model or openai url model, not $kind $url $name" >&2; exit 2;;
+			esac
+			[ -z "$url" ] || args="$args-u $(q "$url") "
+			n=$((n+1))
+			mkdir -p "$tmp/$3s/$n"
+			echo "llmsrv -m /mnt/$3/$n $args-M $(q "$name")" >> "$tmp/$3s.run"
+		done
+	}
+	services "${READERS:-}" READERS reader || exit 2
+	services "${JUDGES:-}" JUDGES judge || exit 2
+	) || exit 2
 	;;
 esac
 # host paths as InferNode sees them
@@ -147,7 +203,7 @@ done
 shift
 : > "$tmp/status"
 "$emu" ${PHILFLAGS:--c1} -pheap=1024m -pmain=1024m -r"$ROOT" sh "#U*$tmp/run" \
-	"#U*$here" "#U*$WWB" "#U*$PWD" "#U*$tmp" "$cmd" "$@" 2>&1 | grep -v '^fs: fsqid\|^llmclient: '
+	"#U*$here" "#U*$WWB" "#U*$PWD" "#U*$tmp" "$cmd" "$@" 2>&1 | grep -v '^fs: fsqid\|^llmclient: \|^llmsrv: model .*: window '
 if [ ! -s "$tmp/status" ]; then
 	echo "phil: the emulator stopped before $cmd finished" >&2
 	exit 2

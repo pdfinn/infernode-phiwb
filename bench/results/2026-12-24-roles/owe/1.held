@@ -1,0 +1,3 @@
+c4	gave(g,c) & !consented(c,g) & !benefited(c,g) & costly(c,g) & for_sake(c,g)	!owes(c,g)
+c10	gave(g,c) & consented(c,g) & !benefited(c,g) & !costly(c,g) & for_sake(c,g)	!owes(c,g)
+c16	gave(g,c) & consented(c,g) & benefited(c,g) & costly(c,g) & for_sake(c,g)	owes(c,g)

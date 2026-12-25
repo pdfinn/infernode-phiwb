@@ -1,0 +1,22 @@
+# changed: an act is warranted only when something gives the doer a say over the very thing the act reaches into, either the need to avert or undo a greater loss or a rule binding its sufferer, and a rule that merely leaves the act unforbidden gives no such say. This mends the son who lied to his mother about her dog. It mends the same root in the man who broke his promise to his dying friend, because the law's silence about a lie or a broken word gave neither man any say over what he reached into. The teacher, Dana's towing warning, the mother's homework warning, the warden, the police officer and the broken engagement come out as before, because in each a binding rule gives the doer a say over the phone, the car, the homework, the prisoner, the suspect or the ring. The cost is that whoever holds such a say still wrongs no one by using it, however cruelly: the babysitter Kurt, given leave by Eva's father to slap her, still does not wrong her.
+atom	crossed(x,y)	act x, done by its doer and not merely suffered by the doer, reached into what y keeps for y alone
+atom	misled(x,y)	act x led y, or third parties about y, to rely on something false, or on a word given to y that the doer did not keep
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would reach into what someone keeps for that person alone, or deceive someone
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts instead
+atom	knowing(x,y)	the doer of x, of sound mind and past early childhood, did x willingly and knew or could easily have known that y was against it
+atom	warranted(x)	the need to avert or undo a greater loss, or rules binding its sufferer such as the law, gave the doer a say over what x reached into
+atom	ended(x,y)	act x reached into nothing of y's but a thing y held that the doer once held and asked back, or that y got by an act the doer refused
+atom	infringes(x,y)	x infringes y: against y's will it crosses, misleads or threatens y, and is not the doer taking back what is the doer's
+atom	wrongs(x,y)	x culpably infringes y: the doer knowingly crosses, misleads or threatens y with no weightier call for it
+D1	-	all x: all y: (infringes(x,y) <-> (refused(y,x) & !ended(x,y) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (wrongs(x,y) <-> (knowing(x,y) & !warranted(x) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+P1	-	all x: all y: (knowing(x,y) -> refused(y,x))
+# why P1: no one can know that a person is against an act unless that person is against it. Only someone who counts a mistaken belief about another's will as knowledge would deny it.
+P2	-	all x: all y: (ended(x,y) -> warranted(x))
+# why P2: taking back what was taken from you undoes a loss larger than the holder's loss of what he had no claim to. Those who hold that a holder's loss always weighs as much as the owner's would deny it.
+P3	-	some x: some y: (infringes(x,y) & !wrongs(x,y))
+# why P3: Cal's heel and Dan taking the keys cross people against their will without fault. Those who think there is no wrong without fault would deny that these are infringements at all.
+P4	-	some x: some y: (wrongs(x,y) & crossed(x,y))
+# why P4: the man at the curtain knowingly crosses the woman for no reason. Only someone who denies that anyone is ever blameworthy would deny it.
+# T1: all x: all y: (wrongs(x,y) -> infringes(x,y)), from P1, P2, D1 and D2: every culpable infringement is an infringement, so where people part, it is over infringements done without culpability.
+# title: infringing and culpably infringing

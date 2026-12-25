@@ -1,0 +1,29 @@
+# the prover could not read hume-miracles.logic.r1: claude-opus-5-5 is asked again
+hume-miracles.logic.r1:2: argue/syntax: logic is classical, s5 (necessity and possibility), kd (ought and permitted), k or kt
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+hume-miracles.logic.r1: agree/within pairs=2 agree=5 differ=4
+hume-miracles.logic.r1: agree/across pairs=4 agree=6 differ=14
+hume-miracles.md:1: argue/readings: S1 is read 2 ways: hume-miracles.logic.r1 and hume-miracles.logic.r1.3 have "∀x (miracle(x) → violates_laws(x))" and "∀x (violates_laws(x) → uniform_against(x))"; hume-miracles.logic.r1.2 and hume-miracles.logic.r1.4 have "∀x (miracle(x) ↔ violates_laws(x))" and "∀x (violates_laws(x) → uniform_against(x))"; they differ when nothing is true, which the first allows
+hume-miracles.md:1: argue/answered: S1: answered no, which keeps hume-miracles.logic.r1.2 and hume-miracles.logic.r1.4, to: Suppose nothing is true. Is S1, "A miracle is a violation of the laws of nature; and as a firm and unalterable experience has established these laws, the proof against a miracle, from the very nature of the fact, is as entire as any argument from experience can possibly be imagined.", true then?
+hume-miracles.md:1: argue/readings: S7 is read 4 ways: hume-miracles.logic.r1 has "∀x (uniform_against(x) → proof_against(x))" and "∀x (miracle(x) ∧ credible(x) → superior_opposite(x))"; hume-miracles.logic.r1.2 has "∀x (uniform_against(x) → proof_against(x))" and "∀x (miracle(x) → (¬proof_against(x) ∨ credible(x) → superior_opposite(x)))"; they differ when nothing is true, which the first allows; hume-miracles.logic.r1.3 has "∀x (uniform_against(x) → proof_against(x))" and "∀x (proof_against(x) → (credible(x) → superior_opposite(x)))"; hume-miracles.logic.r1.4 has "∀x (uniform_against(x) → proof_against(x))"
+hume-miracles.md:1: argue/answered: S7: answered no, which keeps hume-miracles.logic.r1.2, to: Suppose nothing is true. Is S7, "And as a uniform experience amounts to a proof, there is here a direct and full proof, from the nature of the fact, against the existence of any miracle; nor can such a proof be destroyed, or the miracle rendered credible, but by an opposite proof, which is superior.", true then?
+hume-miracles.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: hume-miracles.logic.r1 and hume-miracles.logic.r1.3 have "∀x (¬uniform_against(x) → observed(x))"; hume-miracles.logic.r1.2 and hume-miracles.logic.r1.4 have nothing from it; they differ when nothing is true, which the second allows
+hume-miracles.md:1: argue/readings: the conclusion is read 2 ways: hume-miracles.logic.r1 and hume-miracles.logic.r1.2 have "∀x (miracle(x) → proof_against(x))"; hume-miracles.logic.r1.3 and hume-miracles.logic.r1.4 have "∀x (miracle(x) → proof_against(x) ∧ (credible(x) → superior_opposite(x)))"; they differ when nothing is true, which the first allows
+hume-miracles.md:1: argue/answered: the conclusion: answered no, which keeps hume-miracles.logic.r1.3 and hume-miracles.logic.r1.4, to: Suppose nothing is true. Is the conclusion, "And as a uniform experience amounts to a proof, there is here a direct and full proof, from the nature of the fact, against the existence of any miracle; nor can such a proof be destroyed, or the miracle rendered credible, but by an opposite proof, which is superior.", true then?
+hume-miracles.logic.r1: argue/readings: U1: hume-miracles.logic.r1 and hume-miracles.logic.r1.3 take for granted "for every x, if it is not so that there is a firm, uniform experience against x, then x has been observed to happen in the common course of nature"; hume-miracles.logic.r1.2 and hume-miracles.logic.r1.4 do not
+hume-miracles.logic.r1: argue/answered: U1: answered yes, which keeps hume-miracles.logic.r1 and hume-miracles.logic.r1.3, to: Does the text's argument take this for granted, whether or not it says so: "for every x, if it is not so that there is a firm, uniform experience against x, then x has been observed to happen in the common course of nature"? Answer yes if the author would accept it as part of the argument.
+hume-miracles.logic.r1: argue/verdicts: valid as hume-miracles.logic.r1, hume-miracles.logic.r1.2, hume-miracles.logic.r1.3 read it, not as the others do: which reading is right decides the verdict
+hume-miracles.logic.r1: argue/readings-agree 1
+hume-miracles.logic.r1: argue/readings-differ 4
+hume-miracles.logic.r1: argue/verdicts-agree 0
+hume-miracles.logic.r1: argue/answers-split: no reading agrees with all 4 answers (hume-miracles.logic.r1 1, hume-miracles.logic.r1.2 2, hume-miracles.logic.r1.3 2, hume-miracles.logic.r1.4 2 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+hume-miracles.logic.r1: argue/mismatches 0
+hume-miracles.logic.r1.2: argue/mismatches 0
+hume-miracles.logic.r1.3: argue/mismatches 0
+hume-miracles.logic.r1.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hume-miracles.logic.r1.3
+# argument written to hume-miracles.logic.r1
+hume-miracles.md:1: argue/unfaithful: C1 (S6): the sentence has no word of "x is a miracle": is it the sentence C1 came from?
+hume-miracles.md:1: argue/unused: P3 (S3): P3 is not needed: the conclusion follows from P1 and P2 without it
+hume-miracles.md:1: argue/own-sentence: C (S7): needs P4 and P5, read from the conclusion's own sentence: check that S7 gives them as its reason and does not conclude them
+hume-miracles.logic.r1: argue/valid 1

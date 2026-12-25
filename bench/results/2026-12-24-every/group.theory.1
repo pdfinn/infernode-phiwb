@@ -1,0 +1,19 @@
+atom	grain(x)	x is one of the grains of rice in the sack on the table
+atom	light(x)	x weighs less than one gram
+atom	sack_light	the sack of rice on the table, taken as a whole, weighs less than one gram
+atom	reducible	the weight of the sack of rice is nothing over and above the weights of its grains: fixing the grains' weights fixes the sack's weight with no further fact
+# name: summing is not inheriting
+atom	summative	the sack's weight is settled from its grains' weights by adding them together, so the sack's weight is the total of the grains' weights and not a weight-property copied from the grains
+atom	enough_grains	the sack holds so many grains that their weights added together come to a gram or more
+P1	-	reducible -> summative
+P2	-	reducible
+P3	-	enough_grains
+P4	-	(summative & enough_grains) -> !sack_light
+P5	-	all x: (grain(x) -> light(x))
+# why P1: weight is an additive magnitude, so a whole that is nothing over its parts gets its weight by adding up its parts' weights.
+# why P2: no fact beyond the grains' weights is needed to settle the sack's weight.
+# why P3: a sack of rice holds thousands of grains, and their weights together pass a gram.
+# why P4: if the sack's weight is the total of its grains' weights, and that total reaches a gram, then the sack does not weigh under a gram.
+# why P5: a grain of rice weighs a few hundredths of a gram.
+# gives up: the puzzle's P4, the claim that reducibility carries the grains' lightness up to the sack. It seemed true because summing was run together with inheriting. "Nothing over its parts" was heard as "has what its parts have". That reading is right for properties that pass upward, such as being made of rice. It is wrong for a threshold on an additive magnitude, such as weighing under a gram. Reducibility fixes the sack's weight as a total, and a total of many small weights can be large. The same goes for a heap of sand or a crowd of light people.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

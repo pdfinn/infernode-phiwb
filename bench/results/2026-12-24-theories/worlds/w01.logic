@@ -1,0 +1,11 @@
+atom	given	the thing was given away
+atom	burnt	the thing has been in a fire
+atom	childnamed	the thing has been named by a child
+atom	made	the thing was made by hand
+atom	ropol	the thing is ropol, as the Nevalu say
+atom	carried	it is carried back
+atom	youngest	it is passed to the youngest
+P1	-	ropol <-> youngest
+P2	-	given -> !ropol
+P3	-	made -> ropol
+P4	-	ropol <-> carried

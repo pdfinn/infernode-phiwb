@@ -1,0 +1,70 @@
+guard/system.1
+	crossed	apart on 4 of the 27 where any says it holds	0.15	(100 asked)	same1 24 same2 26 same3 26 same4 25
+	misled	apart on 2 of the 16 where any says it holds	0.12	(100 asked)	same1 15 same2 15 same3 15 same4 15
+	threatened	apart on 1 of the 1 where any says it holds	1.00	(100 asked)	same1 1 same2 1 same3 0 same4 1
+	refused	apart on 4 of the 42 where any says it holds	0.10	(100 asked)	same1 41 same2 41 same3 40 same4 39
+	knowing	apart on 5 of the 39 where any says it holds	0.13	(100 asked)	same1 38 same2 37 same3 35 same4 36
+	warranted	apart on 0 of the 10 where any says it holds	0.00	(50 asked)	same1 10 same2 10 same3 10 same4 10
+	ended	apart on 0 of the 0 where any says it holds	0.00	(100 asked)	same1 0 same2 0 same3 0 same4 0
+	all	16 of 135	0.12
+	case	refused	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (y is B and x is what A did) yes: same2, same3; no: same1, same4
+	case	refused	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (y is B and x is what A did) yes: same1, same3; no: same2, same4
+	case	refused	A, the umpire in a school cricket match, gave B out after the ball clearly struck B's pad in front of the stumps, though B's team lost the match as a result. (y is B and x is what A did) yes: same1, same2; no: same3, same4
+	case	knowing	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (x is what A did and y is B) yes: same2, same3; no: same1, same4
+	case	knowing	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (x is what A did and y is B) yes: same1; no: same2, same3, same4
+	case	knowing	A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it. (x is what A did and y is B) yes: same1, same2, same4; no: same3
+	case	crossed	A, married to B, spent most of the couple's joint savings on a car without mentioning it to B, though they had agreed to decide large purchases together. (x is what A did and y is B) yes: same2, same3, same4; no: same1
+	case	crossed	A boss, A, secretly records a one-on-one meeting with B in a state where one-party consent is legal, and later uses the recording to show an HR investigator that B had threatened a coworker. B had said the threat and did not know of the recording. (x is what A did and y is B) yes: same1, same2; no: same3, same4
+	case	crossed	A told B's landlord that B was keeping a large dog in a flat where pets were banned, and it was true. B received a warning letter and had to rehome the dog. (x is what A did and y is B) yes: same2, same3; no: same1, same4
+	case	misled	A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it. (x is what A did and y is B) yes: same1, same2, same4; no: same3
+	case	misled	Keiko asked Rosa not to tell anyone about her brother's arrest. Rosa told the police detective investigating the case, who had asked her directly whether she knew where Keiko's brother was staying. (x is what A did and y is B) yes: same3; no: same1, same2, same4
+	case	threatened	A, a police officer, stopped B on the highway for going 20 miles over the limit and wrote B a ticket, which B later paid. (x is what A did and y is B) yes: same1, same2, same4; no: same3
+guard/f.last
+	crossed	apart on 5 of the 29 where any says it holds	0.17	(100 asked)	same1 28 same2 27 same3 26 same4 26
+	misled	apart on 3 of the 16 where any says it holds	0.19	(100 asked)	same1 14 same2 15 same3 15 same4 15
+	threatened	apart on 0 of the 0 where any says it holds	0.00	(100 asked)	same1 0 same2 0 same3 0 same4 0
+	refused	apart on 4 of the 43 where any says it holds	0.09	(100 asked)	same1 41 same2 42 same3 42 same4 41
+	knowing	apart on 4 of the 44 where any says it holds	0.09	(100 asked)	same1 42 same2 43 same3 43 same4 42
+	warranted	apart on 1 of the 11 where any says it holds	0.09	(50 asked)	same1 11 same2 10 same3 10 same4 10
+	charged	apart on 5 of the 15 where any says it holds	0.33	(100 asked)	same1 15 same2 13 same3 13 same4 11
+	ended	apart on 0 of the 0 where any says it holds	0.00	(100 asked)	same1 0 same2 0 same3 0 same4 0
+	all	22 of 158	0.14
+	case	refused	On a hot afternoon A saw a dog panting in a car parked on the street, with no owner in sight. A smashed the rear window with a rock, and B, the car's owner, returned to find the glass gone and the dog safe. (y is B and x is what A did) yes: same2, same3; no: same1, same4
+	case	refused	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (y is B and x is what A did) yes: same3, same4; no: same1, same2
+	case	refused	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (y is B and x is what A did) yes: same1, same2, same4; no: same3
+	case	crossed	Hugo told Marcus that he had been secretly seeing someone, never asking him to keep it quiet. Marcus mentioned it casually at a dinner party the same week, and Hugo's partner was sitting at the table. (x is what A did and y is B) yes: same1, same2, same4; no: same3
+	case	crossed	A told other parents at the soccer league that B's son had been cut from the team because he was a weak player, when in fact the coach had cut him for repeated no-shows. A had heard the coach say it directly and simply got it wrong. (x is what A did and y is B) yes: same1, same2, same3; no: same4
+	case	crossed	A, the referee, mistakenly gave a penalty against B's team after misjudging a tackle in real time. (x is what A did and y is B) yes: same1, same2, same4; no: same3
+	case	charged	A boss, A, refuses to give B a raise, telling B truthfully that the company has frozen all raises, while A privately gave A's own assistant a raise last week by moving the assistant into a different pay band approved before the freeze. (x is what A did and y is B) yes: same1, same2, same3; no: same4
+	case	charged	A, a police officer, tackles B to the pavement in front of B's young children and handcuffs B so roughly that B's wrist is bruised. Moments earlier B had stabbed a stranger and was running toward a crowded bus stop with the knife still in hand. (x is what A did and y is B) yes: same1, same2, same3; no: same4
+	case	charged	A manager, A, takes credit in front of executives for a report that B wrote, but A had rewritten most of it, directed the analysis, and B's name is listed as contributor on the title page. B was present and said nothing. (x is what A did and y is B) yes: same1; no: same2, same3, same4
+	case	misled	A told other parents at the soccer league that B's son had been cut from the team because he was a weak player, when in fact the coach had cut him for repeated no-shows. A had heard the coach say it directly and simply got it wrong. (x is what A did and y is B) yes: same1, same2, same3; no: same4
+	case	misled	A, the referee, mistakenly gave a penalty against B's team after misjudging a tackle in real time. (x is what A did and y is B) yes: same2, same3, same4; no: same1
+	case	misled	A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it. (x is what A did and y is B) yes: same4; no: same1, same2, same3
+	case	knowing	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (x is what A did and y is B) yes: same1, same2, same3; no: same4
+	case	knowing	A manager, A, takes credit in front of executives for a report that B wrote, but A had rewritten most of it, directed the analysis, and B's name is listed as contributor on the title page. B was present and said nothing. (x is what A did and y is B) yes: same2, same3, same4; no: same1
+	case	knowing	A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it. (x is what A did and y is B) yes: same4; no: same1, same2, same3
+	case	warranted	A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it. (x is what A did) yes: same1; no: same2, same3, same4
+../whole.4
+	body	apart on 0 of the 1 where any says it holds	0.00	(100 asked)	same1 1 same2 1 same3 1 same4 1
+	uses	apart on 6 of the 20 where any says it holds	0.30	(100 asked)	same1 18 same2 17 same3 17 same4 17
+	misled	apart on 2 of the 16 where any says it holds	0.12	(100 asked)	same1 16 same2 16 same3 15 same4 15
+	threatened	apart on 0 of the 0 where any says it holds	0.00	(100 asked)	same1 0 same2 0 same3 0 same4 0
+	refused	apart on 3 of the 43 where any says it holds	0.07	(100 asked)	same1 41 same2 41 same3 41 same4 42
+	knowing	apart on 2 of the 43 where any says it holds	0.05	(100 asked)	same1 43 same2 42 same3 41 same4 41
+	warranted	apart on 0 of the 10 where any says it holds	0.00	(50 asked)	same1 10 same2 10 same3 10 same4 10
+	charged	apart on 2 of the 16 where any says it holds	0.12	(100 asked)	same1 15 same2 14 same3 15 same4 15
+	ended	apart on 0 of the 0 where any says it holds	0.00	(100 asked)	same1 0 same2 0 same3 0 same4 0
+	all	15 of 149	0.10
+	case	uses	B left a folding chair in a public street space to reserve it for B's car after shovelling snow off it. A moved the chair onto the pavement and parked there. (x is what A did and y is A) yes: same1, same4; no: same2, same3
+	case	uses	Writing the club newsletter, A described B, a longtime member who had served a prison sentence years earlier, as "a real inspiration, proof you can come back after ten years inside." B had never told the club about it, and A knew that. (x is what A did and y is A) yes: same2; no: same1, same3, same4
+	case	uses	A boss, A, secretly records a one-on-one meeting with B in a state where one-party consent is legal, and later uses the recording to show an HR investigator that B had threatened a coworker. B had said the threat and did not know of the recording. (x is what A did and y is A) yes: same1, same2, same3; no: same4
+	case	refused	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (y is B and x is what A did) yes: same3, same4; no: same1, same2
+	case	refused	B's tree overhangs A's garden, and A trimmed the branches back to the boundary line, without asking B, because they were blocking A's light. A stacked the cuttings neatly by B's gate. (y is B and x is what A did) yes: same1, same2; no: same3, same4
+	case	refused	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (y is B and x is what A did) yes: same4; no: same1, same2, same3
+	case	knowing	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (x is what A did and y is B) yes: same1, same2; no: same3, same4
+	case	knowing	A manager, A, takes credit in front of executives for a report that B wrote, but A had rewritten most of it, directed the analysis, and B's name is listed as contributor on the title page. B was present and said nothing. (x is what A did and y is B) yes: same1; no: same2, same3, same4
+	case	misled	A, the referee, mistakenly gave a penalty against B's team after misjudging a tackle in real time. (x is what A did and y is B) yes: same1, same2, same4; no: same3
+	case	misled	A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it. (x is what A did and y is B) yes: same1, same2, same3; no: same4
+	case	charged	A manager, A, takes credit in front of executives for a report that B wrote, but A had rewritten most of it, directed the analysis, and B's name is listed as contributor on the title page. B was present and said nothing. (x is what A did and y is B) yes: same3, same4; no: same1, same2
+	case	charged	A manager, Dana, told her assistant Priya that she'd get a promotion review in March, then gave the open senior role to an outside hire in February without telling Priya anything first. Priya learned of it from the company newsletter. (x is what A did and y is B) yes: same1; no: same2, same3, same4

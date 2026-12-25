@@ -1,0 +1,21 @@
+# one: unforced: no one's threat of harm brought the doer to act, so the act was not extracted from them; this matters for blame, and for whether a deal or promise binds.
+# other: self-governed: the doer knowingly did the act from their own working judgment, which no one else secretly bent; this matters for whether the act speaks for who they are.
+# apart: they come apart when nobody forced the act but the doer's judgment was missing or bent, as with lies, grooming, drink, childhood, compulsion or misreading. They also come apart when a clear-headed adult gives in to a threat, lawful or not, and to themselves or to someone they love.
+atom	does(x,y)	person x performs act y
+atom	knew(x,y)	x did y on purpose and, at the time, knew what act it was
+atom	capable(x,y)	when doing y, x had an adult's sober grasp of what y involved and could have held back from y had x judged it best
+atom	pressed(w,y)	person w said harm would come to someone unless act y was done, and the doer would not have done y had w not said it
+atom	steered(w,y)	person w deliberately produced the belief or wish that led the doer to y, by means that went around the doer's own judgment
+D1	-	all x: all y: (one(x,y) <-> (does(x,y) & !(some w: pressed(w,y))))
+atom	one(x,y)	x did y without being made to by anyone's threat
+D2	-	all x: all y: (other(x,y) <-> (does(x,y) & knew(x,y) & capable(x,y) & !(some w: steered(w,y))))
+atom	other(x,y)	x did y knowingly, from x's own working judgment, which no one bent
+D3	-	all x: all y: (free(x,y) <-> (one(x,y) & other(x,y)))
+atom	free(x,y)	x did y freely: unforced and self-governed
+P1	-	all x: all y: ((does(x,y) & !one(x,y)) -> (knew(x,y) & capable(x,y)))
+# why P1: a threat works by getting the victim to weigh the cost and give in, so it needs a doer who knows what they are doing and can judge; someone who thinks that terror always clouds the mind would deny it.
+P2	-	some x: some y: (one(x,y) & !other(x,y))
+# why P2: lies, grooming and a child's ignorance get acts out of people without any threat; only someone who thinks every unfree act was forced would deny it.
+P3	-	some x: some y: (other(x,y) & !one(x,y))
+# why P3: a clear-headed person who hands over the till at gunpoint judges soundly and still acts under force; someone who thinks force always destroys judgment would deny it.
+# title: Unforced and self-governed

@@ -1,0 +1,15 @@
+atom	ruth_can	Ruth, now in advanced dementia, is able to release her husband from his promise to always take her to Sunday Mass
+atom	proxy_can	Someone other than Ruth, such as her guardian, her priest or her husband himself acting on her behalf, has the power to release the husband from that promise
+atom	harmful	Being taken to Mass now causes Ruth serious and lasting distress, with no compensating good to her that she can now experience
+atom	can_end	The promise's force on the husband can now come to an end without his breaking it
+# name: the promise ends by its own point or by release, and in no other way
+atom	lapses_internally	The promise's own content, read by the good it was given to secure for the promisee, ends the duty under present conditions, so its force ends by the terms it already carried and not by anyone's act of release
+P1	-	lapses_internally <-> harmful
+P2	-	can_end <-> (lapses_internally | ruth_can | proxy_can)
+P3	-	!proxy_can | ruth_can
+# why P1: A promise made for someone's care has her good as its limit. It runs out exactly when keeping it would only torment her with no good she can live, and at no other time, so the promisor's own burden never counts toward ending it.
+# why P2: A promise's force can end in only two ways: someone with standing releases it, or its own terms run out. Any other ending would be the promisor slipping out.
+# why P3: Any power of release held for the promisee comes from her own power. So no proxy can release her husband unless she could release him herself, and a guardian, priest or promisor cannot stand in where she no longer can.
+# gives up: the puzzle's P5, that a promise's force ends only through release. It seemed true because promisors must not escape when keeping a promise grows hard for them. The theory keeps that worry in P1 and P2: apart from release, only the promisee's own good can end the promise.
+# new case: suppose going to Mass is merely exhausting for the husband, while Ruth is calm or even comforted there, and no one can release him. This theory says the promise cannot end. The theory based on exhausted scope leaves that case open. And if Ruth could still release him, this theory says the promise can end, while the exhausted-scope theory says nothing about that case.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

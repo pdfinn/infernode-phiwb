@@ -1,0 +1,26 @@
+# Not for the judge: which run each report is.
+descartes-real-distinction/a	bench/results/2026-12-24-frozen/gold/descartes-real-distinction.logic.r1
+gorgias-polus/a	bench/results/2026-12-24-frozen/heldout/gorgias-polus.logic.r2
+aquinas-second-way/a	bench/results/2026-12-24-frozen/gold/aquinas-second-way.logic.r3
+euthydemus-perish/a	bench/results/2026-12-24-frozen/heldout/euthydemus-perish.logic.r3
+berkeley-master/a	bench/results/2026-12-24-frozen/gold/berkeley-master.logic.r2
+aquinas-providence-necessary/a	bench/results/2026-12-24-frozen/heldout/aquinas-providence-necessary.logic.r2
+berkeley-principles-4/a	bench/results/2026-12-24-frozen/gold/berkeley-principles-4.logic.r1
+mill-proof/a	bench/results/2026-12-24-frozen/gold/mill-proof.logic.r3
+aristotle-chief-good/a	bench/results/2026-12-24-frozen/gold/aristotle-chief-good.logic.r2
+locke-labour/a	bench/results/2026-12-24-frozen/gold/locke-labour.logic.r2
+aquinas-ontological-objection/a	bench/results/2026-12-24-frozen/gold/aquinas-ontological-objection.logic.r3
+republic-overreach/a	bench/results/2026-12-24-frozen/heldout/republic-overreach.logic.r2
+phaedo-opposites/a	bench/results/2026-12-24-frozen/gold/phaedo-opposites.logic.r1
+euthydemus-learn/a	bench/results/2026-12-24-frozen/heldout/euthydemus-learn.logic.r1
+aquinas-will-antecedent/a	bench/results/2026-12-24-frozen/heldout/aquinas-will-antecedent.logic.r2
+aristotle-function/a	bench/results/2026-12-24-frozen/gold/aristotle-function.logic.r3
+euthydemus-knowing/a	bench/results/2026-12-24-frozen/heldout/euthydemus-knowing.logic.r3
+hume-miracles/a	bench/results/2026-12-24-frozen/gold/hume-miracles.logic.r2
+aquinas-first-way/a	bench/results/2026-12-24-frozen/gold/aquinas-first-way.logic.r1
+boethius-foreknowledge/a	bench/results/2026-12-24-frozen/gold/boethius-foreknowledge.logic.r2
+aquinas-known-necessary/a	bench/results/2026-12-24-frozen/heldout/aquinas-known-necessary.logic.r1
+aquinas-will-necessary/a	bench/results/2026-12-24-frozen/heldout/aquinas-will-necessary.logic.r3
+republic-function/a	bench/results/2026-12-24-frozen/gold/republic-function.logic.r1
+meno-paradox/a	bench/results/2026-12-24-frozen/gold/meno-paradox.logic.r1
+aquinas-third-way/a	bench/results/2026-12-24-frozen/gold/aquinas-third-way.logic.r1

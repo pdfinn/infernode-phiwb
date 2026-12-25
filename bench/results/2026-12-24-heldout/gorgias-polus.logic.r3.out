@@ -1,0 +1,20 @@
+# 3 readings by claude-opus-5-5, compared
+gorgias-polus.md:29: argue/readings: S15 is read 2 ways: gorgias-polus.logic.r3 has "more_disgraceful → more_painful ∨ more_evil"; gorgias-polus.logic.r3.2 and gorgias-polus.logic.r3.3 have nothing from it; they differ when only "doing wrong is more disgraceful than suffering wrong" is true, which the second allows
+gorgias-polus.md:29: argue/answered: S15: answered no, which keeps gorgias-polus.logic.r3, to: Suppose "doing wrong is more disgraceful than suffering wrong" is true and "doing wrong exceeds suffering wrong in pain" and "doing wrong exceeds suffering wrong in evil (is a greater evil)" are false. Is S15, "SOCRATES: And of two deformed things, that which exceeds in deformity or disgrace, exceeds either in pain or evil—must it not be so?", true then?
+gorgias-polus.md:33: argue/readings: S18 is read 2 ways: gorgias-polus.logic.r3 and gorgias-polus.logic.r3.3 have nothing from it; gorgias-polus.logic.r3.2 has "more_disgraceful"; they differ when nothing is true, which the first allows
+gorgias-polus.md:33: argue/answered: S18: answered no, which keeps gorgias-polus.logic.r3.2, to: Suppose "doing wrong is more disgraceful than suffering wrong" is false. Is S18, "Did you not say, that suffering wrong was more evil, and doing wrong more disgraceful?", true then?
+gorgias-polus.md:65: argue/readings: S34 is read 2 ways: gorgias-polus.logic.r3 and gorgias-polus.logic.r3.3 have "more_disgraceful"; gorgias-polus.logic.r3.2 has nothing from it; they differ when nothing is true, which the second allows
+gorgias-polus.md:65: argue/answered: S34: answered yes, which keeps gorgias-polus.logic.r3.2, to: Suppose "doing wrong is more disgraceful than suffering wrong" is false. Is S34, "SOCRATES: But have not you and the world already agreed that to do injustice is more disgraceful than to suffer?", true then?
+gorgias-polus.logic.r3: argue/readings: the main conclusion is read at 2 sentences: gorgias-polus.logic.r3 and gorgias-polus.logic.r3.3 put it at S36, "SOCRATES: And that is now discovered to be more evil?"; gorgias-polus.logic.r3.2 at S32, "SOCRATES: Then doing injustice will have an excess of evil, and will therefore be a greater evil than suffering injustice?"
+gorgias-polus.logic.r3: argue/answered: M: answered no, which keeps gorgias-polus.logic.r3.2, to: Is the text's main conclusion S36, "SOCRATES: And that is now discovered to be more evil?", rather than S32, "SOCRATES: Then doing injustice will have an excess of evil, and will therefore be a greater evil than suffering injustice?"?
+gorgias-polus.logic.r3: argue/readings-agree 3
+gorgias-polus.logic.r3: argue/readings-differ 3
+gorgias-polus.logic.r3: argue/verdicts-agree 1
+gorgias-polus.logic.r3: argue/answers-split: no reading agrees with all 4 answers (gorgias-polus.logic.r3 1, gorgias-polus.logic.r3.2 3, gorgias-polus.logic.r3.3 0 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+gorgias-polus.logic.r3: argue/mismatches 0
+gorgias-polus.logic.r3.2: argue/mismatches 0
+gorgias-polus.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: gorgias-polus.logic.r3.2
+# argument written to gorgias-polus.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+gorgias-polus.md:53: argue/unfaithful: C1 (S28): the sentence has no word of "doing wrong is more disgraceful than suffering wrong": is it the sentence C1 came from?
+gorgias-polus.logic.r3: argue/valid 1

@@ -1,0 +1,66 @@
+#!/dis/sh.dis
+# phil/varied [-w] question - what is wrong with a question and its cases as
+# phil/vary asks for them; nothing printed means nothing is.  A question
+# is a logic file whose comments say what is to be judged (# judged:
+# atom) and give the cases (# case c1: text).  One with atoms of
+# individuals has roles as well (phil/cast): who is in every case, what is
+# given of them and which atoms are asked of whom.  With -w a question
+# without roles is at fault.
+load std
+roles=0
+args=$*
+if {~ ${hd $args} -w} {
+	roles=1
+	args=${tl $args}
+}
+if {! ~ $#args 1 2} {
+	echo 'usage: phil/varied [-w] question' >[1=2]
+	raise fail:usage
+}
+t=${hd $args}
+phil/readable -n $t
+awk -F '	' -v 'T='^$t -v 'roles='^$roles '
+	function say(k, m) { print T ": question/" k ": " m }
+	function rest(s) { sub(/^# [a-z]+: */, "", s); gsub(/ /, "", s); return s }
+	# what is wrong with an atom asked or given of the roles, or nothing
+	function wrong(g,   n, k, w, i) {
+		n = g; sub(/\(.*/, "", n)
+		if(!(n in atom)) return g ": " n " is not an atom"
+		k = 0
+		if(g ~ /\(/) {
+			if(g !~ /^[a-z0-9_]+\([a-z0-9_,]+\)$/) return g ": an atom and the letters of who it is asked of is wanted"
+			sub(/^[^(]*\(/, "", g); sub(/\)$/, "", g); k = split(g, w, ",")
+		}
+		if(k != arity[n]) return n " has " arity[n] " places, and " k " are given"
+		for(i = 1; i <= k; i++) if(!(w[i] in who)) return n ": " w[i] " is not one of those the cases are about (# who " w[i] ": ...)"
+		used[n] = 1
+		return ""
+	}
+	$1 == "atom" {
+		a = $2; gsub(/ /, "", a); k = 0
+		if(a ~ /\(/) { places = 1; k = split(a, w, ","); sub(/\(.*/, "", a) }
+		atom[a] = 1; arity[a] = k; order[++n] = a
+	}
+	/^# who / { r = $0; sub(/^# who /, "", r); sub(/:.*/, "", r); if(r !~ /^[a-z]$/) say("who", r ": a letter is wanted, and what it is: # who a: the one promised"); who[r] = 1; nw++ }
+	/^# ask: / { ask[++na] = rest($0) }
+	/^# given: / { given[++ng] = rest($0) }
+	/^# judged: / { j = rest($0); nj++ }
+	/^# case / { split($0, w, " "); id = w[3]; if(id !~ /^c[0-9]+:$/) say("case", id " is not a case'^''''^'s name: # case c1: ..."); else if(id in seen) say("case", id " twice"); seen[id] = 1; nc++ }
+	END {
+		if(nj != 1) say("judged", "one line # judged: name is wanted")
+		if(roles && !places) say("roles", "its atoms are plain claims: put it with roles, and atoms of individuals")
+		if(places && !nw) say("places", "its atoms are of individuals, so it must say who its cases are about (# who a: ...), and what is asked of whom (# ask: ...)")
+		else if(nw) {
+			if(nw > 4) say("who", nw " roles: four are enough")
+			for(i = 1; i <= na; i++) if((m = wrong(ask[i])) != "") say("ask", m); else if(ask[i] == j) say("ask", j " is what is to be judged")
+			for(i = 1; i <= ng; i++) if((m = wrong(given[i])) != "") say("given", m)
+			if(nj == 1 && (m = wrong(j)) != "") say("judged", m)
+			for(i = 1; i <= n; i++) if(!(order[i] in used)) say("ask", order[i] ": nobody is asked of it")
+			if(na < 3 || na > 6) say("ask", na+0 " facts asked of a case: from three to six")
+		} else {
+			if(nj == 1 && !(j in atom)) say("judged", j " is not an atom")
+			if(n < 4 || n > 6) say("atoms", n+0 " atoms: from three to five facts and the one to be judged")
+		}
+		if(nc < 8) say("cases", nc+0 " cases: too few to hold a theory to")
+	}' $t
+exit

@@ -1,0 +1,5 @@
+bench/agent: problems whose dispute is settled, for phil/drive and the
+philosopher and objector personas: each a claims.md given to the agent
+alone (it writes everything else), and expected, what the literature
+settles, for whoever judges the run (never given to the agent).
+run.sh runs each with a model through llmsrv and keeps what it made.

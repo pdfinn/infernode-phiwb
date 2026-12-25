@@ -4,31 +4,48 @@ TARG=\
 	align.dis\
 	audit.dis\
 	canon.dis\
+	judge.dis\
+	agenda.dis\
+	cases.dis\
+	cite.dis\
+	ledger.dis\
 	corpus.dis\
 	join.dis\
 	kind.dis\
 	map.dis\
+	quote.dis\
+	rules.dis\
 	prove.dis\
 	says.dis\
 	skeleton.dis\
 	tableau.dis\
+	tei.dis\
+	verdict.dis\
+	sat.dis\
+	drat.dis\
 
 # prove and map use the Writer's Workbench's prose library, and map
 # and tableau its findings parser: WWB is its tree (the top mkfile
 # sets it).
 MODULES=\
+	../../module/inquiry.m\
+	../../module/sat.m\
 	$WWB/module/prose.m\
 	$WWB/appl/cmd/findings.b\
 
 SYSMODULES=\
 	arg.m\
 	bufio.m\
+	json.m\
 	keyring.m\
+	math.m\
+	readdir.m\
 	sh.m\
 	draw.m\
 	sys.m\
+	xml.m\
 
 DISBIN=../../dis/phil
 
 <$ROOT/mkfiles/mkdis
-LIMBOFLAGS=-I$WWB/module -I$WWB/appl/cmd -I$ROOT/module
+LIMBOFLAGS=-I../../module -I$WWB/module -I$WWB/appl/cmd -I$ROOT/module

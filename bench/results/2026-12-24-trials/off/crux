@@ -1,0 +1,5 @@
+promised_to(a,b) & promised_for(a,c) & !released(a,b) & fails(a) & !helpless(c) & !can_waive(c) & waived(a,c)	yes: 1.theory.other; no: 1.theory.1 1.theory.2 1.theory.3
+promised_to(a,b) & promised_for(a,c) & !released(a,b) & fails(a) & helpless(c) & !can_waive(c) & waived(a,c)	yes: 1.theory.other; no: 1.theory.3; excludes: 1.theory.1 1.theory.2
+promised_to(a,b) & promised_for(a,c) & !released(a,b) & fails(a) & helpless(c) & can_waive(c) & waived(a,c)	no: 1.theory.3 1.theory.other; excludes: 1.theory.1 1.theory.2
+promised_to(a,b) & promised_for(a,c) & !released(a,b) & fails(a) & !helpless(c) & !can_waive(c) & !waived(a,c)	yes: 1.theory.3 1.theory.other; silent: 1.theory.1 1.theory.2
+promised_to(a,b) & promised_for(a,c) & !released(a,b) & fails(a) & !helpless(c) & can_waive(c) & !waived(a,c)	yes: 1.theory.3 1.theory.other; silent: 1.theory.1 1.theory.2

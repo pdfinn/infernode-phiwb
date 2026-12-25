@@ -1,0 +1,22 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# name: owed through the promisee
+atom	standing(x)	x's promise is still in force: no one it was made to has let x off it
+P1	-	all x: all y: ((promised_to(x,y) & released(x,y)) -> !standing(x))
+P2	-	all x: all y: ((promised_to(x,y) & !released(x,y)) -> standing(x))
+P3	-	all x: all z: ((promised_for(x,z) & standing(x) & fails(x) & helpless(z)) -> wrongs(x,z))
+P4	-	all x: all z: (wrongs(x,z) -> (standing(x) & fails(x)))
+P5	-	all x: all z: (wrongs(x,z) -> !waived(x,z))
+# why P1: the obligation a promise creates is held by the one it was made to, so their release ends it, whoever it was for.
+# why P2: until the one promised lets the promiser off, the promise stays in force, even if that person has died and so can no longer release.
+# why P3: a promise in force that is broken wrongs the one it was for, when that person depends on the act and cannot fend for themselves.
+# why P4: the one the promise was for is wronged only through a broken promise that is still in force; there is no wrong if the promise was kept or had ended.
+# why P5: if the beneficiary has told the promiser not to do the act, the promiser does not wrong them by not doing it.
+# gives up: the unrestricted claim that failing a dependent beneficiary always wrongs them (puzzle claim P2) is kept only for promises still in force. It seemed true because nearly every failure toward a helpless person happens under a promise no one has released, and the harm is real. But the harm comes from the promisee's release ending the promise, not from the promiser wronging the beneficiary. Any wrong to the beneficiary lies with whoever released the promiser.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,8 @@
+c1	wish_frustrated & !subject_exists & promisee_dead & !promisee_aware & !others_harmed	wronged
+c4	wish_frustrated & subject_exists & !promisee_dead & !promisee_aware & !others_harmed	wronged
+c6	wish_frustrated & !subject_exists & !promisee_dead & !promisee_aware & !others_harmed	wronged
+c7	!wish_frustrated & subject_exists & !promisee_dead & promisee_aware & !others_harmed	wronged
+c9	!wish_frustrated & !subject_exists & promisee_dead & !promisee_aware & others_harmed	!wronged
+c10	wish_frustrated & subject_exists & !promisee_dead & !promisee_aware & others_harmed	wronged
+c12	wish_frustrated & !subject_exists & promisee_dead & !promisee_aware & !others_harmed	wronged
+c14	wish_frustrated & !subject_exists & promisee_dead & !promisee_aware & others_harmed	wronged

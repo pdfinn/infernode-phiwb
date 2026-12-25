@@ -1,0 +1,5 @@
+kind	cases	wronged	(yes/no/split; then answers of "unclear")
+office	10	0/9/1; 1
+abuse	10	10/0/0; 0
+need	10	0/1/9; 1
+plain	10	10/0/0; 0

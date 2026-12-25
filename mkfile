@@ -7,7 +7,9 @@
 # The commands go to dis/phil, inside this tree; philns binds them in.
 
 DIRS=\
+	appl/lib\
 	appl/cmd\
+	appl/veltro\
 	sh\
 
 all install clean nuke:V:
@@ -23,11 +25,22 @@ test:V:	install
 	tests/run.sh
 	tests/argue_test.sh
 	tests/senses_test.sh
+	tests/theorize_test.sh
+	tests/poll_test.sh
+	tests/refine_test.sh
 	tests/claims_test.sh
 	tests/audit_test.sh
 	tests/read_test.sh
 	tests/prove_z3_test.sh
+	tests/entails_z3_test.sh
+	tests/rules_test.sh
 	tests/format_test.sh
 	tests/typeset_test.sh
 	tests/runner_test.sh
+	tests/agent_test.sh
+	tests/drive_test.sh
+	tests/verdict_test.sh
+	tests/certlink_test.sh
+	tests/judge_test.sh
+	tests/sat_test.sh
 	tests/demo_test.sh

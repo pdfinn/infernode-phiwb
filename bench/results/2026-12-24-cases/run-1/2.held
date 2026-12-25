@@ -1,0 +1,5 @@
+c3	source_reliable & !source_right & evidence_against & own_agrees	!knows
+c6	source_reliable & source_right & !evidence_against & !own_agrees	knows
+c9	!source_reliable & source_right & evidence_against & own_agrees	!knows
+c12	!source_reliable & !source_right & evidence_against & !own_agrees	!knows
+c16	!source_reliable & !source_right & !evidence_against & !own_agrees	!knows

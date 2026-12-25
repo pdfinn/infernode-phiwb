@@ -1,0 +1,10 @@
+atom	made_to(x,y)	x was made to y
+atom	made_by(x,y)	x was made by y
+atom	clear(x)	x is clear-headed enough to know what giving the promise up would mean
+atom	released(x,y)	y has said that x need not be kept
+atom	binds(x)	x still gives the one who made it a reason to keep it
+# name: whoever it was made to can let it go, if clear
+atom	let_go(x)	someone with the right to has given x up
+P1	-	(released(p,a) & clear(a)) -> !binds(p)
+P2	-	all x: all y: ((made_to(x,y) & !(released(x,y) & clear(y))) -> !let_go(x))
+P3	-	all x: (binds(x) <-> !let_go(x))

@@ -1,0 +1,8 @@
+# the argument of guild.md as claude-opus-5-5 read it: check that it says what the text says
+atom	admits_mira	the guild will admit Mira
+atom	served_mira	Mira has served seven years at the furnace
+# "admits only those who have served" is admitted -> served; the conclusion affirms the consequent.
+P1	S1	admits_mira → served_mira
+P2	S2	served_mira	kind empirical
+C	S3	admits_mira	from P1 P2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

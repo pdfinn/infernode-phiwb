@@ -1,0 +1,13 @@
+decide/1.theory.1: rival/differs: decide/1.theory.2: it allows, and the other does not, the case where refused_earlier(p,t), withheld(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p) false; the other allows, and it does not, the case where refused_earlier(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p), withheld(p,t) false
+decide/1.theory.1: rival/differs: decide/1.theory.3: it allows, and the other does not, the case where refused_earlier(p,t), withheld(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p) false; the other allows, and it does not, the case where refused_earlier(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p), withheld(p,t) false
+decide/1.theory.2: rival/alike: decide/1.theory.3: they allow the same cases: the puzzle cannot tell them apart
+decide/1.theory.1: rival/differs: decide/1.theory.other: it allows, and the other does not, the case where refused_earlier(p,t), asks_for(p,t) true and enjoys(p), distressing(t,p), withheld(p,t) false; the other allows, and it does not, the case where enjoys(p), distressing(t,p) true and refused_earlier(p,t), asks_for(p,t), withheld(p,t) false
+decide/1.theory.2: rival/differs: decide/1.theory.other: it allows, and the other does not, the case where refused_earlier(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p), withheld(p,t) false; the other allows, and it does not, the case where refused_earlier(p,t), withheld(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p) false
+decide/1.theory.3: rival/differs: decide/1.theory.other: it allows, and the other does not, the case where refused_earlier(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p), withheld(p,t) false; the other allows, and it does not, the case where refused_earlier(p,t), withheld(p,t) true and asks_for(p,t), enjoys(p), distressing(t,p) false
+rival/theories 4
+rival/kinds 3
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 5

@@ -1,0 +1,33 @@
+# reading 2 of mill-proof.md by claude-opus-5-5
+atom	seen	people actually see the object
+atom	visible	the object is visible
+atom	heard	people hear the sound
+atom	audible	the sound is audible
+atom	desired	people do actually desire it (happiness)
+atom	desirable	happiness is desirable
+atom	acknowledged	the utilitarian end is acknowledged in theory and practice to be an end
+atom	convincible	something could convince a person that the utilitarian end is an end
+atom	each_desires_own	each person, so far as he believes it attainable, desires his own happiness
+atom	own_good	each person's happiness is a good to that person
+atom	general_good	the general happiness is a good to the aggregate of all persons
+atom	end_of_conduct	happiness is one of the ends of conduct
+atom	criterion	happiness is one of the criteria of morality
+# "the only proof that X is visible is that it is seen": read as seeing being the evidence for visibility.
+P1	S1	seen → visible	kind conceptual
+P2	S2	heard → audible	kind conceptual
+# S3: the analogy. "Desirable" may shift its sense here, from "able to be desired" to "worth desiring". The given atoms cannot separate the two senses, so one atom is used.
+P3	S3	desired → desirable
+P4	S4	¬acknowledged → ¬convincible
+P5	S5	each_desires_own	kind empirical
+A1	-	each_desires_own → desired
+C1	S6	desired	from P5 A1
+C2	S6	desirable	from C1 P3
+A2	-	desirable → own_good
+C3	S6	own_good	from C2 A2
+# S6 "therefore": the step from each person's good to the aggregate's good is a possible composition fallacy.
+P6	S6	own_good → general_good
+C4	S6	general_good	from C3 P6
+A3	-	own_good ∧ general_good → end_of_conduct
+P7	S7	end_of_conduct → criterion
+C	S7	end_of_conduct ∧ criterion	from C3 C4 A3 P7
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,25 @@
+# 4 readings by claude-opus-5-5, compared
+aquinas-evil-objection.md:1: argue/readings: S1 is read 2 ways: aquinas-evil-objection.logic.r1, aquinas-evil-objection.logic.r1.3 and aquinas-evil-objection.logic.r1.4 have "god_infinite_good → ¬evil"; aquinas-evil-objection.logic.r1.2 has nothing from it; they differ when only "God is infinite goodness" and "there is evil in the world" are true, which the second allows
+aquinas-evil-objection.md:1: argue/answered: S1: answered no, which keeps aquinas-evil-objection.logic.r1, aquinas-evil-objection.logic.r1.3 and aquinas-evil-objection.logic.r1.4, to: Suppose "God is infinite goodness" and "there is evil in the world" are true. Is S1, "Objection 1: It seems that God does not exist; because if one of two contraries be infinite, the other would be altogether destroyed.", true then?
+aquinas-evil-objection.md:1: argue/readings: S3 is read 2 ways: aquinas-evil-objection.logic.r1 has "god_exists → ¬evil" and "evil"; aquinas-evil-objection.logic.r1.2, aquinas-evil-objection.logic.r1.3 and aquinas-evil-objection.logic.r1.4 have "evil"; they differ when only "God exists" and "there is evil in the world" are true, which the second allows
+aquinas-evil-objection.md:1: argue/answered: S3: answered no, which keeps aquinas-evil-objection.logic.r1, to: Suppose "God exists" and "there is evil in the world" are true. Is S3, "If, therefore, God existed, there would be no evil discoverable; but there is evil in the world.", true then?
+aquinas-evil-objection.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: aquinas-evil-objection.logic.r1, aquinas-evil-objection.logic.r1.3 and aquinas-evil-objection.logic.r1.4 have nothing from it; aquinas-evil-objection.logic.r1.2 has "god_infinite_good → ¬evil"; they differ when only "God is infinite goodness" and "there is evil in the world" are true, which the first allows
+aquinas-evil-objection.md:1: argue/unfaithful: aquinas-evil-objection.logic.r1 P1 (S1): the sentence has no word of "there is evil in the world": is it the sentence P1 came from?
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r1 P4 (S3): the sentence says "no", but P4 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r1.2 P2 (S3): the sentence says "no", but P2 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/unfaithful: aquinas-evil-objection.logic.r1.3 P1 (S1): the sentence has no word of "there is evil in the world": is it the sentence P1 came from?
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r1.3 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.md:1: argue/unfaithful: aquinas-evil-objection.logic.r1.4 P1 (S1): the sentence has no word of "there is evil in the world": is it the sentence P1 came from?
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r1.4 P3 (S3): the sentence says "no", but P3 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.logic.r1: argue/readings-agree 2
+aquinas-evil-objection.logic.r1: argue/readings-differ 3
+aquinas-evil-objection.logic.r1: argue/verdicts-agree 1
+aquinas-evil-objection.logic.r1: argue/mismatches 2
+aquinas-evil-objection.logic.r1.2: argue/mismatches 1
+aquinas-evil-objection.logic.r1.3: argue/mismatches 2
+aquinas-evil-objection.logic.r1.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: aquinas-evil-objection.logic.r1
+# argument written to aquinas-evil-objection.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+aquinas-evil-objection.md:1: argue/unfaithful: P1 (S1): the sentence has no word of "there is evil in the world": is it the sentence P1 came from?
+aquinas-evil-objection.md:1: argue/negation: P4 (S3): the sentence says "no", but P4 denies nothing it speaks of: it reads "there is evil in the world"
+aquinas-evil-objection.logic.r1: argue/valid 1

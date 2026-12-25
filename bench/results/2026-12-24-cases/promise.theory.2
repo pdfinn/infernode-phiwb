@@ -1,0 +1,15 @@
+atom	same_party	the one who now wishes about the promise is the very same party the promise was made to
+atom	sincere_wish	that party now sincerely and persistently wishes the promise not to be kept
+atom	grasps_release	the party now wishing can understand what giving up the promise would mean
+atom	made_for_incapacity	the promise was asked for specifically to govern a time when the promisee could no longer judge the matter
+atom	binding	the promise still gives the promisor a reason to do what was promised
+# name: release by competent waiver
+atom	competent_waiver	the person now wishing about the promise both sincerely and persistently wants it not kept and understands what giving it up would mean, so the wish amounts to an actual act of release
+P1	-	competent_waiver <-> (sincere_wish & grasps_release)
+P2	-	binding <-> !competent_waiver
+# why P1: a promise is released only by someone who both wants it dropped and understands what dropping it means; a bare wish without that understanding is a preference, not a waiver.
+# why P2: a promise keeps giving a reason until it is waived, and once it is competently waived it gives no reason at all, whatever the promise was made for.
+# gives up: claim P1 (a sincere, persistent wish from the promisee releases the promise). It seemed true because in ordinary cases the promisee who wants a promise dropped also understands what dropping it means. The child in c4 and the woman with dementia in c3 show that the wish alone does not release it.
+# gives up: claim P2 (a promise made to govern a future incapacity always binds). It seemed true because such promises are usually invoked once the promisee has lost understanding, and then no competent waiver is possible. The singer in c24, clear-headed and understanding, can still release hers.
+# narrows: claim P3 is kept, and its same_party condition turns out to do no work. A sincere, understanding wish from whoever now holds the promise releases it, as with the successor firms in c10 and c26. A wish from someone who lacks that understanding does not, as in c20 and c21.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

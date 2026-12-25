@@ -1,0 +1,23 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-economy-objection.logic.r1: agree/within pairs=2 agree=7 differ=0
+aquinas-economy-objection.logic.r1: agree/across pairs=4 agree=12 differ=4
+aquinas-economy-objection.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: aquinas-economy-objection.logic.r1 and aquinas-economy-objection.logic.r1.3 have "natural_reduced ∧ voluntary_reduced → few_suffice"; aquinas-economy-objection.logic.r1.2 and aquinas-economy-objection.logic.r1.4 have nothing from it; they differ when only "all natural things can be reduced to one principle which is nature" and "all voluntary things can be reduced to one principle which is human reason, or will" are true, which the second allows
+aquinas-economy-objection.logic.r1: argue/readings: U1: aquinas-economy-objection.logic.r1 and aquinas-economy-objection.logic.r1.3 take for granted "if (all natural things can be reduced to one principle which is nature and all voluntary things can be reduced to one principle which is human reason, or will), then everything we see in the world can be accounted for by other principles, supposing God did not exist"; aquinas-economy-objection.logic.r1.2 and aquinas-economy-objection.logic.r1.4 do not
+aquinas-economy-objection.logic.r1: argue/answered: U1: answered yes, which keeps aquinas-economy-objection.logic.r1 and aquinas-economy-objection.logic.r1.3, to: Does the text's argument take this for granted, whether or not it says so: "if (all natural things can be reduced to one principle which is nature and all voluntary things can be reduced to one principle which is human reason, or will), then everything we see in the world can be accounted for by other principles, supposing God did not exist"? Answer yes if the author would accept it as part of the argument.
+aquinas-economy-objection.logic.r1: argue/verdicts: valid as aquinas-economy-objection.logic.r1, aquinas-economy-objection.logic.r1.3 read it, not as the others do: which reading is right decides the verdict
+aquinas-economy-objection.logic.r1: argue/readings-agree 3
+aquinas-economy-objection.logic.r1: argue/readings-differ 1
+aquinas-economy-objection.logic.r1: argue/verdicts-agree 0
+aquinas-economy-objection.logic.r1: argue/mismatches 0
+aquinas-economy-objection.logic.r1.2: argue/mismatches 0
+aquinas-economy-objection.logic.r1.3: argue/mismatches 0
+aquinas-economy-objection.logic.r1.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aquinas-economy-objection.logic.r1
+# argument written to aquinas-economy-objection.logic.r1 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+aquinas-economy-objection.md:1: argue/invalid: C1 (S3): does not follow: when "all natural things can be reduced to one principle which is nature" and "all voluntary things can be reduced to one principle which is human reason, or will" are true, "everything we see in the world can be accounted for by other principles, supposing God did not exist" is false, every premise holds and the conclusion fails
+aquinas-economy-objection.md:1: argue/countermodel: C1 (S3): few_suffice = F, natural_reduced = T, voluntary_reduced = T
+aquinas-economy-objection.md:1: argue/missing: C1 (S3): it would follow given "natural_reduced → few_suffice", or "voluntary_reduced → few_suffice"
+aquinas-economy-objection.md:1: argue/missing: C1 (S3): C1 would follow if it were drawn from A1 too: add it to its from
+aquinas-economy-objection.md:1: argue/unlinked: P2 (S4): P2 is the only statement about "all natural things can be reduced to one principle which is nature": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-economy-objection.md:1: argue/unlinked: P3 (S4): P3 is the only statement about "all voluntary things can be reduced to one principle which is human reason, or will": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-economy-objection.logic.r1: argue/valid 0

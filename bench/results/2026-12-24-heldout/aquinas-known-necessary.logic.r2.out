@@ -1,0 +1,32 @@
+# 3 readings by claude-opus-5-5, compared
+aquinas-known-necessary.md:1: argue/readings: S2 is read 2 ways: aquinas-known-necessary.logic.r2 and aquinas-known-necessary.logic.r2.2 have "we_know_t → □t_is" and "god_more_certain"; aquinas-known-necessary.logic.r2.3 has "god_knows_f → □f_is" and "we_know_t → □t_is" and "god_more_certain"; they differ when only "f is known by God", "t is something we ourselves know", "the knowledge of God is much more certain than ours", "necessarily, t is (exists or occurs)" and "necessarily, t is (exists or occurs)" are true, which the first allows
+aquinas-known-necessary.md:1: argue/answered: S2: answered no, which keeps aquinas-known-necessary.logic.r2.3, to: Suppose "f is known by God", "t is something we ourselves know", "the knowledge of God is much more certain than ours", "necessarily, t is (exists or occurs)", "necessarily, t is (exists or occurs)" and "necessarily, t is (exists or occurs)" are true and "necessarily, f is (exists or occurs)" is false. Is S2, "3: Further, everything known by God must necessarily be, because even what we ourselves know, must necessarily be; and, of course, the knowledge of God is much more certain than ours.", true then?
+aquinas-known-necessary.logic.r2: argue/readings: what the text leaves unstated is read 2 ways: aquinas-known-necessary.logic.r2 has "(we_know_t → □t_is) ∧ god_more_certain → (god_knows_f → □f_is)"; aquinas-known-necessary.logic.r2.2 and aquinas-known-necessary.logic.r2.3 have nothing from it; they differ when only "f is known by God", "t is something we ourselves know", "the knowledge of God is much more certain than ours" and "necessarily, t is (exists or occurs)" are true, which the second allows
+aquinas-known-necessary.logic.r2: argue/readings: U1: aquinas-known-necessary.logic.r2 and aquinas-known-necessary.logic.r2.3 take for granted "if ((if t is something we ourselves know, then necessarily, t is (exists or occurs)) and the knowledge of God is much more certain than ours), then (if f is known by God, then necessarily, f is (exists or occurs))"; aquinas-known-necessary.logic.r2.2 does not
+aquinas-known-necessary.logic.r2: argue/answered: U1: answered yes, which keeps aquinas-known-necessary.logic.r2 and aquinas-known-necessary.logic.r2.3, to: Does the text's argument take this for granted, whether or not it says so: "if ((if t is something we ourselves know, then necessarily, t is (exists or occurs)) and the knowledge of God is much more certain than ours), then (if f is known by God, then necessarily, f is (exists or occurs))"? Answer yes if the author would accept it as part of the argument.
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2 P1 (S2): the sentence has no word of "t is (exists or occurs)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2 P3 (S3): the sentence has no word of "f is (exists or occurs)": is it the sentence P3 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.2 P1 (S2): the sentence has no word of "t is (exists or occurs)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.2 P3 (S3): the sentence has no word of "f is (exists or occurs)": is it the sentence P3 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.3 P1 (S2): the sentence has no word of "f is (exists or occurs)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.3 P2 (S2): the sentence has no word of "t is (exists or occurs)": is it the sentence P2 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.3 P4 (S3): the sentence has no word of "f is (exists or occurs)": is it the sentence P4 came from?
+aquinas-known-necessary.logic.r2: argue/verdicts: valid as aquinas-known-necessary.logic.r2, aquinas-known-necessary.logic.r2.3 read it, not as the others do: which reading is right decides the verdict
+aquinas-known-necessary.logic.r2: argue/readings-agree 2
+aquinas-known-necessary.logic.r2: argue/readings-differ 2
+aquinas-known-necessary.logic.r2: argue/verdicts-agree 0
+aquinas-known-necessary.logic.r2: argue/mismatches 2
+aquinas-known-necessary.logic.r2.2: argue/mismatches 2
+aquinas-known-necessary.logic.r2.3: argue/mismatches 3
+# kept the reading that best fits the words and the other readings: aquinas-known-necessary.logic.r2.3
+# argument written to aquinas-known-necessary.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+aquinas-known-necessary.md:1: argue/unfaithful: P1 (S2): the sentence has no word of "f is (exists or occurs)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: P2 (S2): the sentence has no word of "t is (exists or occurs)": is it the sentence P2 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: P4 (S3): the sentence has no word of "f is (exists or occurs)": is it the sentence P4 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: C1 (S2): the sentence has no word of "f is (exists or occurs)": is it the sentence C1 came from?
+aquinas-known-necessary.md:1: argue/invalid: C1 (S2): does not follow: when "f is known by God" and "the knowledge of God is much more certain than ours" are true, "necessarily, f is (exists or occurs)" is false, and nothing else is true, every premise holds and the conclusion fails
+aquinas-known-necessary.md:1: argue/countermodel: C1 (S2): W = {w0, w1, w2, w3, w4}; R = W × W; w0: f_is = F, god_knows_f = T, god_more_certain = T, t_is = T, we_know_t = F; w1: f_is = F, t_is = T; w2: f_is = F, t_is = T; w3: f_is = F, t_is = T; w4: f_is = F, t_is = T
+aquinas-known-necessary.md:1: argue/missing: C1 (S2): C1 would follow if it were drawn from P1 too: add it to its from
+aquinas-known-necessary.md:1: argue/unlinked: P2 (S2): P2 is the only statement about "t is something we ourselves know" and "t is (exists or occurs)": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-known-necessary.md:1: argue/unlinked: P3 (S2): P3 is the only statement about "the knowledge of God is much more certain than ours": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-known-necessary.logic.r2: argue/valid 0

@@ -1,0 +1,5 @@
+needs(p,t) & !refused_earlier(p,t) & !asks_for(p,t) & enjoys(p) & distressing(t,p)	yes: 1.theory.1; no: 1.theory.2 1.theory.3 1.theory.other
+needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & !enjoys(p) & !distressing(t,p)	yes: 1.theory.1 1.theory.other; no: 1.theory.2 1.theory.3
+needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & enjoys(p) & !distressing(t,p)	yes: 1.theory.1 1.theory.other; no: 1.theory.2 1.theory.3
+needs(p,t) & refused_earlier(p,t) & asks_for(p,t) & !enjoys(p) & !distressing(t,p)	yes: 1.theory.other; no: 1.theory.1 1.theory.2 1.theory.3
+needs(p,t) & refused_earlier(p,t) & asks_for(p,t) & !enjoys(p) & distressing(t,p)	yes: 1.theory.other; no: 1.theory.1 1.theory.2 1.theory.3

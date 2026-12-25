@@ -1,0 +1,42 @@
+# an assumption the reading states, left out of the step that needs it
+atom	natural	natural things come from nature
+atom	willed	willed things come from the will
+atom	few	a few principles account for everything
+atom	idle	it is idle to suppose another
+P1	S1	few -> idle
+P2	S2	natural
+P3	S3	willed
+C1	S4	few	kind conceptual	from P2 P3 A1
+A1	-	natural & willed -> few
+C	S5	idle	from P1 C1
+# read model=some-model
+# mended: C1 is drawn from A1 too, which this reading states and left out of its from
+data/mend/slip.logic: argue/valid 0
+out/mended.logic:9: argue/assumed: C1 (S4): follows only by A1, which the text never states: state it, or argue for it
+out/mended.logic: argue/valid 1
+# two assumptions left out; and a premise left out, which is a finding and not a slip
+atom	a	a holds
+atom	b	b holds
+atom	c	c holds
+atom	d	d holds
+P1	S1	a
+P2	S2	c -> d
+C1	S3	c	from P1 A1 A2
+A1	-	a -> b
+A2	-	b -> c
+C	S4	d	from C1
+# mended: C1 is drawn from A1 A2 too, which this reading states and left out of its from
+atom	began(x)	x began to exist
+atom	caused(x)	x has a cause
+atom	created	something created the universe
+P1	S1	all x: began(x) -> caused(x)
+P2	S2	began(universe)
+C1	S3	caused(universe)	from P1
+P3	S4	caused(universe) -> created
+C	S5	created	from C1 P3
+data/mend/mixed.logic:6: argue/missing: C1 (S3): C1 would follow if it were drawn from P2 and A1 too: add them to its from
+C1	S3	c	from P1
+same
+C1	S4	few	kind conceptual	from P2 P3 A1
+# mended: C1 is drawn from A1 too, which this reading states and left out of its from
+phil/mend: no file out/nofile

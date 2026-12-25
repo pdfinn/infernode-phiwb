@@ -1,0 +1,20 @@
+# reading 2 of euthydemus-knowing.md by claude-opus-5-5
+atom	knows_something	you know something
+atom	knowing	you are knowing (without qualification)
+atom	knows_all	you know all things
+atom	not_know_some	there are things you do not know
+# The word "knowing" shifts sense: Socrates grants "knowing" only "of the knowledge which I have" (S4) and "not knowing" only "of that which I do not know" (S8).
+# The sophist's conclusion treats both as "knowing" without qualification.
+# Only the given atoms are allowed, so the single atom 'knowing' stands for the sophist's unqualified sense.
+# The equivocation is left for the prover to show.
+P1	S2	knows_something	kind empirical
+P2	S3	knows_something → knowing
+P3	S5	knowing → knows_all
+P4	S6	not_know_some	kind empirical
+P5	S6	not_know_some → ¬knows_all
+O1	S6	¬knows_all	against P3
+P6	S7	not_know_some → ¬knowing
+C1	S9	knowing	from P1 P2
+C2	S9	¬knowing	from P4 P6
+C	S9	knowing ∧ ¬knowing	from C1 C2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

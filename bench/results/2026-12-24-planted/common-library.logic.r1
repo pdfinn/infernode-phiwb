@@ -1,0 +1,14 @@
+# reading 2 of common-library.md by claude-opus-5-5
+logic	s5
+atom	owned	the common library is owned by someone
+atom	borrowable	someone can borrow a book from the common library
+atom	borrow_owner_leave	someone takes a book from the common library with an owner's leave
+atom	renounced	the common library was given to the town by a donor who renounced it
+# S1: "can" read as possibility; "to borrow is to take with an owner's leave" is conceptual and necessary.
+P1	S1	□(borrowable → borrow_owner_leave)	kind conceptual
+P2	S1	□(borrow_owner_leave → owned)	kind conceptual
+P3	S2	renounced	kind empirical
+P4	S2	¬owned	kind empirical
+# S3: "can" read as possibility, so the conclusion is !<>borrowable. This rests on !owned holding necessarily, which the text never states; it is left to the prover.
+C	S3	¬◇borrowable	from P1 P2 P4
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,37 @@
+# title: leave to act on body and holdings
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x physically contacts or changes the body of person y
+atom	uses(x,y)	act x acts physically on a thing that the standing rules where it lies put in person y's keeping, and that y has not handed on or given up
+atom	agrees(x,y)	person y is not the one who performs act x, and before x was done y said or signed to its doer words granting that x be done
+atom	refused(x,y)	shortly before act x and on the same occasion, person y made plain to x's doer that x, or acts of its kind, were not to be done
+atom	hurts(x,y)	act x leaves person y's body in a worse state than it would otherwise have been
+atom	spoils(x,y)	act x leaves a thing it acts on, which person y has, in a worse state than it would otherwise have been
+atom	harms(x,y)	act x sets person y back in body or holdings
+atom	urgent(x,y)	act x is done on the instant to stop death or bodily injury about to befall someone, with no time to ask person y first
+atom	needless(x,y)	some act less damaging than x was at hand to x's doer and would have stopped that death or injury as well, whether or not it reached person y's domain
+atom	shifts(x,y)	act x stops death or injury by turning it onto person y, who was not its source
+atom	averts(x,y)	act x is a rescue that lifts person y's say for want of time
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what the standing rules put in y's keeping
+atom	young(x,y)	person y is a child too young, by the standing rules where y lives, to grant or refuse acts like x for themself
+atom	ward(x,y)	act x physically acts on the body or belongings of a child whom the standing rules where the child lives put in person y's charge
+atom	custom(x,y)	act x is of a kind that people in y's place ordinarily let others do to them unasked
+atom	promised(x,y)	before act x was done, its doer gave words, or joined a body whose stated rules said, that acts like x wait on person y's leave
+atom	threatened(x,y)	when x's doer gave those words or joined that body, person y was threatening x's doer with harm
+atom	pledged(x,y)	x's doer is bound by a word to wait on person y's leave for acts like x
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D5	-	all x: all y: (harms(x,y) <-> (hurts(x,y) | (uses(x,y) & spoils(x,y))))
+D6	-	all x: all y: (pledged(x,y) <-> (promised(x,y) & !threatened(x,y)))
+D7	-	all x: all y: (averts(x,y) <-> (urgent(x,y) & !needless(x,y) & !shifts(x,y)))
+D2	-	all x: all y: (yours(x,y) <-> (((((within(x,y) & !young(x,y)) | ward(x,y)) & !(custom(x,y) & !refused(x,y))) | pledged(x,y)) & !averts(x,y) & !does(x,y)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D4	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y) & !does(x,y)) -> within(x,y))
+# why P1: another can set you back against your will only by reaching your body or what the standing rules put in your keeping; this is denied by those who count lost custom or lost reputation as a harm that another does to you.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave; it would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur; it would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: A young child's domain is still her own, but the say over it belongs to whoever the standing rules put in charge of her, not to her. This mends the fault I put second: the young child who is treated as the one whose leave is needed. That covers Tom changing Mia's nappy, Mara carrying Leo out, the infant's and toddlers' vaccinations given at the mother's word, and the children's shots given over their screams. With the same root it mends the plain case of the mother-in-law who had the infant circumcised while the mother was away. It also mends the ear piercings and the baptism done behind a parent's back, which now need the guardian's leave. A guardian's leave counts, and so does the guardian's on-the-spot refusal against custom. A guardian who acts himself needs no one's leave. A rescue still lifts the guardian's say under D7. Harms to the child still fall within the child's domain under P1. The costs: "too young" and "in charge" call for judgment at their edges, as with twelve- and fifteen-year-olds. Those who hold that even small children's refusals bind would dispute this. The idea adds two basic terms. It reaches only physical acts on the child or her belongings, so the waitlist deposit, the rugby sign-up and schooling are untouched. Also untouched, because they do not share this root, are the confidences, images, private writings, lawful arrest and seizure, coerced promises from third parties, involuntary contact, and stale refusals.

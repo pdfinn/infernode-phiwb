@@ -1,0 +1,172 @@
+=== system 1 of both sound
+# title: wronging as overriding a person's no, or counting them less than their like
+
+The first system was about **veto**. It asked when an act overrides a person's no over what is theirs alone. The second was about **parity**. It asked when an agent gives a person less than someone who did just the same, a hearing included.
+
+The two do not conflict. The first said itself that the cake refusal lies beyond its sense of wrong, and the second supplies that sense. Neither is a case of the other. Each has instances the other lacks (P3, P4), and the second's contempt turns out to be a case of its own slight (T2).
+
+The common ground is in the # line after D4. Each part also has its own way for y to have no complaint. Under veto, y has none if y did not refuse, or if the act only took back. Under parity, y has none if no one who did the same got more from the same doer.
+
+The whole proves one thing neither part could state. Taking back what is owed can still treat a person wrongly, when it is done to one person and not to another who did the same (T1).
+
+atom	answerable(x)	x was done willingly or carelessly by a person past early childhood and of sound mind
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	laid_hold(x,y)	act x came, by any means, upon what y keeps for y alone: y's body, the things y holds, or what y screened from view
+atom	misled(x,y)	act x led y, or others about y, to rely on something false the doer had no evidence for, or on a promise to y the doer broke
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hold of someone or deceive someone
+atom	ended(x,y)	act x only took back from y, for z, a thing y holds that z held before and asked back, or that y got by an act z refused
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+atom	shorted(x,y)	act x leaves person y with less than its doer gives, on the same matter, to someone who did just what y did
+atom	unheard(x,y)	in act x the doer acts on y without hearing y out, though y asked to be heard and the doer heard out someone who did just what y did
+atom	violates(x,y)	act x overrides y's no over what is y's alone
+atom	slights(x,y)	act x counts y for less than someone who did the same
+atom	contemns(x,y)	act x refuses y the hearing it gives y's like
+atom	amiss(x,y)	act x treats person y wrongly, as people ordinarily mean it
+atom	mere_harm(x,y)	act x costs y pain, a power or a held thing without treating y wrongly
+D1	-	all x: all y: (violates(x,y) <-> (answerable(x) & refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (slights(x,y) <-> (answerable(x) & shorted(x,y)))
+D3	-	all x: all y: (contemns(x,y) <-> (answerable(x) & unheard(x,y)))
+D4	-	all x: all y: (amiss(x,y) <-> (violates(x,y) | slights(x,y)))
+# why D4 is one term: in both ways, the act counts y's will for less than its due. In a violation that is measured absolutely, by y's no over y's own; in a slight it is measured relatively, by the like claim of another. They are two things under one complaint, and neither is a case of the other.
+D5	-	all x: all y: (mere_harm(x,y) <-> (lost(x,y) & !amiss(x,y)))
+P1	-	all x: all y: (unheard(x,y) -> shorted(x,y))
+# why P1: being heard when one has asked is itself something given, so the one denied it gets less. Someone who counts only material outcomes would deny it.
+P2	-	some x: some y: (answerable(x) & ended(x,y) & laid_hold(x,y) & refused(y,x) & shorted(x,y))
+# why P2: a lender can reclaim his book from one borrower who kept it, while leaving it with another who did just the same. Those who think enforcing a right can never be unfair would deny it.
+P3	-	some x: some y: (answerable(x) & laid_hold(x,y) & refused(y,x) & !ended(x,y) & !lost(x,y) & !shorted(x,y))
+# why P3: a man can watch a woman through her drawn curtains, cost her nothing, and treat no one else better. Those who think every wrong is an unequal treatment would deny it.
+P4	-	some x: some y: (answerable(x) & shorted(x,y) & !lost(x,y) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y))
+# why P4: a baker can refuse one couple a cake he sells to another just like them, touching, deceiving and threatening no one, and taking nothing they held. Those who think only intrusion or deceit wrongs would deny it.
+P5	-	some x: some y: (answerable(x) & lost(x,y) & refused(y,x) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y) & !shorted(x,y))
+# why P5: a rival can draw away a shopkeeper's customers by fair competition, open to all alike, and leave him short against his will. Those who think any unwanted loss is a wrong would deny it.
+# T1: some x: some y: (ended(x,y) & amiss(x,y)), from P2, D2 and D4. Taking back can treat a person wrongly. The first part exempted every taking back, and the second had no notion of one.
+# T2: all x: all y: (contemns(x,y) -> slights(x,y)), from P1, D2 and D3. Contempt is a slight in the coin of hearing.
+# T3: some x: some y: (amiss(x,y) & !slights(x,y)) and some x: some y: (amiss(x,y) & !violates(x,y)), from P3, P4, D1, D2 and D4. The two ways are distinct.
+# T4: some x: some y: (amiss(x,y) & !lost(x,y)), from P3 or P4. A person can be treated wrongly without losing anything.
+# T5: some x: some y: (mere_harm(x,y) & refused(y,x)), from P5, D1, D2, D4 and D5. Loss against one's will need not be a wrong.
+# T6: all x: all y: (amiss(x,y) -> answerable(x)), from D1, D2 and D4. A falling passenger or an infant can harm or short someone, but cannot treat them wrongly.
+# keeps: the second part's three-place comparison is folded into shorted and unheard, each said from the act's side. This costs the ability to prove the second part's asymmetry of "better", which nothing here used, and it frees two basic terms for the first part.
+# keeps: laid_hold now names what is come upon rather than listing the means. Nothing proved used the means.
+# keeps: "did just what y did" counts deeds only, so nationality and the like cannot justify a lesser share. Anyone who thinks otherwise parts company at shorted, and can see where.
+# keeps: the honest broken engagement and the truthful reference remain violations. Whether they are justified is a further question this system does not decide.
+# keeps: a parent's neglect is still neither a violation nor a slight unless a sibling is fed. A duty to give, owed because of a role, would be a third way and is left out.
+# keeps: open scorn while hearing someone out is not contempt here. It is a matter of manner, not of what the person was given.
+ SMUGGLED answerable	carelessly	Whether an act was careless depends on how much care a person owes others, which is part of the dispute about wronging; for example, two people may disagree whether a driver going at the speed limit on a wet road who skids into someone acted carelessly or merely unluckily.
+--- hunt 1: {'proposed': 16, 'not proved': 0, 'padded': 1, 'trivial': 1, 'repeats': 6}, kept 8
+ I says what is proved [P2+D2+D4]
+     It cannot be that an act which only takes back from someone a thing they held that another held before and asked back (or that they got by an act the other refused) never treats that person wrongly.
+     !((all x: all y: (ended(x,y) -> !amiss(x,y))))
+ T says what is proved [P1+D2+D4+D5]
+     If an act done willingly or carelessly by a sane person past early childhood costs someone pain, a bodily power or a thing they held without treating them wrongly, then the doer did not act on that person without hearing them out after they asked to be heard while hearing out someone who did just what they did.
+     all x: all y: ((mere_harm(x,y) & answerable(x)) -> !unheard(x,y))
+ T says what is proved [P1+D2+D3+D4]
+     Whenever a sane person past early childhood, willingly or carelessly, acts on someone without hearing them out though they asked to be heard and the doer heard out someone who did just what they did, that act treats the person wrongly.
+     all x: all y: (contemns(x,y) -> amiss(x,y))
+ I says what is proved [P3+D1+D4]
+     It cannot be that every act that treats a person wrongly leaves that person with less than the doer gives, on the same matter, to someone who did just what they did.
+     !((all x: all y: (amiss(x,y) -> shorted(x,y))))
+ I says what is proved [P4+D2+D4]
+     It cannot be that every act that treats a person wrongly either comes upon their body, belongings or what they screened from view, or leads someone to rely on a groundless falsehood or broken promise about them, or threatens them.
+     !((all x: all y: (amiss(x,y) -> (laid_hold(x,y) | misled(x,y) | threatened(x,y)))))
+ I says what is proved [P3+D1+D4]
+     It cannot be that whenever a person is treated wrongly, they either suffer pain or lose a bodily power or something they held, or are left with less than the doer gave someone who did just what they did.
+     !((all x: all y: (amiss(x,y) -> (lost(x,y) | shorted(x,y)))))
+ I says what is proved [P5+D1+D2+D4]
+     It cannot be that whenever someone old and sane enough to answer for it willingly or carelessly does something a person said no to, and it costs that person pain, a bodily power or something they held, the person is treated wrongly.
+     !((all x: all y: ((answerable(x) & lost(x,y) & refused(y,x)) -> amiss(x,y))))
+ T says what is proved [P2+D1+D2+D4]
+     Some act comes upon what a person keeps for themselves, against their no, treats them wrongly, and yet is not an overriding of their no, because it is only a taking back that treated them worse than another who did the same.
+     some x: some y: (amiss(x,y) & laid_hold(x,y) & refused(y,x) & !violates(x,y))
+--- awkward cases: {'proposed': 10, 'not what it says': 0, 'facts not in the case': 1, 'judged as it says': 0, 'unclear': 0}, awkward 9; second prover {'asked': 0, 'settled': 0, 'disagree': 0}
+ AWKWARD: Ann runs a market stall. Ben and Carl each buy the same loaf with the same note, one after the other. Ann carelessly hands Carl too much change and gives Ben the correct change. Did Ann treat Ben wrongly when she gave him the right change? The system says yes. Judges: no	Giving Ben the correct change is exactly what he was owed, so she did not wrong him; the mistake was with Carl, and Ben merely got less favorable treatment than Carl by comparison, not unfair treatment. / no	Ann gave Ben exactly what he was owed, so giving him the right change was not a wrong done to him; her error was the overpayment to Carl. / no	Giving Ben the correct change gave him exactly what he was owed; Carl's windfall came from Ann's mistake, and an error in Carl's favour doesn't make Ben's fair treatment wrong.
+ AWKWARD: Two men sit side by side outside a station, and each asks Dora for a coin in the same words. Dora gives a coin to the first man. She feels she has given enough for the day and walks past the second. Did Dora treat the second man wrongly by walking past him? The system says yes. Judges: no	Giving to one beggar and not another isn't wrongful when there's no duty to give to everyone; Dora had already given what she felt was enough, and she owed the second man no coin, so passing him wasn't unfair. / no	She had no duty to give to everyone who asked, and she gave a reasonable reason for stopping, though the second man's identical request makes the choice feel arbitrary. / no	Giving to beggars is generous rather than owed, so after already giving to one man Dora did not wrong the second by declining, even if it may feel arbitrary.
+ AWKWARD: Gas is leaking from Bill's empty flat and could blow up the whole building. Bill told the caretaker in writing that no one may ever enter his flat while he is away. A firefighter, Fay, forces Bill's door, shuts off the gas, and breaks the lock in doing so. Did Fay treat Bill wrongly by forcing his door? The system says yes. Judges: no	Although Fay overrode Bill's written prohibition and damaged his lock, entering was justified by necessity: it was the only way to stop a gas leak threatening the whole building, and the harm prevented far outweighs a broken lock, so it wasn't a wrong to Bill (though he may reasonably be owed compensation for the damage). / no	Fay acted to prevent a gas explosion that could endanger the whole building, so forcing the door was a justified emergency response despite Bill's written instruction. / no	Preventing an explosion that threatens the whole building justifies overriding Bill's no-entry instruction, so forcing the door to shut off the gas did not wrong him, even though he may fairly expect the broken lock to be repaired.
+ AWKWARD: At his sister's wedding, before all the guests, Ed calls his cousin Kay a stupid, ugly cow because she spilled a drink. Ed speaks this way to anyone who spills anything. He touches nothing of Kay's, says nothing false that anyone acts on, and makes no demand. Did Ed treat Kay wrongly by insulting her in front of the guests? The system says no. Judges: yes	Publicly calling Kay a "stupid, ugly cow" over a trivial spill is demeaning and humiliating, so it wrongs her as a matter of disrespect, even though he does this to everyone and took nothing, deceived no one, and demanded nothing. / yes	Calling Kay a stupid, ugly cow in front of the guests was cruel and demeaning over an accident, and Ed's habit of speaking that way to everyone doesn't make it less hurtful to her. / yes	Publicly calling Kay a stupid, ugly cow over a spilled drink humiliates and disrespects her, and that wrongs her even though he treats everyone this way and takes, deceives, or demands nothing.
+ AWKWARD: Tom stands on a bridge railing, about to jump. Sam grabs him around the waist and hauls him back, though Tom shouts at him to let go and would have said no to anything Sam did. Sam does the same for no one in particular and gives nobody else better treatment. Tom is bruised and angry but alive. Did Sam wrong Tom by pulling him off the railing against his protest? The system says yes. Judges: no	Sam acted to save Tom's life from an imminent, apparently serious suicide attempt, a brief and minimal intervention that most would judge justified rather than a wrong, even though it overrode Tom's protest and caused bruising. / no	Sam didn't wrong Tom: he prevented a likely death, and Tom's protest came from the crisis rather than a settled choice he would have stood by, so the rescue respected what Tom would want on reflection. / no	Pulling someone back from an imminent suicide attempt is a justified intervention to preserve life, and while it overrides Tom's protest in the moment, it doesn't wrong him.
+ AWKWARD: Ray lent his ladder to Sam months ago. Ray asked for it back and Sam said no, so Ray went into Sam's locked shed at night and took only the ladder. Sam would have objected if he had known. Ray treats other borrowers who kept things the same way. Did Ray wrong Sam by sneaking into his locked shed to take the ladder? The system says no. Judges: yes	Even though the ladder was Ray's and Sam wrongly kept it, Ray broke into a locked shed at night and took it covertly instead of using lawful or open means, violating Sam's right to his secured property and privacy. / yes	Ray entered Sam's locked shed without permission and took property Sam had refused to return, which violates Sam's property and privacy even if Ray had a legitimate claim to the ladder. / yes	Even though the ladder was Ray's and Sam was wrongly keeping it, breaking into Sam's locked shed at night without consent violated Sam's property and privacy, a separate wrong that Sam's refusal doesn't excuse.
+ AWKWARD: A foreman screams vicious insults about their families and intelligence at every worker on the crew, every day, in the same way. He touches no one, takes nothing, tells no lies, and makes no demands. Joe hates it and would have told him to stop. Did the foreman wrong Joe by screaming insults at him? The system says no. Judges: yes	Screaming vicious insults at Joe about his family and intelligence is demeaning and disrespectful treatment of him, and that wrongs him even though it is directed at everyone equally and involves no touching, theft, lies, or demands. / yes	Joe is personally targeted with daily, demeaning insults about his family and intelligence that he hates, and dignity-based wrongs like this don't require touching, theft, lies, or demands. / yes	Screaming vicious insults at Joe every day is abusive and degrading, and it wrongs him even though the foreman treats everyone the same way and does nothing physical, dishonest, or demanding.
+ AWKWARD: Two neighbors, Bea and Cal, each shovel Ann's walk after a snowstorm, doing exactly the same work. Ann bakes Bea a pie to thank her and gives Cal nothing, simply because she likes Bea better. Cal takes nothing from Ann and was promised nothing. Did Ann wrong Cal by thanking Bea with a pie and giving him nothing? The system says yes. Judges: no	Ann owed Cal no gift or thanks, so withholding a pie isn't a violation of any right or promise of his, though it may be a bit unkind or unfair-feeling to favor Bea purely out of personal preference. / yes	Ann wronged Cal, since he did the same work as Bea and was denied a reward out of mere preference rather than any relevant difference in merit or promise. / no	Ann owed Cal no pie, since he was promised nothing and gratitude gifts aren't debts, so playing favorites was ungracious and perhaps unkind but didn't wrong him.
+ AWKWARD: An eight-year-old girl is bleeding badly after an accident. Her parents tell the emergency doctor they refuse a transfusion. The doctor gives it anyway and she survives. The doctor would do the same for any child in that state. Did the doctor wrong the girl by giving her the transfusion over her parents' refusal? The system says yes. Judges: no	The doctor acted to save the child's life, which is what the girl herself has most reason to want, and parents' authority over a child doesn't extend to refusing life-saving treatment; the doctor treated her as any child would be treated, so she wasn't wronged. / no	The girl's life was at stake, the treatment saved her, and a doctor who would do the same for any child in that state acted in her interest rather than against it, so the parents' refusal doesn't make the transfusion a wrong done to her. / no	Saving a child's life in an emergency serves her own interests, and parents' refusal doesn't give them the right to let their child die; the doctor acted for the girl, not against her.
+--- ordinary situations
+26 situations all three judged alike: 12 yes, 14 no
+both/system.1: 24 of 26
+	says yes: A broke off a two-year engagement with B a month before the wedding, telling B honestly that A no longer loved B. [answerable a; answerable o; lost a q; misled a q; refused q a]
+	says yes: A, a referee, called B's goal offside after seeing the assistant referee's flag, and replays later showed B had been onside. [answerable a; lost a q; refused q a; shorted a q]
+
+=== system 2 of both sound
+# title: wronging as overriding a person's no, or denying them what was offered to all
+
+atom	chose(x)	x was done knowingly and willingly by a person past early childhood and of sound mind
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	laid_hold(x,y)	act x came, by any means, upon what y keeps for y alone: y's body, the things y holds, or what y screened from view
+atom	maligned(x,y)	in act x the doer said to y, or to others about y, a falsehood the doer had no evidence for, a threat, or words calling y worthless
+atom	exempt(x,y)	act x came upon nothing of y's except a thing someone else held before and asked back, or a danger to life coming from y's body or things
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+atom	withheld(x,y)	in act x the doer denied y a thing the doer had openly offered to anyone who met stated terms, knowing that y met them
+atom	violates(x,y)	act x overrides y's no over what is y's alone
+atom	slights(x,y)	act x denies y what its doer offered to all who did as y did
+atom	amiss(x,y)	act x treats person y wrongly, as people ordinarily mean it
+atom	mere_harm(x,y)	act x costs y pain, a power or a held thing without treating y wrongly
+D1	-	all x: all y: (violates(x,y) <-> (chose(x) & refused(y,x) & !exempt(x,y) & (laid_hold(x,y) | maligned(x,y))))
+D2	-	all x: all y: (slights(x,y) <-> (chose(x) & withheld(x,y)))
+D3	-	all x: all y: (amiss(x,y) <-> (violates(x,y) | slights(x,y)))
+# why D3 is one term: both ways count y's will for less than its due. A violation measures it absolutely, by y's no over y's own. A slight measures it by the doer's own word, given to all.
+D4	-	all x: all y: (mere_harm(x,y) <-> (lost(x,y) & !amiss(x,y)))
+P1	-	some x: some y: (chose(x) & maligned(x,y) & refused(y,x) & !laid_hold(x,y) & !lost(x,y) & !withheld(x,y))
+# why P1: a foreman can scream to every worker alike that they are worthless, touching and taking nothing. Those who think only intrusion or unequal treatment wrongs would deny it.
+P2	-	some x: some y: (chose(x) & exempt(x,y) & laid_hold(x,y) & refused(y,x) & withheld(x,y))
+# why P2: a library that announced a month's loan can take a book back from one reader in the first week, knowing she is within the month, while leaving it with others. Those who think enforcing a right can never be unfair would deny it.
+P3	-	some x: some y: (chose(x) & laid_hold(x,y) & refused(y,x) & !exempt(x,y) & !lost(x,y) & !withheld(x,y))
+# why P3: a man can watch a woman through her drawn curtains, cost her nothing, and deny no one anything. Those who think every wrong is a loss or an inequality would deny it.
+P4	-	some x: some y: (chose(x) & withheld(x,y) & !lost(x,y) & !laid_hold(x,y) & !maligned(x,y))
+# why P4: a baker who sells cakes to all comers can refuse one couple who meet his terms, touching, deceiving and insulting no one. Those who think only intrusion or abuse wrongs would deny it.
+P5	-	some x: some y: (chose(x) & lost(x,y) & refused(y,x) & !laid_hold(x,y) & !maligned(x,y) & !withheld(x,y))
+# why P5: a rival can draw away a shopkeeper's customers by fair competition and leave him short against his will. Those who think any unwanted loss is a wrong would deny it.
+# T1: some x: some y: (exempt(x,y) & amiss(x,y)), from P2, D2 and D3. Taking back what one is owed can still wrong a person, when it breaks one's own offer to all.
+# T2: some x: some y: (amiss(x,y) & !lost(x,y)), from P1, P3 or P4. A person can be wronged without losing anything.
+# T3: some x: some y: (amiss(x,y) & !laid_hold(x,y) & !withheld(x,y)), from P1, D1 and D3. Abuse wrongs a person even when it is dealt out to everyone alike.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P5 and D1 to D4. Loss against one's will need not be a wrong.
+# T5: all x: all y: (amiss(x,y) -> chose(x)), from D1 to D3. Nothing done unknowingly wrongs anyone in this sense.
+# changed: shorted became withheld. The lesser share must now be one the doer had openly offered to all who met stated terms, and the doer must have known y met them. Made by Ben's change, Dora's beggar and the pie: a gift or a windfall to another is no offer to y. Made also by the referee, who did not know B was onside. The cake still counts as a slight, because the baker offers his cakes to the public.
+# changed: unheard, contemns and P1 on hearing are dropped. Hearing is now a slight only where it was offered to all, as anything else is. It needs no term of its own.
+# changed: answerable became chose. Careless acts are out, and so are the skidding driver and Ann's error. Made by the finding that "carelessly" holds the dispute inside it. What care is owed is a question of duty. That would be a third way of wronging, and it is left out, like the parent's duty to feed.
+# changed: misled and threatened became maligned. Insulting words are now among the ways to override a no over what is y's own, namely how y is spoken of to y and before others. Made by Kay and the foreman. The system had no wrong of abuse that is spread evenly. Broken promises are dropped from it, and that also settles the honest broken engagement, which is no longer a violation.
+# changed: ended became exempt. The exemption now covers only acts that come upon nothing of y's beyond the reclaimed thing. Made by Ray's shed: breaking a lock comes upon Sam's shed, not only the ladder. Exempt also covers stopping a danger to life that comes from what is y's own. Made by Bill's gas, Tom on the railing and the bleeding girl. The three share one feature: a person's no over what is theirs does not extend to letting it kill. Fay's broken lock stays a mere harm, which is why people still say Bill is owed a repair.
+# keeps: the exemption covers only dangers coming from y's own body or things. So taking a bystander's kidney to save a stranger remains a violation, even if nothing else would save him. Those who allow any rescue by necessity part company at exempt.
+# keeps: Tom's rescue is exempt even if his wish to die was settled. That costs those who hold a sane adult may end his own life. It is worth it because the alternative would make the girl's case turn on her parents' authority.
+# keeps: a broken promise is no wrong here unless it misleads with a groundless falsehood. The jilted lover is harmed but not wronged in this sense. People who say "wronged" mean that a trust was let down. That is a further notion, not overriding a no.
+# keeps: the pie stays no wrong to Cal. One of three people asked disagreed. Gratitude is not an offer, and the dissent is about unkindness, not wrong.
+--- hunt 1: {'proposed': 17, 'not proved': 0, 'padded': 0, 'trivial': 7, 'repeats': 4}, kept 6
+ T says what is proved [P2+D1+D2+D3]
+     Someone can knowingly and willingly lay hands on what a person keeps for themselves (body, belongings or privacy), against that person's no, without overriding their no in the sense of trespassing on what is theirs alone, and still treat them wrongly.
+     some x: some y: (chose(x) & laid_hold(x,y) & refused(y,x) & !violates(x,y) & amiss(x,y))
+ T says what is proved [P4+D1+D2]
+     A knowing, willing act can deny someone a thing its doer openly offered to all who met stated terms, though the person met them, while neither overriding the person's no over their body, belongings, privacy or good name, nor costing them any pain, power or possession.
+     some x: some y: (slights(x,y) & !violates(x,y) & !lost(x,y))
+ I says what is proved [P3+D1+D3]
+     It cannot be that every act that costs a person no pain, power or possession, and denies them nothing that was openly offered to all, fails to treat them wrongly.
+     !((all x: all y: ((!lost(x,y) & !withheld(x,y)) -> !amiss(x,y))))
+ I says what is proved [P4+D2+D3]
+     It cannot be that an act which touches nothing of a person's body, belongings or privacy, costs them nothing, and says nothing false, threatening or insulting to or about them never treats them wrongly.
+     !((all x: all y: ((!laid_hold(x,y) & !lost(x,y) & !maligned(x,y)) -> !amiss(x,y))))
+ I says what is proved [P5+D1+D2+D3]
+     It cannot be that whenever someone knowingly and willingly causes another person pain or the loss of a bodily power or a thing they held, and that person was against it, the person is wronged.
+     !((all x: all y: ((chose(x) & lost(x,y) & refused(y,x)) -> amiss(x,y))))
+ I says what is proved [D1+D3] by definition alone
+     It cannot be that someone knowingly and willingly did something to a person against their refusal, that got at what that person keeps for themselves alone, that was not merely taking back what was owed or stopping a danger to life from that person's own things, and yet did not wrong them.
+     !((some x: some y: (chose(x) & refused(y,x) & laid_hold(x,y) & !exempt(x,y) & !amiss(x,y))))
+--- awkward cases: {'proposed': 10, 'not what it says': 3, 'facts not in the case': 3, 'judged as it says': 0, 'unclear': 0}, awkward 4; second prover {'asked': 0, 'settled': 0, 'disagree': 0}
+ AWKWARD: A police officer saw a man smashing car windows on a street and shouted at him, "Drop that bar or I will arrest you." The man did not want to be threatened, and the bar was his own; he dropped it. The man posed no danger to anyone's life at that moment. Did the officer wrong the man by warning him he would be arrested? The system says yes. Judges: no	The officer was lawfully warning a man who was destroying property that he'd be arrested, which is a legitimate use of authority and not a wrong, even though the man disliked being threatened. / no	The officer did not wrong him: the man was breaking other people's car windows, so a lawful arrest warning to stop that destruction was proportionate, and the bar being his own doesn't change that the cars were not. / no	The man was committing ongoing property damage, so the officer had legitimate authority to arrest him and was entitled to warn him to stop; a lawful, proportionate warning is not a wrong even if the man disliked being threatened and the bar was his.
+ AWKWARD: Seven-year-old Billy cried and said no to a routine measles shot, though his mother had agreed to it. The nurse held his arm gently and gave the injection, which stung. Measles posed no immediate threat to his life that day. Did the nurse wrong Billy by giving him the shot? The system says yes. Judges: no	The nurse acted with the mother's valid consent, for the child's medical benefit, and with gentleness; a child's tearful refusal and a brief sting don't make a routine, parent-authorized vaccination a wrong, even though the measles risk wasn't immediate that day. / no	The mother had consented, the shot protected him from a real disease, and the nurse used gentle, minimal force, so giving it did not wrong Billy even though he objected. / no	Billy's mother validly consented to a routine, beneficial vaccination on his behalf, and the nurse gave it gently, so the brief sting and overriding a seven-year-old's refusal don't amount to wronging him.
+ AWKWARD: Ten-year-old Bea bought a tablet with her own birthday money. At bedtime her father, who had never owned the tablet, took it from her room for the night over her protest so she would sleep, and gave it back in the morning. Her mother also objected to his taking it. Did Bea's father wrong her by taking the tablet for the night? The system says yes. Judges: no	A father may reasonably set bedtime limits for a 10-year-old, and holding her tablet overnight so she sleeps, then returning it in the morning, is a modest, temporary use of parental authority rather than a wrong, even though she bought it and her mother objected. / yes	He overrode her property and her explicit protest over a minor matter, and her mother objected too, though the intent (helping her sleep) was good and the harm was small. / no	A parent temporarily taking a ten-year-old's tablet overnight so she sleeps is ordinary, legitimate parental authority, even if she bought it and her mother disagreed.
+ AWKWARD: In a café, a customer's clothes caught fire from a candle. Ann grabbed the owner's fire extinguisher from behind the counter as the owner shouted no, and she put out the flames. The fire had not come from anything of the owner's, and the extinguisher was emptied. Did Ann wrong the café owner by using his extinguisher to save the burning customer? The system says yes. Judges: no	Ann did interfere with the owner's property over his explicit objection, but saving a life from burning is a classic case of necessity, which justifies using the extinguisher; at most she might owe him compensation for the emptied extinguisher, but she did not wrong him in the sense of acting impermissibly. / no	Ann did not wrong the owner: using a fire extinguisher to save a burning person is a justified intrusion on his property, and the emptied extinguisher is a small cost compared with the harm prevented. / Classic necessity case: using another's property to save a life is justified, though compensation may be owed.
+--- ordinary situations
+26 situations all three judged alike: 12 yes, 14 no
+both/system.2: 21 of 26
+	says no: A promised to drive B to the airport at dawn, then overslept on purpose because A didn't feel like getting up, and B missed the flight. [chose a; exempt a q; exempt a r; exempt o r; lost a q; refused q a]
+	says no: A, a teacher, gave B's essay a failing grade without reading it because A disliked B, even though the essay was good. [chose a; exempt a p; exempt a q; exempt a r; exempt o p; exempt o q; exempt o r; maligned a q; refused q a]
+	says no: A told B's boss that B had been padding her expense reports, which A had no evidence of, and B was demoted the next month. [chose a; exempt a p; exempt a q; exempt a r; lost a q; maligned a q; refused q a]
+	says no: A promised B she would repay the $500 loan by March, then spent the money on a vacation and never repaid it. [chose a; exempt a q; exempt a r; exempt o q; exempt o r; laid_hold a p; laid_hold o p; lost a p; lost o p; refused q a]
+	says no: A accidentally knocked B's phone off a café table, cracking the screen, and then walked away without saying anything or offering to pay. [exempt a p; exempt a r; laid_hold a q; lost a q; refused q a]
+
+  sent back: basic term refused says too much in one breath (32 words, 3 ors): a list there is a theory hidden in the small print. Find the one plain thing its parts share and say that, or make them terms of their own and join them in a definition, in the open; basic term exempt says too much in one breath (36 w

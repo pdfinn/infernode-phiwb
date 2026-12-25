@@ -1,0 +1,4 @@
+The mount point for the readers' model service, or a directory of them
+bound here, one a name (/mnt/reader/a, /mnt/reader/b): phil/read,
+phil/argue, phil/claims and phil/judge read with what is here, if
+anything, else with /mnt/llm.  philns adds this directory to /mnt.

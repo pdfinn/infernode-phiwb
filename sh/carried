@@ -1,0 +1,76 @@
+#!/dis/sh.dis
+# phil/carried theory question links - what is wrong with links between a
+# theory and a question it was not made for (phil/carry), by phil/entails and no
+# model; nothing if nothing is.  phil/read's checker for phil/carry.
+#
+#	links: carry/none: no link (A1, A2, ...)
+#	links: carry/postulate: P1: a link is an A
+#	links: carry/answers: in the case ... the links alone say ...: the theory has to
+#	links: carry/excludes: the links alone say there is no case ...
+#	links: carry/incoherent: the theory and the links cannot all be true
+#
+# Of the first two and the last there is one line, of the others three at
+# most.  With more than six facts it tries 64 combinations of them.
+load std
+if {! ~ $#* 3} {
+	echo 'usage: phil/carried theory question links' >[1=2]
+	raise fail:usage
+}
+(theory question links) := $*
+tmp=/tmp/phil.carried.^${pid}
+mkdir -p $tmp
+phil/readable -n $links > $tmp/unread
+if {ftest -s $tmp/unread} {
+	cat $tmp/unread
+} {grep -s '^P[0-9]+	' $links} {
+	echo $links^': carry/postulate: a link is an A (A1, A2, ...), and the theory''s postulates are not to be written again'
+} {! grep -s '^A[0-9]+	' $links} {
+	echo $links^': carry/none: no link (A1, A2, ...)'
+} {
+	{
+		grep '^P[0-9]+	' $theory
+		cat $links
+	} > $tmp/both
+	awk -F '	' '
+	function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+	FILENAME == ARGV[1] && /^# judged:/ { sub(/^# judged:/, ""); judged = trim($0); next }
+	FILENAME == ARGV[1] && /^# ask:/ { sub(/^# ask:/, ""); ask[++na] = trim($0); next }
+	FILENAME == ARGV[1] && /^# given:/ { sub(/^# given:/, ""); if(trim($0) != "") given = given trim($0) " & "; next }
+	FILENAME == ARGV[1] && $1 == "atom" { atom[++nt] = $2; next }
+	FILENAME == ARGV[2] && $1 ~ /^A[0-9]+$/ { l = l " " $1; next }
+	FILENAME == ARGV[3] && $1 ~ /^P[0-9]+$/ { p = p " " $1; next }
+	END {
+		l = substr(l, 2)
+		if(na == 0) for(i = 1; i <= nt; i++) if(atom[i] != judged) ask[++na] = atom[i]
+		m = 1; for(i = 1; i <= na && i <= 6; i++) m *= 2
+		for(k = 0; k < m; k++) {
+			f = given; r = k
+			for(i = 1; i <= na; i++) {
+				on = i <= 6 ? r % 2 : 1
+				r = int(r / 2)
+				f = f (i > 1 ? " & " : "") (on ? "" : "!") ask[i]
+			}
+			print "y" k "\t" l "\t(" f ") -> (" judged ")"
+			print "n" k "\t" l "\t(" f ") -> !(" judged ")"
+			print "x" k "\t" l "\t!(" f ")"
+		}
+		print "all\t" l p "\t(" judged ") & !(" judged ")"
+	}' $question $links $theory > $tmp/q
+	phil/entails $tmp/q $tmp/both > $tmp/a >[2=1]
+	awk -F '	' -v 'T='^$links '
+	FILENAME == ARGV[1] { f[$1] = $3; next }
+	{ split($0, w, " "); a[w[2]] = w[1]; if(w[1] !~ /^entails\/(yes|no|inconsistent|undecided)$/) print }
+	END {
+		if(a["all"] == "entails/inconsistent" || a["all"] == "entails/yes") print T ": carry/incoherent: the theory and the links cannot all be true"
+		for(k = 0; ("y" k) in f; k++) {
+			c = f["x" k]; sub(/^!\(/, "", c); sub(/\)$/, "", c)
+			if(a["x" k] ~ /yes|inconsistent/) { if(++nx <= 3) print T ": carry/excludes: the links alone say there is no case " c }
+			else if(a["y" k] == "entails/yes" || a["n" k] == "entails/yes") {
+				j = f["y" k]; sub(/^.* -> !?\(/, "", j); sub(/\)$/, "", j)
+				if(++ny <= 3) print T ": carry/answers: in the case " c " the links alone say " (a["y" k] == "entails/yes" ? "" : "!") j ": the theory has to"
+			}
+		}
+	}' $tmp/q $tmp/a
+}
+rm -rf $tmp
+exit

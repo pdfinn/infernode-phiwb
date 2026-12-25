@@ -1,0 +1,36 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aristotle-function.logic.r1: agree/within pairs=2 agree=4 differ=0
+aristotle-function.logic.r1: agree/across pairs=4 agree=8 differ=0
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "eye, hand, and foot, and generally each of his members, has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "the whole Man, as distinct from all these, has some work of his own"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.2 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.2 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "eye, hand, and foot, and generally each of his members, has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.2 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "the whole Man, as distinct from all these, has some work of his own"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.3 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.3 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "eye, hand, and foot, and generally each of his members, has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.3 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "the whole Man, as distinct from all these, has some work of his own"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.4 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.4 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "eye, hand, and foot, and generally each of his members, has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r1.4 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "the whole Man, as distinct from all these, has some work of his own"
+aristotle-function.logic.r1: argue/readings-agree 2
+aristotle-function.logic.r1: argue/readings-differ 0
+aristotle-function.logic.r1: argue/verdicts-agree 1
+aristotle-function.logic.r1: argue/mismatches 3
+aristotle-function.logic.r1.2: argue/mismatches 3
+aristotle-function.logic.r1.3: argue/mismatches 3
+aristotle-function.logic.r1.4: argue/mismatches 3
+# kept the reading that best fits the words and the other readings: aristotle-function.logic.r1
+# argument written to aristotle-function.logic.r1 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+aristotle-function.md:1: argue/negation: P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "eye, hand, and foot, and generally each of his members, has manifestly some special work"
+aristotle-function.md:1: argue/negation: C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "the whole Man, as distinct from all these, has some work of his own"
+aristotle-function.md:1: argue/unlinked: C (S1): the conclusion speaks of "the whole Man, as distinct from all these, has some work of his own", which no premise mentions: nothing links it to them
+aristotle-function.md:1: argue/invalid: C (S1): does not follow: when "carpenter and cobbler have certain works and courses of action" and "eye, hand, and foot, and generally each of his members, has manifestly some special work" are true, "the whole Man, as distinct from all these, has some work of his own" is false, every premise holds and the conclusion fails
+aristotle-function.md:1: argue/countermodel: C (S1): crafts_have_work = T, man_has_work = F, members_have_work = T
+aristotle-function.md:1: argue/missing: C (S1): it would follow given "crafts_have_work → man_has_work", or "members_have_work → man_has_work"
+aristotle-function.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "carpenter and cobbler have certain works and courses of action": as written it cannot bear on the conclusion; was the same thing named two ways?
+aristotle-function.md:1: argue/unlinked: P2 (S1): P2 is the only statement about "eye, hand, and foot, and generally each of his members, has manifestly some special work": as written it cannot bear on the conclusion; was the same thing named two ways?
+aristotle-function.logic.r1: argue/valid 0
+aristotle-function.md:1: argue/defeated: C (S1): C cannot stand: it does not follow from what it rests on, so no reply to the objections can save it
+aristotle-function.logic.r1: argue/survives 0

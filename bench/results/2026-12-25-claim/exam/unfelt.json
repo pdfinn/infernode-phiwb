@@ -1,0 +1,92 @@
+[
+ {
+  "case": "A reads B's diary left open on the kitchen table while B is at work, then closes it exactly as it was, and B never finds out.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A borrows B's bicycle for a ten-minute ride around the block while B is asleep, returns it to the same spot, and B never notices.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A, a hotel cleaner, lies down for a few minutes on B's freshly made bed while B is out sightseeing, smooths the covers afterward, and B never knows.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A tries on B's wedding ring, which B left by the sink at a friend's house, and puts it back before B returns from the garden.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A scrolls through the photos on B's unlocked phone while B is in the bathroom and sets it down untouched before B comes back.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A sits in B's parked car, which B left unlocked in the driveway, and listens to the radio for a song, then turns it off and gets out.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A, B's neighbor, uses the spare key B gave for emergencies to walk through B's empty house out of curiosity, touches nothing, and leaves.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A listens in on B's phone call through a thin apartment wall by pressing a glass to it, and B never learns anyone heard.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A wears B's jacket from the shared office coat rack to step outside for a minute, then hangs it back before B leaves for the day.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A, a librarian, looks up which books B has borrowed over the past year, though no task required it, and B is never told.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ }
+]

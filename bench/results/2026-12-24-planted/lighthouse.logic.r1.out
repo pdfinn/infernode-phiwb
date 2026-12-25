@@ -1,0 +1,20 @@
+# 3 readings by claude-opus-5-5, compared
+lighthouse.md:1: argue/or: lighthouse.logic.r1 P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either the keeper lit the lamp that night or the ship was warned by the bell"; if not both, say so with & !(... & ...)
+lighthouse.md:1: argue/negation: lighthouse.logic.r1 P2 (S2): the sentence says "nothing", but P2 denies nothing it speaks of: it reads "if the keeper lit the lamp that night, then the log records the lamp being lit that night"
+lighthouse.md:1: argue/or: lighthouse.logic.r1.2 P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either the keeper lit the lamp that night or the ship was warned by the bell"; if not both, say so with & !(... & ...)
+lighthouse.md:1: argue/negation: lighthouse.logic.r1.2 P2 (S2): the sentence says "nothing", but P2 denies nothing it speaks of: it reads "if the keeper lit the lamp that night, then the log records the lamp being lit that night"
+lighthouse.md:1: argue/or: lighthouse.logic.r1.3 P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either the keeper lit the lamp that night or the ship was warned by the bell"; if not both, say so with & !(... & ...)
+lighthouse.md:1: argue/negation: lighthouse.logic.r1.3 P2 (S2): the sentence says "nothing", but P2 denies nothing it speaks of: it reads "if the keeper lit the lamp that night, then the log records the lamp being lit that night"
+lighthouse.logic.r1: argue/readings-agree 4
+lighthouse.logic.r1: argue/readings-differ 0
+lighthouse.logic.r1: argue/verdicts-agree 1
+lighthouse.logic.r1: argue/mismatches 2
+lighthouse.logic.r1.2: argue/mismatches 2
+lighthouse.logic.r1.3: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: lighthouse.logic.r1
+# argument written to lighthouse.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+lighthouse.md:1: argue/or: P1 (S1): the sentence says "either ... or", which often means one and not both, but P1 allows both: it reads "either the keeper lit the lamp that night or the ship was warned by the bell"; if not both, say so with & !(... & ...)
+lighthouse.md:1: argue/negation: P2 (S2): the sentence says "nothing", but P2 denies nothing it speaks of: it reads "if the keeper lit the lamp that night, then the log records the lamp being lit that night"
+lighthouse.md:1: argue/own-sentence: C1 (S2): follows from P2 and P3 alone, read from the conclusion's own sentence: unless S2 gives them as its reason, the reading has it assert what it concludes
+lighthouse.md:1: argue/own-sentence: C2 (S1): needs P1, read from the conclusion's own sentence: check that S1 gives it as its reason and does not conclude it
+lighthouse.logic.r1: argue/valid 1

@@ -1,0 +1,97 @@
+#!/dis/sh.dis
+# phil/vary [-m model] [-w] -o question puzzle
+# phil/vary [-m model] -x combinations -o more question
+# phil/vary [-m model] -a rulings -o more question - the question behind a puzzle, in
+# general terms, and cases to hold an answer to.  The puzzle is a logic
+# file (phil/puzzled) or a text.  The question is a logic file: atoms, one
+# of them what is to be judged (# judged: name) and the others facts
+# that a case has or lacks; the puzzle's claims as rules over them;
+# and cases, each a comment (# case c1: ...).  A model writes it
+# (phil/read, with /lib/phil/vary), sent back until phil/varied finds
+# nothing wrong.  With -a it adds to a question: more is the same question
+# with new cases alone, of combinations of facts that no ruling
+# (phil/rulings) has yet, first; judge them and put both with the old:
+#
+#	phil/poll more >> verdicts
+#	grep '^# case' more >> question
+#
+# -w has it put with roles (phil/cast), so that theories can be of every one
+# and some one; without it that is left to who writes it.
+#
+# -x writes cases of the combinations of facts that a file lists, the first
+# column of each line, as phil/crucial prints them: two or three of each, and is
+# told no more of them than that.
+#
+# It gives no verdicts: phil/poll has the cases judged.
+load std
+m=()
+out=()
+rulings=()
+combos=()
+w=()
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $opt -m} {
+		m=(-m ${hd $args})
+	} {~ $opt -w} {
+		w=-w
+		args=(-w $args)
+	} {~ $opt -a} {
+		rulings=${hd $args}
+	} {~ $opt -x} {
+		combos=${hd $args}
+	} {~ $opt -o} {
+		out=${hd $args}
+	} {
+		args=()
+	}
+	args=${tl $args}
+}
+if {! ~ $#args 1 || ~ $#out 0} {
+	echo 'usage: phil/vary [-m model] [-w] [-a rulings | -x combinations] -o question puzzle' >[1=2]
+	raise fail:usage
+}
+wants=()
+if {~ $w -w} {
+	wants=' -w'
+}
+phil/cast $args > $out^.cast
+{
+	if {~ $w -w} {
+		echo 'Put this one with atoms of individuals and roles.'
+		echo
+	}
+	grep -v '^# read ' $args
+	if {! ~ $#rulings 0} {
+		awk -F '	' '
+			FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j) }
+			FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); if(g != "") given = given g " & " }
+			FILENAME == ARGV[1] && $1 == "atom" { a[++n] = $2 }
+			FILENAME == ARGV[2] && NF >= 3 && $1 !~ /^#/ { had[$2]++ }
+			END {
+				for(i = 1; i <= n; i++) if(a[i] != j) f[++m] = a[i]
+				print "\nThis question has cases already. Keep its atoms, its judged line and its claims exactly as they are, and write sixteen new cases in place of the old ones, numbered from where they left off, about other matters: first of the combinations of facts below that are wanting, then of those that have one case.\n"
+				for(k = 0; k < 2^m; k++) {
+					x = k; s = ""
+					for(i = m; i >= 1; i--) { s = (x % 2 ? "" : "!") f[i] (s == "" ? "" : " & ") s; x = int(x / 2) }
+					if(had[given s] < 2) print (had[given s] ? "one: " : "wanting: ") s
+				}
+			}' $out^.cast $rulings
+	}
+	if {! ~ $#combos 0} {
+		awk -F '	' '
+			FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); if(g != "") given = given g " & " }
+			FILENAME == ARGV[2] && $1 != "" && $1 !~ /^#/ && n < 8 { s = $1; if(index(s, given) == 1) s = substr(s, length(given)+1); f[++n] = s }
+			END {
+				each = n < 3 ? 4 : n < 4 ? 3 : 2
+				print "\nThis question has cases already. Keep its atoms, its judged line and its claims exactly as they are, and write new cases in place of the old ones, numbered from where they left off, about other matters: " each " of each of the combinations of facts below, " (n * each < 8 ? "and more of them until there are eight" : n * each " in all") ", every fact of it settled by what the case says, those that are not so too. Make the cases of one combination unlike each other. If no case could be of a combination, write more of the others.\n"
+				for(i = 1; i <= n; i++) print f[i]
+			}' $out^.cast $combos
+	}
+} > $out^.asked
+phil/read $m -c 'phil/varied'^$"wants -o $out /lib/phil/vary $out^.asked
+s=$status
+rm -f $out^.asked $out^.cast
+exit $s

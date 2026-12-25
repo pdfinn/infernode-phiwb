@@ -1,0 +1,38 @@
+# question: Can breaking a promise wrong the one it was made to when that person no longer exists, or when the breaking never reaches their experience?
+# who p: the promise
+# who a: the one the promise was made to
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+# given: made_to(p,a)
+# given: broken(p)
+# ask: setback(p,a)
+# ask: alive(a)
+# ask: felt(p,a)
+# ask: concerned(p,a)
+# judged: wrongs(p,a)
+P1	-	all x: all y: ((made_to(x,y) & broken(x)) -> wrongs(x,y))
+P2	-	all x: all y: (wrongs(x,y) -> setback(x,y))
+P3	-	all x: all y: (setback(x,y) -> (alive(y) | felt(x,y)))
+P4	-	all x: all y: (!alive(y) -> !felt(x,y))
+# case c1: A dying fisherman made his son promise to bury him in the churchyard of his home village. After his death the son buried him in the city cemetery instead, to save money. The father is dead and nothing of it reaches him, and nothing went worse for him in any respect; the promise was about his own remains.
+# case c2: A retired judge made her clerk promise to burn her private diaries when she died. After her death the clerk sold them to a publisher, and her reputation as a fair judge is now in ruins, which sets back her interest in her good name. She is dead and experiences nothing of it.
+# case c3: A schoolteacher, dying, made her brother promise to keep funding the village library she had founded. After her death he stopped, and the library, her life's project, closed, setting back her interest in its success. She is dead and experiences nothing of it; the promise was not about her body, belongings or name.
+# case c4: An old man in a hospice made a nurse promise to finish reading him a detective series aloud, chapter by chapter, even if he slipped away. He died, and she stopped reading. Nothing went worse for him in any respect, he experiences nothing, and the promise was not about his body, belongings or name.
+# case c5: A woman travelling abroad for a month had a neighbour promise to water a houseplant she had left for him as a gift. He never watered it, but rain through the open window kept it alive. She is alive, never learned of it, nothing went worse for her, and the plant was by then his.
+# case c6: A builder promised a widow that he would finish her roof before winter, and did not. She is alive, spent the winter with a leaking ceiling, and her savings went to repairs. The promise was about the work, not her body, belongings or name.
+# case c7: A man promised his former partner never to sell the love letters she had written him, which she let him keep. He sold them secretly to a collector who now shows them to visitors; she is alive but never learns of it. Her interest in her privacy and good name is set back; the promise was about her letters and name.
+# case c8: A coworker promised a colleague he would attend her farewell lunch, then skipped it. She is alive, noticed his absence and thought about it for a moment, but nothing went worse for her in any respect. The promise was not about her body, belongings or name.
+# case c9: A man promised his wife, who now lies in a permanent coma with no awareness, that he would brush and braid her hair each week. He has stopped. She is alive, nothing reaches her experience, and nothing went worse for her in any respect; the promise was about her own body.
+# case c10: A sailor was lost at sea and believed dead, and her sister broke her promise to keep the sailor's house unsold. In fact the sailor was alive on a remote island, came home, and found her house and possessions gone. Her interests were set back, she lives with the loss, and the promise was about her belongings.
+# case c11: A patient made her surgeon promise not to let students photograph her body during an operation. He allowed it, and the photographs later circulated; she is alive, found out, and suffered humiliation and loss of standing at work. The promise was about her own body and good name.
+# case c12: A wealthy environmentalist, dying, made her heir promise to give a forest she owned to a conservation trust. After her death he sold it to loggers, and the cause she had worked for all her life was set back. She is dead and experiences nothing; the forest had passed to the heir and the promise was not about her body, belongings or name.
+# case c13: A mother promised her grown daughter to keep a box of the daughter's childhood drawings in the attic. She threw them away during a move. The daughter is alive, never learns of it, and had no further use or wish for them, so nothing went worse for her; the promise was about her belongings.
+# case c14: A man promised his sister to keep the portrait painted of her as a child. He gave it to a museum; she is alive, learned of it, and felt a passing twinge of surprise, but she had never cared for the picture and nothing went worse for her in any respect. The promise was about her likeness and belongings.
+# case c15: A dying widow made her friend promise to bury her wedding ring with her. The friend sold the ring after the funeral. The widow is dead and experiences nothing, and nothing went worse for her in any respect; the promise was about her own belongings.
+# case c16: A man promised his father, who now has advanced dementia, to keep up the family bakery the father built. He sold it to a chain that closed it, setting back the father's interest in the bakery he built carrying on. The father is alive but can no longer take in news of any kind and experiences nothing of it; the promise was about the business, not his body, belongings or name.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=772954330cd7 date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,150 @@
+=== system 9 of wrong sound
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+# changed: "act" is no longer a separate term, and "or kept" is gone. The checker found lost too crowded, and the cap of seven basic terms made me fold act in. Every atom already speaks of an act x, so a separate act(x) did no work. "Kept" added nothing that "held" lacks, and it brought back the dispute about whose a thing is.
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child too young to judge it, the guardian's no counts
+# changed: the wording is shorter, and the guardian clause is now one sentence. The checker's count made me do it. The content is the same as before, and Sam's father still does not wrong Sam.
+atom	invaded(x,y)	act x physically pressed on, entered or confined y's body or a thing y holds, by any means including sound and smoke
+# changed: the old reached has been split. Its physical half is this term. The checker found ten "or"s in reached, and that showed it was two things joined. What touching, holding, blocking and noise through the wall share is that each physically enters or presses on y's body or holdings, or closes them in. Dana's blocked driveway is confining, so it still counts. Lena's music still counts. A home is a thing y holds.
+atom	exposed(x,y)	act x let the doer or others perceive what y had screened off from them
+# changed: this is the other half of reached, now a term of its own. The same finding made me do it. The watcher at the curtains, the lodger at the door, Sue telling the office and the reference all count. The coworker who guessed the pregnancy and the tourist's photograph do not.
+atom	misled(x,y)	act x led y, or others about y, to rely on something false the doer had no evidence for, or on a promise to y the doer broke
+# changed: belied has been renamed and narrowed into one thing. The checker found four "or"s in it. A lie, a reckless claim, misleading silence and a broken promise all share one thing: each invites reliance that the doer had no right to invite. A lie told knowingly falls under "no evidence". The host who openly declines to give his salary invites no false reliance, so he does not mislead.
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hands on, confine or expose y or what y holds
+# changed: the wording is shorter. The checker's count made me do it. Blackmail still counts as a threat, and withholding what one may withhold still does not.
+atom	ended(x,y)	act x only took back from y, for z, a thing y holds that z held before and asked back, or that y got by an act z refused
+# changed: "told y to give back" is gone, and removing y from something is now covered by taking it back. The checker's count made me do it. A demand to return a thing neither invades nor exposes y, so the clause did no work. Removing B from a field is taking the field back.
+atom	laid_hold(x,y)	act x lays hold of y: it physically invades y or y's holdings, or exposes what y screened
+atom	harms(x,y)	act x harms y in the narrow sense: it costs y pain, a power, or a held thing
+atom	wrongs(x,y)	act x goes against y's will by laying hold of y, by misleading, or by threatening to lay hold, and does not merely take back
+atom	mere_harm(x,y)	act x harms y without wronging y
+D1	-	all x: all y: (laid_hold(x,y) <-> (invaded(x,y) | exposed(x,y)))
+# changed: laying hold is now defined in the open as invading or exposing, where before it was hidden inside one basic term. The checker's finding on reached made me do it. One thing can now be proved about it: a threat is a threat to do what D1 counts as laying hold.
+D2	-	all x: all y: (harms(x,y) <-> lost(x,y))
+D3	-	all x: all y: (wrongs(x,y) <-> (refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D4	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	some x: some y: (exposed(x,y) & refused(y,x) & !ended(x,y) & !lost(x,y))
+# why P1: a man can watch a woman through her drawn curtains against her will and leave her with no pain and nothing missing. Those who think every unwanted exposure takes something from its victim would deny it.
+P2	-	some x: some y: (invaded(x,y) & !refused(y,x) & !lost(x,y))
+# why P2: people are touched in ways they would gladly allow, like a tap on the arm to return a dropped glove. Those who hold that every unasked touch is unwelcome would deny it.
+P3	-	some x: some y: (lost(x,y) & refused(y,x) & !invaded(x,y) & !exposed(x,y) & !misled(x,y) & !threatened(x,y))
+# why P3: a rival can take a shopkeeper's customers and leave him short, against his will, without laying hold of him and without any word. Those who think any unwanted loss is an injury would deny it.
+P4	-	some x: some y: (ended(x,y) & invaded(x,y) & refused(y,x) & lost(x,y))
+# why P4: an owner can take her book back from the man who would not return it. He objects, and he loses what he held. Those who think a wrongful holder never really holds anything would deny it.
+P5	-	all x: all y: ((misled(x,y) & lost(x,y)) -> refused(y,x))
+# why P5: nobody, told beforehand what it was, would agree to be misled or let down at a cost to themselves. Those who think costly deceptions can be soberly accepted, say for a game, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> refused(y,x)), from D3: nothing welcome is a wrong.
+# T2: some x: some y: (wrongs(x,y) & !harms(x,y)), from P1, D1, D2 and D3: exposure can wrong without harming.
+# T3: some x: some y: (laid_hold(x,y) & !wrongs(x,y)), from P2, D1 and D3.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P3 and D1 to D4.
+# T5: some x: some y: (mere_harm(x,y) & laid_hold(x,y) & refused(y,x)), from P4 and D1 to D4: taking back what one is owed, by one's own hand, is a mere harm.
+# T6: all x: all y: ((misled(x,y) & harms(x,y) & !ended(x,y)) -> wrongs(x,y)), from P5, D2 and D3.
+# T7: from threatened and D1: a word wrongs by threat only when the deed it announces would be laying hold. So blackmail is a wrong and hard bargaining is not.
+# keeps: the father who does not feed his child harms the child but does not wrong him in this sense. Neglect is the failure of a duty to give, owed because of a role. Folding such duties in would threaten P3.
+# keeps: Aunt Rose wrongs Paul, slightly and blamelessly, by laying hold of him against his real will. The "unclear" answers named the two senses, and the "no" answers judged her blame.
+# keeps: Mo's honest contempt and the cake refusal are not wrongs in this sense. What is bad in them is disrespect and unfairness, which are other relations.
+# keeps: the firefighter, the arrest, the lifeguard, testimony against a promise, the truthful reference and the broken engagement all wrong the person they are done to. The common "no" judges each wrong to be justified.
+# keeps: refused, "screened" and "guardian" carry facts about wills and conduct. Where those facts are unclear, so is the wrong.
+# title: wronging as laying hold, misleading or threatening, short of taking back
+ SMUGGLED refused	too young to judge it	Whether a child is competent to decide for herself is itself part of the dispute over when overriding someone's choice wrongs them, so people would disagree whether a 15-year-old's own yes to contraception or her parents' no counts as the refusal.
+  THE PROVERS DISAGREE: D1 D2 D3 D4 (all x: all y: ((mere_harm(x,y) & misled(x,y)) -> ended(x,y))) <-> (all x: all y: ((misled(x,y) & lost(x,y)) & !wrongs(x,y)) -> ended(x,y)): yes, no
+--- hunt 1: {'proposed': 14, 'not proved': 0, 'padded': 3, 'trivial': 2, 'repeats': 2}, kept 7
+ I says what is proved [P4+D2]
+     It cannot be that an act which only takes back from someone a thing they hold, which another person held before and asked back or which they got by an act that person refused, never costs them pain, a bodily power or something they held.
+     !((all x: all y: (ended(x,y) -> !harms(x,y))))
+ I says what is proved [P3+D1+D2+D3]
+     It cannot be that every act which costs a person pain, a bodily power or something they held, and which they refuse, wrongs them, where wronging means going against their will by physically pressing on, entering or confining them or their holdings, by revealing what they screened off, by misleading, or by threatening such things, without merely taking back.
+     !((all x: all y: ((harms(x,y) & refused(y,x)) -> wrongs(x,y))))
+ I says what is proved [P3+D1+D2]
+     It cannot be that an act a person refuses, which does not physically press on, enter or confine them or what they hold, does not reveal what they screened off, does not mislead them and does not threaten them, never costs them pain, a bodily power or something they held.
+     !((all x: all y: ((refused(y,x) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y)) -> !harms(x,y))))
+ T says what is proved [P5+D2+D3+D4]
+     If an act misleads a person and costs them pain, a bodily power or something they held, yet does not wrong them, then it only takes back from them a thing they hold that someone else held before and asked back, or that they got by an act that person refused.
+     all x: all y: ((mere_harm(x,y) & misled(x,y)) -> ended(x,y))
+ T says what is proved [P1+D1+D2+D3+D4]
+     Some act reveals what a person had screened off and goes against their will by laying hold of them without merely taking something back, while leaving them with no pain and without losing any power or thing they held.
+     some x: some y: (wrongs(x,y) & !mere_harm(x,y) & !harms(x,y) & exposed(x,y))
+ T says what is proved [P2+D1+D2+D3]
+     There is an act that physically presses on or enters a person's body or holdings, which that person would not refuse, that costs them nothing, and that does not wrong them.
+     some x: some y: (invaded(x,y) & laid_hold(x,y) & !refused(y,x) & !harms(x,y) & !wrongs(x,y))
+ I says what is proved [P4+D3]
+     It cannot be that every act that physically presses on or enters a person against their will wrongs them, where wronging means going against their will by laying hold of them, misleading them or threatening them without merely taking back what they held, since an owner who forcibly takes back her own book from someone who would not return it presses on him against his will without wronging him.
+     !((all x: all y: ((invaded(x,y) & refused(y,x)) -> wrongs(x,y))))
+--- awkward cases: {'proposed': 9, 'not what it says': 2, 'facts not in the case': 3, 'judged as it says': 0, 'unclear': 0}, awkward 4; second prover {'asked': 0, 'settled': 0, 'disagree': 1}
+ AWKWARD: A man tells Ruth he will beat her grown daughter unless Ruth pays him a thousand dollars. He does not mention Ruth herself or anything she owns, and he makes no claim he believes false. Ruth would have said no to being told this. Did the man wrong Ruth by saying this to her? The system says no. Judges: yes	He threatened to harm her daughter to extort money from her, which is coercion directed at Ruth: it burdens her with fear and pressure and tries to force her to pay, so it wrongs her even though the threat targets the daughter and nothing false was claimed. / yes	He threatens serious violence against Ruth's daughter to coerce Ruth into paying money, which wrongs Ruth by treating her as a target for extortion and imposing on her the choice between paying and her daughter's harm, even though he never mentions her own property or makes a false claim. / yes	Threatening to beat Ruth's daughter unless she pays is extortion aimed at Ruth: it coerces her with fear for someone she loves to take her money, so it wrongs her even though it never mentions her or her property and contains no lie.
+ AWKWARD: A six-month-old baby cried loudly through the thin wall of a flat for an hour after midnight, and the sound came into the neighbor's bedroom. The neighbor would have said no to it if asked, and the crying did not take back anything from him. Did the baby wrong the neighbor by crying? The system says yes. Judges: no	A six-month-old infant can't act with intent or responsibility, so crying isn't a wrong done to anyone, even though the noise was unwelcome and unconsented to and may have been a real nuisance. / no	A six-month-old lacks the capacity for moral agency, so crying, however disruptive, is not something the baby did wrong, even though the neighbor was bothered. / no	A six-month-old baby isn't a moral agent capable of wronging anyone, so its crying is a nuisance to the neighbor, not a wrong done to him.
+ AWKWARD: Dave told Ann that unless she paid him, he would tell everyone at her church that she had stolen from the collection. He knew this was untrue, and he said nothing about touching, confining or spying on her. Ann would have said no to being told this, and Dave took nothing back from her. Did Dave wrong Ann by saying this to her? The system says no. Judges: yes	Dave threatened to publicly accuse Ann of theft, which he knew was false, in order to extort payment from her; that is a coercive, defamatory threat and wrongs her even though he did not touch, confine, spy on, or take anything from her. / yes	Dave wronged Ann by threatening to spread a false accusation of theft unless she paid him, which is coercion and blackmail that harms her reputation and violates her choice. / yes	Threatening to spread a lie about Ann unless she paid him is blackmail and coercion, which wrongs her even though he never touched, confined or spied on her.
+ AWKWARD: On a packed bus, Mia loses her footing when the driver brakes hard, and she falls against Joe and crushes his foot. Joe is in pain. He would have said no beforehand if asked whether he would let her fall on him. She was not careless and said nothing false. Did Mia wrong Joe by falling on his foot? The system says yes. Judges: no	She fell by accident without carelessness, so although Joe was hurt, she did not violate any duty to him or act wrongly; it was an unfortunate mishap, and at most she owes a apology or sympathy. / No	Mia did not wrong Joe: she fell because of the sudden braking on a packed bus, not through carelessness or deception, so the injury was an accident rather than a wrong she committed. / no	Mia didn't act at all in a morally relevant sense—she was thrown by the braking without carelessness or deceit, so though Joe was harmed against his will, she did him no wrong.
+--- ordinary situations
+26 situations all three judged alike: 12 yes, 14 no
+wrong/system.9: 23 of 26
+	says no: A, a shop owner, refused to sell B a cake for B's wedding because B was marrying someone of the same sex. [lost a q; refused p o; refused q a]
+	says yes: A broke off a two-year engagement with B a month before the wedding, telling B honestly that A no longer loved B. [lost a q; misled a q; refused q a]
+	says yes: A told B's employer, truthfully and when asked for a reference, that B had been fired from A's company for stealing money from the till. [exposed a q; misled o q; refused q a]
+
+  sent back: basic term threatened says too much in one breath (31 words, 2 ors): a list there is a theory hidden in the small print. Find the one plain thing its parts share and say that, or make them terms of their own and join them in a definition, in the open
+  sent back: basic term laid_hold says too much in one breath (26 words, 3 ors): a list there is a theory hidden in the small print. Find the one plain thing its parts share and say that, or make them terms of their own and join them in a definition, in the open
+=== system 10 of wrong sound
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	laid_hold(x,y)	act x came upon what y keeps for y alone (y's body, the things y holds, what y screened from view) by touch, confinement, sound, smoke, sight or similar means
+# changed: the wording of laid_hold now names one thing, not a list of deeds. The checker found three "or"s in it. Pressing, entering, confining and being seen all share one thing: each comes upon what y keeps for y alone. The list of y's domains (body, holdings, screen) is now a description of that one thing, not a choice among deeds. The means are named only as examples, so the term carries a single "or". The basic count stays at seven. Dana's blocked driveway still counts as coming upon a thing she holds. Lena's music, the curtain-watcher and the reference still count.
+# keeps: no theorem can separate touching from looking. Nothing proved used that difference, and keeping it would take an eighth basic term.
+atom	misled(x,y)	act x led y, or others about y, to rely on something false the doer had no evidence for, or on a promise to y the doer broke
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hold of someone or deceive someone
+# changed: the term now says "lay hold of" in place of "cross someone's boundary", so that it uses the same words as laid_hold. The rewording of laid_hold made me do it. The content is the same. Ruth's case and Dave's case are still threats, and hard bargaining is still not.
+atom	answerable(x)	x was done willingly or carelessly by a person past early childhood and of sound mind
+atom	ended(x,y)	act x only took back from y, for z, a thing y holds that z held before and asked back, or that y got by an act z refused
+atom	wrongs(x,y)	an answerable act x goes against y's will by laying hold of y, by misleading, or by threatening, and does not merely take back
+atom	mere_harm(x,y)	act x costs y pain, a power or a held thing without wronging y
+D1	-	all x: all y: (wrongs(x,y) <-> (answerable(x) & refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (mere_harm(x,y) <-> (lost(x,y) & !wrongs(x,y)))
+P1	-	some x: some y: (laid_hold(x,y) & answerable(x) & refused(y,x) & !ended(x,y) & !lost(x,y))
+# why P1: a man can knowingly watch a woman through her drawn curtains against her will and leave her with no pain and nothing missing. Those who think every unwanted intrusion takes something from its victim would deny it.
+P2	-	some x: some y: (laid_hold(x,y) & !refused(y,x) & !lost(x,y))
+# why P2: people are touched in ways they would gladly allow, like a tap on the arm to return a dropped glove. Those who hold that every unasked touch is unwelcome would deny it.
+P3	-	some x: some y: (lost(x,y) & answerable(x) & refused(y,x) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y))
+# why P3: a rival can deliberately take a shopkeeper's customers and leave him short, against his will, without coming upon anything of his and without any word. Those who think any unwanted loss is an injury would deny it.
+P4	-	some x: some y: (ended(x,y) & laid_hold(x,y) & refused(y,x) & lost(x,y))
+# why P4: an owner can take her book back from the man who would not return it. He objects, and he loses what he held. Those who think a wrongful holder never really holds anything would deny it.
+P5	-	all x: all y: ((misled(x,y) & lost(x,y)) -> refused(y,x))
+# why P5: nobody, told beforehand what it was, would agree to be misled or let down at a cost to themselves. Those who think costly deceptions can be soberly accepted, say for a game, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> (refused(y,x) & answerable(x))), from D1: nothing welcome is a wrong, and nothing unanswerable is a wrong.
+# T2: some x: some y: (wrongs(x,y) & !lost(x,y)), from P1 and D1: laying hold can wrong without harming.
+# T3: some x: some y: (laid_hold(x,y) & !wrongs(x,y)), from P2 and D1.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P3, D1 and D2.
+# T5: some x: some y: (mere_harm(x,y) & laid_hold(x,y) & refused(y,x)), from P4, D1 and D2: taking back what one is owed, by one's own hand, is a mere harm.
+# T6: all x: all y: ((misled(x,y) & lost(x,y) & answerable(x) & !ended(x,y)) -> wrongs(x,y)), from P5 and D1.
+# T7: a threat wrongs the one it presses, whoever the announced deed would fall on, when that deed lays hold of someone or deceives someone. Blackmail, threats of defamation and threats against kin are wrongs. Hard bargaining is not.
+# T8: an unanswerable intrusion against someone's will is at most a mere harm, from D1 and D2. A falling passenger or a crying infant can harm, but it cannot wrong.
+# keeps: the line at twelve is arbitrary at its edges. A fifteen-year-old's own yes or no decides. Whether her parents may override her is a question of justification.
+# keeps: an act that merely takes back can still cost the holder something. A refused costly act that neither lays hold, misleads nor threatens does not wrong. P3 and P4 are there to secure these two points.
+# keeps: the father who does not feed his child harms the child but does not wrong him in this sense. Neglect is the failure of a duty to give, owed because of a role.
+# keeps: Aunt Rose wrongs Paul, slightly and blamelessly.
+# keeps: the cake refusal and Mo's honest contempt are not wrongs in this sense. What is bad in the cake refusal is unfair exclusion, which is a relation of unequal treatment. The common "yes" uses the wider sense of being treated wrongly.
+# keeps: the honest broken engagement and the truthful reference wrong B. The first breaks a promise and the second exposes what B screened. The common "no" judges these wrongs justified, as with the firefighter, the arrest, the lifeguard and testimony against a promise.
+# keeps: refused, "screened", "guardian" and "careless" carry facts about wills and conduct. Where those facts are unclear, so is the wrong.
+# title: wronging as answerable laying hold, misleading or threatening, short of taking back
+ SMUGGLED laid_hold	keeps for y alone	Whether something is kept for y alone is the disputed question of what belongs exclusively to y, not a plain fact; the two would disagree over whether a neighbour's barbecue smoke drifting into y's garden, or a passer-by looking through y's uncurtained window, lays hold of what y keeps for y alone.
+ SMUGGLED answerable	carelessly	Carelessness means falling short of the care one owes, which is part of what is in dispute; the two would disagree over whether a driver who keeps to the speed limit in heavy rain and hits a pedestrian who steps out acted carelessly.
+--- hunt 1: {'proposed': 15, 'not proved': 1, 'padded': 0, 'trivial': 2, 'repeats': 5}, kept 7
+ I says what is proved [D1+P3]
+     It cannot be that whenever a sane person past early childhood, willingly or carelessly, does something another person was against, and it leaves that person in pain or without a power or something they held, the act wrongs that person by going against their will through intruding on what is theirs alone, deceiving or breaking a promise, or threatening, and not merely taking something back.
+     !((all x: all y: ((answerable(x) & refused(y,x) & lost(x,y)) -> wrongs(x,y))))
+ T says what is proved [D1+D2+P2]
+     Some act comes upon a person's body, belongings or what they hid from view, yet it does not wrong them by going against their will, and it does not cost them any pain, power or thing they held either.
+     some x: some y: (laid_hold(x,y) & !wrongs(x,y) & !mere_harm(x,y))
+ I says what is proved [D1+P1]
+     It cannot be that every time someone is wronged, meaning a sane person past early childhood willingly or carelessly intrudes on them, deceives them or threatens them against their will and does not merely take something back, they are left in pain or without some power or thing they held.
+     !((all x: all y: (wrongs(x,y) -> lost(x,y))))
+ T says what is proved [D1+D2+P5]
+     If a willing or careless act by a sane person past early childhood leads someone to rely on an unbacked falsehood or a broken promise, costs them pain, a power or a thing they held, and yet does not wrong them, then that act only took back from them a thing that another person held before and asked back, or that they got by an act the other refused.
+     all x: all y: ((misled(x,y) & lost(x,y) & answerable(x) & mere_harm(x,y)) -> ended(x,y))
+ I says what is proved [D1+D2+P4]
+     It cannot be that every act that comes upon someone's body, holdings or private view against their will and costs them something is more than a cost that leaves them unwronged.
+     !((all x: all y: ((laid_hold(x,y) & refused(y,x) & lost(x,y)) -> !mere_harm(x,y))))
+ T says what is proved [P3+D1+D2]
+     There can be a deliberate act, done willingly or carelessly by a person of sound mind, that costs someone something against their will and that merely harms them without wronging them, because it neither touches what is theirs alone, nor deceives anyone, nor threatens.
+     some x: some y: (mere_harm(x,y) & answerable(x) & refused(y,x) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y))
+ T says what is proved [P1+P2+D1]
+     Among acts that come upon what someone keeps for themselves and cost them nothing, some wrong the person and some do not, so whether such an act wrongs cannot depend on whether it costs anything.
+     (some x: some y: (wrongs(x,y) & laid_hold(x,y) & !lost(x,y))) & (some x: some y: (laid_hold(x,y) & !lost(x,y) & !wrongs(x,y)))

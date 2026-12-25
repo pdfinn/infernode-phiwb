@@ -1,0 +1,13 @@
+diff --git a/sh/merge b/sh/merge
+index 4f0a3ac..341cf73 100755
+--- a/sh/merge
++++ b/sh/merge
+@@ -37,6 +37,8 @@ for f in $args {
+ {
+ 	echo 'Here are several questions. Build one theory that answers them all, and not a theory for each put side by side. Find what they have in common and say it once, in a law: a postulate that speaks only of notions of your own, three or more of them, and of none of the questions'' atoms, and that answers in more than one question hang on. A prover takes each law away and looks whether cases of two questions go unanswered. One name for what is settled separately in each question is no law.'
+ 	echo
++	echo 'That something holds where there is a ground for it and nothing defeats it is a form that fits anything, and by itself says nothing. Say as well, in postulates that speak only of your own notions, what in general makes such a ground and what in general defeats it: the few kinds there are of each, named so that a person who had never seen these questions could tell whether a new case has one. The theory will be tried on a question that is not here, by someone who knows only what your notions stand for, and where it has not said what makes a ground it will have nothing to say.'
++	echo
+ 	echo 'Then say for each question, in as few postulates as its cases allow, what its facts come to in the notions of the law, and what the law''s outcome comes to in what that question asks. The judgement has to come by way of the law wherever it can. Give the notions places (a claim of one on another, a thing of someone''s to give up), so that one law can speak of all the questions. The law and the rest are all postulates, P1, P2 and so on, and no line has another name.'
+ } > $out^.md
+ i=0

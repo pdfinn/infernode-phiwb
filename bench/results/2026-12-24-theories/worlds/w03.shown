@@ -1,0 +1,10 @@
+r02a	!borrowed & !broken & given & !won	!youngest
+r02b	!borrowed & !broken & given & !won	!salt
+r03a	!borrowed & !broken & given & won	!youngest
+r03b	!borrowed & !broken & given & won	!salt
+r04a	!borrowed & broken & !given & !won	!youngest
+r04b	!borrowed & broken & !given & !won	!salt
+r11a	borrowed & !broken & given & won	!youngest
+r11b	borrowed & !broken & given & won	!salt
+r12a	borrowed & broken & !given & !won	!youngest
+r12b	borrowed & broken & !given & !won	salt

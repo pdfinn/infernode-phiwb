@@ -33,6 +33,9 @@ include "bufio.m";
 	bufio: Bufio;
 	Iobuf: import bufio;
 include "arg.m";
+include "sat.m";
+	satm: Sat;
+	Solver: import satm;
 include "prose.m";
 	prose: Prose;
 	Sent: import prose;
@@ -114,15 +117,22 @@ init(nil: ref Draw->Context, args: list of string)
 {
 	sys = load Sys Sys->PATH;
 	bufio = load Bufio Bufio->PATH;
+	satm = load Sat Sat->PATH;
+	if(satm == nil)
+		fatal(sys->sprint("cannot load %s: %r", Sat->PATH));
+	satm->init();
 	prose = load Prose Prose->PATH;
 	if(prose == nil)
 		fatal(sys->sprint("cannot load %s: %r", Prose->PATH));
 	prose->init();
 	arg := load Arg Arg->PATH;
 	arg->init(args);
-	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile");
+	arg->setusage("phil/prove [-APevx] logicfile [document]\n\tphil/prove -p logicfile [document]\n\tphil/prove -k case logicfile [document]\n\tphil/prove -p -k case logicfile [document]\n\tphil/prove [-Ax] -c [-a answers] [-d document] logicfile ...\n\tphil/prove -t logicfile\n\tphil/prove -D logicfile\n\tphil/prove [-A] -f logicfile\n\tphil/prove [-A] -s n logicfile\n\tphil/prove [-A] -S logicfile\n\tphil/prove -Q questions logicfile");
 	cflag := 0;
 	tflag := 0;
+	dflag := 0;
+	casefile: string;
+	qfile: string;
 	docname: string;
 	while((o := arg->opt()) != 0)
 		case o {
@@ -132,6 +142,7 @@ init(nil: ref Draw->Context, args: list of string)
 		'e' =>	eflag = 1;
 		'c' =>	cflag = 1;
 		't' =>	tflag = 1;
+		'D' =>	dflag = 1;
 		'd' =>	docname = arg->earg();
 		'a' =>	answerfile = arg->earg();
 		'A' =>	aflag = 1;
@@ -139,6 +150,8 @@ init(nil: ref Draw->Context, args: list of string)
 		's' =>	scopek = int arg->earg();
 		'S' =>	scopek = -1;
 		'P' =>	proofflag++;
+		'k' =>	casefile = arg->earg();
+		'Q' =>	qfile = arg->earg();
 		* =>	arg->usage();
 		}
 	args = arg->argv();
@@ -172,7 +185,45 @@ init(nil: ref Draw->Context, args: list of string)
 		out.flush();
 		return;
 	}
+	if(casefile != nil && pflag){
+		(fprems, nil, fstmts) := readstmts(logic);
+		given := readcase(casefile, fstmts);
+		if(errors){
+			out.flush();
+			raise "fail:syntax";
+		}
+		finish(fstmts :: given :: nil);
+		givenforms = forms(given);
+		givenname = casename(casefile);
+		if(!satisfiable(givenforms)){
+			report(nil, "cases/impossible", sys->sprint("case %s cannot be: what it says is true cannot all be", givenname));
+			out.flush();
+			return;
+		}
+		positions(fprems);
+		out.flush();
+		return;
+	}
+	if(casefile != nil){
+		incase(casefile);
+		out.flush();
+		return;
+	}
+	if(qfile != nil){
+		questions(qfile);
+		out.flush();
+		return;
+	}
 	(prems, concl) := readlogic(logic);
+	if(dflag){
+		if(errors){
+			out.flush();
+			raise "fail:syntax";
+		}
+		cnf(prems, concl);
+		out.flush();
+		return;
+	}
 	if(tflag){
 		if(errors){
 			out.flush();
@@ -250,6 +301,8 @@ init(nil: ref Draw->Context, args: list of string)
 #
 
 steps: list of ref Stmt;	# the conclusions on the way, in order
+givenforms: list of ref Form;	# -p -k: a case every position is taken in
+givenname: string;
 objections: list of ref Stmt;	# objections and replies, in order
 everything: list of ref Stmt;	# every statement read
 stepping := 0;		# checking a step: no measure of its own
@@ -1412,6 +1465,139 @@ tptp(prems: list of ref Stmt, c: ref Stmt)
 	}
 	if(c != nil)
 		out.puts(sys->sprint("fof(c, conjecture, %s).\n", tform(c.q, nil)));
+}
+
+# -D: the clauses whether the premises hold and the conclusion fails is
+# decided on, as phil/sat reads them (DIMACS CNF): unsatisfiable just when
+# the argument is valid, or with no conclusion, satisfiable just when the
+# premises can all be true.  The atoms are the first variables, named on
+# comment lines, c atom N name; the rest stand for the formulas' parts.
+# Each statement's clauses follow a line c from NAME (C for the
+# conclusion denied), with variables for its parts that no other
+# statement's clauses use, so that each group can be checked against
+# its statement alone; c from modal holds what binds the worlds.  The
+# individuals all and some range over are on a line c domain, and in
+# S5 the worlds' number on c worlds.
+cnf(prems: list of ref Stmt, c: ref Stmt)
+{
+	named: list of (string, ref Form);
+	fs: list of ref Form;
+	for(pl := prems; pl != nil; pl = tl pl){
+		named = ((hd pl).name, (hd pl).f) :: named;
+		fs = (hd pl).f :: fs;
+	}
+	if(c != nil){
+		named = ("C", neg(c.f)) :: named;
+		fs = neg(c.f) :: fs;
+	}
+	# as satisfiable puts them, each statement's clauses a group of its
+	# own, with variables of its own for its parts
+	all := appendforms(fs, modaldefs);
+	ua := usedatoms(all);
+	k := len ua;
+	for(i := 0; i < k; i++)
+		cmap[ua[i]] = i;
+	satinit(all, k);
+	(capture, captured) = (1, nil);
+	for(l := modaldefs; l != nil; l = tl l){
+		(curgroup, truelit) = ("modal", -1);
+		top(hd l);
+	}
+	for(; named != nil; named = tl named){
+		(n, f) := hd named;
+		(curgroup, truelit) = (n, -1);
+		top(f);
+	}
+	capture = 0;
+	compact = 0;
+	out.puts("c " + logic + ": the premises");
+	if(c != nil)
+		out.puts(" and the conclusion denied: unsatisfiable just when the argument is valid\n");
+	else
+		out.puts(": satisfiable just when they can all be true\n");
+	if(modal != Mclassical)
+		out.puts(sys->sprint("c logic %s: atom@wN is the atom at world N; modal: what binds the worlds\n", modalnames[modal]));
+	if(framed && modal == Ms5)
+		out.puts(sys->sprint("c worlds %d\n", len worldkids));
+	else if(framed){
+		out.puts("c worlds made as the formulas ask for them\n");
+		if(modal == Mk || modal == Mkt || modal == Mkd)
+			kframe(prems, c);
+	}
+	if(nquant > 0){
+		out.puts("c all and some over the individuals the argument names, and those added:\n");
+		d := "c domain";
+		for(cl := consts; cl != nil; cl = tl cl)
+			d += " " + hd cl;
+		out.puts(d + "\n");
+	}
+	for(i = 0; i < len ua; i++)
+		out.puts(sys->sprint("c atom %d %s\n", i+1, atoms[ua[i]]));
+	n := 0;
+	cl: list of (string, list of int);
+	for(gl := captured; gl != nil; gl = tl gl){
+		cl = hd gl :: cl;
+		n++;
+	}
+	captured = nil;
+	out.puts(sys->sprint("p cnf %d %d\n", S.nvars(), n));
+	group := "";
+	for(; cl != nil; cl = tl cl){
+		(g, lits) := hd cl;
+		if(g != group){
+			out.puts("c from " + g + "\n");
+			group = g;
+		}
+		t := "";
+		for(ll := lits; ll != nil; ll = tl ll)
+			t += string hd ll + " ";
+		out.puts(t + "0\n");
+	}
+}
+
+# K, KT, KD: the worlds made and what binds them, for a checker to
+# build the same bindings itself.  c world N P: world N is seen from
+# world P.  c entry A W S STMT PATH K: atom A is the possibility or
+# necessity at PATH in statement STMT (l and r its parts from the top,
+# . the top itself), met at world W asserted (S +) or denied (-); K is
+# its own world below, where it has one, else -.
+kframe(prems: list of ref Stmt, c: ref Stmt)
+{
+	for(w := 0; w < nworlds; w++)
+		for(kl := wkids[w]; kl != nil; kl = tl kl)
+			out.puts(sys->sprint("c world %d %d\n", hd kl, w));
+	paths: list of (ref Q, string, string);
+	if(c != nil)
+		paths = qpaths(c.q, "C", ".", paths);
+	for(pl := prems; pl != nil; pl = tl pl)
+		paths = qpaths((hd pl).q, (hd pl).name, ".", paths);
+	for(i := 0; i < nqueue; i++){
+		e := queue[i];
+		(stmt, path) := ("?", "?");
+		for(l := paths; l != nil; l = tl l)
+			if((hd l).t0 == e.q){
+				(stmt, path) = ((hd l).t1, (hd l).t2);
+				break;
+			}
+		s := "+";
+		if(e.pol < 0)
+			s = "-";
+		k := "-";
+		if(e.child >= 0)
+			k = string e.child;
+		out.puts(sys->sprint("c entry %s %d %s %s %s %s\n", atoms[e.a], e.w, s, stmt, path, k));
+	}
+}
+
+qpaths(q: ref Q, stmt, p: string, l: list of (ref Q, string, string)): list of (ref Q, string, string)
+{
+	if(q == nil)
+		return l;
+	l = (q, stmt, p) :: l;
+	if(p == ".")
+		p = "";
+	l = qpaths(q.l, stmt, p + "l", l);
+	return qpaths(q.r, stmt, p + "r", l);
 }
 
 # In modal logic, by the standard translation: each atom holds at a
@@ -3417,11 +3603,11 @@ satisfiable(fs: list of ref Form): int
 	for(i := 0; i < k; i++)
 		cmap[ua[i]] = i;
 	satinit(all, k);
-	for(l := modaldefs; l != nil && !unsat; l = tl l)
+	for(l := modaldefs; l != nil && !unsat(); l = tl l)
 		top(hd l);
-	for(l = fs; l != nil && !unsat; l = tl l)
+	for(l = fs; l != nil && !unsat(); l = tl l)
 		top(hd l);
-	r := !unsat && solve();
+	r := !unsat() && S.solve(nil);
 	compact = 0;
 	(sfs, sua) = (fs, ua);
 	return r;
@@ -3483,7 +3669,7 @@ found1(fs: list of ref Form): array of int
 		for(j := 0; j < ua[i]; j++)
 			if(a[j] < 0)
 				a[j] = 1;
-		a[ua[i]] = asg[i];
+		a[ua[i]] = S.value(i+1);
 	}
 	return a;
 }
@@ -3574,58 +3760,28 @@ appendforms(a, b: list of ref Form): list of ref Form
 	return hd a :: appendforms(tl a, b);
 }
 
-# The CDCL search.  A literal is 2v for variable v, 2v+1 for its
-# denial; variables 0 to natoms-1 are the atoms, the rest stand for
-# the formulas' parts.
+# The search is phil/sat's module's (phil-sat(1)).  Here a literal is 2v for variable v (from
+# 0), 2v+1 for its denial; the solver's, DIMACS's, v+1 and -(v+1).
+# Variables 0 to natoms-1 are the atoms, the rest stand for the
+# formulas' parts.
 #
 
-Budget: con 10000;
-
-clauses: array of array of int;
-nclauses := 0;
-watches: array of array of int;	# by literal: the clauses watching it
-nwatch: array of int;
-asg: array of int;		# by variable: 1, 0, or -1 unset
-vlevel: array of int;
-reason: array of int;		# the clause that set it, -1 if decided
-phase: array of int;
-activity: array of real;
-actinc := 1.0;
-trail: array of int;
-ntrail := 0;
-qhead := 0;
-lim: array of int;		# by level: where it starts on the trail
-dlevel := 0;
-nvars := 0;
-unsat := 0;
-heur := 0;
-seen: array of int;
+S: ref Solver;		# the solver the clauses go to
 truelit := -1;
-vnext := 0;		# every variable before it is set
+capture := 0;		# -D: keep the clauses given, for DIMACS
+captured: list of (string, list of int);	# the statement each is from, latest first
+curgroup := "";
 
-satinit(fs: list of ref Form, nat: int)
+satinit(nil: list of ref Form, nat: int)
 {
-	n := nat + 1;
-	for(l := fs; l != nil; l = tl l)
-		n += nodes(hd l);
-	asg = array[n] of { * => -1 };
-	vlevel = array[n] of { * => 0 };
-	reason = array[n] of { * => -1 };
-	phase = array[n] of { * => 1 };
-	activity = array[n] of { * => 0.0 };
-	seen = array[n] of { * => 0 };
-	trail = array[n] of int;
-	lim = array[n+1] of { * => 0 };
-	watches = array[2*n] of array of int;
-	nwatch = array[2*n] of { * => 0 };
-	clauses = array[4*n+16] of array of int;
-	nclauses = 0;
-	nvars = nat;
+	S = Solver.new(nat);
 	compact = nat != natoms;
-	ntrail = qhead = dlevel = vnext = 0;
-	unsat = heur = 0;
-	actinc = 1.0;
 	truelit = -1;
+}
+
+unsat(): int
+{
+	return S.unsat;
 }
 
 nodes(f: ref Form): int
@@ -3637,7 +3793,28 @@ nodes(f: ref Form): int
 
 newvar(): int
 {
-	return nvars++;
+	return S.newvar() - 1;
+}
+
+dimacs(l: int): int
+{
+	if(l & 1)
+		return -((l>>1)+1);
+	return (l>>1)+1;
+}
+
+# A clause of the problem, to the solver.
+addclause(lits: list of int)
+{
+	d: list of int;
+	for(; lits != nil; lits = tl lits)
+		d = dimacs(hd lits) :: d;
+	r: list of int;
+	for(; d != nil; d = tl d)
+		r = hd d :: r;
+	if(capture)
+		captured = (curgroup, r) :: captured;
+	S.add(r);
 }
 
 # A formula that must hold: a conjunction as its parts, a disjunction
@@ -3651,10 +3828,10 @@ top(f: ref Form)
 	}
 	(ok, lits) := clauseof(f, nil);
 	if(ok){
-		addclause(lits, 0);
+		addclause(lits);
 		return;
 	}
-	addclause(tseitin(f) :: nil, 0);
+	addclause(tseitin(f) :: nil);
 }
 
 clauseof(f: ref Form, l: list of int): (int, list of int)
@@ -3686,7 +3863,7 @@ tseitin(f: ref Form): int
 	Ftrue =>
 		if(truelit < 0){
 			truelit = 2*newvar();
-			addclause(truelit :: nil, 0);
+			addclause(truelit :: nil);
 		}
 		return truelit;
 	Fnot =>
@@ -3697,295 +3874,24 @@ tseitin(f: ref Form): int
 	x := 2*newvar();
 	case f.op {
 	Fand =>
-		addclause(x^1 :: a :: nil, 0);
-		addclause(x^1 :: b :: nil, 0);
-		addclause(x :: a^1 :: b^1 :: nil, 0);
+		addclause(x^1 :: a :: nil);
+		addclause(x^1 :: b :: nil);
+		addclause(x :: a^1 :: b^1 :: nil);
 	For or Fimp =>
 		if(f.op == Fimp)
 			a ^= 1;
-		addclause(x^1 :: a :: b :: nil, 0);
-		addclause(x :: a^1 :: nil, 0);
-		addclause(x :: b^1 :: nil, 0);
+		addclause(x^1 :: a :: b :: nil);
+		addclause(x :: a^1 :: nil);
+		addclause(x :: b^1 :: nil);
 	Fiff =>
-		addclause(x^1 :: a^1 :: b :: nil, 0);
-		addclause(x^1 :: a :: b^1 :: nil, 0);
-		addclause(x :: a :: b :: nil, 0);
-		addclause(x :: a^1 :: b^1 :: nil, 0);
+		addclause(x^1 :: a^1 :: b :: nil);
+		addclause(x^1 :: a :: b^1 :: nil);
+		addclause(x :: a :: b :: nil);
+		addclause(x :: a^1 :: b^1 :: nil);
 	}
 	return x;
 }
 
-litval(l: int): int
-{
-	v := asg[l>>1];
-	if(v < 0)
-		return -1;
-	return v ^ (l & 1);
-}
-
-# A clause of the problem (learnt 0), at level 0; or a learnt one,
-# whose first literal is to be set by it.  The index, -1 if none kept.
-addclause(lits: list of int, learnt: int): int
-{
-	if(unsat)
-		return -1;
-	c: array of int;
-	if(learnt){
-		c = array[len lits] of int;
-		for(i := 0; lits != nil; lits = tl lits)
-			c[i++] = hd lits;
-	}else{
-		# the literals not yet false, and none twice; a clause with
-		# both a literal and its denial always holds
-		keep: list of int;
-		for(; lits != nil; lits = tl lits){
-			x := hd lits;
-			if(litval(x) == 1 || inints(x^1, keep))
-				return -1;
-			if(litval(x) == 0 || inints(x, keep))
-				continue;
-			keep = x :: keep;
-		}
-		if(keep == nil){
-			unsat = 1;
-			return -1;
-		}
-		if(tl keep == nil){
-			enqueue(hd keep, -1);
-			if(propagate() >= 0)
-				unsat = 1;
-			return -1;
-		}
-		c = array[len keep] of int;
-		for(i := 0; keep != nil; keep = tl keep)
-			c[i++] = hd keep;
-	}
-	if(nclauses == len clauses){
-		nc := array[2*len clauses] of array of int;
-		nc[0:] = clauses;
-		clauses = nc;
-	}
-	ci := nclauses++;
-	clauses[ci] = c;
-	if(len c >= 2){
-		watch(c[0], ci);
-		watch(c[1], ci);
-	}
-	return ci;
-}
-
-inints(x: int, l: list of int): int
-{
-	for(; l != nil; l = tl l)
-		if(hd l == x)
-			return 1;
-	return 0;
-}
-
-watch(lit, ci: int)
-{
-	w := watches[lit];
-	n := nwatch[lit];
-	if(w == nil || n == len w){
-		nw := array[2*n+4] of int;
-		if(n > 0)
-			nw[0:] = w[0:n];
-		watches[lit] = w = nw;
-	}
-	w[n] = ci;
-	nwatch[lit] = n+1;
-}
-
-enqueue(lit, why: int)
-{
-	v := lit >> 1;
-	asg[v] = (lit & 1) ^ 1;
-	vlevel[v] = dlevel;
-	reason[v] = why;
-	trail[ntrail++] = lit;
-}
-
-# Set what the clauses force; the index of a clause made false, or -1.
-propagate(): int
-{
-	while(qhead < ntrail){
-		fl := trail[qhead++] ^ 1;	# the literal now false
-		ws := watches[fl];
-		n := nwatch[fl];
-		j := 0;
-		for(i := 0; i < n; i++){
-			ci := ws[i];
-			c := clauses[ci];
-			if(c[0] == fl){
-				c[0] = c[1];
-				c[1] = fl;
-			}
-			if(litval(c[0]) == 1){
-				ws[j++] = ci;
-				continue;
-			}
-			moved := 0;
-			for(k := 2; k < len c; k++)
-				if(litval(c[k]) != 0){
-					c[1] = c[k];
-					c[k] = fl;
-					watch(c[1], ci);
-					moved = 1;
-					break;
-				}
-			if(moved)
-				continue;
-			ws[j++] = ci;
-			if(litval(c[0]) == 0){
-				for(i++; i < n; i++)
-					ws[j++] = ws[i];
-				nwatch[fl] = j;
-				qhead = ntrail;
-				return ci;
-			}
-			enqueue(c[0], ci);
-		}
-		nwatch[fl] = j;
-	}
-	return -1;
-}
-
-# The clause a conflict teaches (its first literal to be set) and the
-# level to go back to: the first unique implication point.
-analyze(confl: int): (list of int, int)
-{
-	learnt: list of int;
-	pathc := 0;
-	p := -1;
-	idx := ntrail - 1;
-	bt := 0;
-	for(;;){
-		c := clauses[confl];
-		for(i := 0; i < len c; i++){
-			q := c[i];
-			v := q >> 1;
-			if(p >= 0 && v == p >> 1)
-				continue;
-			if(seen[v] || vlevel[v] == 0)
-				continue;
-			seen[v] = 1;
-			bump(v);
-			if(vlevel[v] == dlevel)
-				pathc++;
-			else{
-				learnt = q :: learnt;
-				if(vlevel[v] > bt)
-					bt = vlevel[v];
-			}
-		}
-		while(!seen[trail[idx] >> 1])
-			idx--;
-		p = trail[idx--];
-		seen[p >> 1] = 0;
-		pathc--;
-		if(pathc <= 0)
-			break;
-		confl = reason[p >> 1];
-	}
-	for(l := learnt; l != nil; l = tl l)
-		seen[hd l >> 1] = 0;
-	# the literal at the level gone back to second, to be watched
-	second: list of int;
-	rest: list of int;
-	for(l = learnt; l != nil; l = tl l)
-		if(second == nil && vlevel[hd l >> 1] == bt)
-			second = hd l :: nil;
-		else
-			rest = hd l :: rest;
-	if(second != nil)
-		rest = hd second :: rest;
-	return ((p ^ 1) :: rest, bt);
-}
-
-bump(v: int)
-{
-	activity[v] += actinc;
-	if(activity[v] > 1e100){
-		for(i := 0; i < nvars; i++)
-			activity[i] *= 1e-100;
-		actinc *= 1e-100;
-	}
-}
-
-backtrack(level: int)
-{
-	if(dlevel <= level)
-		return;
-	for(i := ntrail - 1; i >= lim[level+1]; i--){
-		v := trail[i] >> 1;
-		phase[v] = asg[v];
-		asg[v] = -1;
-		reason[v] = -1;
-		if(v < vnext)
-			vnext = v;
-	}
-	ntrail = qhead = lim[level+1];
-	dlevel = level;
-}
-
-# The next variable to decide: in order, or once that has been given
-# up, the most active.
-choose(): int
-{
-	if(!heur){
-		for(v := vnext; v < nvars; v++)
-			if(asg[v] < 0){
-				vnext = v;
-				return v;
-			}
-		vnext = nvars;
-		return -1;
-	}
-	best := -1;
-	for(v := 0; v < nvars; v++)
-		if(asg[v] < 0 && (best < 0 || activity[v] > activity[best]))
-			best = v;
-	return best;
-}
-
-solve(): int
-{
-	conflicts := 0;
-	restart := 100;
-	if(propagate() >= 0)
-		return 0;
-	for(;;){
-		confl := propagate();
-		if(confl >= 0){
-			conflicts++;
-			if(dlevel == 0)
-				return 0;
-			(learnt, bt) := analyze(confl);
-			backtrack(bt);
-			if(tl learnt == nil)
-				enqueue(hd learnt, -1);
-			else
-				enqueue(hd learnt, addclause(learnt, 1));
-			actinc *= 1.05;
-			if(!heur && conflicts > Budget)
-				heur = 1;
-			if(heur && conflicts >= restart){
-				backtrack(0);
-				restart += restart/2 + 100;
-			}
-			continue;
-		}
-		v := choose();
-		if(v < 0)
-			return 1;
-		dlevel++;
-		lim[dlevel] = ntrail;
-		lit := 2*v;
-		if(heur && phase[v] == 0)
-			lit++;
-		enqueue(lit, -1);
-	}
-}
 
 # A formula's denial: its own, where the modal logic grounds denials
 # apart (a statement's dual); through and, or and not to those; else
@@ -4027,21 +3933,15 @@ entails(fs: list of ref Form, c: ref Form): int
 # Questions put many times over to one set of formulas, each time to
 # some of them: can they all be true together?  Each formula holds
 # where its guard, a variable of its own, does; a question assumes the
-# guards of the formulas it is about and searches (MiniSat's
+# guards of the formulas it is about and searches (the module's
 # assumptions), so the formulas go into clauses once and what one
 # question learns serves the rest.  It answers only yes or no, which is
 # a fact of logic and so the same as sat's; the case sat gives, the
-# plainest, is sat's alone.  The solver's state is kept here between
-# questions, and sat may run between them.
+# plainest, is sat's alone.  Each asker has a solver of its own, and
+# sat may run between its questions.
 Asker: adt {
-	clauses: array of array of int;
-	nclauses: int;
-	watches: array of array of int;
-	nwatch: array of int;
-	asg, vlevel, reason, phase, seen, trail, lim: array of int;
-	activity: array of real;
-	actinc: real;
-	ntrail, qhead, dlevel, nvars, unsat, heur, truelit, vnext: int;
+	s:	ref Solver;
+	truelit:	int;
 	ua: array of int;	# the atoms of the formulas it may be given
 };
 
@@ -4051,31 +3951,22 @@ asker(fs: list of ref Form): ref Asker
 	ua := usedatoms(appendforms(fs, modaldefs));
 	satinit(nil, len ua);
 	(compact, cua) = (2, ua);
-	for(l := modaldefs; l != nil && !unsat; l = tl l){
-		grow(nodes(hd l));
+	for(l := modaldefs; l != nil && !unsat(); l = tl l)
 		top(hd l);
-	}
-	s := ref Asker;
-	s.ua = ua;
+	s := ref Asker(S, truelit, ua);
 	stash(s);
 	return s;
 }
 
 stash(s: ref Asker)
 {
-	(s.clauses, s.nclauses, s.watches, s.nwatch) = (clauses, nclauses, watches, nwatch);
-	(s.asg, s.vlevel, s.reason, s.phase, s.seen, s.trail, s.lim) = (asg, vlevel, reason, phase, seen, trail, lim);
-	(s.activity, s.actinc) = (activity, actinc);
-	(s.ntrail, s.qhead, s.dlevel, s.nvars, s.unsat, s.heur, s.truelit, s.vnext) = (ntrail, qhead, dlevel, nvars, unsat, heur, truelit, vnext);
+	(s.s, s.truelit) = (S, truelit);
 	compact = 0;
 }
 
 unstash(s: ref Asker)
 {
-	(clauses, nclauses, watches, nwatch) = (s.clauses, s.nclauses, s.watches, s.nwatch);
-	(asg, vlevel, reason, phase, seen, trail, lim) = (s.asg, s.vlevel, s.reason, s.phase, s.seen, s.trail, s.lim);
-	(activity, actinc) = (s.activity, s.actinc);
-	(ntrail, qhead, dlevel, nvars, unsat, heur, truelit, vnext) = (s.ntrail, s.qhead, s.dlevel, s.nvars, s.unsat, s.heur, s.truelit, s.vnext);
+	(S, truelit) = (s.s, s.truelit);
 	(compact, cua) = (2, s.ua);
 }
 
@@ -4083,7 +3974,6 @@ unstash(s: ref Asker)
 askguard(s: ref Asker): int
 {
 	unstash(s);
-	grow(1);
 	g := 2*newvar();
 	stash(s);
 	return g;
@@ -4093,7 +3983,6 @@ askguard(s: ref Asker): int
 askadd(s: ref Asker, f: ref Form, g: int): int
 {
 	unstash(s);
-	grow(nodes(f) + 1);
 	if(g < 0)
 		g = 2*newvar();
 	gtop(f, g);
@@ -4111,14 +4000,14 @@ gtop(f: ref Form, g: int)
 	(ok, lits) := clauseof(f, nil);
 	if(!ok)
 		lits = tseitin(f) :: nil;
-	addclause((g^1) :: lits, 0);
+	addclause((g^1) :: lits);
 }
 
 # A guard settled for every question to come: on (g) or off (g^1).
 askfix(s: ref Asker, lit: int)
 {
 	unstash(s);
-	addclause(lit :: nil, 0);
+	addclause(lit :: nil);
 	stash(s);
 }
 
@@ -4128,95 +4017,13 @@ ask(s: ref Asker, on: list of int): int
 	unstash(s);
 	a := array[len on] of int;
 	for(i := 0; on != nil; on = tl on)
-		a[i++] = hd on;
-	r := !unsat && solveunder(a);
-	backtrack(0);
+		a[i++] = dimacs(hd on);
+	r := !S.unsat && S.solve(a);
+	S.reset();
 	stash(s);
 	return r;
 }
 
-# solve, the assumptions decided first, one to a level.
-solveunder(assume: array of int): int
-{
-	conflicts := 0;
-	restart := 100;
-	for(;;){
-		confl := propagate();
-		if(confl >= 0){
-			conflicts++;
-			if(dlevel == 0){
-				unsat = 1;
-				return 0;
-			}
-			(learnt, bt) := analyze(confl);
-			backtrack(bt);
-			if(tl learnt == nil)
-				enqueue(hd learnt, -1);
-			else
-				enqueue(hd learnt, addclause(learnt, 1));
-			actinc *= 1.05;
-			if(!heur && conflicts > Budget)
-				heur = 1;
-			if(heur && conflicts >= restart){
-				backtrack(0);
-				restart += restart/2 + 100;
-			}
-			continue;
-		}
-		lit: int;
-		if(dlevel < len assume){
-			lit = assume[dlevel];
-			case litval(lit) {
-			0 =>
-				return 0;
-			1 =>
-				dlevel++;
-				lim[dlevel] = ntrail;
-				continue;
-			}
-		}else{
-			v := choose();
-			if(v < 0)
-				return 1;
-			lit = 2*v;
-			if(heur && phase[v] == 0)
-				lit++;
-		}
-		dlevel++;
-		lim[dlevel] = ntrail;
-		enqueue(lit, -1);
-	}
-}
-
-# Room for k more variables.
-grow(k: int)
-{
-	n := nvars + k;
-	if(n <= len asg)
-		return;
-	m := 2*n;
-	asg = growi(asg, m, -1);
-	vlevel = growi(vlevel, m, 0);
-	reason = growi(reason, m, -1);
-	phase = growi(phase, m, 1);
-	seen = growi(seen, m, 0);
-	trail = growi(trail, m, 0);
-	lim = growi(lim, m+1, 0);
-	nwatch = growi(nwatch, 2*m, 0);
-	na := array[m] of { * => 0.0 };
-	na[0:] = activity;
-	activity = na;
-	nw := array[2*m] of array of int;
-	nw[0:] = watches;
-	watches = nw;
-}
-
-growi(a: array of int, m, z: int): array of int
-{
-	na := array[m] of { * => z };
-	na[0:] = a;
-	return na;
-}
 
 #
 # Checking
@@ -4328,8 +4135,23 @@ check(prems: list of ref Stmt, c: ref Stmt): int
 	used: list of string;
 	for(ul := c :: prems; ul != nil; ul = tl ul)
 		used = qpreds((hd ul).q, used);
-	model := countermodel(cxall, used);
-	msg := "does not follow: " + caseof(cx, pf, c.f);
+	model: string;
+	told: string;
+	saved := consts;
+	(fcx, fpf, fc) := peopled(prems, c, cxall);
+	if(fcx != nil){
+		m := array[len fcx] of int;
+		m[0:] = fcx;
+		model = countermodel(smallest(m, neg(fc) :: fpf), used);
+		told = caseof(cx = fcx, fpf, fc);
+	}else{
+		# looking for one may have made atoms the first case lacks
+		(cx, cxall) = (lengthened(cx), lengthened(cxall));
+		model = countermodel(cxall, used);
+		told = caseof(cx, pf, c.f);
+	}
+	consts = saved;
+	msg := "does not follow: " + told;
 	fall := fallacy(prems, c.f);
 	if(fall == nil)
 		fall = qfallacy(prems, c, cx);
@@ -4380,10 +4202,13 @@ positions(prems: list of ref Stmt)
 	i := 0;
 	for(l := prems; l != nil; l = tl l)
 		pa[i++] = hd l;
-	s := asker(forms(prems));
+	s := asker(appendforms(forms(prems), givenforms));
 	g := array[n] of int;
 	for(i = 0; i < n; i++)
 		g[i] = askadd(s, pa[i].f, -1);
+	# a case given (-k): true in every question asked
+	for(gl := givenforms; gl != nil; gl = tl gl)
+		askfix(s, askadd(s, hd gl, -1));
 	# a set with both of a pair of rivals is left out
 	rmasks: list of int;
 	for(rl := rivals; rl != nil; rl = tl rl){
@@ -4433,10 +4258,13 @@ positions(prems: list of ref Stmt)
 	}
 	for(il := revints(impossible); il != nil; il = tl il){
 		set := members(pa, hd il);
+		within := "";
+		if(givenname != nil)
+			within = " in case " + givenname;
 		if(tl set == nil)
-			sreport(hd set, "positions/impossible", sys->sprint("%s can never be true", (hd set).name));
+			sreport(hd set, "positions/impossible", sys->sprint("%s can never be true%s", (hd set).name, within));
 		else
-			sreport(hd set, "positions/impossible", sys->sprint("%s cannot all be true", names(set)));
+			sreport(hd set, "positions/impossible", sys->sprint("%s cannot all be true%s", names(set), within));
 	}
 	# the coherent positions, largest first, each in the order listed
 	coherent: list of int;
@@ -4462,9 +4290,9 @@ positions(prems: list of ref Stmt)
 			what = "all can be true together";
 		else
 			what = "give up " + names(dropped);
-		a := sat(forms(kept));
+		a := sat(appendforms(forms(kept), givenforms));
 		if(a != nil)
-			what += ": " + plaincase(a, forms(kept));
+			what += ": " + plaincase(a, appendforms(forms(kept), givenforms));
 		report(nil, "positions/coherent", what);
 	}
 	if(!decided)
@@ -4472,6 +4300,226 @@ positions(prems: list of ref Stmt)
 	measure("positions/checked", checked);
 	measure("positions/impossible", len impossible);
 	measure("positions/coherent", len coherent);
+}
+
+#
+# A case: a situation, the method of cases made a file.  Each claim of
+# the logic file (its premises and assumptions) is decided in it: it
+# fails when it cannot be true together with the case, holds when it
+# cannot be false, and is open when the case leaves it either way.  A
+# conditional that holds only because the case makes its condition
+# false is vacuous: true there, and not tested.  The
+# case file says what is true and false in the situation, a line each:
+#
+#	atom	known	the proposition is known	(ignored: the claims' file says)
+#	justified	1
+#	known	0
+#	holds	∀x (rational(x) → moral(x))	(anything else true there)
+#
+# Every atom it names must be one the claims use or declare: a case in
+# other words is not about these claims.
+#
+# A case file's lines as statements over the claims' atoms, read
+# after them (the claims' statements, to know their atoms).
+# -Q: questions of entailment put to one file's statements at once
+# (inquiry(2)'s test of a case that begs the question asks dozens): a
+# line of the questions file is an id, the statements it is about
+# (their names, separated by blanks) and a formula, and asks whether
+# those statements entail it.  The file is read and grounded once,
+# with the questions' formulas, over its individuals and those prove
+# adds for any formula; each question is a search assuming the
+# statements named and the formula denied.  An answer a line:
+# entails/yes ID, entails/no ID, or entails/inconsistent ID (the
+# statements named cannot all be true, and nothing is taken to follow).
+questions(file: string)
+{
+	(nil, nil, stmts) := readstmts(logic);
+	known: list of string;
+	for(pl := preds; pl != nil; pl = tl pl)
+		known = (hd pl).name :: known;
+	b := bufio->open(file, Bufio->OREAD);
+	if(b == nil)
+		fatal(sys->sprint("cannot open %s: %r", file));
+	qs: list of (string, list of string, ref Stmt);
+	qstmts: list of ref Stmt;
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		(nf, fl) := sys->tokenize(s, "\t\n");
+		if(nf == 0)
+			continue;
+		if(nf != 3){
+			report(nil, "entails/syntax", sys->sprint("%s:%d: a question is an id, the statements it is about and a formula, separated by tabs", file, n));
+			continue;
+		}
+		(q, err) := parse(hd tl tl fl);
+		if(err != nil){
+			report(nil, "entails/syntax", sys->sprint("%s:%d: %s", file, n, err));
+			continue;
+		}
+		for(nl := qpreds(q, nil); nl != nil; nl = tl nl)
+			if(!member(hd nl, known)){
+				report(nil, "entails/syntax", sys->sprint("%s:%d: %s is not an atom of %s", file, n, hd nl, logic));
+				q = nil;
+			}
+		if(q == nil)
+			continue;
+		(nil, names) := sys->tokenize(hd tl fl, " ,");
+		st := ref Stmt("Q" + hd fl, 0, nil, q, n, hd tl tl fl, nil, nil, nil, nil);
+		qs = (hd fl, names, st) :: qs;
+		qstmts = st :: qstmts;
+	}
+	if(errors){
+		out.flush();
+		raise "fail:syntax";
+	}
+	finish(stmts :: qstmts :: nil);
+	all := forms(stmts);
+	for(ql := qstmts; ql != nil; ql = tl ql)
+		all = neg((hd ql).f) :: all;
+	a := asker(all);
+	guards: list of (string, int);
+	for(sl := stmts; sl != nil; sl = tl sl)
+		guards = ((hd sl).name, askadd(a, (hd sl).f, -1)) :: guards;
+	for(qr := rev3(qs); qr != nil; qr = tl qr){
+		(id, names, st) := hd qr;
+		on: list of int;
+		ok := 1;
+		for(; names != nil; names = tl names){
+			g := -1;
+			for(gl := guards; gl != nil; gl = tl gl)
+				if((hd gl).t0 == hd names)
+					g = (hd gl).t1;
+			if(g < 0){
+				report(nil, "entails/syntax", sys->sprint("%s: question %s names %s, which is not a statement of %s", file, id, hd names, logic));
+				ok = 0;
+			}else
+				on = g :: on;
+		}
+		if(!ok)
+			continue;
+		if(!ask(a, on))
+			out.puts(sys->sprint("entails/inconsistent %s\n", id));
+		else if(!ask(a, askadd(a, neg(st.f), -1) :: on))
+			out.puts(sys->sprint("entails/yes %s\n", id));
+		else
+			out.puts(sys->sprint("entails/no %s\n", id));
+	}
+}
+
+rev3(l: list of (string, list of string, ref Stmt)): list of (string, list of string, ref Stmt)
+{
+	r: list of (string, list of string, ref Stmt);
+	for(; l != nil; l = tl l)
+		r = hd l :: r;
+	return r;
+}
+
+readcase(file: string, nil: list of ref Stmt): list of ref Stmt
+{
+	known: list of string;
+	for(pl := preds; pl != nil; pl = tl pl)
+		known = (hd pl).name :: known;
+	b := bufio->open(file, Bufio->OREAD);
+	if(b == nil)
+		fatal(sys->sprint("cannot open %s: %r", file));
+	situation: list of ref Stmt;
+	n := 0;
+	while((s := b.gets('\n')) != nil){
+		n++;
+		if(s[len s-1] == '\n')
+			s = s[0:len s-1];
+		(nf, fl) := sys->tokenize(s, "\t");
+		if(nf == 0 || (hd fl)[0] == '#' || hd fl == "atom")
+			continue;
+		text: string;
+		if(hd fl == "holds" && nf == 2)
+			text = hd tl fl;
+		else if(nf == 2 && hd tl fl == "1")
+			text = hd fl;
+		else if(nf == 2 && hd tl fl == "0")
+			text = "!(" + hd fl + ")";
+		else{
+			caseerr(file, n, "a line of a case is a claim and 1 or 0, or holds and a formula");
+			continue;
+		}
+		(q, err) := parse(text);
+		if(err != nil){
+			caseerr(file, n, err);
+			continue;
+		}
+		for(nl := qpreds(q, nil); nl != nil; nl = tl nl)
+			if(!member(hd nl, known)){
+				caseerr(file, n, sys->sprint("%s is not an atom of %s", hd nl, logic));
+				q = nil;
+			}
+		if(q == nil)
+			continue;
+		situation = ref Stmt(sys->sprint("V%d", n), 0, nil, q, n, text, nil, nil, nil, nil) :: situation;
+	}
+	return situation;
+}
+
+incase(file: string)
+{
+	(prems, nil, stmts) := readstmts(logic);
+	situation := readcase(file, stmts);
+	if(errors){
+		out.flush();
+		raise "fail:syntax";
+	}
+	finish(stmts :: situation :: nil);
+	name := casename(file);
+	cf := forms(situation);
+	if(!satisfiable(cf)){
+		report(nil, "cases/impossible", sys->sprint("case %s cannot be: what it says is true cannot all be", name));
+		measure("cases/impossible", 1);
+		return;
+	}
+	(nh, nfl, no, nv) := (0, 0, 0, 0);
+	for(l := prems; l != nil; l = tl l){
+		st := hd l;
+		if(!satisfiable(st.f :: cf)){
+			sreport(st, "cases/fails", sys->sprint("fails in case %s", name));
+			nfl++;
+		}else if(!satisfiable(neg(st.f) :: cf)){
+			# a condition the case makes false: true, and tested not at all
+			if(st.f.op == Fimp && !satisfiable(st.f.l :: cf)){
+				sreport(st, "cases/vacuous", sys->sprint("holds in case %s only because its condition is false there: the case does not test it", name));
+				nv++;
+			}else{
+				sreport(st, "cases/holds", sys->sprint("holds in case %s", name));
+				nh++;
+			}
+		}else{
+			sreport(st, "cases/open", sys->sprint("case %s does not settle it", name));
+			no++;
+		}
+	}
+	measure("cases/holds", nh);
+	measure("cases/fails", nfl);
+	measure("cases/open", no);
+	measure("cases/vacuous", nv);
+}
+
+# cases/gettier-1/logic is case gettier-1; any other file, its name
+casename(file: string): string
+{
+	(nil, l) := sys->tokenize(file, "/");
+	parts: list of string;
+	for(; l != nil; l = tl l)
+		parts = hd l :: parts;
+	if(parts == nil)
+		return file;
+	if(hd parts == "logic" && tl parts != nil)
+		return hd tl parts;
+	return hd parts;
+}
+
+caseerr(file: string, line: int, msg: string)
+{
+	out.puts(prose->finding(file, line, -1, -1, "cases/syntax", msg));
+	errors++;
 }
 
 admissible(m: int, rmasks: list of int): int
@@ -4661,6 +4709,122 @@ caseof(a: array of int, pf: list of ref Form, c: ref Form): string
 }
 
 #
+# A case with something in it.  The first case found that refutes "for
+# every ... there is, so there is one that for every ..." is the one in
+# which there is nothing the argument speaks of: a refutation, but one
+# that says nothing of what is wrong.  Where a conclusion that something
+# is so fails with every claim in it false, a case is looked for, among
+# up to MAXPEOPLE individuals the argument does not name, in which each
+# predicate is true of something.  One only the conclusion uses, already
+# told as unlinked, is granted of everything, so that the case shows
+# what else is wrong; and a relation does not hold of a thing and
+# itself, which reads oddly.  Each of these gives way if no case has it.
+# The case, with the premises and the conclusion over its individuals,
+# which consts is left as; or nil, and the first case stands.
+#
+
+MAXPEOPLE: con 3;
+
+peopled(prems: list of ref Stmt, c: ref Stmt, a: array of int): (array of int, list of ref Form, ref Form)
+{
+	if(modal != Mclassical || prems == nil || !asserts(c.q, 1))
+		return (nil, nil, nil);
+	inc := array[natoms] of { * => 0 };
+	mark(c.f, inc);
+	for(i := 0; i < natoms; i++)
+		if(inc[i] && a[i] == 1)
+			return (nil, nil, nil);
+	inprems: list of string;
+	for(l := prems; l != nil; l = tl l)
+		inprems = qpreds((hd l).q, inprems);
+	all := qpreds(c.q, inprems);
+	base: list of string;
+	for(cl := consts; cl != nil; cl = tl cl)
+		if(!isanother(hd cl))
+			base = hd cl :: base;
+	base = revs(base);
+	saved := consts;
+	for(try := 0; try < 3; try++){
+		consts = base;
+		for(n := 1; n <= MAXPEOPLE && natoms <= HATOMS; n++){
+			name := "another";
+			if(n > 1)
+				name += string n;
+			consts = appendstr(consts, name);
+			fc := ground(c.q, nil);
+			pf: list of ref Form;
+			for(l = prems; l != nil; l = tl l)
+				pf = ground((hd l).q, nil) :: pf;
+			for(pl := all; pl != nil; pl = tl pl)
+				for(w := wishes(hd pl, try < 2 && !member(hd pl, inprems), try == 0); w != nil; w = tl w)
+					pf = ground(hd w, nil) :: pf;
+			cx := sat(neg(fc) :: pf);
+			if(cx != nil)
+				return (cx, pf, fc);
+		}
+	}
+	consts = saved;
+	return (nil, nil, nil);
+}
+
+# A case with a value for every atom there now is, the new ones false.
+lengthened(a: array of int): array of int
+{
+	if(len a >= natoms)
+		return a;
+	b := array[natoms] of { * => 0 };
+	b[0:] = a;
+	return b;
+}
+
+# Does the formula say that something is so: a some asserted, or an
+# all denied?
+asserts(q: ref Q, pol: int): int
+{
+	if(q == nil)
+		return 0;
+	case q.op {
+	Fnot =>
+		return asserts(q.l, -pol);
+	Fimp =>
+		return asserts(q.l, -pol) || asserts(q.r, pol);
+	Fiff =>
+		return asserts(q.l, 1) || asserts(q.l, -1) || asserts(q.r, 1) || asserts(q.r, -1);
+	Fall =>
+		return pol < 0 || asserts(q.l, pol);
+	Fsome =>
+		return pol > 0 || asserts(q.l, pol);
+	}
+	return asserts(q.l, pol) || asserts(q.r, pol);
+}
+
+# What is wished of a predicate in a case with something in it: that it
+# is true of something, or if granted of everything; and, if apart and
+# it relates two, of nothing and itself.
+wishes(name: string, granted, apart: int): list of ref Q
+{
+	pr := predof(name);
+	n := pr.arity;
+	if(pr.line != 0)
+		n = len pr.params;
+	if(n <= 0)
+		return nil;
+	args: list of string;
+	for(i := n; i > 0; i--)
+		args = "_w" + string i :: args;
+	q := ref Q(Fatom, name, args, nil, nil);
+	op := Fsome;
+	if(granted)
+		op = Fall;
+	for(; args != nil; args = tl args)
+		q = ref Q(op, hd args, nil, q, nil);
+	r := q :: nil;
+	if(apart && n == 2 && !granted)
+		r = ref Q(Fall, "_w1", nil, qnot(ref Q(Fatom, name, "_w1" :: "_w1" :: nil, nil, nil)), nil) :: r;
+	return r;
+}
+
+#
 # The case as a logician writes a model: each claim's truth value (T or
 # F), each predicate's extension over the domain D, and in a modal
 # logic the worlds W, what each sees (R) and what holds at each.  In S5
@@ -4700,7 +4864,13 @@ countermodel(a: array of int, used: list of string): string
 		(pn, args) := splitatom(n);
 		if(!member(pn, used))
 			continue;
+		# one over individuals of another case, or of a proof
 		for(l := args; l != nil; l = tl l)
+			if(!member(hd l, consts))
+				break;
+		if(l != nil)
+			continue;
+		for(l = args; l != nil; l = tl l)
 			if(!member(hd l, dom))
 				dom = hd l :: dom;
 		if(args == nil){

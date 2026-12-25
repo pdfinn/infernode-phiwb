@@ -1,0 +1,31 @@
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+# name: owed performance, not harm, grounds directed wrong
+atom	bound(x,y)	the agent of x stood under a duty owed to y itself (by promise, vested entitlement, or knowingly risking serious harm to whoever comes to occupy y's position) concerning x
+atom	contrary(x,y)	x goes against what the agent of x was bound to y to do or refrain from
+atom	wronged(x,y)	y is wronged in the directed sense: a duty owed to y was failed
+P1	-	all x: all y: ((bound(x,y) & contrary(x,y)) <-> wronged(x,y))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> (bound(x,y) & contrary(x,y)))
+P3	-	all x: all y: (wronged(x,y) -> wrongs(x,y))
+P4	-	all x: all y: ((claim(x,y) | foreseen(x,y)) -> (bound(x,y) & contrary(x,y)))
+P5	-	all x: all y: ((!claim(x,y) & !foreseen(x,y)) -> !bound(x,y))
+P6	-	all x: all y: (wronged(x,y) <-> wrongs_2(x,y))
+# why P1: the law; a directed wrong is nothing but a failed duty owed to that very one, so whatever makes a duty owed and failed makes a wrong, in either question.
+# why P2: a promise made to someone binds its maker to that person, and breaking it goes against that binding, whatever happens to the promisee's interests or experience.
+# why P3: in the promise question, a failed owed duty is what the breaking's wronging the promisee consists in.
+# why P4: a vested claim, or knowingly courting serious harm to whoever will stand where y stands, places the agent under a duty owed to y, and doing the act goes against it.
+# why P5: without a vested claim or foreseen serious harm to y's position, nothing makes the agent answerable to y, so harm that befalls y is misfortune, not wrong.
+# why P6: in the second question, an act's wronging y is exactly y's being wronged in this directed sense.
+# gives up: Q1 P2 (wronging requires setback) - it seemed true because wrongs usually harm, but the wrong lies in the failed owed performance, not its effect; so P3 and P4 can stand idle. Q2 P6 (wronging requires a claim held at the time) - it seemed true because claims are the commonest source of owed duties, but knowingly risking serious harm to a position binds the agent to whoever fills it, existing or not.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

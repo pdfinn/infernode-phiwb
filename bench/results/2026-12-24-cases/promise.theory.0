@@ -1,0 +1,18 @@
+atom	same_party	the one who now wishes about the promise is the very same party the promise was made to
+atom	sincere_wish	that party now sincerely and persistently wishes the promise not to be kept
+atom	grasps_release	the party now wishing can understand what giving up the promise would mean
+atom	made_for_incapacity	the promise was asked for specifically to govern a time when the promisee could no longer judge the matter
+atom	binding	the promise still gives the promisor a reason to do what was promised
+# name: release by competent wish under an open promise
+atom	effective_release	the party now wishing has actually released the promisor: they sincerely and persistently want it dropped, can understand what dropping it means, and the promise was not asked for to stand against their later wishes
+atom	open_promise	the promise is open to release by whoever now holds the promisee's place, being not one asked for to govern a time when the promisee could no longer judge
+P1	-	open_promise <-> !made_for_incapacity
+P2	-	effective_release <-> (sincere_wish & grasps_release & open_promise)
+P3	-	binding <-> !effective_release
+# why P1: a promise asked for to bind the promisee's own later wishes is closed against release: no later wish can undo it, whoever voices it.
+# why P2: release is something a party does, not something they merely feel. So it needs a real and lasting wish, the capacity to understand what is being given up, and a promise that is open to being given up.
+# why P3: a promise gives its reason until it is released, and only a release ends it.
+# gives up: the claim that a same-party sincere wish alone defeats the promise. It seemed true because in ordinary cases the wisher also understands release and the promise is open. The child (c4) shows that a wish without understanding releases nothing.
+# narrows: the claim that a competent, same-party sincere wish defeats the promise holds only for open promises. It seemed general because promises made to govern a time of incapacity are rare. Where the promisee asked to be bound against her own later wishes, the promise keeps its reason, as the claim about such promises says.
+# settles: a successor in the promisee's place, such as a new owner, can release an open promise if they understand it (c10, c26). No one, not even a lucid heir, can release a closed promise (c9, c27).
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

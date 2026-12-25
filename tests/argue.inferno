@@ -15,8 +15,19 @@ run $phil/philns $phil $wwb
 llmsrv -b openai -u http://127.0.0.1:^$port^/v1 -M fake-model
 cd $phil/tests
 mkdir -p out
+# -R: two models for readers, a directory of them at /mnt/reader
+if {~ ${hd ${tl ${tl $*}}} -R} {
+	two=/tmp/phil.two.^${pid}
+	mkdir -p $two/a $two/b
+	bind $two /mnt/reader
+	llmsrv -m /mnt/reader/a -b openai -u http://127.0.0.1:^$port^/v1 -M family-a
+	llmsrv -m /mnt/reader/b -b openai -u http://127.0.0.1:^$port^/v1 -M family-b
+}
 # -d names another document to argue
 args=${tl ${tl $*}}
+if {~ ${hd $args} -R} {
+	args=${tl $args}
+}
 doc=data/argue/sample.md
 if {~ ${hd $args} -d} {
 	doc=${hd ${tl $args}}

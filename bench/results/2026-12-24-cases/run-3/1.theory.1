@@ -1,0 +1,22 @@
+atom	wronged	Breaking the promise wrongs the person the promise was made to, as distinct from wronging anyone else.
+atom	wish_frustrated	Something the person promised wanted to come about for its own sake fails to come about because the promise is broken.
+atom	subject_exists	At the time the promise is broken, the person promised exists as a subject capable of some experience.
+atom	promisee_dead	At the time the promise is broken, the person promised has died in the ordinary bodily sense.
+atom	promisee_aware	The person promised learns, at the time or afterwards, that the promise was broken.
+atom	others_harmed	Someone other than the person promised is made worse off by the promise being broken.
+# name: the outliving claim
+atom	claim_live	The promisee's claim to performance is still standing at the breach: either an aim of theirs is still carried by the promise, or there is a present claimant who can hold the promisor to it.
+P1	-	wronged <-> claim_live
+P2	-	wish_frustrated -> claim_live
+P3	-	claim_live -> (wish_frustrated | subject_exists)
+P4	-	promisee_dead -> !subject_exists
+P5	-	(subject_exists & promisee_aware) -> claim_live
+# why P1: a promise wrongs the promisee exactly when it breaks a claim of theirs that is still standing, since to be wronged is to have one's claim against someone defeated.
+# why P2: a wish the promisee had for its own sake, entrusted to the promise and then frustrated, keeps their claim standing; the claim rests on what they willed, not on what they can now feel.
+# why P3: a claim stands only if it is carried by an aim of the promisee's that the promise was to serve, or by a present claimant; a promise extracted without any wish of the promisee's has no standing claim once there is no one to hold it.
+# why P4: bodily death ends the subject of experience.
+# why P5: a living promisee who sees the breach is still a claimant who has not released the promise, so the claim stands even after the wish has lapsed.
+# gives up: claim P3, that a frustrated wish needs a present subject. It seemed true because frustration looks like a setback, and setbacks seem to need someone there to suffer them. But what the promisee willed can fail to come about whether or not they are there to suffer it.
+# gives up: claim P2, that wronging requires a frustrated wish. A living claimant who notices the breach is wronged even after their wish has lapsed (c7). It seemed true because the posthumous cases, where nothing else carries the claim, all ran through the wish.
+# narrows: claim P1 holds for the dead only when a wish of theirs is frustrated, so the reading-glasses promise (c9) wrongs no one in particular. Any harm there falls on others and is not a wrong to the promisee.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

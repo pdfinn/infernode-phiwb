@@ -1,0 +1,33 @@
+An agent that makes a system of its own from a bare subject and goes on with it. No philosopher and no theory is supplied.
+	python3 bench/tools/own/own.py dir "subject" generations hunts      (a model at localhost:11435)
+It writes basic terms, definitions and principles. phil/entails and rules refuse one that is circular, idle, always or never true, has
+two terms that come to the same thing, or cannot be true. Another reader, shown the basic terms alone, looks for the dispute hidden
+in one of them. Then it hunts for theorems and impossibilities; one is kept if it follows, needs every line it names, is no repeat,
+and (a theorem) is not had from the definitions alone. Its sentence is put back into logic by a reader who has not seen the formula, and marked if
+the two do not agree. Then the agent writes its system again in the light of what was found, saying what it changed and what price it pays.
+	wrong/	harming people and wronging them: systems 1 to 10 (log, log.4 and log.N-M)
+	same/	what makes something one and the same as time passes
+	told/	knowing something because someone told you
+	free/	what makes a choice free
+"The prover showed", in the agent's own remarks, is sometimes the other reader and not the prover. phil/entails could not settle the
+main result of free/system.1, which has a some inside an all; Z3 proves it, and that every line is needed (check-z3.py). Nobody has checked
+any of this against the literature.
+
+What was added later that day
+Z3 answers what phil/entails cannot settle; on 90 questions both settled they agreed every time. Attackers write cases whose verdict
+follows from the system; a reader checks the case has the facts it is said to, and three judges who have not seen the system say what they
+think. A basic term may say one thing in thirty words with two "or"s, since the agent had begun to hide its theory in lists there.
+From system 7 on the agent is also shown what it gets wrong in 26 ordinary situations (score/wrong.json).
+
+Is a later system better? bench/tools/own/score.py. 98 situations the agent has never been shown (score/test.json), written by one who has
+seen no system and answered alike by all three judges, 49 yes and 49 no; the system's answer is worked out from its definitions:
+	system	1	3	5	6	7	8	9	10
+	right	69	62	77	80	78	82	80	87 of 98
+	again	71	-	-	-	-	80	81	85
+Scoring the same system again moves it by one or two. From 5 to 9 it stands about still, near 80, though 9 says it in plainer terms than 8; 10 is
+better again. One run of one subject. The judges are models too, and the one who writes the systems is one of them,
+so this is agreement with common opinion as models have it, not truth. The agent departs from it on purpose in two places: it holds that a
+justified act against someone's will (an arrest, a fine) still wrongs them, and that unfairness and contempt are another thing than wronging.
+The second it was then given as a subject of its own: fair/.
+free.json was too easy to tell the systems on freedom apart (21, 20 and 22 of 22).
+A first score of 49 for system 9 was a fault in the scorer, which took "y said no to act x" to mean y was an act; mended, and it touched no other.

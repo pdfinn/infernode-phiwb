@@ -1,0 +1,23 @@
+atom	crossed(x,y)	act x, done by its doer and not merely suffered by the doer, invaded or held back something to which y had a claim against the doer
+atom	misled(x,y)	act x led y, or third parties about y, to rely on something false, or on a word given to y that the doer did not keep
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand y did not owe, the doer would do something y did not want done
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts instead
+atom	knowing(x,y)	the doer of x, of sound mind and past early childhood, did x willingly while believing, or while easily able to see, that y was against it
+atom	warranted(x)	the doer of x had good reason to think x would prevent or undo a greater loss to someone than it cost, or the law required x
+atom	charged(x,y)	the doer of x held a charge over y by law, office or parenthood and did x for that charge's purpose
+atom	ended(x,y)	act x only took back for its doer a thing y held that the doer once held and had never willingly given up
+atom	infringes(x,y)	x infringes y: against y's will it crosses, misleads or threatens y, and is not the doer taking back what is the doer's
+atom	wrongs(x,y)	x culpably infringes y: the doer knowingly crosses, misleads or threatens y with no weightier call for it, and not under a charge over y
+# changed: what is a person's own is whatever that person has a claim to against the doer, so holding back what the doer owes y invades y's own as surely as reaching into what y keeps, and "crossed" now says this one thing instead of listing reaching and withholding. This mends the fault I rank fourth, that the system cannot see wrongs done by omission. Sal leaves his infant Tia unfed, and so he holds back food she has a claim to against her father. He acts knowingly, starving her serves no purpose of his charge, and nothing warrants it, so he wrongs her. The same root also mends the checker's fault that crossed said too much in one breath, since there is no longer a list. Where the law makes the sale owed, it may also mend the baker who refuses B a wedding cake. Tom, who forgot the station pickup, now infringes Una but still does not wrong her, because his failure was not willing; whether forgetting can be culpable is a separate fault. The cost is that "claim" carries into crossed the dispute over what people owe one another, the same dispute threatened already carries. Turning away a beggar, to whom nothing is owed, stays outside the system.
+D1	-	all x: all y: (infringes(x,y) <-> (refused(y,x) & !ended(x,y) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (wrongs(x,y) <-> (knowing(x,y) & !warranted(x) & !charged(x,y) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+P1	-	some x: some y: (wrongs(x,y) & !refused(y,x))
+# why P1: Ivan reads Jo's diary believing she would be furious, and he is to blame even though she would not have minded. Those who make blame wait on the victim's actual will would deny it.
+P2	-	all x: all y: (ended(x,y) -> warranted(x))
+# why P2: one who takes back what was taken from him has good reason to think this undoes a loss larger than the holder's loss of what he had no claim to. Those who hold that a holder's loss always weighs as much as the owner's would deny it.
+P3	-	some x: some y: (infringes(x,y) & !wrongs(x,y))
+# why P3: Cal's heel and Dan taking the keys cross people against their will without fault. Those who think there is no wrong without fault would deny that these are infringements at all.
+P4	-	some x: some y: (wrongs(x,y) & crossed(x,y))
+# why P4: the man at the curtain knowingly crosses the woman for no reason. Only someone who denies that anyone is ever blameworthy would deny it.
+# T1: some x: some y: (wrongs(x,y) & !infringes(x,y)), from P1 and D1: culpability and infringement come apart in both directions, because culpability follows the doer's view and infringement follows the facts.
+# title: infringing and culpably infringing

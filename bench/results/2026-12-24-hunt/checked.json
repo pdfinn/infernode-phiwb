@@ -1,0 +1,365 @@
+[
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "formula": "all x: all y: ((by_sovereign(x) & subject(y)) -> !covenant_broken(x,y))",
+  "says": "Nothing the sovereign does ever breaks an agreement in force that was made to one of his subjects.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "claims": [
+   "some x: some y: (by_sovereign(x) & subject(y) & innocent(y) & kills(x,y) & unjust_to(x,y))"
+  ],
+  "why": [
+   "It seems plain that a ruler who has a law-abiding subject put to death has done that subject a wrong, and history appears to offer real cases."
+  ],
+  "says": "If every subject counts as the author of what the sovereign does, then the sovereign who puts an innocent subject to death has done that subject no wrong.",
+  "by": "claude-opus-5-5",
+  "c": [
+   "O100"
+  ],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P4",
+   "P5"
+  ],
+  "claims": [
+   "some x: some y: (by_sovereign(x) & subject(y) & damages(x,y) & !willed(x,y))",
+   "all x: all y: ((damages(x,y) & !willed(x,y)) -> injures(x,y))"
+  ],
+  "why": [
+   "Rulers sometimes leave particular subjects worse off without those subjects ever asking for it.",
+   "Harming someone who never agreed to it looks like the clearest case of injuring him."
+  ],
+  "says": "If subjects are authors of all the sovereign's acts, then either the sovereign never harms a subject who did not ask for it, or harming an unwilling person is not always an injury to him.",
+  "by": "claude-opus-5-5",
+  "c": [
+   "O200",
+   "O201"
+  ],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P2",
+   "P3"
+  ],
+  "formula": "all x: all y: (willed(x,y) -> !injures(x,y))",
+  "says": "No one is injured by an act that he himself told the doer he wanted done.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "not proved"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P6"
+  ],
+  "formula": "all x: all y: (self_defence(x) -> (!injures(x,y) & !unjust_to(x,y)))",
+  "says": "Someone defending himself by force against force injures no one and does no one an injustice.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P7"
+  ],
+  "formula": "some x: some y: some z: (covenant_broken(x,y) & damages(x,z) & !covenant_broken(x,z))",
+  "says": "There is an act that breaks an agreement made to one person while doing harm to a different person to whom no agreement was broken.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P7"
+  ],
+  "claims": [
+   "all x: all y: (damages(x,y) -> (willed(x,y) | injures(x,y)))",
+   "all x: all y: (willed(x,y) -> !damages(x,y))"
+  ],
+  "why": [
+   "Harming someone who did not ask for the act seems always to injure him.",
+   "People do not ask to be made worse off, so an act a person asked for does not harm him."
+  ],
+  "says": "If there is an act that harms someone without injuring him, then either harming someone who did not ask for it is not always an injury, or a person can ask for an act that harms him.",
+  "by": "claude-opus-5-5",
+  "c": [
+   "O600",
+   "O601"
+  ],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P2",
+   "P3",
+   "P7"
+  ],
+  "formula": "some x: some y: (injures(x,y) & !willed(x,y))",
+  "says": "Someone is injured by an act that he never told the doer he wanted done.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "not proved"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "formula": "all x: all y: ((by_sovereign(x) & subject(y)) -> !unjust_to(x,y))",
+  "says": "Nothing the sovereign does is ever an injustice to any of his subjects.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "formula": "all x: all y: ((by_sovereign(x) & subject(y)) -> !covenant_broken(x,y))",
+  "says": "Nothing the sovereign does ever breaks a binding agreement made to one of his subjects.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P4",
+   "P5"
+  ],
+  "claims": [
+   "all x: all y: ((kills(x,y) & innocent(y)) -> injures(x,y))",
+   "some x: some y: (by_sovereign(x) & subject(y) & kills(x,y) & innocent(y))"
+  ],
+  "why": [
+   "Putting to death someone who has broken no law seems the clearest case of wronging him.",
+   "Rulers have in fact put to death subjects who broke no law."
+  ],
+  "says": "If killing someone who broke no law always wrongs him, and some ruler has killed such a subject, then it cannot be that subjects authorize all their ruler's acts and that nobody is wronged by an act he authorized.",
+  "by": "claude-opus-5-5",
+  "c": [
+   "O1000",
+   "O1001"
+  ],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P6"
+  ],
+  "formula": "all x: all y: (self_defence(x) -> !injures(x,y))",
+  "says": "Defending yourself by force against force never wrongs anyone.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "formula": "all x: all y: (willed(x,y) -> !injures(x,y))",
+  "says": "No one is wronged by an act he has told the doer he wants done.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P7"
+  ],
+  "formula": "some x: some y: some z: (covenant_broken(x,y) & damages(x,z) & !covenant_broken(x,z))",
+  "says": "Some act breaks a binding agreement made to one person while making a different person worse off, without breaking any agreement made to that second person.",
+  "by": "claude-opus-5-5",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P1",
+   "P2",
+   "P6"
+  ],
+  "claims": [
+   "all x: all y: ((kills(x,y) & innocent(y)) -> injures(x,y))",
+   "some x: some y: (self_defence(x) & kills(x,y) & innocent(y))"
+  ],
+  "why": [
+   "Killing someone who has broken no law seems always to wrong him.",
+   "A person defending himself against force can kill an attacker who has broken no law, for instance an attacker acting under a mistake."
+  ],
+  "says": "If killing someone who broke no law always wrongs him, and some act of self-defence kills such a person, then it cannot be that wronging someone is just breaking an agreement made to him and that self-defence never breaks an agreement.",
+  "by": "claude-opus-5-5",
+  "c": [
+   "O1400",
+   "O1401"
+  ],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P7"
+  ],
+  "claims": [
+   "all x: all y: (damages(x,y) -> injures(x,y))"
+  ],
+  "why": [
+   "It seems that whoever is made worse off by an act is wronged by it."
+  ],
+  "says": "If everyone an act makes worse off is wronged by it, then it cannot be that some act makes a person worse off without wronging him.",
+  "by": "claude-opus-5-5",
+  "c": [
+   "O1500"
+  ],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2"
+  ],
+  "formula": "all x: all y: (injures(x,y) <-> covenant_broken(x,y))",
+  "says": "An act does someone an injury exactly when it breaks a covenant in force that was made to that person.",
+  "by": "sonnet",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "formula": "all x: all y: ((by_sovereign(x) & subject(y)) -> (!covenant_broken(x,y) & !unjust_to(x,y) & !injures(x,y)))",
+  "says": "Nothing the sovereign does to a subject breaks a covenant with that subject, wrongs him, or injures him.",
+  "by": "sonnet",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6"
+  ],
+  "formula": "all x: all y: ((willed(x,y) | self_defence(x) | (by_sovereign(x) & subject(y))) -> (!unjust_to(x,y) & !injures(x,y)))",
+  "says": "An act is neither unjust nor an injury to a person if that person willed it, if it is the doer's defence of himself by force against force, or if the sovereign does it to a subject.",
+  "by": "sonnet",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "P7"
+  ],
+  "formula": "some x: some y: some z: (covenant_broken(x,y) & damages(x,z) & !covenant_broken(x,z))",
+  "says": "Some act breaks a covenant made to one party and also leaves another party worse off, although no covenant made to that second party is broken.",
+  "by": "sonnet",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P3"
+  ],
+  "formula": "all x: all y: (willed(x,y) -> !unjust_to(x,y))",
+  "says": "If a person has signified his own will that an act be done, the act is not an injustice to him.",
+  "by": "sonnet",
+  "c": [],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P2",
+   "P4",
+   "P5"
+  ],
+  "claims": [
+   "some x: some y: (by_sovereign(x) & subject(y) & innocent(y) & kills(x,y) & unjust_to(x,y))"
+  ],
+  "why": [
+   "Most people hold that when a ruler puts to death a subject who has broken no law, that is a real injustice done to that subject."
+  ],
+  "says": "These principles cannot all hold if a sovereign can put an innocent subject to death and so do that subject an injustice.",
+  "by": "sonnet",
+  "c": [
+   "O2100"
+  ],
+  "v": "PROVED"
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P1",
+   "P3"
+  ],
+  "claims": [
+   "some x: some y: (willed(x,y) & damages(x,y) & unjust_to(x,y))"
+  ],
+  "why": [
+   "Most people think a person can say yes to an act and still be wronged by it when it leaves him worse off, for instance when his consent was got by pressure or by a trick."
+  ],
+  "says": "These principles cannot all hold if a person can signify his will that an act be done, be made worse off by it, and still be wronged by it.",
+  "by": "sonnet",
+  "c": [
+   "O2200"
+  ],
+  "v": "PROVED"
+ }
+]

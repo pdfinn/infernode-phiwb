@@ -1,0 +1,7 @@
+atom	debt(x,y)	x owes y the thing
+atom	oath(x,y)	x is under oath to y
+# name: two theories side by side
+P1	-	all x: all y: (debt(x,y) <-> (lent(y,x) & !released(y,x)))
+P2	-	all x: all y: (must_return(x,y) <-> debt(x,y))
+P3	-	all x: all y: (oath(x,y) <-> (vowed(x,y) & !released_2(x,y)))
+P4	-	all x: all y: (held(x,y) <-> oath(x,y))

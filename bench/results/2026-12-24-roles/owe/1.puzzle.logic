@@ -1,0 +1,14 @@
+# puzzle: Can a child owe anything for an upbringing they never agreed to receive, when great benefits at great cost seem to create debts?
+atom	owes	the grown child owes their parents something in return for the upbringing they gave
+atom	consented	the child agreed to receive the upbringing from their parents
+atom	benefited	the upbringing helped the child greatly
+atom	costly	the upbringing cost the parents a great deal of time, money or effort
+P1	-	owes -> consented
+P2	-	!consented
+P3	-	(benefited & costly) -> owes
+P4	-	benefited & costly
+# why P1: If people could be put in debt by benefits pushed on them unasked, anyone could buy a claim on us by doing us favours, so debt seems to need our agreement.
+# why P2: A child cannot agree to be born, fed or taught before it exists or can understand anything, so there was no agreement.
+# why P3: Someone who takes a great benefit that another gave at great cost to themselves and owes nothing in return seems to wrong the giver; that is what ingratitude is.
+# why P4: An ordinary decent upbringing plainly helps the child enormously and plainly costs the parents dearly.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

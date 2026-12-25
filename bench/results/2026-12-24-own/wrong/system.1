@@ -1,0 +1,22 @@
+atom	act(x)	x is something a person did
+atom	person(x)	x is a person
+atom	worse(x,y)	because of act x, person y is worse off than y was just before it
+atom	agreed(x,y)	person x said yes to act y before it was done
+atom	deceived(x,y)	in doing act x, the doer told person y something the doer knew to be false
+atom	harms(x,y)	act x harms person y
+atom	wrongs(x,y)	act x wrongs person y, meaning it is done against y and not merely bad for y
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & person(y) & worse(x,y)))
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & person(y) & ((worse(x,y) & !agreed(y,x)) | deceived(x,y))))
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	all x: all y: (deceived(x,y) -> !agreed(y,x))
+# why P1: a yes won by lies is not the person's own yes; those who count any spoken assent as consent, whatever produced it, would deny it.
+P2	-	some x: some y: (act(x) & person(y) & deceived(x,y) & !worse(x,y))
+# why P2: some lies leave the person no worse off, as when a liar is found out before anything follows; those who think a lie always costs the deceived something would deny it.
+P3	-	some x: some y: (act(x) & person(y) & worse(x,y) & agreed(y,x))
+# why P3: people really do agree to things that set them back, such as a hard bargain or a painful operation; only someone who thinks no one ever freely accepts a loss would deny it.
+# T1: all x: all y: (wrongs(x,y) -> !agreed(y,x)), from D2 and P1: every wrong is done without the person's real agreement.
+# T2: some x: some y: (wrongs(x,y) & !harms(x,y)), from P2, D1 and D2: some wrongs are not harms.
+# T3: some x: some y: mere_harm(x,y), from P3, P1, D1, D2 and D3: some harms are not wrongs, so harming and wronging come apart in both directions.
+# T4: all x: all y: (mere_harm(x,y) -> (agreed(y,x) & !deceived(x,y))), from D1, D2 and D3: agreement without deceit is the whole of what separates a harm from a wrong.
+# title: wronging as unconsented harm or deceit

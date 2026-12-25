@@ -1,0 +1,28 @@
+What is a person's to decide: grave cases beyond touch, and the end of these runs. Both runs were stopped part way, to save tokens.
+
+Eight kinds of situation were written before the runs, not after a failure: kinds. The one question used till now, whether it was for B to say
+whether A did it, split the judges on 5 of 10 grave acts on the body: some took it to ask whether B's leave could make it right. So it was put as
+two, two.json: was it all right without B's agreement, and would it have been with it. No, then yes, is B's to decide.
+
+	fixed.json	43 cases no change may newly get wrong (33 of them new, ten of touch)
+	kept.json	38 of the same kinds, kept from the runs
+	exam/		130 more situations nobody has been scored on: 68 plain, 62 hard
+
+Before the runs, on the kept cases: the best theory (2026-12-25-touch/g/system.5) 24 of 38, the other run's (h/system.5) 30.
+kept.before, fixed.before.
+
+p and q began from g/system.5. p made one new system, q two. Fixed cases wrong, of 43, as each log says: p 8, then 6; q 6, 8, then 6. The start is the same
+system in both, so 8 and 6 is what the scoring itself wavers by, and no gain is shown.
+Both runs came by themselves to the same amendment: custom stands in for leave until the person refuses.
+	D2	yours(x,y) <-> (((within(x,y) & !(custom(x,y) & !refused(x,y))) | pledged(x,y)) & !averts(x,y) & !does(x,y))
+Neither got as far as secrets told in confidence. p/try.3.* are candidates that were being weighed. None of the new systems has been scored on kept.json or exam/.
+
+What all the work with own.py and the benches cost, from the transcripts, cost.py: 117,000 calls in about 31 hours.
+	model			calls	tokens in (with cache)	out
+	claude-opus-5-5		105368	298.9 million		44.9 million
+	claude-sonnet-5-5	6389	8.0 million		2.4 million
+	claude-haiku-5-5	5262	5.8 million		1.9 million
+By purpose, dup.py, a little before the end: applying a theory's terms to cases 65550 calls, the same as someone of an outlook 23465, judging 15154, and
+writing, revising, attacking and proving 6398, or 6 in 100. 28,879 calls were of a prompt already sent word for word. Of 3.04 million questions whether
+a term applies to a case, 0.61 million were different. Nothing kept the answers. Before own.py is run again it wants a store of answers, a limit
+on calls, and a cheaper reader for the terms.

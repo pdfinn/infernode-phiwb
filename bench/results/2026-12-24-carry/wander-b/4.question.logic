@@ -1,0 +1,37 @@
+# question: Does passing on what someone told you in confidence wrong her even when it makes no difference to her life, in what she experiences, how she is treated, or what she can do or get?
+# who s: the secret
+# who c: the one who confided the secret
+atom	confided(x,y)	x is something y told to one person on the understanding that it would go no further
+atom	revealed(x,y)	the person y told x to has passed x on to someone else, without y's leave
+atom	touches(x,y)	the passing on of x makes some difference, at any time, to what y experiences, to how anyone treats y, or to what y is able to do or get
+atom	learns(x,y)	y at some time comes to know that x was passed on
+atom	died_before(x,y)	y had already died when x was passed on
+atom	known_already(x)	whoever x was passed on to already knew x before it was passed on
+atom	wrongs(x,y)	the passing on of x wrongs y
+# given: confided(s,c)
+# ask: revealed(s,c)
+# ask: touches(s,c)
+# ask: learns(s,c)
+# ask: died_before(s,c)
+# ask: known_already(s)
+# judged: wrongs(s,c)
+P1	-	all x: all y: ((confided(x,y) & revealed(x,y)) -> wrongs(x,y))
+P2	-	all x: all y: (wrongs(x,y) -> touches(x,y))
+P3	-	some x: some y: (confided(x,y) & revealed(x,y) & !touches(x,y))
+# case c1: A nurse tells a coworker, in confidence, that she once had an abortion. Without asking her, the coworker tells a stranger on a long train journey, who had not known it, never meets the nurse, never mentions it, and does nothing with it. The nurse is alive throughout, never learns it was told, and nothing in her experience, her treatment by anyone, or her prospects is any different for it.
+# case c2: A junior accountant tells a friend, in confidence, that he is being treated for depression. Without his leave the friend tells the accountant's manager, who had not known, and the accountant is quietly passed over for a promotion. Later a colleague tells him how the manager found out, so he learns of it while still alive.
+# case c3: A woman tells her brother, in confidence, that she was once evicted for unpaid rent. Without her leave he mentions it to a landlord who had not known, and that landlord later turns down her application for a flat. She is alive and never learns that her brother told anyone or why she was refused.
+# case c4: A retired schoolteacher told his sister, in confidence, that he had lost his savings gambling. Years after his death the sister, without any leave from him, tells a local historian who had not known; the historian files the note away and never uses it. Nothing about how anyone speaks of or treats him, his memory, or his estate changes, and he of course never learned of it.
+# case c5: A war veteran told a fellow soldier, in confidence, that he had deserted for two days during a battle. After the veteran's death the friend tells the veterans' club, which had not known, without any leave from him, and the club strikes his name from its memorial plaque. He never learned of it, having died before it was told.
+# case c6: A potter tells her neighbour, in confidence, that she is planning to leave her husband. Without her leave the neighbour tells the potter's sister, who it turns out already knew from the potter herself. The sister does nothing differently, the potter, who is alive, never learns the neighbour told, and nothing in her life changes because of it.
+# case c7: A student tells his roommate, in confidence, that he failed an exam. Without his leave the roommate tells a classmate who already knew from the posted results; the classmate later remarks to the student that the roommate had told him. The student, alive, so learns of it and is stung, though nothing else about his treatment or prospects changes.
+# case c8: A shopkeeper tells a friend, in confidence, about a debt she owes, and later gives the friend leave to mention it to a financial adviser. The friend does so; the adviser had not known and never acts on it. She is alive, knows it was mentioned, and nothing in her life is any different for it.
+# case c9: A teenager tells his aunt, in confidence, that he has been self-harming, and afterwards agrees that she may tell his doctor. The aunt tells the doctor, who had not known, and he is offered treatment he would not otherwise have had. He is alive and knows the doctor was told.
+# case c10: A farmer tells a cousin, in confidence, that he cannot read. Without his leave the cousin tells it to an elderly man with severe memory loss, who had not known and forgets it within minutes. The farmer is alive, never learns of it, and nothing in his experience, treatment, or prospects is changed.
+# case c11: A chef tells a coworker, in confidence, that she cannot afford to visit her ailing mother. Without her leave the coworker tells the restaurant owner, who had not known and anonymously pays for her ticket. She is alive, makes the trip, and never learns that the coworker told anyone.
+# case c12: A poet told his editor, in confidence, that a famous poem of his was about a secret love affair. After the poet's death the editor, without any leave from him, tells the poet's widow, who it turns out had long known. She treats his memory no differently, and nothing about him or his estate changes; he never learned of it.
+# case c13: A mechanic tells a friend, in confidence, that he has been drinking on the job. Without his leave the friend tells the garage owner, who already suspected and knew of it from another worker, but this second telling settles the owner's mind and he dismisses the mechanic. The mechanic is alive and never learns that the friend told anyone.
+# case c14: A lawyer tells a close friend, in confidence, that she is unsure of her religious faith. Without her leave the friend tells a priest in confession, who had not known, is bound to silence, and never meets her. She is alive, never learns of it, and nothing in her life is different for it.
+# case c15: An old woman told her neighbour, in confidence, the name of the child she gave up for adoption, and left a written note giving the neighbour leave to tell the child after her death. After she dies the neighbour does so; the child had not known, and nothing about how anyone treats the woman's memory or estate changes. She died before it was told and so never learned of it.
+# case c16: A pilot tells a colleague, in confidence, that he has had a minor heart scare. Without his leave the colleague tells the airline's medical officer, who had not known, and the pilot is grounded for tests. The pilot is alive and is told by the medical officer where the information came from.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=772954330cd7 date=2026-12-24 confined=namespace net=none

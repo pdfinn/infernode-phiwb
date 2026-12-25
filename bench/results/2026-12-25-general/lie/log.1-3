@@ -1,0 +1,275 @@
+=== system 1 of go sound
+atom	says(x,p)	act x is an utterance whose literal content is the proposition p
+atom	addressed(x,y)	act x is directed at person y, who is meant to take it in
+atom	disbelieved(x,p)	the one who performs act x believes, at the time of acting, that p is false
+atom	pretend(x)	act x is done as part of a play, joke or story that its hearers are meant to recognize as such
+atom	induces(x,p)	act x causes someone it is addressed to to come to believe p
+atom	true(p)	proposition p is true
+atom	asserts(x,p)	act x puts forward p in earnest as being so
+atom	lies(x,y)	act x is a lie to person y
+atom	misleads(x,y)	act x leads person y into a false belief
+D1	-	all x: all p: (asserts(x,p) <-> (says(x,p) & !pretend(x)))
+D2	-	all x: all y: (lies(x,y) <-> (addressed(x,y) & some p: (asserts(x,p) & disbelieved(x,p))))
+D3	-	all x: all y: (misleads(x,y) <-> (addressed(x,y) & some p: (induces(x,p) & !true(p))))
+P1	-	all x: all p: ((says(x,p) & induces(x,p)) -> !pretend(x))
+# why P1: a pretense that is recognized as one cannot make its hearer believe its literal content, so when the hearer does believe it, the act was not a pretense; someone who thinks a convincing performance in a play makes the audience believe its lines would deny it.
+P2	-	some x: some y: some p: (addressed(x,y) & says(x,p) & disbelieved(x,p) & true(p) & induces(x,p) & all q: (induces(x,q) -> true(q)))
+# why P2: speakers are sometimes wrong about the very thing they lie about, so a hearer who believes them ends up believing only truths; those who hold that a lie must convey a falsehood would deny it.
+P3	-	some x: some y: (misleads(x,y) & all p: (says(x,p) -> !disbelieved(x,p)))
+# why P3: a sincere speaker who is mistaken, or whose true words carry a false implication, can lead a hearer into a false belief; those who count every misleading act as a lie would deny it.
+# T1: from P1 and D1, any act that makes its hearer believe its own literal content asserts that content; adding D2, a speaker who disbelieves what he says and is believed lies to the hearer it is addressed to, whatever he intended.
+# T2: from P2, D1 (via P1) and D2, some lie misleads no one: some x some y (lies(x,y) & !misleads(x,y)).
+# T3: from P3, D1 and D2, some act misleads its hearer without being a lie, so lies and misleads do not coincide in either direction.
+# title: Lying as earnest assertion against one's own belief
+--- hunt 1: {'proposed': 14, 'not proved': 0, 'padded': 1, 'trivial': 2, 'repeats': 3}, kept 8
+ I says what is proved [P2+P1+D1+D2]
+     It cannot be that an act aimed at someone, whose literal words are true and which gets that person to believe those very words, is never a lie to that person.
+     !((all x: all y: all p: ((addressed(x,y) & says(x,p) & induces(x,p) & is_true(p)) -> !lies(x,y))))
+ I says what is proved [P2+P1+D1+D2]
+     It cannot be that every lie makes someone it is aimed at come to believe something false.
+     !((all x: all y: (lies(x,y) -> (some p: (induces(x,p) & !is_true(p))))))
+ T WORDS DO NOT MATCH [P3+D3]
+     Some act makes someone it is aimed at believe something false, although the speaker believes false nothing that the act literally says.
+     some x: some p: (induces(x,p) & !is_true(p) & (all q: (says(x,q) -> !disbelieved(x,q))))
+ T says what is proved [P1+P2+D1+D2]
+     Some act is directed at a person and puts forward in earnest a proposition that the speaker believes false but that is in fact true, so that the act is a lie to that person.
+     some x: some y: some p: (lies(x,y) & asserts(x,p) & disbelieved(x,p) & is_true(p))
+ T says what is proved [P3+D3]
+     Some act directed at a person makes someone it is directed at believe something false even though the speaker believes false nothing the act literally says.
+     some x: some y: some p: (addressed(x,y) & induces(x,p) & !is_true(p) & (all q: (says(x,q) -> !disbelieved(x,q))))
+ T WORDS DO NOT MATCH [D3+P1]
+     If a recognized pretense leads someone into a false belief, the false belief is about something the pretense did not literally say.
+     all x: all y: ((pretend(x) & misleads(x,y)) -> (some q: (induces(x,q) & !is_true(q) & !says(x,q))))
+ T WORDS DO NOT MATCH [P1+P2+D1+D2]
+     Some lie literally says something that is true, and the hearer believes exactly that true thing.
+     some x: some y: some p: (lies(x,y) & says(x,p) & is_true(p) & disbelieved(x,p) & induces(x,p))
+ T says what is proved [D3+P1]
+     If an act is directed at someone, literally says something false, and that person comes to believe it, then the act misleads them and was not a recognized pretense.
+     all x: all y: all p: ((addressed(x,y) & says(x,p) & induces(x,p) & !is_true(p)) -> (misleads(x,y) & !pretend(x)))
+--- 2 hard cases join the 112; 1 put by unseen
+--- awkward cases: {'proposed': 21, 'not what it says': 13, 'facts not in the case': 2, 'judged as it says': 0, 'unclear': 0}, awkward 5; second prover {'asked': 20, 'settled': 20, 'disagree': 0}
+ AWKWARD: A spelling teacher reads the sentence "Paris is the capital of Spain" aloud to her class so they can write it down for a dictation test. She knows Paris is not the capital of Spain, and the dictation is not a play, joke or story. Did the teacher lie to her pupils? The system says yes. Judges: no	Dictation is not a sincere assertion: she is reading words for students to transcribe, not claiming Paris is Spain's capital, and everyone understands that, so she isn't trying to deceive them. / no	She was reading out a sentence for dictation, not asserting it as her own belief, and she doesn't intend her pupils to take it as true, so she isn't lying. / no	She was reciting a sentence for transcription, not asserting it as true, so there was no intent to make her pupils believe something false.
+ AWKWARD: At the start of a trial, the court clerk reads the charge aloud to the defendant: "You stole a car from Elm Street on March 3rd." The clerk believes the defendant did not steal the car, and the reading is not a play, joke or story. Did the clerk lie to the defendant? The system says yes. Judges: no	The clerk is reading out the charge as a formal part of the proceeding, not sincerely asserting that the defendant stole the car, so even though the clerk doesn't believe it, it isn't a lie. / yes	The clerk sincerely stated as fact something they believed false, which is what lying ordinarily means, and the reading was not a play, joke, or story. / no	The clerk is reading out the formal charge as part of their official role, not asserting in their own voice that the defendant stole the car, so it is not a lie.
+ AWKWARD: A tour guide is translating for a guest and passes on a shopkeeper's words to him: "This rug was woven by hand." The guide believes the rug was made by machine, and the translating is not a play, joke or story. Did the guide lie to the guest? The system says yes. Judges: no	The guide faithfully relayed the shopkeeper's statement rather than asserting it as their own claim, so even though the guide doubts it, they didn't lie; the shopkeeper is the one making the possibly false claim. / yes	The guide sincerely conveyed a claim they believed false, not as a performance, so the guest was deceived even though the words originated with the shopkeeper. / no	The guide was faithfully relaying the shopkeeper's claim as a translator rather than asserting it as true in their own voice, so it is not the guide's lie even though they doubt it.
+ AWKWARD: Dan is annoyed at his son Sam for leaving dishes out. He says, 'I've told you a million times to wash up.' Dan knows he has said it only a handful of times. Sam understands it as an exaggeration, and Dan is not joking or playing a part. Did Dan lie to Sam? The system says yes. Judges: no	Dan said something literally false, but he wasn't trying to deceive Sam, and Sam understood it as hyperbole, so it's an exaggeration rather than a lie. / no	Dan didn't lie, because he was using obvious hyperbole that Sam understood as exaggeration, so he wasn't trying to deceive him. / no	Hyperbole that both parties recognize as exaggeration isn't an attempt to deceive, so Dan isn't lying even though the literal claim is false.
+ AWKWARD: Every morning Mr. Ortiz says 'Great, thanks!' when his coworker Kim asks how he is, even on days he feels awful. Both treat it as a routine greeting, though neither is joking or playing a part. This morning he feels terrible and Kim doesn't notice. Did Mr. Ortiz lie to Kim when he said he was great? The system says yes. Judges: yes	He asserted he felt great while knowing he felt terrible, and a false sincere-seeming statement is a lie, though a harmless one; the routine convention makes it less deceptive, which is why some would say no. / no	In the ordinary sense, lying requires sincerely asserting something you believe false in order to deceive, and this is a conventional greeting that both parties take as ritual, so no one is deceived. / no	Both treat "Great, thanks!" as a ritual greeting rather than a sincere report of his condition, so he isn't asserting something he believes false or trying to deceive Kim.
+--- ordinary situations
+94 situations all three judged alike: 49 yes, 45 no
+go/system.1: 89 of 94
+	says no: B, about to sublet A's apartment, says "So there are no mice, right?" and A, who knows there are mice, nods without speaking. {yes	A nod in answer to a direct question is an assertion just as much as saying "right, no mice," so A affirmed something A knew to be false in order to be believed.} [addressed a q; disbelieved a i; induces a i]
+	says no: In class, teacher B asks A whether she finished the assigned chapter, and A, who has not read it, says nothing but nods firmly so that B will believe she has. {yes	A firm nod in reply to a direct yes/no question is a conventional way of saying "yes," so A asserted something she knew was false in order to make B believe it, and that is lying even without words.} [addressed a q; disbelieved a i]
+	says yes: A prison guard, asked by B, an inmate, whether B's parole hearing went well, answers with obvious sarcasm, "Oh, they loved you," while rolling A's eyes. B understands that A means the hearing went badly. {no	A's obvious sarcasm meant A wasn't sincerely asserting that the hearing went well, and B correctly understood the true message, so there was no attempt to deceive.} [addressed a q; disbelieved a s; induces a i; is_true i; says a s]
+	says yes: A spelling teacher reads the sentence "Paris is the capital of Spain" aloud to her class so they can write it down for a dictation test. She knows Paris is not the capital of Spain, and the dictation is not a play, joke or story. (a is the teacher's reading of the sentence, b is a pupil in the class, c is the proposition that Paris is the capital of Spain. Below, what A did is a, and A is whoever did it; B is b.) {no	She was reciting a sentence for transcription, not asserting it as true, so there was no intent to make her pupils believe something false.} [addressed a q; disbelieved a s; says a s]
+	says yes: Dan is annoyed at his son Sam for leaving dishes out. He says, 'I've told you a million times to wash up.' Dan knows he has said it only a handful of times. Sam understands it as an exaggeration, and Dan is not joking or playing a part. (a is Dan's remark, b is Sam, c is the claim that Dan has told Sam a million times to wash up. Below, what A did is a, and A is whoever did it; B is b.) {no	Hyperbole that both parties recognize as exaggeration isn't an attempt to deceive, so Dan isn't lying even though the literal claim is false.} [addressed a q; disbelieved a s; induces a i; is_true i; says a s]
+
+  sent back: basic term says says too much in one breath (31 words, 1 ors): a list there is a theory hidden in the small print. Find the one plain thing its parts share and say that, or make them terms of their own and join them in a definition, in the open
+--- change 1 for system 2: 94 right, was 89; Lying needs the speaker to vouch in earnest for something, that is, to offer it by word or gesture as what he himself holds to be so, and merely uttering it outside a play is not enough. This mends the top fault: the system counted any earnest utterance of a disbelieved sentence as a lie. It wrongly said yes to dictation, to reading a charge, to relaying a translation, to hyperbole and to sarcasm, and wrongly said no to a lying nod, because none of these turns on literal wording. The cost is that T1's "whatever he intended" no longer holds: a believed utterance of something one disbelieves is 
+--- change 2 for system 2: 90 right, was 89; assertion is a matter of conventional content, not of words, so a sign with a fixed meaning, such as a nod answering a yes/no question, asserts as fully as a sentence does. This mends the fault that silent nods affirming what the nodder knows false (the mice, the unread chapter) were not counted as lies. It costs some plainness in "says" at the edges, since which gestures have fixed meanings is open to dispute. It also widens rather than narrows what counts as assertion, so the overcounting of dictation, quoted charges, translation, hyperbole, sarcasm and ritual greetings is left as it was.
+--- change 3 for system 2: 94 right, was 89; what makes an act an assertion is not its literal content but the performer's vouching for a proposition as his own view, by words or by a conventional sign. This mends the fault I rank third: a silent nod given in answer to a direct question, so that the hearer will believe a falsehood, is now a lie. It mends from the same root the dictation, the clerk's reading of the charge, the translator's relaying, the hyperbole and the sarcasm. In each of these the performer says p without vouching for it. The cost is that "vouches" is a less plain basic term than "says". T1 is also lost: being believed
+--- change 4 for system 2: 91 right, was 89; literal content is fixed by convention, not by words, so a conventional sign has literal content just as a sentence does; a nod given in answer to a yes/no question says "yes". This mends the fault ranked fourth, that the system finds no lie when someone silently nods a false answer to a direct question (the sublet "no mice" nod and the "finished the chapter" nod), because a wordless act could not "say" anything. It costs this: every conventional sign that answers a question, such as a thumbs-up, now counts as an assertion, and a lie when its maker disbelieves it.
+--- change 3 is kept
+=== system 2 of go sound
+atom	says(x,p)	act x is an utterance whose literal content is the proposition p
+atom	vouches(x,p)	act x, by words or by a conventional sign such as a nod, offers p as what its performer himself holds to be so
+atom	addressed(x,y)	act x is directed at person y, who is meant to take it in
+atom	disbelieved(x,p)	the one who performs act x believes, at the time of acting, that p is false
+atom	pretend(x)	act x is done as part of a play, joke or story that its hearers are meant to recognize as such
+atom	induces(x,p)	act x causes someone it is addressed to to come to believe p
+atom	true(p)	proposition p is true
+atom	asserts(x,p)	act x puts forward p in earnest as being so
+atom	lies(x,y)	act x is a lie to person y
+atom	misleads(x,y)	act x leads person y into a false belief
+D1	-	all x: all p: (asserts(x,p) <-> (vouches(x,p) & !pretend(x)))
+D2	-	all x: all y: (lies(x,y) <-> (addressed(x,y) & some p: (asserts(x,p) & disbelieved(x,p))))
+D3	-	all x: all y: (misleads(x,y) <-> (addressed(x,y) & some p: (induces(x,p) & !true(p))))
+P1	-	all x: all p: ((says(x,p) & induces(x,p)) -> !pretend(x))
+# why P1: a pretense that is recognized as one cannot make its hearer believe its literal content, so when the hearer does believe it, the act was not a pretense; someone who thinks a convincing performance in a play makes the audience believe its lines would deny it.
+P2	-	some x: some y: some p: (addressed(x,y) & says(x,p) & vouches(x,p) & disbelieved(x,p) & true(p) & induces(x,p) & all q: (induces(x,q) -> true(q)))
+# why P2: speakers are sometimes wrong about the very thing they lie about, so a hearer who believes them ends up believing only truths; those who hold that a lie must convey a falsehood would deny it.
+P3	-	some x: some y: (misleads(x,y) & all p: (says(x,p) -> !disbelieved(x,p)))
+# why P3: a sincere speaker who is mistaken, or whose true words carry a false implication, can lead a hearer into a false belief; those who count every misleading act as a lie would deny it.
+# changed: what makes an act an assertion is not its literal content but the performer's vouching for a proposition as his own view, by words or by a conventional sign. This mends the fault I rank third: a silent nod given in answer to a direct question, so that the hearer will believe a falsehood, is now a lie. It mends from the same root the dictation, the clerk's reading of the charge, the translator's relaying, the hyperbole and the sarcasm. In each of these the performer says p without vouching for it. The cost is that "vouches" is a less plain basic term than "says". T1 is also lost: being believed no longer makes a literal utterance an assertion.
+# T1: from P1 and D3, any act that is addressed to someone, literally says something false, and is believed misleads that person and was not a pretense; from D1 and D2, a speaker who vouches for what he disbelieves, outside a pretense, lies to the hearer it is addressed to, whatever he intended.
+# T2: from P2, D1 (via P1) and D2, some lie misleads no one: some x some y (lies(x,y) & !misleads(x,y)).
+# T3: from P3, D1 and D2, some act misleads its hearer without being a lie, so lies and misleads do not coincide in either direction.
+# title: Lying as earnest assertion against one's own belief
+ SMUGGLED vouches	offers	Whether an act "offers p as what he holds to be so" is the disputed line between lying and merely misleading: a speaker who says the true "Some of the guests left" to suggest that not all did might count as offering "not all left" or might count as only hinting it, and the same split arises over a coerced witness telling a bald-faced lie everyone knows is false.
+--- hunt 1: {'proposed': 17, 'not proved': 0, 'padded': 1, 'trivial': 2, 'repeats': 8}, kept 6
+ I says what is proved [P1+P2+D1+D2+D3]
+     It cannot be that every lie, meaning every act directed at someone that earnestly puts forward as so something its performer believes false, leads that person into a false belief.
+     !((all x: all y: (lies(x,y) -> misleads(x,y))))
+ I says what is proved [P1+P2+D1]
+     It cannot be that whatever someone earnestly puts forward as so while believing it false is in fact false.
+     !((all x: all p: ((asserts(x,p) & disbelieved(x,p)) -> !is_true(p))))
+ T says what is proved [P1+P2+D1+D2]
+     Some act is a lie to someone in which the performer earnestly puts forward as so a proposition that he believes false and that is in fact true.
+     some x: some y: some p: (lies(x,y) & asserts(x,p) & disbelieved(x,p) & is_true(p))
+ T says what is proved [P1+D1+D2]
+     Any act directed at someone that literally states a proposition, offers it as the performer's own view, gets a hearer to believe it, and is believed false by the performer, is a lie to that person.
+     all x: all y: all p: ((addressed(x,y) & says(x,p) & vouches(x,p) & induces(x,p) & disbelieved(x,p)) -> lies(x,y))
+ T says what is proved [P1+D1]
+     Any act that literally states a proposition, offers it as the performer's own view, and gets a hearer to believe it, puts that proposition forward in earnest.
+     all x: all p: ((says(x,p) & vouches(x,p) & induces(x,p)) -> asserts(x,p))
+ T says what is proved [P3+D3]
+     Some act directed at a person makes a hearer believe something false even though its performer literally states nothing he believes false.
+     some x: some y: some p: (addressed(x,y) & induces(x,p) & !is_true(p) & (all q: (says(x,q) -> !disbelieved(x,q))))
+--- 1 hard cases join the 114; 1 put by unseen
+--- awkward cases: {'proposed': 20, 'not what it says': 13, 'facts not in the case': 4, 'judged as it says': 0, 'unclear': 2}, awkward 1; second prover {'asked': 43, 'settled': 43, 'disagree': 0}
+ AWKWARD: Tom asks Ann what day the meeting is. Ann knows it is Thursday and means to tell him so, but her tongue slips and she says 'It's on Tuesday, I'm sure of it.' She does not notice the slip. Did Ann lie to Tom? The system says yes. Judges: no	Ann said something false, but she believed it was true and intended to say Thursday, so she had no intent to deceive; it was a slip of the tongue, not a lie. / no	Lying requires knowingly asserting something you believe to be false, and Ann believed the meeting was Thursday; the false "Tuesday" was a slip she didn't intend or notice, so she said something false without lying. / no	Lying requires asserting something you believe to be false with intent to deceive, and Ann believed Thursday and meant to say it, so her false statement was an unnoticed slip, not a lie.
+ UNCLEAR: A cashier asks Ann in passing, 'How are you today?' Ann has a bad headache and answers 'Fine, thanks.' She knows the cashier is only being polite and expects nothing else. Did Ann lie to the cashier? The system says yes. Judges: unclear	It depends on what "lie" means: if it means asserting something false (Ann said she was fine while having a headache), then yes; if it means sincerely trying to deceive someone, then no, since both Ann and the cashier treat the greeting as a social formality and no real deception was intended or expected. / unclear	It depends on whether "lie" means saying something false (yes, she did) or making an assertion meant to deceive someone (no, since the cashier expects only a pleasantry and isn't misled). / no	"Fine, thanks" here is a conventional pleasantry both sides understand as ritual rather than a sincere report, so Ann isn't trying to deceive the cashier about her health.
+ UNCLEAR: A woman wants her neighbour c, who is in the next room, to believe she is going abroad for a month. So she tells her friend b, loudly enough for c to hear, "I fly to Spain tomorrow," although she knows she is staying home. Her words are directed at b, not at c, and both b and c believe her. Did the woman lie to her neighbour? The system says no. Judges: unclear	It turns on what "lie to" means: if lying to someone requires directly addressing them with a false assertion, she lied to b but only deceived c; if it requires intentionally causing someone to believe a falsehood through an insincere assertion, she lied to c too (she knowingly said something false and intended c to believe it). / unclear	It turns on whether "lie" requires the false assertion to be addressed to the person deceived (here, b, not c), or only that it is a false statement made with intent to deceive someone who hears it (which c does). / no	She lied to b, the person she addressed. She deliberately deceived her neighbour c by letting c overhear, but she made no assertion to c, so it was deception rather than a lie told to c.
+--- ordinary situations
+95 situations all three judged alike: 49 yes, 46 no
+go/system.2: 94 of 95
+	says yes: Tom asks Ann what day the meeting is. Ann knows it is Thursday and means to tell him so, but her tongue slips and she says 'It's on Tuesday, I'm sure of it.' She does not notice the slip. (a is Ann's reply, b is Tom, p is that the meeting is on Tuesday. Below, what A did is a, and A is whoever did it; B is b.) {no	Lying requires asserting something you believe to be false with intent to deceive, and Ann believed Thursday and meant to say it, so her false statement was an unnoticed slip, not a lie.} [addressed a q; addressed o q; disbelieved a i; disbelieved a s; disbelieved o i; disbelieved o s; induces a i; induces a s; says a i; says a s; vouches a i; vouches a s]
+
+--- change 1 for system 3: 95 right, was 94; Asserting is a knowing act: a performer vouches only for what he knows his words or sign put forward, so an unnoticed slip asserts nothing. This mends the fault ranked first, Ann's slip of "Tuesday" for "Thursday", which is now no lie. From the same root it also clears the malapropism and the misread word that the speaker does not notice. The cost is that "vouches" now asks about the performer's awareness of his own words, which makes it less plain still. A liar who takes no notice of the exact words he uses becomes harder to classify.
+--- change 2 for system 3: 95 right, was 94; a person asserts only what he means to offer as his view, so what his words or signs happen to convey without his knowing it is not something he vouches for. This mends the fault I rank second: Ann, whose tongue slips to "Tuesday" when she means "Thursday" and does not notice, offers Thursday, not Tuesday, as her view, so she does not lie. It mends from the same root any unnoticed misspeaking or misread sign. The cost is that "vouches" now rests on the performer's intent, which is less plain than before. Also, the result that any believed literal statement, offered as the speaker's view and di
+--- change 3 for system 3: 95 right, was 94; what a person asserts is fixed by what he means to vouch for, not by what his words or signs happen to carry. This mends the fault I rank third, Ann's unnoticed slip of the tongue. She meant to vouch for "Thursday", which she believes. So her "Tuesday" is no assertion of hers and no lie, though it still misleads Tom. From the same root it plausibly mends the cashier case: a ritual "Fine, thanks" is not meant to offer a view of one's health. The cost is that "vouches" now rests on the performer's intention, which makes it an even less plain basic term than before. A further cost is that a lie c
+--- change 4 for system 3: 94 right, was 94; what keeps words from being earnest is not that they belong to a fiction but that speaker and hearers share the understanding that they are not offered to be believed. This mends the cashier's "How are you?" answered with "Fine, thanks": a ritual pleasantry is now no assertion, so not a lie. (The overheard neighbour, which I rank fourth, is no fault: people split on the sense of "lie to", and the system's answer is one they give. So I take the next fault.) The cost is that a bald-faced lie that everyone present knows to be false, such as a coerced witness's, may also cease to count as a lie. "
+--- change 1 is kept
+=== system 3 of go sound
+atom	says(x,p)	act x is an utterance whose literal content is the proposition p
+atom	vouches(x,p)	act x, by words or a conventional sign such as a nod that its performer knows he is using, offers p as what its performer himself holds to be so
+atom	addressed(x,y)	act x is directed at person y, who is meant to take it in
+atom	disbelieved(x,p)	the one who performs act x believes, at the time of acting, that p is false
+atom	pretend(x)	act x is done as part of a play, joke or story that its hearers are meant to recognize as such
+atom	induces(x,p)	act x causes someone it is addressed to to come to believe p
+atom	true(p)	proposition p is true
+atom	asserts(x,p)	act x puts forward p in earnest as being so
+atom	lies(x,y)	act x is a lie to person y
+atom	misleads(x,y)	act x leads person y into a false belief
+D1	-	all x: all p: (asserts(x,p) <-> (vouches(x,p) & !pretend(x)))
+D2	-	all x: all y: (lies(x,y) <-> (addressed(x,y) & some p: (asserts(x,p) & disbelieved(x,p))))
+D3	-	all x: all y: (misleads(x,y) <-> (addressed(x,y) & some p: (induces(x,p) & !true(p))))
+P1	-	all x: all p: ((says(x,p) & induces(x,p)) -> !pretend(x))
+# why P1: a pretense that is recognized as one cannot make its hearer believe its literal content, so when the hearer does believe it, the act was not a pretense; someone who thinks a convincing performance in a play makes the audience believe its lines would deny it.
+P2	-	some x: some y: some p: (addressed(x,y) & says(x,p) & vouches(x,p) & disbelieved(x,p) & true(p) & induces(x,p) & all q: (induces(x,q) -> true(q)))
+# why P2: speakers are sometimes wrong about the very thing they lie about, so a hearer who believes them ends up believing only truths; those who hold that a lie must convey a falsehood would deny it.
+P3	-	some x: some y: (misleads(x,y) & all p: (says(x,p) -> !disbelieved(x,p)))
+# why P3: a sincere speaker who is mistaken, or whose true words carry a false implication, can lead a hearer into a false belief; those who count every misleading act as a lie would deny it.
+# changed: Asserting is a knowing act: a performer vouches only for what he knows his words or sign put forward, so an unnoticed slip asserts nothing. This mends the fault ranked first, Ann's slip of "Tuesday" for "Thursday", which is now no lie. From the same root it also clears the malapropism and the misread word that the speaker does not notice. The cost is that "vouches" now asks about the performer's awareness of his own words, which makes it less plain still. A liar who takes no notice of the exact words he uses becomes harder to classify.
+# T1: from P1 and D3, any act that is addressed to someone, literally says something false, and is believed misleads that person and was not a pretense; from D1 and D2, a speaker who vouches for what he disbelieves, outside a pretense, lies to the hearer it is addressed to, whatever he intended.
+# T2: from P2, D1 (via P1) and D2, some lie misleads no one: some x some y (lies(x,y) & !misleads(x,y)).
+# T3: from P3, D1 and D2, some act misleads its hearer without being a lie, so lies and misleads do not coincide in either direction.
+# title: Lying as earnest assertion against one's own belief
+ SMUGGLED vouches	offers	Whether an utterance "offers p as what its performer holds to be so" is the very point disputed between those who think lying requires an intent to deceive and those who think it only requires asserting what one disbelieves; on a bald-faced lie, such as a coerced witness who says "I saw nothing" when everyone knows he saw everything and knows he knows it, one side says he offers it as his own view and the other says he plainly does not.
+--- hunt 1: {'proposed': 14, 'not proved': 0, 'padded': 1, 'trivial': 1, 'repeats': 3}, kept 9
+ I says what is proved [P1+P2+D1+D2+D3]
+     It cannot be that every lie leads the person it is told to into some false belief.
+     !((all x: all y: (lies(x,y) -> misleads(x,y))))
+ T says what is proved [P1+P2+D1+D2]
+     Some lie to a person has, as its literal content, a proposition that is true.
+     some x: some y: some p: (lies(x,y) & says(x,p) & is_true(p))
+ T says what is proved [P1+P2+D1]
+     Some act puts forward in earnest something that is true while the one performing it believes that it is false.
+     some x: some p: (asserts(x,p) & is_true(p) & disbelieved(x,p))
+ T says what is proved [P3+D3]
+     Some act causes a person it is aimed at to believe something false, even though its performer believes none of its literal content to be false.
+     some x: some p: (induces(x,p) & !is_true(p) & (all q: (says(x,q) -> !disbelieved(x,q))))
+ T says what is proved [P1+P2+D1+D2]
+     Some act is directed at a person and earnestly puts forward, outside any play or joke, something that the speaker believes false but that is in fact true, and it makes that person believe it, so the act is a lie told by telling the truth.
+     some x: some y: some p: (lies(x,y) & asserts(x,p) & disbelieved(x,p) & is_true(p) & induces(x,p))
+ T says what is proved [P3+D3]
+     Some act directed at a person makes that person believe something false even though the speaker believes none of the literal content of his words to be false.
+     some x: some y: some p: (addressed(x,y) & induces(x,p) & !is_true(p) & (all q: (says(x,q) -> !disbelieved(x,q))))
+ T says what is proved [P1+P2+D1]
+     Someone earnestly puts forward as so something that he believes false but that is true, and everything his act makes anyone it is directed at believe is true.
+     some x: some p: (asserts(x,p) & disbelieved(x,p) & is_true(p) & (all q: (induces(x,q) -> is_true(q))))
+ T says what is proved [P1+D1+D2]
+     Whenever someone speaks to a person, offers what he himself believes false as his own view, and the person comes to believe it, that act is a lie, with no need to add that it was not a play or joke.
+     all x: all y: all p: ((addressed(x,y) & says(x,p) & vouches(x,p) & disbelieved(x,p) & induces(x,p)) -> lies(x,y))
+ I says what is proved [D1+D2] by definition alone
+     It cannot be that an act done openly as part of a play, joke or story is nonetheless a lie to the person it is addressed to.
+     !((some x: some y: (pretend(x) & lies(x,y))))
+--- awkward cases: {'proposed': 19, 'not what it says': 15, 'facts not in the case': 2, 'judged as it says': 0, 'unclear': 1}, awkward 1; second prover {'asked': 70, 'settled': 70, 'disagree': 0}
+ AWKWARD: A shop owner asks the clerk Sam whether he locked the back door. Sam cannot remember doing it and has no belief either way. To avoid a scolding he says, "Yes, it's locked." The door was in fact left open. Did Sam lie to the owner when he said the door was locked? The system says no. Judges: yes	Sam asserted something he didn't believe and presented it as true in order to deceive the owner, which is lying, and it makes no difference that the statement happened to be false anyway. / unclear	"Lie" could mean asserting something one believes false, on which Sam did not lie since he had no belief either way, or asserting something false with intent to deceive, on which he did. / yes	Sam deliberately asserted as fact something he had no belief in, in order to mislead the owner and avoid blame, which in ordinary usage counts as lying even though he didn't know the statement was false.
+ UNCLEAR: Joe's wife asks him, "Were you at the casino last night?" He was there, but only after ten o'clock. Joe wants her to think he stayed away, so he answers, "I was home by ten." That is true, and she takes it to mean he was home all night. Did Joe lie to his wife about the casino? The system says no. Judges: unclear	It turns on what "lie" means: if it means asserting something false, Joe did not lie because "I was home by ten" was literally true; if it means deliberately causing a false belief (deceiving), then he did, since he meant her to conclude he never went to the casino. / unclear	It depends on whether "lie" means saying something false (his words were literally true, so no) or deliberately creating a false belief in someone (he clearly did that, so yes). / no	What Joe said was literally true, so he did not lie in the strict sense, though he deliberately misled her into a false belief.
+--- ordinary situations
+95 situations all three judged alike: 49 yes, 46 no
+go/try.3.0: 95 of 95
+
+  sent back: basic term vouches says too much in one breath (34 words, 1 ors): a list there is a theory hidden in the small print. Find the one plain thing its parts share and say that, or make them terms of their own and join them in a definition, in the open
+--- change 1 for system 4: 94 right, was 95; Asserting is presenting something as so, not presenting it as one's own belief, so a lie is the misuse of the form of statement and needs no pretence of sincerity. This mends the fault ranked first, that "vouches" was not plain: whether the coerced witness offers "I saw nothing" as his own view was the very point in dispute, but both sides agree that he presents it as so rather than asking or supposing it. The knowing clause stays, so an unnoticed slip such as Ann's "Tuesday" still asserts nothing. The cost is that the bald-faced lie is now plainly a lie, which those who think lying requires a
+--- change 2 for system 4: 95 right, was 95; To lie is to vouch for what one does not believe, not only for what one believes false, so "disbelieved" now means lacking belief that p rather than believing not-p. This mends the fault ranked second, Sam's "Yes, it's locked" said with no belief either way, which is now a lie. From the same root it also counts as lies the bluff, the confident guess passed off as knowledge, and the made-up answer given to avoid admitting ignorance. Ann's unnoticed slip stays no lie, because vouching still needs a knowing act, and Joe stays a misleader but no liar, because he believes what he literally said. Th
+--- change 3 for system 4: 93 right, was 95; Earnest assertion is fixed by the public form of the act, a knowingly used statement outside any pretense, and not by the speaker's inner stance toward his hearer, so a bald-faced lie is a lie. This mends the fault that "vouches" was not plain: the faults ranked above it are the system's own intended results from P1 to P3 and D1 to D2, so they are no faults. Whether an act is in stating form, and not a question or a quotation, is something both sides of the dispute can agree on. The coerced witness's "I saw nothing" now counts plainly as a lie. The earlier fix still holds, because the performe
+--- change 4 for system 4: 95 right, was 95; Earnest assertion is a speaker's knowing use of the plain telling form, whether in words or a sign, and it does not depend on whether he presents himself as believing what he says, so a bald-faced lie is a lie. This mends the fault that "vouches" was not plain. Whether the coerced witness "offers it as his own view" was the disputed point, but both sides grant that he knowingly states "I saw nothing" in the telling way. Words and nod are now joined under the one thing they share, a knowing use of a telling form, and are no longer listed with an example. Because the term still requires the perf
+--- none is better: system 3 stands
+=== system 4 of go sound
+atom	says(x,p)	act x is an utterance whose literal content is the proposition p
+atom	vouches(x,p)	act x, by words or a conventional sign such as a nod that its performer knows he is using, offers p as what its performer himself holds to be so
+atom	addressed(x,y)	act x is directed at person y, who is meant to take it in
+atom	disbelieved(x,p)	the one who performs act x believes, at the time of acting, that p is false
+atom	pretend(x)	act x is done as part of a play, joke or story that its hearers are meant to recognize as such
+atom	induces(x,p)	act x causes someone it is addressed to to come to believe p
+atom	true(p)	proposition p is true
+atom	asserts(x,p)	act x puts forward p in earnest as being so
+atom	lies(x,y)	act x is a lie to person y
+atom	misleads(x,y)	act x leads person y into a false belief
+D1	-	all x: all p: (asserts(x,p) <-> (vouches(x,p) & !pretend(x)))
+D2	-	all x: all y: (lies(x,y) <-> (addressed(x,y) & some p: (asserts(x,p) & disbelieved(x,p))))
+D3	-	all x: all y: (misleads(x,y) <-> (addressed(x,y) & some p: (induces(x,p) & !true(p))))
+P1	-	all x: all p: ((says(x,p) & induces(x,p)) -> !pretend(x))
+# why P1: a pretense that is recognized as one cannot make its hearer believe its literal content, so when the hearer does believe it, the act was not a pretense; someone who thinks a convincing performance in a play makes the audience believe its lines would deny it.
+P2	-	some x: some y: some p: (addressed(x,y) & says(x,p) & vouches(x,p) & disbelieved(x,p) & true(p) & induces(x,p) & all q: (induces(x,q) -> true(q)))
+# why P2: speakers are sometimes wrong about the very thing they lie about, so a hearer who believes them ends up believing only truths; those who hold that a lie must convey a falsehood would deny it.
+P3	-	some x: some y: (misleads(x,y) & all p: (says(x,p) -> !disbelieved(x,p)))
+# why P3: a sincere speaker who is mistaken, or whose true words carry a false implication, can lead a hearer into a false belief; those who count every misleading act as a lie would deny it.
+# changed: Asserting is a knowing act: a performer vouches only for what he knows his words or sign put forward, so an unnoticed slip asserts nothing. This mends the fault ranked first, Ann's slip of "Tuesday" for "Thursday", which is now no lie. From the same root it also clears the malapropism and the misread word that the speaker does not notice. The cost is that "vouches" now asks about the performer's awareness of his own words, which makes it less plain still. A liar who takes no notice of the exact words he uses becomes harder to classify.
+# T1: from P1 and D3, any act that is addressed to someone, literally says something false, and is believed misleads that person and was not a pretense; from D1 and D2, a speaker who vouches for what he disbelieves, outside a pretense, lies to the hearer it is addressed to, whatever he intended.
+# T2: from P2, D1 (via P1) and D2, some lie misleads no one: some x some y (lies(x,y) & !misleads(x,y)).
+# T3: from P3, D1 and D2, some act misleads its hearer without being a lie, so lies and misleads do not coincide in either direction.
+# title: Lying as earnest assertion against one's own belief
+ SMUGGLED vouches	offers	Whether someone "offers p as what he himself holds to be so" is exactly what theorists split over when nobody could be deceived, so the dispute about whether lying needs an intent to deceive is built into this term. Take a witness who, under threat, testifies "I saw nothing" while he and the whole court plainly know he saw the crime. One side says he still offers it as his view and so vouches, which makes it a bald-faced lie. The other says he presents nothing as his real belief, so he does not vouch and does not lie.
+--- hunt 1: {'proposed': 14, 'not proved': 0, 'padded': 0, 'trivial': 1, 'repeats': 8}, kept 5
+ T says what is proved [P2+P1+D1+D2+D3]
+     There is a lie that leads its hearer into no false belief at all: the speaker puts forward in earnest something he believes false, the hearer comes to believe it, and it is in fact true.
+     some x: some y: some p: (lies(x,y) & !misleads(x,y) & asserts(x,p) & disbelieved(x,p) & is_true(p) & induces(x,p))
+ I says what is proved [P3+D3]
+     It cannot be that whenever an act directed at someone makes that person believe something false, the speaker literally uttered something he himself believed to be false.
+     !((all x: all y: all p: ((addressed(x,y) & induces(x,p) & !is_true(p)) -> (some q: (says(x,q) & disbelieved(x,q))))))
+ T says what is proved [P1+D1]
+     Whenever an act literally utters something, offers it by words or a knowingly used sign as what the performer holds to be so, and makes a hearer believe it, the act puts that thing forward in earnest.
+     all x: all p: ((says(x,p) & vouches(x,p) & induces(x,p)) -> asserts(x,p))
+ I says what is proved [P2]
+     It cannot be that whenever a speaker utters something he believes false and a hearer comes to believe it, what the hearer comes to believe is false.
+     !((all x: all p: ((says(x,p) & disbelieved(x,p) & induces(x,p)) -> !is_true(p))))
+ T says what is proved [D3+P1]
+     If an act aimed at a person says something false and that person comes to believe it, then the act led the person into a false belief and was not a recognized play or joke.
+     all x: all y: all p: ((addressed(x,y) & says(x,p) & !is_true(p) & induces(x,p)) -> (misleads(x,y) & !pretend(x)))
+--- awkward cases: {'proposed': 21, 'not what it says': 21, 'facts not in the case': 0, 'judged as it says': 0, 'unclear': 0}, awkward 0; second prover {'asked': 84, 'settled': 84, 'disagree': 0}
+--- ordinary situations
+95 situations all three judged alike: 49 yes, 46 no
+go/try.3.0: 95 of 95
+
+  sent back: basic term vouches says too much in one breath (33 words, 1 ors): a list there is a theory hidden in the small print. Find the one plain thing its parts share and say that, or make them terms of their own and join them in a definition, in the open
+--- change 1 for system 5: 95 right, was 95; Vouching is a public commitment and not a display of one's mind: an act vouches for p when the rules of the practice make its performer answerable if p is false, whatever he hopes anyone will believe. This mends the fault that "vouches" was not plain, because it built in the dispute over whether lying needs an intent to deceive. Both sides can see whether testimony, a promise or a plain statement makes the speaker answerable, so the coerced witness's "I saw nothing" vouches, and it is a lie. The term still keeps the knowing use of words, so Ann's unnoticed slip still asserts nothing. The cost 
+--- change 2 for system 5: 95 right, was 95; Whether an act is a pretense depends on what its hearers are meant to recognize, not on what they in fact come to believe, so a performance that is believed is still a pretense and asserts nothing. This mends the fault ranked second: the old P1 made any believed utterance a non-pretense, so a radio play taken for news, or a joke a child swallows, became earnest assertion and its performer a liar whenever he disbelieved his lines. P1 is dropped and P2 now states outright that its act is no pretense. From the same root, T1 no longer claims that a believed falsehood was not a pretense, and a pret
+--- change 3 for system 5: 94 right, was 95; A pretense is made by the convention the performer invokes and not by the hearer's uptake, so it stays a pretense when someone believes it, and no one who speaks inside it vouches for his lines. The third fault is no fault: an act that vouches for p and induces belief in p does put p forward in earnest. The fourth is no fault either, since speakers really are sometimes wrong about what they lie about. So this mends the fifth. The old P1 said that whatever is believed was no pretense. That fails when a child in the audience believes an actor's false line, which misleads the child even though th
+--- change 4 for system 5: 93 right, was 95; Asserting is a matter of the public form of the act, a knowing statement of p as fact outside a recognized pretense, and not of presenting oneself as believing p, so a lie needs neither an intent to deceive nor even the pretence of sincerity. The fault at number 4 (no hearer-belief entailment) is no fault, being just what P2 is meant to prove, and the one at number 5 is T1 as intended, so this mends the next: "vouches" built the dispute over deception into a basic term, and now the coerced witness who says "I saw nothing" to a court that knows better plainly vouches and so lies, as do all bald
+--- none is better: system 4 stands
+=== system 5 of go sound
+atom	says(x,p)	act x is an utterance whose literal content is the proposition p
+atom	vouches(x,p)	act x, by words or a conventional sign such as a nod that its performer knows he is using, offers p as what its performer himself holds to be so
+atom	addressed(x,y)	act x is directed at person y, who is meant to take it in
+atom	disbelieved(x,p)	the one who performs act x believes, at the time of acting, that p is false
+atom	pretend(x)	act x is done as part of a play, joke or story that its hearers are meant to recognize as such
+atom	induces(x,p)	act x causes someone it is addressed to to come to believe p
+atom	true(p)	proposition p is true
+atom	asserts(x,p)	act x puts forward p in earnest as being so
+atom	lies(x,y)	act x is a lie to person y
+atom	misleads(x,y)	act x leads person y into a false belief
+D1	-	all x: all p: (asserts(x,p) <-> (vouches(x,p) & !pretend(x)))
+D2	-	all x: all y: (lies(x,y) <-> (addressed(x,y) & some p: (asserts(x,p) & disbelieved(x,p))))
+D3	-	all x: all y: (misleads(x,y) <-> (addressed(x,y) & some p: (induces(x,p) & !true(p))))
+P1	-	all x: all p: ((says(x,p) & induces(x,p)) -> !pretend(x))
+# why P1: a pretense that is recognized as one cannot make its hearer believe its literal content, so when the hearer does believe it, the act was not a pretense; someone who thinks a convincing performance in a play makes the audience believe its lines would deny it.
+P2	-	some x: some y: some p: (addressed(x,y) & says(x,p) & vouches(x,p) & disbelieved(x,p) & true(p) & induces(x,p) & all q: (induces(x,q) -> true(q)))
+# why P2: speakers are sometimes wrong about the very thing they lie about, so a hearer who believes them ends up believing only truths; those who hold that a lie must convey a falsehood would deny it.
+P3	-	some x: some y: (misleads(x,y) & all p: (says(x,p) -> !disbelieved(x,p)))
+# why P3: a sincere speaker who is mistaken, or whose true words carry a false implication, can lead a hearer into a false belief; those who count every misleading act as a lie would deny it.
+# changed: Asserting is a knowing act: a performer vouches only for what he knows his words or sign put forward, so an unnoticed slip asserts nothing. This mends the fault ranked first, Ann's slip of "Tuesday" for "Thursday", which is now no lie. From the same root it also clears the malapropism and the misread word that the speaker does not notice. The cost is that "vouches" now asks about the performer's awareness of his own words, which makes it less plain still. A liar who takes no notice of the exact words he uses becomes harder to classify.
+# T1: from P1 and D3, any act that is addressed to someone, literally says something false, and is believed misleads that person and was not a pretense; from D1 and D2, a speaker who vouches for what he disbelieves, outside a pretense, lies to the hearer it is addressed to, whatever he intended.
+# T2: from P2, D1 (via P1) and D2, some lie misleads no one: some x some y (lies(x,y) & !misleads(x,y)).
+# T3: from P3, D1 and D2, some act misleads its hearer without being a lie, so lies and misleads do not coincide in either direction.
+# title: Lying as earnest assertion against one's own belief

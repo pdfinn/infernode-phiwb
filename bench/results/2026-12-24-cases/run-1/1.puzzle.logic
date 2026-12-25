@@ -1,0 +1,16 @@
+# puzzle: Can I come to know something by deferring to a source that is better than me at a question, when its being better is exactly what stops me catching its mistakes?
+atom	r	the source (e.g. an expert or a trained model) is reliably more accurate than I am on the question at hand
+atom	d	it is rational for me to adopt the source's verdict on the question in place of my own
+atom	k	my belief formed by adopting the source's verdict is knowledge
+atom	s	I am able to tell, in this domain, when the source's verdict is wrong
+P1	-	r -> d
+P2	-	(d & r) -> k
+P3	-	k -> s
+P4	-	r -> !s
+P5	-	r
+# why P1: Refusing to follow a source you know is more accurate than you means knowingly choosing to be wrong more often.
+# why P2: A belief that is both rationally adopted and reliably true is the paradigm of what testimony gives us, and denying it makes most of what we know from others not knowledge.
+# why P3: Taking someone's word is knowledge only if the hearer would notice signs the speaker had gone wrong, otherwise it is mere luck that the word was good.
+# why P4: If I could tell when the source erred in this domain, I could correct it and match it, so it would not be more accurate than me.
+# why P5: There plainly are such sources, specialists and systems that outperform us on questions we cannot check ourselves.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=fdbb40d41693 date=2026-12-24 confined=namespace net=none

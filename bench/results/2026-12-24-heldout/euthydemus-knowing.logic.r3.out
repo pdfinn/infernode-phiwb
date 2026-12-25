@@ -1,0 +1,18 @@
+# 3 readings by claude-opus-5-5, compared
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r3.2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r3.3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.logic.r3: argue/readings-agree 6
+euthydemus-knowing.logic.r3: argue/readings-differ 0
+euthydemus-knowing.logic.r3: argue/verdicts-agree 1
+euthydemus-knowing.logic.r3: argue/mismatches 1
+euthydemus-knowing.logic.r3.2: argue/mismatches 1
+euthydemus-knowing.logic.r3.3: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: euthydemus-knowing.logic.r3
+# argument written to euthydemus-knowing.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+euthydemus-knowing.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:17: argue/negation: C2 (S9): the sentence says "not", but C2 denies nothing it speaks of: it reads "you are knowing (unqualified sense: knowing as such)"
+euthydemus-knowing.md:3: argue/inconsistent: P1 (S2): P1, P2, P3 and P4 cannot all be true: read together, the work's premises and assumptions contradict each other
+euthydemus-knowing.logic.r3: argue/valid 1
+euthydemus-knowing.md:9: argue/defeated: P3 (S5): P3 falls to O2 and O1, which nothing answers
+euthydemus-knowing.logic.r3: argue/survives 1

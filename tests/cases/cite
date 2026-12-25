@@ -1,0 +1,4 @@
+# phil/cite -p: how references are read, in the styles people write
+# them; nothing is asked (cite_test.sh looks some up)
+load std
+phil/cite -p data/cite/refs.txt data/cite/refs.bib

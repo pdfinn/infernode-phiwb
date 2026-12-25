@@ -1,0 +1,16 @@
+atom	same_party	the one who now wishes about the promise is the very same party the promise was made to
+atom	sincere_wish	that party now sincerely and persistently wishes the promise not to be kept
+atom	grasps_release	the party now wishing can understand what giving up the promise would mean
+atom	made_for_incapacity	the promise was asked for specifically to govern a time when the promisee could no longer judge the matter
+atom	binding	the promise still gives the promisor a reason to do what was promised
+# name: release by the promisee, or lapse when the promisee is gone
+atom	valid_release	the present wish counts as the promisee actually giving up the promise, so the promisor is let off
+atom	lapsed	the person the promise was owed to no longer exists as that party, and the promise was not made to outlast that change, so it has no one left to be owed to
+P1	-	valid_release <-> (same_party & sincere_wish & grasps_release)
+P2	-	lapsed <-> (!same_party & !made_for_incapacity)
+P3	-	binding <-> (!valid_release & !lapsed)
+# why P1: only the promisee can give up what is owed to them, and only by a sincere wish made while understanding what is given up; if the promisee can still judge, that holds even for a promise made for incapacity.
+# why P2: a promise is owed to a particular party, so it ends when that party is gone, unless it was asked for precisely to govern a later condition in which the promisee is no longer the one who judges.
+# why P3: a promise binds unless it has been validly released or has lapsed for want of anyone to whom it is owed.
+# gives up: the claim that anyone's sincere, understanding present wish releases the promisor. It seemed true because the wisher is usually the promisee, and when the wisher is not, the promise has usually lapsed anyway. A promise made for incapacity shows the two apart: it holds against the wish of a successor who is not the promisee.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

@@ -1,6 +1,8 @@
 # phil/canon's works: name, urn, system, first, last, author, title; a tab between.
 # Plato and Aristotle from PerseusDL canonical-greekLit (CC BY-SA 4.0), master, by bench/tools/canon.py;
 # first and last are the first and last passage the Greek edition marks.
+Euthyphro	urn:cts:greekLit:tlg0059.tlg001	stephanus	2a	16a	Plato	Euthyphro
+Euthphr.	urn:cts:greekLit:tlg0059.tlg001	stephanus	2a	16a	Plato	Euthyphro
 Apology	urn:cts:greekLit:tlg0059.tlg002	stephanus	17a	42a	Plato	Apology
 Ap.	urn:cts:greekLit:tlg0059.tlg002	stephanus	17a	42a	Plato	Apology
 Apol.	urn:cts:greekLit:tlg0059.tlg002	stephanus	17a	42a	Plato	Apology
@@ -8,6 +10,10 @@ Crito	urn:cts:greekLit:tlg0059.tlg003	stephanus	43a	54e	Plato	Crito
 Cri.	urn:cts:greekLit:tlg0059.tlg003	stephanus	43a	54e	Plato	Crito
 Phaedo	urn:cts:greekLit:tlg0059.tlg004	stephanus	57a	118a	Plato	Phaedo
 Phd.	urn:cts:greekLit:tlg0059.tlg004	stephanus	57a	118a	Plato	Phaedo
+Phdo.	urn:cts:greekLit:tlg0059.tlg004	stephanus	57a	118a	Plato	Phaedo
+Cratylus	urn:cts:greekLit:tlg0059.tlg005	stephanus	383a	440e	Plato	Cratylus
+Cra.	urn:cts:greekLit:tlg0059.tlg005	stephanus	383a	440e	Plato	Cratylus
+Crat.	urn:cts:greekLit:tlg0059.tlg005	stephanus	383a	440e	Plato	Cratylus
 Theaetetus	urn:cts:greekLit:tlg0059.tlg006	stephanus	142a	210d	Plato	Theaetetus
 Tht.	urn:cts:greekLit:tlg0059.tlg006	stephanus	142a	210d	Plato	Theaetetus
 Sophist	urn:cts:greekLit:tlg0059.tlg007	stephanus	216a	268d	Plato	Sophist
@@ -15,6 +21,7 @@ Sph.	urn:cts:greekLit:tlg0059.tlg007	stephanus	216a	268d	Plato	Sophist
 Soph.	urn:cts:greekLit:tlg0059.tlg007	stephanus	216a	268d	Plato	Sophist
 Statesman	urn:cts:greekLit:tlg0059.tlg008	stephanus	257a	311c	Plato	Statesman
 Plt.	urn:cts:greekLit:tlg0059.tlg008	stephanus	257a	311c	Plato	Statesman
+Politicus	urn:cts:greekLit:tlg0059.tlg008	stephanus	257a	311c	Plato	Statesman
 Parmenides	urn:cts:greekLit:tlg0059.tlg009	stephanus	126a	166c	Plato	Parmenides
 Prm.	urn:cts:greekLit:tlg0059.tlg009	stephanus	126a	166c	Plato	Parmenides
 Parm.	urn:cts:greekLit:tlg0059.tlg009	stephanus	126a	166c	Plato	Parmenides
@@ -23,16 +30,28 @@ Phlb.	urn:cts:greekLit:tlg0059.tlg010	stephanus	11a	67b	Plato	Philebus
 Phil.	urn:cts:greekLit:tlg0059.tlg010	stephanus	11a	67b	Plato	Philebus
 Symposium	urn:cts:greekLit:tlg0059.tlg011	stephanus	172a	223d	Plato	Symposium
 Symp.	urn:cts:greekLit:tlg0059.tlg011	stephanus	172a	223d	Plato	Symposium
+Smp.	urn:cts:greekLit:tlg0059.tlg011	stephanus	172a	223d	Plato	Symposium
 Phaedrus	urn:cts:greekLit:tlg0059.tlg012	stephanus	227a	279c	Plato	Phaedrus
 Phdr.	urn:cts:greekLit:tlg0059.tlg012	stephanus	227a	279c	Plato	Phaedrus
 Alcibiades 1	urn:cts:greekLit:tlg0059.tlg013	stephanus	103a	135e	Plato	Alcibiades 1
+Alcibiades I	urn:cts:greekLit:tlg0059.tlg013	stephanus	103a	135e	Plato	Alcibiades 1
+First Alcibiades	urn:cts:greekLit:tlg0059.tlg013	stephanus	103a	135e	Plato	Alcibiades 1
+Alc. I	urn:cts:greekLit:tlg0059.tlg013	stephanus	103a	135e	Plato	Alcibiades 1
+Alc. 1	urn:cts:greekLit:tlg0059.tlg013	stephanus	103a	135e	Plato	Alcibiades 1
 Alcibiades 2	urn:cts:greekLit:tlg0059.tlg014	stephanus	138a	151c	Plato	Alcibiades 2
+Alcibiades II	urn:cts:greekLit:tlg0059.tlg014	stephanus	138a	151c	Plato	Alcibiades 2
+Second Alcibiades	urn:cts:greekLit:tlg0059.tlg014	stephanus	138a	151c	Plato	Alcibiades 2
+Alc. II	urn:cts:greekLit:tlg0059.tlg014	stephanus	138a	151c	Plato	Alcibiades 2
+Alc. 2	urn:cts:greekLit:tlg0059.tlg014	stephanus	138a	151c	Plato	Alcibiades 2
 Hipparchus	urn:cts:greekLit:tlg0059.tlg015	stephanus	225a	232c	Plato	Hipparchus
 Lovers	urn:cts:greekLit:tlg0059.tlg016	stephanus	132a	139a	Plato	Lovers
 Theages	urn:cts:greekLit:tlg0059.tlg017	stephanus	121a	131a	Plato	Theages
 Charmides	urn:cts:greekLit:tlg0059.tlg018	stephanus	153a	176d	Plato	Charmides
+Chrm.	urn:cts:greekLit:tlg0059.tlg018	stephanus	153a	176d	Plato	Charmides
 Laches	urn:cts:greekLit:tlg0059.tlg019	stephanus	178a	201c	Plato	Laches
+La.	urn:cts:greekLit:tlg0059.tlg019	stephanus	178a	201c	Plato	Laches
 Lysis	urn:cts:greekLit:tlg0059.tlg020	stephanus	203a	223b	Plato	Lysis
+Ly.	urn:cts:greekLit:tlg0059.tlg020	stephanus	203a	223b	Plato	Lysis
 Euthydemus	urn:cts:greekLit:tlg0059.tlg021	stephanus	271a	307c	Plato	Euthydemus
 Euthd.	urn:cts:greekLit:tlg0059.tlg021	stephanus	271a	307c	Plato	Euthydemus
 Protagoras	urn:cts:greekLit:tlg0059.tlg022	stephanus	309a	362a	Plato	Protagoras
@@ -43,23 +62,35 @@ Grg.	urn:cts:greekLit:tlg0059.tlg023	stephanus	447a	527e	Plato	Gorgias
 Gorg.	urn:cts:greekLit:tlg0059.tlg023	stephanus	447a	527e	Plato	Gorgias
 Meno	urn:cts:greekLit:tlg0059.tlg024	stephanus	70a	100c	Plato	Meno
 Men.	urn:cts:greekLit:tlg0059.tlg024	stephanus	70a	100c	Plato	Meno
+Me.	urn:cts:greekLit:tlg0059.tlg024	stephanus	70a	100c	Plato	Meno
 Greater Hippias	urn:cts:greekLit:tlg0059.tlg025	stephanus	281a	304e	Plato	Greater Hippias
+Hippias Major	urn:cts:greekLit:tlg0059.tlg025	stephanus	281a	304e	Plato	Greater Hippias
+Hp. Ma.	urn:cts:greekLit:tlg0059.tlg025	stephanus	281a	304e	Plato	Greater Hippias
 Lesser Hippias	urn:cts:greekLit:tlg0059.tlg026	stephanus	363a	376c	Plato	Lesser Hippias
+Hippias Minor	urn:cts:greekLit:tlg0059.tlg026	stephanus	363a	376c	Plato	Lesser Hippias
+Hp. Mi.	urn:cts:greekLit:tlg0059.tlg026	stephanus	363a	376c	Plato	Lesser Hippias
 Ion	urn:cts:greekLit:tlg0059.tlg027	stephanus	530a	542b	Plato	Ion
 Menexenus	urn:cts:greekLit:tlg0059.tlg028	stephanus	234a	249e	Plato	Menexenus
+Menex.	urn:cts:greekLit:tlg0059.tlg028	stephanus	234a	249e	Plato	Menexenus
+Mx.	urn:cts:greekLit:tlg0059.tlg028	stephanus	234a	249e	Plato	Menexenus
 Cleitophon	urn:cts:greekLit:tlg0059.tlg029	stephanus	406a	410e	Plato	Cleitophon
 Republic	urn:cts:greekLit:tlg0059.tlg030	stephanus	327a	621d	Plato	Republic
 Rep.	urn:cts:greekLit:tlg0059.tlg030	stephanus	327a	621d	Plato	Republic
 Resp.	urn:cts:greekLit:tlg0059.tlg030	stephanus	327a	621d	Plato	Republic
+R.	urn:cts:greekLit:tlg0059.tlg030	stephanus	327a	621d	Plato	Republic
 Timaeus	urn:cts:greekLit:tlg0059.tlg031	stephanus	17a	92c	Plato	Timaeus
 Ti.	urn:cts:greekLit:tlg0059.tlg031	stephanus	17a	92c	Plato	Timaeus
 Tim.	urn:cts:greekLit:tlg0059.tlg031	stephanus	17a	92c	Plato	Timaeus
 Critias	urn:cts:greekLit:tlg0059.tlg032	stephanus	106a	121c	Plato	Critias
+Criti.	urn:cts:greekLit:tlg0059.tlg032	stephanus	106a	121c	Plato	Critias
 Minos	urn:cts:greekLit:tlg0059.tlg033	stephanus	313a	321d	Plato	Minos
 Laws	urn:cts:greekLit:tlg0059.tlg034	stephanus	624a	969d	Plato	Laws
 Leg.	urn:cts:greekLit:tlg0059.tlg034	stephanus	624a	969d	Plato	Laws
+Lg.	urn:cts:greekLit:tlg0059.tlg034	stephanus	624a	969d	Plato	Laws
 Epinomis	urn:cts:greekLit:tlg0059.tlg035	stephanus	973a	992e	Plato	Epinomis
 Letters	urn:cts:greekLit:tlg0059.tlg036	stephanus	309a	363e	Plato	Letters
+Seventh Letter	urn:cts:greekLit:tlg0059.tlg036	stephanus	309a	363e	Plato	Letters
+Ep.	urn:cts:greekLit:tlg0059.tlg036	stephanus	309a	363e	Plato	Letters
 Eudemian Ethics	urn:cts:greekLit:tlg0086.tlg009	bekker	1214a1	1249b25	Aristotle	Eudemian Ethics
 EE	urn:cts:greekLit:tlg0086.tlg009	bekker	1214a1	1249b25	Aristotle	Eudemian Ethics
 Eth. Eud.	urn:cts:greekLit:tlg0086.tlg009	bekker	1214a1	1249b25	Aristotle	Eudemian Ethics
@@ -70,6 +101,7 @@ Eth. Nic.	urn:cts:greekLit:tlg0086.tlg010	bekker	1094a1	1181b20	Aristotle	Nicoma
 Nic. Eth.	urn:cts:greekLit:tlg0086.tlg010	bekker	1094a1	1181b20	Aristotle	Nicomachean Ethics
 Metaphysics	urn:cts:greekLit:tlg0086.tlg025	bekker	980a21	1093b25	Aristotle	Metaphysics
 Met.	urn:cts:greekLit:tlg0086.tlg025	bekker	980a21	1093b25	Aristotle	Metaphysics
+Meta.	urn:cts:greekLit:tlg0086.tlg025	bekker	980a21	1093b25	Aristotle	Metaphysics
 Metaph.	urn:cts:greekLit:tlg0086.tlg025	bekker	980a21	1093b25	Aristotle	Metaphysics
 Economics	urn:cts:greekLit:tlg0086.tlg029	bekker	1343a1	1353b20	Aristotle	Economics
 Poetics	urn:cts:greekLit:tlg0086.tlg034	bekker	1447a8	1462b15	Aristotle	Poetics
@@ -78,6 +110,72 @@ Politics	urn:cts:greekLit:tlg0086.tlg035	bekker	1252a1	1342b30	Aristotle	Politic
 Pol.	urn:cts:greekLit:tlg0086.tlg035	bekker	1252a1	1342b30	Aristotle	Politics
 Rhetoric	urn:cts:greekLit:tlg0086.tlg038	bekker	1354a1	1420a5	Aristotle	Rhetoric
 Rhet.	urn:cts:greekLit:tlg0086.tlg038	bekker	1354a1	1420a5	Aristotle	Rhetoric
+Categories	-	bekker	1a1	15b33	Aristotle	Categories
+Cat.	-	bekker	1a1	15b33	Aristotle	Categories
+On Interpretation	-	bekker	16a1	24b9	Aristotle	On Interpretation
+De Interpretatione	-	bekker	16a1	24b9	Aristotle	On Interpretation
+De Int.	-	bekker	16a1	24b9	Aristotle	On Interpretation
+Int.	-	bekker	16a1	24b9	Aristotle	On Interpretation
+Prior Analytics	-	bekker	24a10	70b38	Aristotle	Prior Analytics
+APr.	-	bekker	24a10	70b38	Aristotle	Prior Analytics
+An. Pr.	-	bekker	24a10	70b38	Aristotle	Prior Analytics
+Posterior Analytics	-	bekker	71a1	100b17	Aristotle	Posterior Analytics
+APo.	-	bekker	71a1	100b17	Aristotle	Posterior Analytics
+An. Post.	-	bekker	71a1	100b17	Aristotle	Posterior Analytics
+Topics	-	bekker	100a18	164b19	Aristotle	Topics
+Top.	-	bekker	100a18	164b19	Aristotle	Topics
+Sophistical Refutations	-	bekker	164a20	184b8	Aristotle	Sophistical Refutations
+SE	-	bekker	164a20	184b8	Aristotle	Sophistical Refutations
+Soph. El.	-	bekker	164a20	184b8	Aristotle	Sophistical Refutations
+Physics	-	bekker	184a10	267b26	Aristotle	Physics
+Phys.	-	bekker	184a10	267b26	Aristotle	Physics
+Ph.	-	bekker	184a10	267b26	Aristotle	Physics
+On the Heavens	-	bekker	268a1	313b23	Aristotle	On the Heavens
+De Caelo	-	bekker	268a1	313b23	Aristotle	On the Heavens
+Cael.	-	bekker	268a1	313b23	Aristotle	On the Heavens
+On Generation and Corruption	-	bekker	314a1	338b19	Aristotle	On Generation and Corruption
+De Generatione et Corruptione	-	bekker	314a1	338b19	Aristotle	On Generation and Corruption
+GC	-	bekker	314a1	338b19	Aristotle	On Generation and Corruption
+Meteorology	-	bekker	338a20	390b22	Aristotle	Meteorology
+Meteorologica	-	bekker	338a20	390b22	Aristotle	Meteorology
+Mete.	-	bekker	338a20	390b22	Aristotle	Meteorology
+On the Soul	-	bekker	402a1	435b25	Aristotle	On the Soul
+De Anima	-	bekker	402a1	435b25	Aristotle	On the Soul
+DA	-	bekker	402a1	435b25	Aristotle	On the Soul
+De An.	-	bekker	402a1	435b25	Aristotle	On the Soul
+History of Animals	-	bekker	486a5	638b37	Aristotle	History of Animals
+Historia Animalium	-	bekker	486a5	638b37	Aristotle	History of Animals
+HA	-	bekker	486a5	638b37	Aristotle	History of Animals
+Parts of Animals	-	bekker	639a1	697b30	Aristotle	Parts of Animals
+De Partibus Animalium	-	bekker	639a1	697b30	Aristotle	Parts of Animals
+PA	-	bekker	639a1	697b30	Aristotle	Parts of Animals
+Movement of Animals	-	bekker	698a1	704b3	Aristotle	Movement of Animals
+De Motu Animalium	-	bekker	698a1	704b3	Aristotle	Movement of Animals
+MA	-	bekker	698a1	704b3	Aristotle	Movement of Animals
+Generation of Animals	-	bekker	715a1	789b20	Aristotle	Generation of Animals
+De Generatione Animalium	-	bekker	715a1	789b20	Aristotle	Generation of Animals
+GA	-	bekker	715a1	789b20	Aristotle	Generation of Animals
+Sense and Sensibilia	-	bekker	436a1	449b4	Aristotle	Sense and Sensibilia
+De Sensu	-	bekker	436a1	449b4	Aristotle	Sense and Sensibilia
+Sens.	-	bekker	436a1	449b4	Aristotle	Sense and Sensibilia
+On Memory	-	bekker	449b4	453b11	Aristotle	On Memory
+De Memoria	-	bekker	449b4	453b11	Aristotle	On Memory
+Mem.	-	bekker	449b4	453b11	Aristotle	On Memory
+On Sleep	-	bekker	453b11	458a32	Aristotle	On Sleep
+De Somno	-	bekker	453b11	458a32	Aristotle	On Sleep
+Somn.	-	bekker	453b11	458a32	Aristotle	On Sleep
+On Dreams	-	bekker	458a33	462b11	Aristotle	On Dreams
+De Insomniis	-	bekker	458a33	462b11	Aristotle	On Dreams
+Insomn.	-	bekker	458a33	462b11	Aristotle	On Dreams
+On Divination in Sleep	-	bekker	462b12	464b18	Aristotle	On Divination in Sleep
+De Divinatione per Somnum	-	bekker	462b12	464b18	Aristotle	On Divination in Sleep
+Div. Somn.	-	bekker	462b12	464b18	Aristotle	On Divination in Sleep
+On the soul	-	bekker	402a1	435b25	Aristotle	On the Soul
+De anima	-	bekker	402a1	435b25	Aristotle	On the Soul
+De caelo	-	bekker	268a1	313b23	Aristotle	On the Heavens
+On the generation of animals	-	bekker	715a1	789b20	Aristotle	Generation of Animals
+Magna Moralia	-	bekker	1181a24	1213b30	Aristotle	Magna Moralia
+MM	-	bekker	1181a24	1213b30	Aristotle	Magna Moralia
 Critique of Pure Reason	-	krv	A1/B1	A856/B884	Kant	Critique of Pure Reason
 KrV	-	krv	A1/B1	A856/B884	Kant	Critique of Pure Reason
 CPR	-	krv	A1/B1	A856/B884	Kant	Critique of Pure Reason

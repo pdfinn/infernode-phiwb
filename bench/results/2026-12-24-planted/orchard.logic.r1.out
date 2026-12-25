@@ -1,0 +1,17 @@
+# 3 readings by claude-opus-5-5, compared
+orchard.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: orchard.logic.r1 has "∀x (sickens_third(x) → sickens_before_fourth(x))"; orchard.logic.r1.2 and orchard.logic.r1.3 have "sick_old_pear" and "∀x (grafted_old_pear(x) ∧ sick_old_pear → grafted_sick(x))" and "∀x (sickens_third(x) → sickens_before_fourth(x))"; they differ when only "the old pear by the wall is a sick stock", "north_row sickens in its third summer", "north_row was grafted from the old pear by the wall" and "north_row will sicken before the fourth summer comes" are true, which the first allows
+orchard.logic.r1: argue/readings: U1: orchard.logic.r1.2 and orchard.logic.r1.3 take for granted "the old pear by the wall is a sick stock"; orchard.logic.r1 does not
+orchard.logic.r1: argue/answered: U1: answered yes, which keeps orchard.logic.r1.2 and orchard.logic.r1.3, to: Does the text's argument take this for granted, whether or not it says so: "the old pear by the wall is a sick stock"? Answer yes if the author would accept it as part of the argument.
+orchard.logic.r1: argue/readings: U2: orchard.logic.r1.2 and orchard.logic.r1.3 take for granted "for every x, if (x was grafted from the old pear by the wall and the old pear by the wall is a sick stock), then x is a tree grafted from a sick stock"; orchard.logic.r1 does not
+orchard.logic.r1: argue/answered: U2: answered yes, which keeps orchard.logic.r1.2 and orchard.logic.r1.3, to: Does the text's argument take this for granted, whether or not it says so: "for every x, if (x was grafted from the old pear by the wall and the old pear by the wall is a sick stock), then x is a tree grafted from a sick stock"? Answer yes if the author would accept it as part of the argument.
+orchard.logic.r1: argue/verdicts: valid as orchard.logic.r1.2, orchard.logic.r1.3 read it, not as the others do: which reading is right decides the verdict
+orchard.logic.r1: argue/readings-agree 3
+orchard.logic.r1: argue/readings-differ 1
+orchard.logic.r1: argue/verdicts-agree 0
+orchard.logic.r1: argue/mismatches 0
+orchard.logic.r1.2: argue/mismatches 0
+orchard.logic.r1.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: orchard.logic.r1.2
+# argument written to orchard.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+orchard.md:1: argue/assumed: C (S3): follows only by A1, A2 and A3, which the text never states: state it, or argue for it
+orchard.logic.r1: argue/valid 1

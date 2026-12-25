@@ -1,0 +1,31 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+euthydemus-knowing.logic.r3: agree/within pairs=2 agree=10 differ=2
+euthydemus-knowing.logic.r3: agree/across pairs=4 agree=18 differ=6
+euthydemus-knowing.md:9: argue/readings: S5 is read 3 ways: euthydemus-knowing.logic.r3 and euthydemus-knowing.logic.r3.3 have "knowing_s → knowing_a"; euthydemus-knowing.logic.r3.2 has "□(knowing_s → knowing_a)"; they differ when only "you are knowing (in the sense of knowing some things; "knowing" shifts sense)" and "you are knowing (in the sense of knowing all things; "knowing" shifts sense)" are true, which the first allows; euthydemus-knowing.logic.r3.4 has "knowing_a → ¬not_know_some"
+euthydemus-knowing.md:9: argue/modal-ambiguous: S5 is read euthydemus-knowing.logic.r3, euthydemus-knowing.logic.r3.3 and euthydemus-knowing.logic.r3.4 with no modality; euthydemus-knowing.logic.r3.2 as what is necessary or possible: its "must" does not say which it means
+euthydemus-knowing.md:9: argue/answered: S5: answered no, which keeps euthydemus-knowing.logic.r3.2 and euthydemus-knowing.logic.r3.4, to: Suppose "you are knowing (in the sense of knowing some things; "knowing" shifts sense)", "you are knowing (in the sense of knowing all things; "knowing" shifts sense)" and "there are things you do not know" are true and "necessarily, (if you are knowing (in the sense of knowing some things; "knowing" shifts sense), then you are knowing (in the sense of knowing all things; "knowing" shifts sense))" is false. Is S5, "That makes no difference;--and must you not, if you are knowing, know all things?", true then?
+euthydemus-knowing.md:17: argue/readings: the conclusion is read 2 ways: euthydemus-knowing.logic.r3 has "knowing_s ∧ ¬knowing_a"; euthydemus-knowing.logic.r3.2, euthydemus-knowing.logic.r3.3 and euthydemus-knowing.logic.r3.4 have "knowing_s ∧ ¬knowing_s"; they differ when only "you are knowing (in the sense of knowing some things; "knowing" shifts sense)" is true, which the first allows
+euthydemus-knowing.md:17: argue/answered: the conclusion: answered no, which keeps euthydemus-knowing.logic.r3.2, euthydemus-knowing.logic.r3.3 and euthydemus-knowing.logic.r3.4, to: Suppose "you are knowing (in the sense of knowing some things; "knowing" shifts sense)" is true and "you are knowing (in the sense of knowing all things; "knowing" shifts sense)" is false. Is the conclusion, "Still you are not knowing, and you said just now that you were knowing; and therefore you are and are not at the same time, and in reference to the same things.", true then?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r3.2 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r3.3 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:3: argue/unfaithful: euthydemus-knowing.logic.r3.4 P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.logic.r3: argue/verdicts: valid as euthydemus-knowing.logic.r3, euthydemus-knowing.logic.r3.2, euthydemus-knowing.logic.r3.3 read it, not as the others do: which reading is right decides the verdict
+euthydemus-knowing.logic.r3: argue/readings-agree 4
+euthydemus-knowing.logic.r3: argue/readings-differ 2
+euthydemus-knowing.logic.r3: argue/verdicts-agree 0
+euthydemus-knowing.logic.r3: argue/mismatches 1
+euthydemus-knowing.logic.r3.2: argue/mismatches 1
+euthydemus-knowing.logic.r3.3: argue/mismatches 1
+euthydemus-knowing.logic.r3.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: euthydemus-knowing.logic.r3.2
+# argument written to euthydemus-knowing.logic.r3
+euthydemus-knowing.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you know something": is it the sentence P1 came from?
+euthydemus-knowing.md:17: argue/invalid: C (S9): does not follow: when only "you are knowing (in the sense of knowing some things; "knowing" shifts sense)" is true, every premise holds and the conclusion fails
+euthydemus-knowing.md:17: argue/countermodel: C (S9): W = {w0, w1}; R = W × W; w0: knowing_a = F, knowing_s = T; w1: knowing_a = F, knowing_s = F
+euthydemus-knowing.md:17: argue/unlinked: C2 (S9): C2 is the only statement about "you are knowing (in the sense of knowing all things; "knowing" shifts sense)": as written it cannot bear on the conclusion; was the same thing named two ways?
+euthydemus-knowing.md:3: argue/inconsistent: P1 (S2): P1, P2, P3, P4 and P5 cannot all be true: read together, the work's premises and assumptions contradict each other
+euthydemus-knowing.logic.r3: argue/valid 0
+euthydemus-knowing.md:9: argue/defeated: P3 (S5): P3 falls to O1, which nothing answers
+euthydemus-knowing.md:17: argue/defeated: C (S9): C cannot stand: it does not follow from what it rests on, so no reply to the objections can save it
+euthydemus-knowing.logic.r3: argue/survives 0

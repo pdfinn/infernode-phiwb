@@ -1,0 +1,15 @@
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+# name: weighed cost view: wrong just when a cost to later people outweighs a slight gain
+atom	costly(x,y)	x leaves y a bad lot by some measure: fewer resources or harsher conditions than the alternative people would have had, or y worse off than y themselves would have been, or lives not worth living
+P1	-	all x: all y: (costly(x,y) <-> (poorer(x,y) | worse_off(x,y) | !worth_living(y)))
+P2	-	all x: all y: (lives_after(y,x) -> (wrong(x) <-> (costly(x,y) & trivial_gain(x))))
+# why P1: a lot can be bad in three ways, each a cost to those who come later: poorer than the alternative people's, worse than these same people's own alternative, or a life not worth living.
+# why P2: a choice is wrong exactly when the cost it leaves later people is not matched by its gain; this covers the alternative people's lot as well as these people's own, and where the gain is not small next to the cost, even a grave cost has been weighed and answered.
+# gives up: the claim that a wrong choice must leave the later people worse off than they themselves would have been. It seemed true because most wrongs we know have a victim who is set back. But where later people owe their existence to the choice, the wrong lies in the poorer lot left compared with the alternative people, as in c1 and c15.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

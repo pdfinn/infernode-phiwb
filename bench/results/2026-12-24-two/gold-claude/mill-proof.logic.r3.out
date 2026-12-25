@@ -1,0 +1,22 @@
+# 4 readings by claude-opus-5-5, compared
+mill-proof.md:1: argue/readings: S5 is read 2 ways: mill-proof.logic.r3, mill-proof.logic.r3.3 and mill-proof.logic.r3.4 have "desires_own"; mill-proof.logic.r3.2 has nothing from it; they differ when nothing is true, which the second allows
+mill-proof.md:1: argue/answered: S5: answered no, which keeps mill-proof.logic.r3, mill-proof.logic.r3.3 and mill-proof.logic.r3.4, to: Suppose "each person, so far as he believes it attainable, desires his own happiness" is false. Is S5, "No reason can be given why the general happiness is desirable, except that each person, so far as he believes it to be attainable, desires his own happiness.", true then?
+mill-proof.md:1: argue/readings: S6 is read 4 ways: mill-proof.logic.r3 has "own_good → general_good"; mill-proof.logic.r3.2 has "desires_own" and "desires_own → own_good" and "own_good → general_good"; they differ when only "each person, so far as he believes it attainable, desires his own happiness" is true, which the first allows; mill-proof.logic.r3.3 has nothing from it; mill-proof.logic.r3.4 has "desires_own → own_good" and "own_good → general_good"
+mill-proof.md:1: argue/answered: S6: answered no, which keeps mill-proof.logic.r3.2 and mill-proof.logic.r3.4, to: Suppose "each person, so far as he believes it attainable, desires his own happiness" is true and "each person's happiness is a good to that person (desirable in the sense of worthy of desire)" and "the general happiness is a good to the aggregate of all persons" are false. Is S6, "This, however, being a fact, we have not only all the proof which the case admits of, but all which it is possible to require, that happiness is a good: that each person's happiness is a good to that person, and the general happiness, therefore, a good to the aggregate of all persons.", true then?
+mill-proof.md:1: argue/readings: S7 is read 2 ways: mill-proof.logic.r3, mill-proof.logic.r3.2 and mill-proof.logic.r3.4 have "general_good → end_conduct" and "end_conduct → criterion"; mill-proof.logic.r3.3 has nothing from it; they differ when only "the general happiness is a good to the aggregate of all persons" and "happiness is one of the ends of conduct" are true, which the second allows
+mill-proof.md:1: argue/answered: S7: answered no, which keeps mill-proof.logic.r3, mill-proof.logic.r3.2 and mill-proof.logic.r3.4, to: Suppose "the general happiness is a good to the aggregate of all persons" and "happiness is one of the ends of conduct" are true and "happiness is one of the criteria of morality" is false. Is S7, "Happiness has made out its title as one of the ends of conduct, and consequently one of the criteria of morality.", true then?
+mill-proof.logic.r3: argue/verdicts: valid as mill-proof.logic.r3.2, mill-proof.logic.r3.4 read it, not as the others do: which reading is right decides the verdict
+mill-proof.logic.r3: argue/readings-agree 2
+mill-proof.logic.r3: argue/readings-differ 3
+mill-proof.logic.r3: argue/verdicts-agree 0
+mill-proof.logic.r3: argue/mismatches 0
+mill-proof.logic.r3.2: argue/mismatches 0
+mill-proof.logic.r3.3: argue/mismatches 0
+mill-proof.logic.r3.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: mill-proof.logic.r3.4
+# argument written to mill-proof.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+mill-proof.md:1: argue/own-sentence: C2 (S6): needs P3, read from the conclusion's own sentence: check that S6 gives it as its reason and does not conclude it
+mill-proof.md:1: argue/own-sentence: C3 (S6): needs P4, read from the conclusion's own sentence: check that S6 gives it as its reason and does not conclude it
+mill-proof.md:1: argue/own-sentence: C (S7): needs P5 and P6, read from the conclusion's own sentence: check that S7 gives them as its reason and does not conclude them
+mill-proof.md:1: argue/unused-step: C1 (S6): nothing rests on C1, and it is not the conclusion: a step that leads nowhere
+mill-proof.logic.r3: argue/valid 1

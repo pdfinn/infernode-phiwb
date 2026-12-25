@@ -1,0 +1,13 @@
+a1.logic: agree/within pairs=1 agree=2 differ=1
+a1.logic: agree/across pairs=2 agree=5 differ=1
+b1.logic: agree/within pairs=0 agree=0 differ=0
+b1.logic: agree/across pairs=1 agree=3 differ=0
+q1.logic: agree/within pairs=0 agree=0 differ=0
+q1.logic: agree/across pairs=1 agree=3 differ=0
+b1.logic: agree/within pairs=0 agree=0 differ=0
+b1.logic: agree/across pairs=1 agree=3 differ=0
+b1.logic: agree/within pairs=0 agree=0 differ=0
+b1.logic: agree/across pairs=0 agree=0 differ=0
+b1.logic: agree/unknown pairs=1
+usage: phil/agree -d document reading reading ...
+phil/agree: no file none.logic

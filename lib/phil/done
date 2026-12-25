@@ -1,0 +1,14 @@
+# done: what an agent working a problem can close itself.  phil/drive
+# holds phil/agenda's findings to it; what it leaves (a case only models
+# have judged, two judges who differ) is a person's.
+agenda/inconsistent	= 0
+agenda/hinge		= 0
+agenda/unread		= 0
+agenda/misread		= 0
+agenda/unjudged		= 0
+agenda/untested		= 0
+agenda/unprobed		= 0
+agenda/nostory		= 0
+agenda/noposition	= 0
+agenda/nodebate		= 0
+agenda/changed		= 0

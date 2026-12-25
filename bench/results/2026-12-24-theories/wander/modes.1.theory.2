@@ -1,0 +1,21 @@
+atom	s	history and natural science each judge what is true by a standard of their own, and the two standards are different
+atom	c	some judgment that, on a question both address (such as the date of an ancient object), the verdict of one of these ways of understanding should yield to the other's is correct
+atom	n	every such comparative judgment is made under the standard of truth of one of the ways of understanding being compared
+atom	o	there is a standpoint for judging truth that belongs to none of the ways of understanding
+# name: deference ratified from within
+atom	r	on the shared question, the standard of the way that is to yield itself licenses deferring to the other's verdict, so the comparative judgment, though made under one side's standard, is endorsed by the other's
+atom	e	history's own standard ranks evidence by how independent of the testimony it is and how close it stands to the event, and so admits physical traces of the past, such as decay measurements, as evidence that outranks later report
+P1	-	s
+P2	-	n
+P3	-	!o
+P4	-	e -> r
+P5	-	e
+P6	-	r -> c
+# why P1: The historian's testimony-weighing and the scientist's measurement are different tests of truth, and neither collapses into the other.
+# why P2: Every judgment anyone makes is made by some standard, and on a shared question the only standards available are those of the ways being compared.
+# why P3: A standpoint belonging to no way of understanding is one nobody could occupy, so there is none.
+# why P4: A standard that ranks evidence by its independence and proximity, applied to a relic whose physical decay is measured, itself tells the historian to set the late chronicle aside.
+# why P5: Source criticism, history's own method, already prefers independent material evidence over later testimony, and that is why historians accept radiocarbon corrections without feeling defeated.
+# why P6: If the yielding side's own standard calls for deference, then judging that it should yield begs no question against it, so the judgment is correct.
+# gives up: P4 of the puzzle, that a comparative verdict made under one side's standard cannot be correct between two different standards. It seemed true because such a verdict looks question-begging when the other side's standard is imposed on the losing side. But question-begging needs the losing side to reject the standard that decides. Where the losing side's own standard ratifies the deference (r), the verdict is made within one way of understanding and still binds the other. So difference of standards (s) and the absence of a neutral standpoint (!o) are both compatible with correct cross-way verdicts (c). The theory also settles an unput case: where the yielding side's standard does not license deference, for example science judging the meaning a culture gave a relic, no comparative verdict is shown correct, and the question stays with its own way.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

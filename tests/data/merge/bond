@@ -1,0 +1,6 @@
+atom	bond(x,y)	x is under a bond to y
+# name: bonds
+P1	-	all x: all y: (lent(y,x) -> (bond(x,y) <-> !released(y,x)))
+P2	-	all x: all y: (vowed(x,y) -> (bond(x,y) <-> !released_2(x,y)))
+P3	-	all x: all y: (must_return(x,y) <-> bond(x,y))
+P4	-	all x: all y: (held(x,y) <-> bond(x,y))

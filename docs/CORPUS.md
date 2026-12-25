@@ -703,6 +703,11 @@ year of permissions code.
 there is decided outside the tool. Three readings from three different
 models, or an attacker and a defender in `contest` that cannot share
 blind spots because they are not the same model, with no tool knowing.
+Built: `/mnt/reader` holds the readers' model service, or a directory of
+them that `phil/read -k` and `phil/argue -k` take in turn, each bound
+over `/mnt/llm` in its reader's own name space; and `phil/drive`'s
+objector is a session of the harness at `/mnt/objector`, if there is
+one, which keeps the model it was started with.
 
 **Provenance enforced.** Every model call and every write goes through
 the audit log, so the corpus's history is a record the tools did not

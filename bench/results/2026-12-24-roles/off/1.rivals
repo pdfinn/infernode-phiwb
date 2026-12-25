@@ -1,0 +1,13 @@
+off/1.theory.1: rival/alike: off/1.theory.2: they allow the same cases: the puzzle cannot tell them apart
+off/1.theory.1: rival/differs: off/1.theory.3: it allows, and the other does not, the case where fails(a) true and released(a,b), helpless(c), can_waive(c), waived(a,c), wrongs(a,c) false; the other allows, and it does not, the case where fails(a), helpless(c), waived(a,c) true and released(a,b), can_waive(c), wrongs(a,c) false
+off/1.theory.2: rival/differs: off/1.theory.3: it allows, and the other does not, the case where fails(a) true and released(a,b), helpless(c), can_waive(c), waived(a,c), wrongs(a,c) false; the other allows, and it does not, the case where fails(a), helpless(c), waived(a,c) true and released(a,b), can_waive(c), wrongs(a,c) false
+off/1.theory.1: rival/differs: off/1.theory.other: it allows, and the other does not, the case where fails(a) true and released(a,b), helpless(c), can_waive(c), waived(a,c), wrongs(a,c) false; the other allows, and it does not, the case where fails(a), waived(a,c), wrongs(a,c) true and released(a,b), helpless(c), can_waive(c) false
+off/1.theory.2: rival/differs: off/1.theory.other: it allows, and the other does not, the case where fails(a) true and released(a,b), helpless(c), can_waive(c), waived(a,c), wrongs(a,c) false; the other allows, and it does not, the case where fails(a), waived(a,c), wrongs(a,c) true and released(a,b), helpless(c), can_waive(c) false
+off/1.theory.3: rival/differs: off/1.theory.other: it allows, and the other does not, the case where fails(a), waived(a,c) true and released(a,b), helpless(c), can_waive(c), wrongs(a,c) false; the other allows, and it does not, the case where fails(a), waived(a,c), wrongs(a,c) true and released(a,b), helpless(c), can_waive(c) false
+rival/theories 4
+rival/kinds 3
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 5

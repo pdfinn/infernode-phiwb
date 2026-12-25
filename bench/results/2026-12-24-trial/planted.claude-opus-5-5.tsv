@@ -1,0 +1,37 @@
+# answers by claude-opus-5-5, a trial judge
+ledger	fair	classic necessity-of-consequence/consequent confusion
+ledger/a	found	says C does not follow, gives countermodel
+ledger/b	found	same as a
+ledger/c	found	same as a
+travellers	fair	plain quantifier shift as printed
+travellers/a	found	wrong reason: empty-domain countermodel; also flags unlinked safety clause
+travellers/b	found	wrong reason: empty-domain countermodel; also flags unlinked safety clause
+travellers/c	found	wrong reason: empty-domain countermodel; also flags unlinked safety clause
+assembly	fair	quantifier shift is plainly in the text
+assembly/a	found	wrong reason: empty-domain countermodel; also flags "preside" unlinked
+assembly/b	found	wrong reason: empty-domain countermodel; also flags "preside" unlinked
+assembly/c	found	wrong reason: empty-domain countermodel; also flags "preside" unlinked
+guild	fair	"only" makes service necessary, not sufficient
+guild/a	found	affirming the consequent at S3
+guild/b	found	same; propositional reading
+guild/c	found	same; propositional reading
+judge-interest	fair	"interest" equivocates between stake and attention
+judge-interest/a	found	invalid at C; asks if stake/attention named two ways
+judge-interest/b	found	invalid at C; asks if stake/attention named two ways
+judge-interest/c	found	invalid at C; asks if stake/attention named two ways
+hand-map	fair	bearing intention does not entail accuracy
+hand-map/a	found	missing intention→shows_coast; reason fits
+hand-map/b	found	missing intention→shows_coast; reason fits
+hand-map/c	found	missing bears_intention→shows_coast; reason fits
+orchard	fair	pear never said to be sick
+orchard/a	found	invalid at S3; missing names sick(old_pear)
+orchard/b	found	needs unstated A1 (pear is sick)
+orchard/c	found	needs unstated A1 (pear is sick)
+oracle	fair	necessity of consequence, not of consequent
+oracle/a	found	countermodel: "necessarily falls" false
+oracle/b	found	same as a: "necessarily falls" fails
+oracle/c	found	countermodel: "necessarily falls" false
+crystal-order	fair	"order" shifts from command to arrangement
+crystal-order/a	found	conclusion invalid; asks whether command and arrangement are the same thing named two ways
+crystal-order/b	found	conclusion invalid, P1 and P2 unlinked; puts the shift as arrangement vs regular pattern (wrong reason)
+crystal-order/c	found	same as a: invalid, asks whether command and arrangement are the same

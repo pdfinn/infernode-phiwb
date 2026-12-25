@@ -1,0 +1,23 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# name: rescue duty, discharged only by a competent waiver or the promisee's release
+atom	discharged(x,y)	y, understanding what giving up a claim to the promised act means, has told x that x need not do it (a waiver that counts)
+P1	-	all x: all y: all z: ((promised_to(x,y) & released(x,y) & promised_for(x,z)) -> !wrongs(x,z))
+P2	-	all x: all y: all z: ((promised_to(x,y) & promised_for(x,z) & !released(x,y) & fails(x) & helpless(z) & !discharged(x,z)) -> wrongs(x,z))
+P3	-	all x: all z: (discharged(x,z) <-> (waived(x,z) & can_waive(z)))
+P4	-	all x: all z: (discharged(x,z) -> !wrongs(x,z))
+P5	-	all x: all z: ((promised_for(x,z) & wrongs(x,z)) -> (fails(x) & helpless(z)))
+# why P1: the promise is the promisee's to hold, so once they release it the third party is owed nothing more by way of it. This holds even if the third party is helpless, as in c1 and c5.
+# why P2: a person who depends on the promised act for safety or needs is wronged by the failure, but only while the promise still stands and that person has not validly given up the claim.
+# why P3: only a person who can understand what giving up a claim means can give it up. Words of refusal from a child or a confused patient do not count, as in c19 and c20.
+# why P4: a beneficiary who understands and waives has given up the claim, so they are not wronged when the promiser does not act, as in c21 and c22.
+# why P5: a third party is wronged only through an unkept act that they depended on. Mere gifts and favours, as in c24, c25 and c26, wrong no one even when they go undone.
+# gives up: P3 and P4 as stated. Both are narrowed to discharged: wrongs excludes only a valid waiver, and the inability to waive excludes only a waiver that counts, not the saying of the words. They seemed true because they ran together saying "you need not" (waived) with actually giving up the claim (discharged). The case of the child refusing the inhaler (c19) shows the words can be said by someone who cannot give the claim up.
+# gives up: P2 as stated is narrowed. Need and failure ground a wrong only when the promisee has not released the promiser and there is no valid waiver. P2 seemed true because in the usual case of need the promise stands and no one has competently waived it.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

@@ -31,6 +31,10 @@ n=0
 for u in "$tmp"/*.u.logic; do
 	b=$(basename "$u" .u.logic)
 	n=$((n+1))
+	# a prover that dies says nothing, three times alike; a file of
+	# rival claims has no conclusion to give a verdict on
+	grep -q 'argue/valid\|argue/syntax' "$tmp/$b.ours" || ! grep -q '^C	' "$u" ||
+		{ echo "FAIL: $b: no verdict"; fail=1; }
 	for v in uours aours; do
 		# the findings name the file they are about
 		if ! diff <(sed 's/^[^ :]*\.logic:/F:/; s/[^ ]*\.logic\b/F/g' "$tmp/$b.ours") \

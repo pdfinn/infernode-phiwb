@@ -1,0 +1,13 @@
+# puzzle: Can breaking a promise to someone now dead wrong them, if wronging needs a victim with something at stake when the wrong is done?
+atom	w	Breaking a deathbed promise after the promisee has died wrongs the dead promisee themself.
+atom	i	Some interest of the dead promisee is set back at the time the promise is broken.
+atom	s	The dead promisee exists as a subject at the time the promise is broken.
+P1	-	w
+P2	-	w -> i
+P3	-	i -> s
+P4	-	!s
+# why P1: Nearly everyone thinks it is the friend who is let down when a deathbed promise is broken, not just the survivors or society.
+# why P2: To wrong someone is more than doing something regrettable: something of theirs must be set back by what we do.
+# why P3: If interests are set back at a time, someone must be there at that time to have them; an interest with no bearer is not an interest.
+# why P4: Once a person has died, they do not go on existing as a subject, though their body, records and memory remain.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=fdbb40d41693 date=2026-12-24 confined=namespace net=none

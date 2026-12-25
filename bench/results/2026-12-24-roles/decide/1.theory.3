@@ -1,0 +1,20 @@
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+# name: the directive binds only against imposition
+atom	imposed(x,y)	giving y to x would be forced on her: x does not now ask for y, and y would cause x considerable pain or distress
+P1	-	all x: all y: (imposed(x,y) <-> (!asks_for(x,y) & distressing(y,x)))
+P2	-	all x: all y: ((needs(x,y) & !imposed(x,y)) -> !withheld(x,y))
+P3	-	all x: all y: ((imposed(x,y) & refused_earlier(x,y)) -> withheld(x,y))
+P4	-	all x: all y: ((imposed(x,y) & !enjoys(x)) -> withheld(x,y))
+P5	-	all x: all y: ((needs(x,y) & imposed(x,y) & !refused_earlier(x,y) & enjoys(x)) -> !withheld(x,y))
+# why P1: a treatment is forced on a person when she does not ask for it and it would hurt or frighten her; a present request, or a treatment that costs her nothing, is not forced on her.
+# why P2: a needed cure that is not forced on her is owed to her, whatever she once wrote, because the person who is here now neither resists it nor is harmed by it.
+# why P3: when treatment would be forced on her, her competent refusal decides; the directive's proper work is to forbid imposing on her what she once rejected.
+# why P4: when treatment would be forced on someone who no longer finds her life good, the burden is not outweighed, and the one who decides should withhold it.
+# why P5: with no directive and a life she enjoys, the life the treatment preserves is worth the burden of a forced treatment, so it should not be withheld.
+# gives up: the first claim, that a clear directive always requires withholding, is narrowed to cases where treatment would be forced on her. It seemed true because the directive is in fact decisive in the cases its author pictured, which are cases of imposing unwanted and burdensome care. It does not reach a cure that she now asks for, or one that costs her nothing, because then nothing is imposed on her for the directive to forbid. The second claim is kept in a stronger form: a present request alone, even without enjoyment, rules out withholding a needed treatment.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

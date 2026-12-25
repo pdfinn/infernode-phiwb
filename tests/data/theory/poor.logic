@@ -1,0 +1,9 @@
+atom	night	finished at night
+atom	made	made by hand
+atom	enva	it is enva
+atom	salt	salt is put on it
+atom	carried	it is carried back
+atom	aura	it has an aura
+P1	-	salt <-> night
+P2	-	!night -> !salt
+P3	-	aura -> night

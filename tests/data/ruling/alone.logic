@@ -1,0 +1,12 @@
+# question: when is a gift too small?
+atom	cheap	the gift is too small for the occasion
+atom	late	it came late
+atom	mean	giving it was mean
+# judged: mean
+P1	-	late -> mean
+# case c1: a gift
+# case c2: a gift
+# case c3: a gift
+# case c4: a gift
+# case c5: a gift
+# case c6: a gift

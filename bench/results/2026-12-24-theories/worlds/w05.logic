@@ -1,0 +1,11 @@
+atom	given	the thing was given away
+atom	night	the thing was finished at night
+atom	made	the thing was made by hand
+atom	broken	the thing has been broken
+atom	enos	the thing is enos, as the Neborfi say
+atom	shown	it is shown at the feast
+atom	carried	it is carried back
+P1	-	enos <-> carried
+P2	-	!night -> !enos
+P3	-	enos <-> shown
+P4	-	!broken -> enos

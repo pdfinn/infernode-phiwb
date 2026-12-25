@@ -1,0 +1,11 @@
+# two assumptions left out; and a premise left out, which is a finding and not a slip
+atom	a	a holds
+atom	b	b holds
+atom	c	c holds
+atom	d	d holds
+P1	S1	a
+P2	S2	c -> d
+C1	S3	c	from P1
+A1	-	a -> b
+A2	-	b -> c
+C	S4	d	from C1

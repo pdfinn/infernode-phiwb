@@ -1,0 +1,28 @@
+# 4 readings by claude-opus-5-5, compared
+phaedo-opposites.md:37: argue/readings: S23 is read 2 ways: phaedo-opposites.logic.r3 has "life_death_opposed → living_from_dead ∧ dead_from_living"; phaedo-opposites.logic.r3.2, phaedo-opposites.logic.r3.3 and phaedo-opposites.logic.r3.4 have "opposites_generated_from_opposites ∧ life_death_opposed → living_from_dead ∧ dead_from_living"; they differ when only "death is the opposite of (opposed to) life" and "the living are generated from the dead" are true, which the second allows
+phaedo-opposites.md:37: argue/answered: S23: answered no, which keeps phaedo-opposites.logic.r3, to: Suppose "death is the opposite of (opposed to) life" and "the living are generated from the dead" are true and "all things which have opposites are generated out of their opposites" and "the dead are generated from the living" are false. Is S23, "And these, if they are opposites, are generated the one from the other, and have there their two intermediate processes also?", true then?
+phaedo-opposites.md:55: argue/readings: S36 is read 2 ways: phaedo-opposites.logic.r3, phaedo-opposites.logic.r3.3 and phaedo-opposites.logic.r3.4 have nothing from it; phaedo-opposites.logic.r3.2 has "dead_from_living"; they differ when nothing is true, which the first allows
+phaedo-opposites.md:55: argue/answered: S36: answered no, which keeps phaedo-opposites.logic.r3.2, to: Suppose "the dead are generated from the living" is false. Is S36, "The dead.", true then?
+phaedo-opposites.md:59: argue/readings: S38 is read 2 ways: phaedo-opposites.logic.r3 has "living_from_dead"; phaedo-opposites.logic.r3.2, phaedo-opposites.logic.r3.3 and phaedo-opposites.logic.r3.4 have nothing from it; they differ when nothing is true, which the second allows
+phaedo-opposites.md:59: argue/answered: S38: answered no, which keeps phaedo-opposites.logic.r3, to: Suppose "the living are generated from the dead" is false. Is S38, "I can only say in answer--the living.", true then?
+phaedo-opposites.logic.r3: argue/readings: what the text leaves unstated is read 2 ways: phaedo-opposites.logic.r3 has "living_from_dead → souls_below"; phaedo-opposites.logic.r3.2, phaedo-opposites.logic.r3.3 and phaedo-opposites.logic.r3.4 have nothing from it; they differ when only "the living are generated from the dead" is true, which the second allows
+phaedo-opposites.logic.r3: argue/readings: U1: phaedo-opposites.logic.r3 takes for granted "if the living are generated from the dead, then our souls exist in the world below"; phaedo-opposites.logic.r3.2, phaedo-opposites.logic.r3.3 and phaedo-opposites.logic.r3.4 do not
+phaedo-opposites.logic.r3: argue/answered: U1: answered yes, which keeps phaedo-opposites.logic.r3, to: Does the text's argument take this for granted, whether or not it says so: "if the living are generated from the dead, then our souls exist in the world below"? Answer yes if the author would accept it as part of the argument.
+phaedo-opposites.md:45: argue/negation: phaedo-opposites.logic.r3 P3 (S31): the sentence says "not", but P3 denies nothing it speaks of: it reads "death is the opposite of (opposed to) life"
+phaedo-opposites.md:45: argue/negation: phaedo-opposites.logic.r3.2 P2 (S31): the sentence says "not", but P2 denies nothing it speaks of: it reads "death is the opposite of (opposed to) life"
+phaedo-opposites.md:45: argue/negation: phaedo-opposites.logic.r3.3 P3 (S31): the sentence says "not", but P3 denies nothing it speaks of: it reads "death is the opposite of (opposed to) life"
+phaedo-opposites.md:45: argue/negation: phaedo-opposites.logic.r3.4 P2 (S31): the sentence says "not", but P2 denies nothing it speaks of: it reads "death is the opposite of (opposed to) life"
+phaedo-opposites.logic.r3: argue/verdicts: valid as phaedo-opposites.logic.r3 reads it, not as the others do: which reading is right decides the verdict
+phaedo-opposites.logic.r3: argue/readings-agree 3
+phaedo-opposites.logic.r3: argue/readings-differ 4
+phaedo-opposites.logic.r3: argue/verdicts-agree 0
+phaedo-opposites.logic.r3: argue/answers-split: no reading agrees with all 4 answers (phaedo-opposites.logic.r3 3, phaedo-opposites.logic.r3.2 1, phaedo-opposites.logic.r3.3 0, phaedo-opposites.logic.r3.4 0 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+phaedo-opposites.logic.r3: argue/mismatches 1
+phaedo-opposites.logic.r3.2: argue/mismatches 1
+phaedo-opposites.logic.r3.3: argue/mismatches 1
+phaedo-opposites.logic.r3.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: phaedo-opposites.logic.r3
+# argument written to phaedo-opposites.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+phaedo-opposites.md:45: argue/negation: P3 (S31): the sentence says "not", but P3 denies nothing it speaks of: it reads "death is the opposite of (opposed to) life"
+phaedo-opposites.md:65: argue/assumed: C (S41): follows only by A1, which the text never states: state it, or argue for it
+phaedo-opposites.logic.r3: argue/valid 1

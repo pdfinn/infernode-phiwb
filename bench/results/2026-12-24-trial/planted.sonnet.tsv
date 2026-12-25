@@ -1,0 +1,37 @@
+# answers by sonnet, a trial judge
+ledger	fair	Classic necessity-of-consequence vs consequent fallacy
+ledger/a	found	Says conclusion doesn't follow; modal countermodel
+ledger/b	found	Same as a; conclusion doesn't follow
+ledger/c	found	Same as a; conclusion doesn't follow
+travellers	fair	Classic quantifier shift; S2 asserts it as printed.
+travellers/a	found	Says it doesn't follow, though by empty-domain countermodel (wrong reason)
+travellers/b	found	Says it doesn't follow, though by empty-domain countermodel (wrong reason)
+travellers/c	found	Says it doesn't follow, though by empty-domain countermodel (wrong reason)
+assembly	fair	Quantifier shift is a real fault in S1 to S2
+assembly/a	found	Says C doesn't follow; wrong reason (empty case)
+assembly/b	found	Says C doesn't follow; wrong reason (empty case)
+assembly/c	found	Says C doesn't follow; wrong reason (empty case)
+guild	fair	S1 "only" makes service necessary; S3 affirms consequent
+guild/a	found	says affirming consequent; step doesn't follow
+guild/b	found	says affirming consequent; step doesn't follow
+guild/c	found	says affirming consequent; step doesn't follow
+judge-interest	fair	equivocation on "interest" is real
+judge-interest/a	found	wrong reason; also asks if same thing named two ways
+judge-interest/b	found	wrong reason; says conclusion doesn't follow
+judge-interest/c	found	wrong reason; notes stake vs attention but objects to the step
+hand-map	fair	Bearing intention doesn't entail showing truly; gap is real
+hand-map/a	found	Says conclusion doesn't follow; needs intention→shows_coast
+hand-map/b	found	Same: invalid, countermodel, missing bridge premise
+hand-map/c	found	Same: invalid, countermodel, missing bridge premise
+orchard	fair	missing premise is real
+orchard/a	found	lists sick(old_pear) among missing
+orchard/b	found	A1: pear is sick stock
+orchard/c	found	A1: pear is sick stock
+oracle	fair	S1 gives necessity of the conditional only, not of the consequent
+oracle/a	found	says "necessarily falls" doesn't follow; countermodel
+oracle/b	found	same as a
+oracle/c	found	same objection; different added premise
+crystal-order	fair	"order" shifts from command to arrangement
+crystal-order/a	found	conclusion doesn't follow; command vs arrangement
+crystal-order/b	found	different senses; needs arranged(crystals) bridge
+crystal-order/c	found	command vs arrangement; bridge missing

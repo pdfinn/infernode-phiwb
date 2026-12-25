@@ -1,0 +1,26 @@
+# the argument of descartes-real-distinction.md as claude-opus-5-5 read it: check that it says what the text says
+# the argument of descartes-real-distinction.md as claude-opus-5-5 read it: check that it says what the text says
+logic	s5
+atom	have_body	I have a body
+atom	world_exists	there is a world or any place in which I might be
+atom	i_exist	I am, that is, I exist
+atom	i_think	I think (doubt of the truth of other things)
+atom	reason_believe_exist	I would have reason to believe that I existed
+atom	essence_thinking	I am a substance whose whole essence or nature consists only in thinking
+atom	needs_no_body	that I may exist, I have need of no place nor depend on any material thing
+atom	mind_distinct	the mind by which I am what I am is wholly distinct from the body
+# "could suppose" is read as conceivability, written as possibility <>
+P1	S1	◇(¬have_body ∧ ¬world_exists)
+# "I could not suppose that I was not" read as: it is not possible that I do not exist
+P2	S1	¬◇¬i_exist
+# "it most clearly and certainly followed" read as necessity of the conditional; could also be read i_think -> []i_exist
+P3	S1	□(i_think → i_exist)
+P4	S1	¬i_think → ¬reason_believe_exist
+# The step from these observations to the conclusion is not spelled out; the text plainly relies on the inference below
+A1	-	◇(¬have_body ∧ ¬world_exists) ∧ ¬◇¬i_exist ∧ □(i_think → i_exist) ∧ (¬i_think → ¬reason_believe_exist) → essence_thinking
+C1	S1	essence_thinking	from P1 P2 P3 P4 A1
+A2	-	essence_thinking ∧ ◇(¬have_body ∧ ¬world_exists) → needs_no_body
+C2	S1	needs_no_body	from C1 P1 A2
+A3	-	needs_no_body → mind_distinct
+C	S1	mind_distinct	from C2 A3
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

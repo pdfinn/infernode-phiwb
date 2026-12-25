@@ -1,0 +1,25 @@
+# the argument of aquinas-second-way.md as claude-opus-5-5 read it: check that it says what the text says
+# the argument of aquinas-second-way.md as claude-opus-5-5 read it: check that it says what the text says
+logic	s5
+atom	order	in the world of sense there is an order of efficient causes
+atom	self_cause	some thing is the efficient cause of itself
+atom	prior_self	a thing is prior to itself
+atom	infinite	in efficient causes it is possible to go on to infinity
+atom	first	there is a first efficient cause
+atom	intermediate	there is an intermediate efficient cause
+atom	ultimate	there is an ultimate effect (ultimate cause)
+P1	S2	order	kind empirical
+P2	S3	□(self_cause → prior_self)
+P3	S3	□¬prior_self
+P4	S3	¬◇self_cause
+P5	S4	order → (first → intermediate) ∧ (intermediate → ultimate)
+P6	S5	(¬first → ¬intermediate) ∧ (¬intermediate → ¬ultimate)
+C1	S6	¬first → ¬ultimate ∧ ¬intermediate	from P6
+P7	S7	infinite → ¬first
+P8	S7	ultimate ∧ intermediate	kind empirical
+C2	S7	¬infinite	from P7 C1 P8
+C	S8	first	from C1 P8
+# S3's impossibility is read as necessity of the negation; "plainly false" in S7 read as asserting ultimate & intermediate.
+# "necessary to admit" read as the argument's conclusion that a first cause exists, not as []first.
+# "everyone gives the name of God" is a naming remark, not used in the inference.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -1,6 +1,6 @@
 .TH PHIL 1
 .SH NAME
-phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon \- the Philosopher's Workbench, \(*fwb
+phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses, scope, readable, corpus, tree, audit, skeleton, shape, align, canon, quote, texts, tei, cite, mend \- the Philosopher's Workbench, \(*fwb
 .SH SYNOPSIS
 .B run philns
 [
@@ -174,6 +174,192 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I document
 .I reading ...
 .br
+.B phil/vary
+[
+.B -m
+.I model
+] [
+.B -w
+] [
+.B -a
+.I rulings
+|
+.B -x
+.I combinations
+]
+.B -o
+.I question puzzle
+.br
+.B phil/varied
+[
+.B -w
+]
+.I question
+.br
+.B phil/cast
+.I question
+.br
+.B phil/poll
+[
+.B -k
+.I judges
+] [
+.B -m
+.I model
+]
+.I question
+.br
+.B phil/poll -a
+.I atom question verdicts
+.br
+.B phil/rulings
+.B -o
+.I rulings question verdicts
+.br
+.B phil/refine
+[
+.B -m
+.I model
+]
+.B -o
+.I refined question verdicts
+.br
+.B phil/ballot
+[
+.B -j
+.I name
+]
+.I question
+[
+.I sheet
+]
+.br
+.B phil/brief
+[
+.B -s
+]
+.I question rulings
+.br
+.B phil/entails
+.I questions logicfile
+.br
+.B phil/theorize
+[
+.B -1
+] [
+.B -n
+.I builders
+] [
+.B -m
+.I model
+] [
+.B -r
+.I rulings
+] [
+.B -a
+.I held ...
+]
+.B -o
+.I out puzzle.md puzzle.logic
+.br
+.B phil/weigh
+[
+.B -f
+] [
+.B -r
+.I rulings
+] [
+.B -n
+.I held
+]
+.I puzzle theory ...
+.br
+.B phil/rival
+[
+.B -a
+.I atoms
+]
+.I puzzle theory theory ...
+.br
+.B phil/crucial
+[
+.B -r
+.I rulings
+]
+.I question theory theory ...
+.br
+.B phil/merge
+.B -o
+.I out question rulings question rulings ...
+.br
+.B phil/carry
+[
+.B -m
+.I model
+] [
+.B -x
+.I judged ...
+]
+.B -o
+.I out theory question
+.br
+.B phil/carried
+.I theory question links
+.br
+.B phil/worded
+.I logicfile
+.br
+.B phil/rules
+[
+.B -d
+|
+.B -t
+] [
+.B -n
+.I count
+]
+.I question rulings
+.br
+.B phil/trial
+[
+.B -m
+.I model
+] [
+.B -s
+.I combinations
+]
+.B -o
+.I new question rulings theory theory ...
+.br
+.B phil/puzzled
+[
+.B -f
+]
+.I logicfile
+.br
+.B phil/wander
+[
+.B -r
+.I rounds
+] [
+.B -n
+.I builders
+] [
+.B -t
+.I trials
+] [
+.B -m
+.I model
+] [
+.B -b
+] [
+.B -c
+] [
+.B -w
+]
+.B -o
+.I dir subject
+.br
 .B phil/senses
 [
 .B -x
@@ -239,6 +425,16 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .B phil/shape
 .I logicfile ...
 .br
+.B phil/mend
+.I logicfile
+[
+.I findings
+]
+.br
+.B phil/agree
+.B -d
+.I document reading reading ...
+.br
 .B phil/align
 [
 .B -w
@@ -254,6 +450,51 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I file ...
 ]
 .br
+.B phil/quote
+[
+.B -x
+] [
+.B -n
+.I words
+] [
+.B -d
+.I editions
+] [
+.B -e
+.I edition ...
+] [
+.I file ...
+]
+.br
+.B phil/texts
+[
+.B -b
+.I base
+] [
+.B -d
+.I editions
+] [
+.I work ...
+]
+.br
+.B phil/tei
+[
+.I file
+]
+.br
+.B phil/cite
+[
+.B -px
+] [
+.B -s
+.I sources
+] [
+.B -w
+.I web
+] [
+.I file ...
+]
+.br
 .B phil/audit
 [
 .B -h
@@ -262,6 +503,49 @@ phil, argue, claims, says, kind, prove, join, map, tableau, read, settle, senses
 .I chain
 ]
 .I file ...
+.br
+.B phil/prove
+.B -k
+.I case
+.I logicfile
+[
+.I document
+]
+.br
+.B phil/cases
+[
+.B -v
+]
+.I dir
+.br
+.B phil/ledger
+.I dir
+.br
+.B phil/agenda
+.I dir
+.br
+.B phil/judge
+[
+.B -m
+.I model
+]
+.I dir id
+.br
+.B phil/drive
+[
+.B -n
+.I rounds
+] [
+.B -o
+.I every
+] [
+.B -p
+.I policy
+]
+.I dir
+[
+.I task ...
+]
 .SH DESCRIPTION
 These commands read an argument and decide what follows from it.
 A language model writes a document's argument down as a logic file;
@@ -301,11 +585,20 @@ and this manual as
 The workbench reads prose through the Writer's Workbench: its sentence
 numbering
 .RI ( wwb/sentences ),
-and its prose library; and reaches a model through InferNode's
-.IR ask (1),
-with
-.B $llm
-to choose one.
+and its prose library; and reaches a model only through the files at
+.B /mnt/llm
+.RI ( llmsrv (4),
+or a model mounted there): a session opened with
+.BR new ,
+the instructions written to its
+.BR system ,
+the text to its
+.BR ask ,
+the answer read back from
+.BR ask ,
+and the session closed
+.RB ( /lib/phil/llm
+opens one).
 If
 .B /dis/wwb
 is not in the name space,
@@ -486,11 +779,36 @@ is an empty directory too: the model is reached through
 whose server
 .RI ( llmsrv )
 makes the call from its own name space with its own key.
-A reader that is a host command
-.RB ( $llm
-beginning
-.BR os )
-runs outside InferNode's name space and is not confined by it.
+.IP
+Which model reads is what is mounted.  With a model service at
+.B /mnt/reader
+the readers use it and not
+.BR /mnt/llm 's;
+with a directory of services there,
+.BI /mnt/reader/ name\fR,
+they take them in turn by name, the first reader the first, and round
+again, so that readings are not all samples of one model.
+Each is bound over
+.B /mnt/llm
+in its reader's name space, where no other can be seen.  A reading sent
+back goes to the model that wrote it.
+.B -m
+names the model for
+.BR /mnt/llm ;
+a service at
+.B /mnt/reader
+reads with the one it was started with
+.RB ( "llmsrv -m /mnt/reader/a -M" " model" ).
+.I Argue
+and
+.I claims
+read so too, and what
+.I argue
+or
+.I settle
+asks about the readings it asks at
+.BR /mnt/llm .
+.IP
 Each reading's first line is
 .BI # " header"
 .RB ( -H ),
@@ -501,10 +819,10 @@ words, as
 writes them: who read it
 .RB ( model ),
 asked how
-.RB ( "ask -s" :
-.BR temperature ,
+.RB ( temperature ,
 .BR maxtokens ,
-.BR thinking ),
+.BR thinking ,
+read from the session's files),
 with which instructions
 .RB ( prompt ,
 and
@@ -512,14 +830,9 @@ and
 the first twelve digits of their SHA-1), when
 .RB ( date ),
 how confined
-.RB ( confined=namespace ,
-or
-.B none
-for a host command) and with what network
-.RB ( net=none ,
-or
-.B host
-for a host command).
+.RB ( confined=namespace )
+and with what network
+.RB ( net=none ).
 A value with a blank in it is quoted as
 .IR sh (1)
 quotes it.
@@ -596,6 +909,346 @@ does, and is not run by
 The answers are kept in
 .IB logicfile .senses ,
 with the model, the instructions' hash and the date.
+.TP
+.B phil/vary
+The question behind a
+.IR puzzle ,
+in general terms: a logic file of atoms, one of them what is to be judged
+.RB ( "# judged: name" )
+and the rest facts a case has or lacks, the puzzle's claims, and
+sixteen cases
+.RB ( "# case c1: ..." ).
+With
+.B -a
+the same question with new cases, of combinations that have no ruling first.
+With
+.B -w
+the question has roles in it: atoms of individuals, who is in every case
+.RB ( "# who p: the promise" ),
+what holds of them in all
+.RB ( "# given: made_to(p,a)" ),
+and which atoms are asked of whom
+.RB ( "# ask: released(p,a)" ),
+so that a theory of every one can be held to what is judged of one.
+With
+.B -x
+the cases are of the combinations of facts that a file lists, as
+.I crucial
+prints them.
+.TP
+.B phil/varied
+Whether a file is such a question; the checker for
+.IR vary .
+With
+.BR -w ,
+one without roles is at fault.
+.TP
+.B phil/cast
+A question with roles, as its judges are asked it: a plain atom for each thing asked,
+the roles in words in what it stands for.
+A question without roles is printed as it is.
+.IR Poll ,
+.IR rulings ,
+.IR ballot ,
+.I refine
+and
+.I vary
+read a question through it.
+.TP
+.B phil/poll
+Each case judged by each model at
+.B /mnt/judge
+(with none there, the one at
+.BR /mnt/llm ).
+A judge sees one case, and not the claims, the other cases, any theory or
+what the question is thought to turn on; whether each fact holds is asked
+apart.
+A line a judge a case: the case, the judge, the atoms it says hold
+and
+.RB ( ! )
+do not, and why, separated by tabs.
+A judge that did not answer has a comment.
+.B -a
+asks the judges of
+.I verdicts
+of one more fact, and adds it to their lines.
+.TP
+.B phil/rulings
+What the judges settle, by rule: a fact by most of them, the judgement
+only if none dissents and more than half speak.
+The rest is said:
+.BR rulings/disputed ,
+.B unclear
+(a fact is not settled) and
+.B torn
+(cases alike in every fact and judged differently, which no theory in the
+question's terms can get right).
+.B Rulings/alone
+is a fact that goes with the judgement in every ruling, three or more each way:
+what it all turns on, or the judgement in other words.
+Where a line's judge is
+.B person
+or
+.BI person: name\fR,
+people settle that case and models do not count.
+.TP
+.B phil/refine
+Where cases are torn, a model names the fact they differ in, and
+.I refined
+is the question with that atom.
+Whether it does part them is for
+.B "phil/poll -a"
+to ask.
+.TP
+.B phil/ballot
+A sheet of the cases for a person to judge, tab-separated, for a
+spreadsheet, with nothing of what models said;
+.B -j
+reads one back as lines for
+.IR rulings .
+.TP
+.B phil/brief
+A question and its rulings in words, for
+.IR theorize ;
+.B -s
+adds the shortest rules that give the rulings, as rivals to be better than.
+.TP
+.B phil/entails
+Questions and answers as
+.B "phil/prove -Q"
+has them, and
+.BI entails/undecided " id"
+where neither a case nor a proof was found.
+.B "Prove -Q"
+can say yes of all and some for want of enough individuals to try;
+what it cannot be trusted with is asked here another way.
+.TP
+.B phil/theorize
+Theories that resolve a puzzle: claims, in
+.IR puzzle.logic ,
+that cannot all be true, and
+.IR puzzle.md ,
+the same in words.
+Each is written by a builder of its own
+.RB ( -n
+of them), a
+.I phil/read
+reader blind to the others, with the instructions in
+.BR /lib/phil/theorize .
+One in which
+.B phil/weigh -f
+finds a fault goes back, twice at most
+.RB ( -1 :
+none does).
+.I Rulings
+are cases already judged, a line each: an id, the facts and the
+judgement, formulas in the puzzle's atoms, separated by tabs.
+.B -a
+names a theory held (again for another), shown to the builder, who is
+asked for one that judges some case differently.
+.TP
+.B phil/weigh
+What a theory does to a puzzle, by
+.I prove
+and no model:
+each claim is
+.B theory/derives
+(from postulates none of which says it alone),
+.B takes
+(one says it),
+.B denies
+or
+.BR open ;
+each ruling is right,
+.BR theory/wrong ,
+.B silent
+or
+.B excludes
+(the theory says there can be no such case).
+.BR theory/incoherent ,
+.B idle
+(a postulate the others give) and
+.B idle-term
+(a notion without which every answer is the same) are faults of its own.
+.B theory/undecided
+is what neither a case nor a proof settled, and
+.B theory/hidden
+an atom of its own whose meaning has an every or a some in it, which the
+prover cannot see into.
+.B theory/names
+is a postulate that names one of those a question's cases are about, where
+a theory is of all or some.
+.B theory/bare
+is one that says of the puzzle's atoms what the puzzle does with one claim
+struck out, and no more.
+.B theory/not-new
+judges every case as one held
+.RB ( -n )
+does.
+.B -f
+says only the faults.
+.TP
+.B phil/crucial
+Each combination of a question's facts of which theories do not all say the
+same, a line: the facts, a tab, and which say yes, which no, which
+hold it impossible
+.RB ( excludes )
+and which say nothing
+.RB ( silent ).
+Those that have a ruling in
+.I rulings
+are left out.
+.TP
+.B phil/merge
+Several questions and their rulings as one: the question
+.IR out .logic,
+what a builder is given
+.RI ( out .md),
+and the rulings of each,
+.IR out .1.rulings
+and so on.
+An atom that two have by one name is given the question's number.
+.I Weigh
+and
+.I theorize
+take a
+.B -r
+for each, and
+.B theory/shared
+is then a notion of the theory's own that does work in several,
+.B theory/law
+a postulate in such notions alone that answers in several questions hang on, and
+.B theory/patchwork
+a theory with no law.
+.TP
+.B phil/carry
+What a theory says of a question it was not made for. A model is shown the terms of both and the
+theory's postulates, and no case, and writes links between them;
+.I out
+is the theory with its links, for
+.I weigh
+to judge by rulings on that question.
+With
+.B -x
+the theory is made to say the contrary of what it did of the atom
+.IR judged :
+the control, as links bent to please would please in either case.
+.TP
+.B phil/carried
+What is wrong with such links: that by themselves they answer the question in some case, or say there is none such,
+or cannot be true with the theory. It is
+.IR carry 's
+checker.
+.TP
+.B phil/worded
+The claims of a logic file in words.
+.TP
+.B phil/rules
+The shortest rules that give a question's rulings, of all that speak of four
+facts or fewer joined by and and or: the number that fit, then the
+.I count
+shortest (10), how many facts each speaks of and the rule. Where none gives every ruling, those that
+miss fewest.
+With
+.BR -d ,
+the combinations of facts without a ruling that would tell most between those rules, and what
+share of them says yes and no, a rule counting for a quarter of one shorter by a fact.
+With
+.BR -t ,
+the first of them as a theory, for
+.I weigh
+to judge as it does any other.
+.TP
+.B phil/trial
+Tries theories on cases made to decide between them, and to show them wrong
+together: has cases written of four combinations that
+.I crucial
+finds and four that
+.I "rules -d"
+does
+.RB ( "phil/vary -x" ),
+judged
+.RI ( poll ,
+.IR rulings )
+and the theories weighed on them. It leaves
+.IB new .crux\fR,
+.IB new .logic
+(the question with its new cases),
+.IB new .verdicts\fR,
+.IB new .rulings\fR,
+.IB new .settled\fR,
+.IB new .weighed
+and
+.IB new .open\fR,
+the combinations of which no ruling came;
+.B -s
+leaves out those a file lists.
+.TP
+.B phil/rival
+Sets theories of one puzzle against each other by the cases each allows,
+whatever terms of its own it has:
+.B rival/alike
+(the puzzle cannot tell them apart),
+.BR stronger ,
+.BR weaker ,
+.B contrary
+(no case is allowed by both) or
+.BR differs ,
+with a case that parts them.
+.B -a
+compares them on those atoms only.
+It tries every case, so it takes a puzzle of ten atoms or fewer; where they are
+of individuals, a case is one of them, or two if an atom relates them
+.RB ( -i
+says how many), with ten facts or fewer, and theories no case parts are
+asked of each other's postulates.
+.B Undecided
+is a pair of which it was not settled.
+.TP
+.B phil/puzzled
+Whether the claims of a file are a puzzle: they cannot all be true
+.RB ( puzzle/consistent
+if they can), none cannot be true by itself
+.RB ( false )
+and the others do not clash without it
+.RB ( idle ).
+An atom whose meaning says each or at least one is
+.BR hidden ,
+and what was not settled
+.BR undecided .
+.TP
+.B phil/wander
+From a
+.IR subject ,
+a file, finds a puzzle (the instructions are
+.BR /lib/phil/puzzle ),
+has cases judged
+.RB ( -c :
+does not;
+.BR -b :
+each puzzle after the first from another part of the subject;
+.BR -w :
+of a question with roles in it), two rulings in three given to the builders and the third kept to
+try the theories on, has theories built and one more that must differ, weighs them and sets
+them against each other, tries them where they part
+.RI ( trial ,
+once, or
+.I trials
+times) and has them built again with what was ruled, and looks for the next
+puzzle in what they leave unsettled,
+.I rounds
+times.
+Beside the theories of each question it keeps an account of all of them so far
+.RI ( merge ),
+which has to have a law. The account held is tried on each new question before it is
+built again with that question in it
+.RI ( carry ),
+as it is and turned round, and
+.IR dir /account.\fIN\fP.tried
+says how it did.
+Everything is kept in
+.IR dir .
+It is a script of the commands above.
 .TP
 .B phil/scope
 Whether the argument read in
@@ -961,6 +1614,62 @@ or a reading and a key, are set side by side by sentence with
 or
 .IR awk .
 .TP
+.B phil/mend
+A reading, on standard output, with each step drawn from the
+assumptions it needs and leaves out of its
+.IR from .
+Given
+.IR prove 's
+findings, on standard input or in the file named, it acts on those
+.RB ( argue/missing )
+that say a step would follow if it were drawn from more of what the
+file states, and only where all that is left out is assumptions
+.RB ( A1 ,
+.BR A2 ,
+\&...),
+which the reader wrote down as what the text needs and never says; a
+premise or a step left out is a finding about the text and is not added.
+Each step mended is said in a comment.
+The step then follows by the assumption, which
+.I prove
+goes on reporting
+.RB ( argue/assumed ).
+.I Argue
+mends the reading it keeps, not the parts of a long work
+.RB ( -w );
+a file written by a person is mended only by this command:
+.IP
+.EX
+phil/prove x.logic x.md | phil/mend x.logic > y.logic
+.EE
+.TP
+.B phil/agree
+How far readings of one text agree, within a model and across models.
+Readings by one model share its habits: where its error is systematic
+they agree on it, so that agreement says less than two models' does.
+Each pair is compared by
+.IR prove " -c" ,
+and the sentences read alike and not are counted, for the pairs of one
+model
+.RB ( agree/within )
+and of two
+.RB ( agree/across ):
+.IP
+.EX
+x.logic: agree/within pairs=1 agree=2 differ=1
+x.logic: agree/across pairs=2 agree=5 differ=1
+.EE
+.IP
+A reading's model is the one its provenance names, for one written by
+rule the tool; a pair with a reading that names none is counted in
+neither
+.RB ( agree/unknown ),
+nor is one the prover could not compare
+.RB ( agree/uncompared ).
+The readings share their atoms, as those of
+.IR argue " -k"
+do, which runs this when its readers were of more than one model.
+.TP
 .B phil/align
 Which atoms of two readings of one text are one claim, by rule.
 Where both have a statement at the same sentence of the same form (each
@@ -1033,8 +1742,164 @@ with the passage and its CTS URN,
 with where the work runs, or
 .B canon/unknown
 for an abbreviation the table lacks before what reads as a page.
-A Bekker citation is checked by page and column; a title with no
-passage after it is not a citation.
+A Bekker citation is checked by page and column.
+A title may be in italics and have a comma, a book or a chapter after it
+.RI ( "NE I.7, 1097b24" ).
+A page with no title
+.RI ( "(515c)" ,
+.IR "cf. 343c" ,
+.IR VII.14.1325b38 )
+is of the work last cited, or last named in italics, that has such a
+page: where two works named have it, the later may be the wrong one.
+A title with no passage after it is not a citation.
+.TP
+.B phil/quote
+A document's quotations held to the text they are quoted from, word by
+word.
+A quotation is what stands between double quotation marks, between
+curly single ones, or in a Markdown block quote; one of fewer than
+.B -n
+words (5) is passed over.
+Capitals, punctuation, emphasis and line ends are not compared, and
+what a quoter marks is no difference: an ellipsis, words in brackets,
+a letter changed in brackets
+.RI ( [t]he ),
+.IR [sic] ,
+a note's mark.
+Each
+.I edition
+is a file of plain text; a quotation is told by the one it is nearest
+to.
+.IP
+With no
+.BR -e ,
+a quotation is held to the passage it is cited to: the first citation
+.I phil/canon
+reads after it in its paragraph and before another quotation, or else
+the one before it, or the one it shares with the quotation after; for a
+block quote, one inside it, or in the paragraph before.
+The editions of the work cited are the files of its directory in
+.BR -d ,
+by default
+.BR /lib/phil/editions ;
+one place either side of the passage cited will do, as translations
+are not divided alike.
+Greek is compared without accents and breathings.
+With both
+.B -d
+and
+.BR -e ,
+.BR -e 's
+are for the quotations that cite nothing.
+A finding at the line the quotation begins on:
+.B quote/found
+with the edition's line or passage,
+.B quote/differs
+with each difference (leaves out, adds, has one thing for another),
+.B quote/out-of-order
+where the edition has the parts in another order,
+.B quote/misplaced
+with the passage of the work that has the words, when it is not the one
+cited, or
+.BR quote/not-found ,
+which is no charge: the words may be another work's or another
+translation's.
+For the same reason
+.B differs
+is a misquotation only of the edition it names: a quotation from another
+translation that is close to it differs too.
+.B quote/uncited
+and
+.B quote/no-edition
+say what was not compared, and why.
+.B -x
+raises a status if anything is said but found and those two.
+.TP
+.B phil/texts
+Editions fetched for
+.IR phil/quote :
+Perseus's Greek and English of the works of Plato and Aristotle that
+.B /lib/phil/texts
+lists, at the commit it names, or of each
+.I work
+given, as
+.I phil/canon
+names it
+.RI ( Republic ,
+.IR NE ),
+through
+.IR webfs (4)
+at
+.B /mnt/web
+or from
+.BR -b ,
+an address or a directory: a clone of the same collection.
+Each is made text by
+.I phil/tei
+in
+.IB editions / work / edition\fR,
+and one that is there is left as it is.
+They are under CC BY-SA 4.0, and are not part of this repository.
+An edition of your own goes beside them under any name.
+.TP
+.B phil/tei
+A TEI edition as plain text with its places: what it is, in lines that
+begin with #, and then a line to a passage, the place (514a, 1003a21)
+and the words, a tab between.
+Notes, headings, references and speakers' names are left out.
+.TP
+.B phil/cite
+References looked up in library catalogues and compared with the
+record by rule.
+A file is BibTeX, or free text: a reference to a line, or several with
+semicolons between, in the common styles; \(en\(en\(en is the author
+before.
+The catalogues are
+.BR /lib/phil/sources 's
+.RB ( -s
+another), asked in its order through
+.IR webfs (4)
+at
+.B /mnt/web
+.RB ( -w
+elsewhere), each once a second at most, until one has the work; one
+that does not answer three times running is asked no more.
+.IP
+.B cite/found
+gives the record.
+The record is there but for one thing in
+.BR cite/year-differs ,
+.BR title-differs ,
+.BR author-differs ,
+.BR journal-differs ,
+.B volume-differs
+and
+.BR page-differs ,
+with what it has; a book's years are those of the editions a catalogue
+lists.
+.B cite/author-unnamed
+is a record with the title and year and no author in it.
+.B cite/retracted
+is a paper its publisher took back,
+.B cite/doi-mismatch
+a DOI that is another work's,
+.B cite/no-such-doi
+one registered nowhere.
+.B cite/not-indexed
+says which catalogues lack the work and what is nearest in them; it is
+no finding that the work was made up, as many old and small-press books
+are in none.
+.B cite/unanswered
+is the same where one did not answer, and
+.B cite/unparsed
+a line with no author and title in it.
+Whether a cited page or chapter says what it is cited for is not
+checked.
+.B -p
+prints how each reference was read, and asks nothing;
+.B -x
+is as for
+.BR quote .
 .TP
 .B phil/prove
 Decides whether an argument's conclusion follows from its premises.
@@ -1343,7 +2208,10 @@ each claim's truth value, T or F, each predicate's extension over the
 domain D, and in a modal logic the worlds W, what each sees (R: W × W
 in S5; in s5kd □ ranges over W and O over R) and what holds at each,
 made as small as it will go, as in
-.LR "W = {w0, w1}; R = {(w0, w1), (w1, w1)}; w0: pay = F; w1: pay = T" ;
+.LR "W = {w0, w1}; R = {(w0, w1), (w1, w1)}; w0: pay = F; w1: pay = T" ,
+but where a conclusion that something is so would fail
+only because there is nothing the argument speaks of,
+one in which there is, if up to three individuals more will make it;
 up to three premises of the form
 .IB x " -> " y
 any of which would make it follow
@@ -1517,6 +2385,90 @@ or any prover that reads it.
 uses it to hold
 .IR prove 's
 verdicts to Z3's.
+.IP
+With
+.BR -D ,
+.I prove
+writes the clauses it decides the argument on, as
+.IR sat (1)
+reads them (DIMACS CNF): the premises and assumptions with the
+conclusion denied, unsatisfiable just when the argument is valid (with
+no conclusion, satisfiable just when the premises can all be true).
+Its decision is
+.IR sat (2)'s
+search on these clauses.
+The atoms are the first variables, named on lines
+.BI "c atom " "n name"
+(an atom at a world as
+.IB atom @w nR,
+an instance of a predicate as
+.IB pred ( a , b )R,
+over the individuals the argument names); the rest stand for the
+formulas' parts.
+Each statement's clauses follow a line
+.BI "c from " name
+.RB ( C
+for the conclusion denied), with variables for its parts that no other
+statement's clauses use, so that each group can be checked against its
+statement alone;
+.B "c from modal"
+holds what binds the worlds.
+In K, KT and KD, whose worlds are made as the formulas ask for them,
+the worlds and what binds them are listed too, for a checker to build
+the bindings itself:
+.BI "c world " "n p"
+says world
+.I n
+is seen from world
+.IR p ,
+and
+.BI "c entry " "a w s stmt path k"
+that atom
+.I a
+is the possibility or necessity at
+.I path
+in statement
+.I stmt
+.RB ( l
+and
+.B r
+its parts from the top,
+.B .
+the top), met at world
+.I w
+asserted
+.RB ( + )
+or denied
+.RB ( - ),
+.I k
+its own world below where it has one
+.RB ( -
+where not).
+With
+.B -Q
+.IR questions ,
+.I prove
+answers questions of entailment about the logic file's statements, all
+in one run (the test of a case that begs the question asks dozens): a
+line of
+.I questions
+is an id, the names of the statements it is about (separated by blanks)
+and a formula, separated by tabs, and is answered
+.BI entails/yes " id"
+when those statements entail the formula,
+.BI entails/no " id"
+when they do not, and
+.BI entails/inconsistent " id"
+when they cannot all be true.
+The file and the questions' formulas are grounded once, over the
+file's individuals and those
+.I prove
+adds for any of them.
+.B "prove -D f | sat -p proof"
+and
+.B drat
+then give the argument's validity with a proof that a checker sharing
+no code with the solver verifies.
 Note that
 .B argue/valid
 is 0 for an argument whose premises contradict each other or whose
@@ -1743,6 +2695,271 @@ package bound in:
 		pic | tbl | eqn /lib/troff/eqnrc - | troff | tr2pdf > arg.pdf
 .EE
 It reads what prove wrote, so a tree is set as it was proved.
+.SS Problems
+A problem is a directory: the claims at issue, the cases that test
+them, and who holds what.
+.TP
+.B claims.logic
+the claims, as
+.B prove -p
+reads a family: atom lines, P and A lines, rivals
+.TP
+.B claims.md
+the problem as stated, when the claims cite its sentences
+.TP
+.BI cases/ id /text
+a case, a situation, in English
+.TP
+.BI cases/ id /logic
+what is true and false in it, a line each:
+.I atom
+and 1 or 0, or
+.B holds
+and a formula
+.TP
+.BI cases/ id /verdicts
+who says it could happen:
+.B possible
+1 or 0,
+.B hand
+(a person) or
+.B model ,
+who, and why.  A person's lines decide when there are any; lines that
+disagree make it disputed.
+.TP
+.B positions
+named positions:
+.BR position ,
+a name, the claims it holds, who holds it
+.PD
+.PP
+.B "prove -k"
+decides each claim of
+.I logicfile
+in a case: it
+.B cases/fails
+when it cannot be true there,
+.B cases/holds
+when it cannot be false, and is
+.B cases/open
+when the case leaves it either way.  A conditional that cannot be false
+only because the case makes its condition false is
+.BR cases/vacuous :
+true there, and not tested.  An atom the claims do not use is
+.BR cases/syntax ;
+a case that cannot be,
+.BR cases/impossible .
+.PP
+.I Cases
+runs every case someone has judged possible against every claim and
+every position: the coherent ones
+.B prove -p
+finds and the named ones.  A position fails a case when a claim it keeps
+fails there
+.RB ( cases/position-fails ).
+A case nobody has judged
+.RB ( cases/unjudged ),
+or whose judges disagree
+.RB ( cases/disputed ),
+is not counted; one only a model has judged is, and is said
+.RB ( cases/model-only ).
+A case that settles what a rival named in
+.B positions
+holds as a thesis, and what a position's claims with the story deny,
+puts the rival's thesis as a situation: it is not counted against the
+position
+.RB ( cases/begs ),
+nor against a claim every position holding it denies the case for
+.RB ( cases/begged ;
+the ledger lists such cases apart),
+as
+.I verdict
+does not count it
+.RB ( verdict/begs ).
+With
+.BR -v ,
+the claims a case leaves open or holds too.
+.PP
+.I Ledger
+writes
+.IB dir /ledger ,
+a line a claim, and says each as a finding: the sets it is in that
+cannot all be true, the counted cases it fails and holds in, how many
+coherent positions keep it, and who holds it.
+.PP
+.I Agenda
+writes
+.IB dir /agenda ,
+what the problem leaves open, most valuable first, each item with the
+count it is valued by:
+.B agenda/inconsistent
+(a named position holds claims that cannot all be true),
+.B agenda/refuted
+(it fails counted cases),
+.BR agenda/disputed ,
+.B agenda/model-only
+and
+.B agenda/changed
+(a side named in
+.B positions
+is not what it was when two named positions were first in dispute, as
+.IB dir /sides
+records them: a narrowed side goes beside it, under a name of its own),
+.B agenda/unjudged
+(cases, valued by the positions they would refute),
+.B agenda/untested
+(a claim in dispute that no counted case tests),
+.B agenda/decisive
+(a case some coherent positions fail and others survive) and
+.B agenda/unoccupied
+(a coherent position nobody holds).  It is the frontier an inquirer,
+person or agent, works from.
+It also says where the agent should look next:
+.B agenda/hinge
+(an atom every set that cannot all be true uses, two or more of them,
+that
+.IB dir /splits
+does not record as weighed: one word doing two jobs?),
+.B agenda/unread
+(a counted case no reader but its author has judged),
+.B agenda/misread
+(a case whose logic says what its text, to its reader, does not) and
+.B agenda/unprobed
+(a position that survives every counted case and has passed no test:
+no counted case that a reader has read makes one of its general claims
+true, other than vacuously) and
+.B agenda/nodebate
+(no two named positions that cannot both be true: the sides the
+problem states are not there for a verdict to judge; a position that
+reconciles them goes beside them).  After the items it gives each kind's
+count for the whole problem, as measures, so that
+.I wwb/gate
+can hold an agenda to a policy;
+.B /lib/phil/done
+is what an agent can close.
+.PP
+.I Judge
+is a reader of one case, apart from its author.  A session of its own
+at
+.BR /mnt/reader ,
+if a model service is mounted there (of a directory of them, the
+first), else at
+.BR /mnt/llm ,
+is given the case's text and the atoms with what each means, and
+nothing else: not the claims, the case's logic or anyone's verdict.
+An atom with places is given as written, with the individuals of the
+claims'
+.B domain
+line, and read instance by instance
+.RB ( "in(socrates, rome) 1" );
+a case's logic is compared the same way, claim and value lines and a
+.B holds
+line of atoms and their denials joined by and.
+Its verdict is added to the case's
+.B verdicts
+as a
+.BR reader 's,
+its reading written to
+.BR reading ,
+and the two readings compared:
+.B judge/differs
+and
+.B judge/unsettled
+where the case's logic says otherwise or more,
+.B judge/doubts
+when it says the case could not happen.
+A model of another family at
+.B /mnt/reader
+.RB ( "llmsrv -m /mnt/reader" ,
+on codex-gate for instance;
+.I philns
+adds the mount point) keeps a case's author and its reader from being
+one model; the verdicts line names the reader's model.  A reading older than its
+case's text or logic does not count.
+.PP
+.I Drive
+works a problem with an agent until the rules say it is done.  It
+opens two sessions of
+.IR veltrosrv (4),
+the philosopher and the objector personas, gives the philosopher its
+task, and after each of its turns runs
+.I agenda
+through the
+.B phil
+tool (so as the agent sees the problem, its writes staged) and holds it
+to the policy
+.RB ( -p ,
+.B /lib/phil/done
+by default) with
+.IR wwb/gate .
+The objector is a session of the harness mounted at
+.BR /mnt/objector ,
+if there is one: a harness keeps the model that was at
+.B /mnt/llm
+when it started, so one started where another model was gives an
+objector that does not share the philosopher's blind spots.
+Start it first, then the philosopher's, whose model
+.I judge
+asks if nothing is at
+.BR /mnt/reader :
+.IP
+.EX
+llmsrv -b openai -u url; veltrosrv -A -M /mnt/objector -p dir
+unmount /mnt/llm
+llmsrv; veltrosrv -A -p dir
+.EE
+.PP
+While anything is open it tells the philosopher what, and goes on;
+every
+.I every
+rounds (3), and when a position stands unattacked, the objector is
+given a turn first.  It stops when the policy passes, or when the
+agenda has not changed for three rounds (the agent is making no
+progress), or after
+.I rounds
+if
+.B -n
+sets a cap (there is none by default); says what is left for a
+person, and asks the philosopher for its report.  A problem's work is
+its files, so
+.I drive
+run again on the same directory goes on from where it stopped.
+.PP
+None of these decides anything
+.I prove
+has not; they run it, and read what it says.
+.SS An agent
+.I Philns
+binds the workbench into an agent's name space as well: the Veltro
+tool
+.B phil
+in
+.BR /dis/veltro/tools ,
+its authority manifest in
+.B /lib/veltro/nsaudit/authorities
+and its documentation in
+.BR /lib/veltro/tools ,
+where
+.IR tools9p (8)
+finds a tool its table does not name, and the persona
+.B philosopher
+in
+.BR /lib/veltro/agents .
+A tools9p started after it offers
+.BR phil ;
+one started before adds it by
+.B "echo add phil > /mnt/toolctl/ctl" .
+.B "veltro -a philosopher"
+then works a problem as
+.B /lib/veltro/agents/philosopher.txt
+says: it reads the agenda, makes a move (a case, a bridge, a
+distinction, a position), and runs the rules on it, as a coding agent
+writes code and runs the tests.  A call of the tool runs one of the
+workbench's Limbo commands; the readers, which are shell scripts, it
+refuses (a call's
+.B /prog
+is its own process's, and sh waits through /prog for every process it
+starts): in an agent, the agent reads.
 .SH EXAMPLES
 Whether an argument holds, at the sentences it is read from:
 .IP
@@ -1771,6 +2988,23 @@ phil/prove -p claims.logic
 .SH FILES
 .TF /lib/phil/argue-work
 .TP
+.B /mnt/llm
+the model service
+.RI ( llmsrv ,
+or one mounted from another machine)
+.TP
+.B /mnt/judge
+the models that judge cases, as at
+.B /mnt/reader
+.TP
+.B /mnt/reader
+the readers' model service, or a directory of them, if they are to have
+others
+.TP
+.B /mnt/objector
+.IR drive 's
+objector's harness, if it is to have its own
+.TP
 .B /lib/phil/argue
 instructions to the model for
 .I argue
@@ -1785,10 +3019,43 @@ instructions to the model when
 .I argue
 asks which reading is right
 .TP
+.B /lib/phil/editions
+editions with their places, a directory to a work and a file to an edition
+.TP
+.B /lib/phil/texts
+the editions
+.I texts
+fetches
+.TP
 .B /lib/phil/claims
 instructions to the model when
 .I claims
 reads what a document claims
+.TP
+.B /lib/phil/theorize
+instructions to the model when
+.I theorize
+has a theory built
+.TP
+.B /lib/phil/vary
+instructions to the model when
+.I vary
+puts a question and its cases
+.TP
+.BR /lib/phil/poll , " /lib/phil/facts"
+instructions to a judge, for the judgement and for the facts, when
+.I poll
+asks
+.TP
+.B /lib/phil/refine
+instructions to the model when
+.I refine
+looks for the fact a question wants
+.TP
+.B /lib/phil/puzzle
+instructions to the model when
+.I wander
+looks for a puzzle
 .TP
 .B /lib/phil/senses
 instructions to the model when
@@ -1798,7 +3065,10 @@ take a word from one sense to another
 .PD
 .SH SOURCE
 .B appl/cmd/*.b
-and
+(cases, ledger and agenda over
+.BR appl/lib/inquiry.b ),
+.B appl/veltro/phil.b
+(the tool), and
 .B sh/*
 in the workbench's tree, github.com/pdfinn/infernode-phiwb;
 .B appl/lib/prose.b

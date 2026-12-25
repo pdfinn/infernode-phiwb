@@ -1,0 +1,18 @@
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+# name: forgiveness as a gift that repentance invites but never exacts
+atom	invited_forgive(x,y)	x has good reason to forgive y, and forgiving would be fitting and admirable, though x would not wrong y by withholding it; this applies when y has done all that lies in his power to set right the wrong he did to x
+P1	-	all x: all y: ((wronged(x,y) & !repented(x,y)) -> !owes_forgiveness(y,x))
+P2	-	all x: all y: (wronged(x,y) -> (invited_forgive(y,x) <-> repented(x,y)))
+P3	-	all x: all y: (invited_forgive(x,y) -> !owes_forgiveness(x,y))
+# why P1: a wrongdoer who has not answered for his wrong has given the one wronged nothing that could ground a claim on her, so she cannot wrong him by keeping her grievance.
+# why P2: full repentance, apology and amends are exactly what a wrongdoer can do to answer for his wrong, so they, and only they, give the one wronged a real reason to forgive and make forgiving fitting.
+# why P3: a reason that invites forgiveness is a reason of grace, not of debt, so even the strongest invitation never turns into something the wrongdoer may demand.
+# gives up: the first claim, that full repentance and amends make forgiveness owed. It seemed true because such repentance does change the moral situation: it gives the victim real reason to forgive and makes forgiving fitting and admirable (invited_forgive). That reason was mistaken for a debt to the wrongdoer, which it never is.
+# gives up: the second claim is kept in its intended form, with the victim as the one who owes: the one wronged never owes the wrongdoer forgiveness, whether or not he has repented.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

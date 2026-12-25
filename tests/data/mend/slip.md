@@ -1,0 +1,1 @@
+If a few principles account for everything, it is idle to suppose another. Natural things come from nature. Willed things come from the will. So a few principles account for everything. It is idle to suppose another.

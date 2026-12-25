@@ -1,0 +1,21 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# name: the claim lies with the promisee
+atom	claim_open(x,y)	x made a promise to y and y has not let x off, so y still holds a claim against x to the promised act
+P1	-	all x: all y: (claim_open(x,y) <-> (promised_to(x,y) & !released(x,y)))
+P2	-	all x: all y: all z: ((wrongs(x,z) & promised_to(x,y)) -> (fails(x) & claim_open(x,y)))
+P3	-	all x: all y: all z: ((promised_to(x,y) & promised_for(x,z) & claim_open(x,y) & fails(x) & helpless(z)) -> wrongs(x,z))
+P4	-	all x: all z: (wrongs(x,z) -> !waived(x,z))
+# why P1: the claim a promise creates is held by the one promised to, so it stays open exactly until that person lets the promiser off.
+# why P2: a promiser can wrong anyone in the matter only by failing to act while the promisee's claim is still open; once the holder releases them, or if they perform, there is nothing to wrong anyone by.
+# why P3: while the claim is open, failing someone who depends on the act and cannot look after themselves wrongs that person, even though they are not the holder.
+# why P4: anyone a promiser wrongs has not let them off, so the puzzle's P3 is kept.
+# gives up: P2 is narrowed to cases where the promisee has not released the promiser (c1 shows the dependant is not wronged after release); it seemed true because in the usual case nobody has released the promiser, and a dependant's need carries great weight then.
+# gives up: P4 (that those who cannot waive have not told the promiser they may go) is given up as a claim about what was said, as c5 shows; it seemed true because such a telling has no force, but force differs from occurrence, and on this theory force lies only with the promisee anyway.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

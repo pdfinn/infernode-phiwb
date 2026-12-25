@@ -1,0 +1,3 @@
+c1	fed(h,g) & asked(g) & came(g)	bound(g,h)
+c2	fed(h,g) & asked(g) & !came(g)	!bound(g,h)
+c3	fed(h,g) & !asked(g) & came(g)	bound(g,h)

@@ -1,0 +1,2 @@
+holds	inst(socrates, man) & inst(plato, man)
+holds	!universal(man)

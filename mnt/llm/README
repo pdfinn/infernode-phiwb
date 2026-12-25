@@ -1,0 +1,3 @@
+The mount point for the model service (llmsrv, at /mnt/llm) in a tree of
+InferNode's that has none: a fresh clone does not.  philns adds this
+directory to /mnt.

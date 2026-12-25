@@ -1,0 +1,3 @@
+c5	!self_letdown & other_letdown & pref_gone & foresaw & told	binds
+c9	self_letdown & other_letdown & !pref_gone & !foresaw & told	binds
+c16	!self_letdown & other_letdown & pref_gone & !foresaw & told	binds

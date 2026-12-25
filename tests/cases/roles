@@ -1,0 +1,21 @@
+# a question with roles in it: checked, put as its judges are asked it,
+# ruled on, and theories of every one weighed and compared by it
+load std
+cd data/roles
+phil/varied -w question.logic
+sed 's/^# ask: clear\(a\)/# ask: clear(z)/; s/^# judged: .*/# judged: binds(p,a)/; s/^# given: made_by.*//' question.logic > /tmp/bad.logic
+phil/varied /tmp/bad.logic
+phil/varied -w ../ruling/question.logic
+phil/cast question.logic | sed -n 1,9p
+phil/ballot question.logic | sed 2q
+phil/rulings -o /tmp/rulings question.logic verdicts
+cat /tmp/rulings
+phil/brief question.logic /tmp/rulings | sed 24q
+phil/weigh -r /tmp/rulings question.logic holder.logic anyone.logic | grep 'answers|silent:|derives:'
+phil/weigh -f -r /tmp/rulings question.logic names.logic
+phil/rival question.logic holder.logic anyone.logic
+# a theory held already: another is new, and itself is not; and too many facts to try is no answer
+phil/weigh -f -r /tmp/rulings -n holder.logic question.logic anyone.logic
+phil/weigh -f -r /tmp/rulings -n holder.logic question.logic holder.logic
+{phil/rival -a 'made_to made_by released clear' question.logic holder.logic anyone.logic} >[2=1]
+rm /tmp/bad.logic /tmp/rulings

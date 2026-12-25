@@ -1,0 +1,14 @@
+atom	promise(x)	x is a promise
+atom	released(x)	the one promised has let the promiser off x
+atom	gone(x)	the one x was made to has died
+atom	binds(x)	x gives its maker a reason to keep it
+# name: promises bind while the claim stands
+atom	standing(x)	x is a promise whose claim the one promised still holds, not having waived it, whether or not that person is alive
+P1	-	all x: (standing(x) <-> (promise(x) & !released(x)))
+P2	-	all x: (standing(x) -> binds(x))
+P3	-	all x: (binds(x) -> standing(x))
+# why P1: a promise hands the promisee a claim, and only the holder of a claim can give it up, so the claim stands until that person lets it go; death ends no claim but forecloses any release.
+# why P2: a standing claim is what gives the maker a reason to keep the promise.
+# why P3: the reason to keep a promise comes from nothing but the standing claim, so with the claim waived the reason goes.
+# gives up: P1 of the puzzle, narrowed to standing promises; it seemed true because almost every promise we meet is unwaived, and the act of promising is what creates the claim, so promise and binding promise are easily run together.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

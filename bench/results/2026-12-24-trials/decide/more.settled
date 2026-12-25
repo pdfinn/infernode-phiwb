@@ -1,0 +1,15 @@
+more.verdicts: rulings/disputed: c21: withheld(p,t): yes by sonnet; no by haiku, claude-opus-5-5
+more.verdicts: rulings/disputed: c22: withheld(p,t): yes by sonnet; no by haiku, claude-opus-5-5
+more.verdicts: rulings/unclear: c23: refused_earlier(p,t): no more than half say it is so, or that it is not
+more.verdicts: rulings/disputed: c24: withheld(p,t): yes by haiku; no by sonnet, claude-opus-5-5
+more.verdicts: rulings/disputed: c25: withheld(p,t): yes by haiku; no by claude-opus-5-5
+more.verdicts: rulings/disputed: c26: withheld(p,t): yes by haiku; no by sonnet, claude-opus-5-5
+more.verdicts: rulings/cases 10
+more.verdicts: rulings/rulings 4
+more.verdicts: rulings/person 0
+more.verdicts: rulings/disputed 5
+more.verdicts: rulings/unclear 1
+more.verdicts: rulings/torn 0
+more.verdicts: rulings/combinations 2
+more.verdicts: rulings/yes 2
+more.verdicts: rulings/no 2

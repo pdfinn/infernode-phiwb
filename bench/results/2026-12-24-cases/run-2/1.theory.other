@@ -1,0 +1,18 @@
+atom	binds	The person's earlier resolution gives them some reason, now, to do what they resolved, even though they no longer want to do it.
+atom	self_letdown	The person as they were when they made the resolution would be let down by their breaking it now.
+atom	other_letdown	Some person other than the resolver, living or dead, would be let down by the resolver's breaking the resolution.
+atom	pref_gone	No one, including any part of the resolver, still holds the preference that led to the resolution.
+atom	foresaw	When making the resolution, the resolver expected that they might later stop wanting what they resolved and meant the resolution to hold even then.
+atom	told	At least one person other than the resolver knew of the resolution.
+# name: standing-warrant theory of self-addressed resolutions
+atom	standing_warrant	The resolution still carries authority over the resolver now: either the aim behind it survives in some part of them, or when making it they legislated in advance for losing that aim and meant it to hold anyway.
+P1	-	binds <-> standing_warrant
+P2	-	standing_warrant <-> (!pref_gone | foresaw)
+P3	-	pref_gone -> !self_letdown
+P4	-	!pref_gone -> self_letdown
+# why P1: a self-addressed resolution gives reason exactly when it still has authority over its maker; being told of it or witnessed adds nothing.
+# why P2: a resolution gets its authority in one of two ways, from an aim that still lives in the resolver or from the maker's explicit ruling that it should outlast that aim.
+# why P3: if no part of the resolver holds the old preference, there is no longer anyone whose aim the breach would defeat, so no earlier self is let down.
+# why P4: while some part of the resolver still holds the old aim, that surviving aim is the earlier self's stake, and the breach would disappoint it.
+# gives up: P2 of the puzzle, the claim that a resolution gives reason only if someone, earlier self or another, would be let down. It seemed true because in every familiar binding case some surviving aim is present to be let down. But a resolution made with foresight, meant to hold through loss of desire, binds by the maker's own advance ruling even after every trace of the preference is gone and no one at all would be disappointed. So this theory parts from the surviving-stake theory on the unjudged case pref_gone & foresaw, which it judges binds.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

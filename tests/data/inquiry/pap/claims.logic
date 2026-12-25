@@ -1,0 +1,14 @@
+atom	resp	Jones is morally responsible for shooting Smith
+atom	could	Jones could have done otherwise
+atom	decides	Jones decided on his own to shoot
+atom	device	a device would have forced the shooting had Jones shown signs of not deciding it
+atom	acted	the device acted
+P1	S1	resp -> could
+P2	S2	decides
+P3	S3	device
+P4	S4	!acted & decides
+P5	S5	!could
+P6	S6	resp
+A1	-	(device & !acted) -> !could
+A2	-	(decides & !acted) -> could
+rivals	A1 A2

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader><fileDesc><titleStmt><title xml:lang="grc">Ἀπολογία Σωκράτους</title><author>Plato</author><editor>John Burnet</editor></titleStmt></fileDesc></teiHeader>
+<text><body><div type="edition" xml:lang="grc"><p><milestone unit="section" resp="Stephanus" n="38a"/>ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ</p></div></body></text></TEI>

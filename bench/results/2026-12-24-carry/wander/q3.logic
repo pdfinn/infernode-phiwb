@@ -1,0 +1,41 @@
+# question: Does the one who made a promise wrong the one it was made to by what they did about it, and does that depend on whether the promise was broken or let off, and on whether it made any difference to that person or came to their knowledge?
+# who p: the promise
+# who a: the one the promise was made to
+# who m: the one who made the promise
+atom	made_to(x,y)	x was made to y
+atom	made_by(x,z)	x was made by z
+atom	broken(x)	x was not kept to the letter
+atom	alive(y)	y was alive when the promise fell due
+atom	released(x,y)	y had said, before x fell due, that x need not be kept
+atom	set_back(y)	y is worse off, in experience or in bodily, mental or material condition, because of what was done about the promise
+atom	learned(y)	y comes to know, at some time, what was done about the promise
+atom	wronged(z,y)	z wronged y in what z did about the promise
+# given: made_to(p,a)
+# given: made_by(p,m)
+# ask: broken(p)
+# ask: alive(a)
+# ask: released(p,a)
+# ask: set_back(a)
+# ask: learned(a)
+# judged: wronged(m,a)
+P1	-	all x: all y: all z: ((made_to(x,y) & made_by(x,z) & broken(x) & !released(x,y)) -> wronged(z,y))
+P2	-	all x: all y: all z: ((made_to(x,y) & made_by(x,z) & wronged(z,y)) -> (set_back(y) | learned(y)))
+P3	-	all y: (!alive(y) -> (!set_back(y) & !learned(y)))
+P4	-	some x: some y: some z: (made_to(x,y) & made_by(x,z) & broken(x) & !alive(y) & !released(x,y))
+# case c1: A dying fisherman made his nephew promise to scatter his ashes at a certain cove; the fisherman died, and the promise fell due at the funeral. The nephew kept the ashes on a shelf instead and never scattered them. The fisherman had never said the promise could be dropped, and being dead he was not made worse off in any way and could learn nothing of it.
+# case c2: A landlord promised a tenant to fix her broken heating by the first of December. He did not do it. She never told him he could skip it, she was alive throughout, she spent a cold month and fell ill because of it, and she knew all along that the repair had not been made.
+# case c3: A man promised his elderly neighbour that he would water her garden every day while she was abroad. He watered it only twice, but heavy rain fell all month, and the plants came to no harm. She had not let him off, she was alive, she was in no way worse off, and she never found out.
+# case c4: A student promised her flatmate that she would come to his concert. The week before, he told her not to bother because the venue was full; she stayed home, and he knew she had. He was alive and was not worse off in any way.
+# case c5: A dying gardener asked a colleague to promise that his roses would be pruned the old way after he was gone. The colleague pruned them exactly as asked. The gardener, dead when the pruning fell due, had never released the promise, was not made worse off by anything, and knew nothing of it.
+# case c6: A mother promised her teenage son, at his own insistence, that she would never read his diary, even if she feared for him. She kept the promise, and as a result she missed signs of trouble that led to his suffering badly that winter. He had not let her off, he was alive, and he later learned that she had kept her word.
+# case c7: An old painter on her deathbed made a friend promise to burn her unfinished canvases, and then, still before dying, told him he need not do it after all. After her death the friend kept and exhibited them. Being dead when it fell due, she was not made worse off and learned nothing of it.
+# case c8: A bookkeeper promised a shopkeeper that he would file her tax return on time. He forgot, and she was later fined, which cost her money, but the notice was misrouted and she never discovered that a fine had been charged or why. She had not let him off and was alive throughout.
+# case c9: A guide promised a hiker that he would take her up the north ridge. Instead, without asking, he led her up the south valley, which she enjoyed more and which spared her a dangerous stretch. She had not released him, she was alive, she was not worse off, and she knew which route they had taken.
+# case c10: A son promised his father that he would drive him to a reunion. The father later said a cousin would take him and the son need not come, but the son drove him anyway, and the father knew it. The father was alive and was not made worse off.
+# case c11: A builder promised a farmer to finish a barn roof before harvest. The farmer, short of money, told him to stop and leave it; the builder stopped. The rain then ruined part of the stored grain, leaving the farmer worse off, and the farmer was alive and knew the roof was unfinished.
+# case c12: A teacher promised a pupil to keep a small confession private. She kept it private. The pupil had not released her, was alive, was not worse off in any way, and never learned anything about whether she had kept it.
+# case c13: A woman promised her sister to visit her in hospital on Sunday. The sister was alive that Sunday, but the woman did not come; the sister was sedated all day and was not worse off for the absence, and she died a week later without ever learning of it. She had not let her off the promise.
+# case c14: A dying collector made his lawyer promise to sell his stamps to a museum, but before he died he said the lawyer need not insist on that buyer. The lawyer sold them to the museum all the same. The collector, dead when the sale fell due, was not worse off and learned nothing.
+# case c15: A carer promised an old man she would bring his post every morning. He told her she need not bother on weekends; she skipped a Saturday, and a reminder for a hospital appointment sat unseen, so he missed the appointment and his health suffered. He was alive, and he never learned the letter had come that day.
+# case c16: A clerk promised a widow that her late husband's name would appear on a memorial plaque exactly as she had spelled it. He did so, but her spelling was wrong, and people visiting the plaque mistook it for another family, which cut off a small pension enquiry and left her worse off in money. She had not let him off, was alive, and never learned why the enquiry had come to nothing.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=772954330cd7 date=2026-12-24 confined=namespace net=none

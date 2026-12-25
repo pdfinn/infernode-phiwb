@@ -1,0 +1,7 @@
+# every ... some to some ... every, with things of a kind and a claim only the conclusion makes: a case with travellers and guides in it, not an empty one
+atom	traveller(x)	x is a traveller
+atom	guide(x)	x is a guide
+atom	trusts(x,y)	x trusts y
+atom	owed(x)	safety is owed to x
+P1	S1	all x: (traveller(x) -> some y: (guide(y) & trusts(x,y)))
+C	S2	some y: (guide(y) & owed(y) & all x: (traveller(x) -> trusts(x,y)))

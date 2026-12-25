@@ -1,0 +1,11 @@
+# 3 readings by claude-opus-5-5, compared
+orchard.logic.r3: argue/readings-agree 4
+orchard.logic.r3: argue/readings-differ 0
+orchard.logic.r3: argue/verdicts-agree 1
+orchard.logic.r3: argue/mismatches 0
+orchard.logic.r3.2: argue/mismatches 0
+orchard.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: orchard.logic.r3
+# argument written to orchard.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+orchard.md:1: argue/assumed: C (S3): follows only by A1, A2 and A3, which the text never states: state it, or argue for it
+orchard.logic.r3: argue/valid 1

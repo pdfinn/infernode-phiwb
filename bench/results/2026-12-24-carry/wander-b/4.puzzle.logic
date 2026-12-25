@@ -1,0 +1,12 @@
+# puzzle: Does passing on a secret someone told you in confidence wrong her if she never learns of it and it makes no difference to her life?
+atom	confided(x,y)	x is something y told to one person on the understanding that it would go no further
+atom	revealed(x,y)	the person y told x to has passed x on to someone else, without y's leave
+atom	touches(x,y)	the passing on of x makes some difference, at any time, to what y experiences, to how anyone treats y, or to what y is able to do or get
+atom	wrongs(x,y)	the passing on of x wrongs y
+P1	-	all x: all y: ((confided(x,y) & revealed(x,y)) -> wrongs(x,y))
+P2	-	all x: all y: (wrongs(x,y) -> touches(x,y))
+P3	-	some x: some y: (confided(x,y) & revealed(x,y) & !touches(x,y))
+# why P1: betraying a confidence is a plain case of wronging the one who confided, since she trusted you with it and you broke that trust.
+# why P2: a wrong done to someone must land on her somewhere: if nothing in her experience, her treatment by others, or her prospects is any different, it is hard to say what was done to her rather than merely done.
+# why P3: secrets are sometimes passed to strangers who never meet, mention, or act on them, and the one who confided lives and dies exactly as she would have otherwise.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

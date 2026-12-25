@@ -1,0 +1,16 @@
+# puzzle: Can a runner know she is overtrained by following a wearable that really is more accurate than her own sense of fatigue, when her only evidence says the device is no better than guessing?
+atom	source_better	the wearable is reliably more accurate than the runner's own sense of fatigue at telling whether she is overtrained
+atom	answer_true	the wearable's verdict on this occasion, that she is overtrained, is true
+atom	counter_evidence	the runner's only evidence about the wearable's accuracy, a widely reported study, says it is no better than guessing, and she has nothing that outweighs it
+atom	knows	the runner's belief that she is overtrained, formed by following the wearable, is knowledge
+P1	-	source_better
+P2	-	answer_true
+P3	-	counter_evidence
+P4	-	(source_better & answer_true) -> knows
+P5	-	counter_evidence -> !knows
+# why P1: devices of this kind are validated against lab measures, and the mistaken study does not change how accurate the device actually is.
+# why P2: the case is set up so that she really is overtrained this time, as later blood tests confirm.
+# why P3: the study was widely reported, she read it, and she has heard nothing to the contrary, so it is all the evidence she has on the question.
+# why P4: a true belief that comes from a source more reliable than one's own judgement could not easily have been false, and that is what knowledge needs, just as a child knows what a trusted parent tells her without having checked the parent's record.
+# why P5: a person who believes something while holding good evidence that the belief's source is worthless is being irrational by her own lights, and a belief held irrationally is not knowledge even if it happens to come from a good source.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=fdbb40d41693 date=2026-12-24 confined=namespace net=none

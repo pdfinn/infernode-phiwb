@@ -1,0 +1,10 @@
+r04a	!childnamed & found & !borrowed & !broken	!salt
+r04b	!childnamed & found & !borrowed & !broken	bow
+r08a	childnamed & !found & !borrowed & !broken	!salt
+r08b	childnamed & !found & !borrowed & !broken	!bow
+r11a	childnamed & !found & borrowed & broken	salt
+r11b	childnamed & !found & borrowed & broken	!bow
+r13a	childnamed & found & !borrowed & broken	!salt
+r13b	childnamed & found & !borrowed & broken	!bow
+r15a	childnamed & found & borrowed & broken	!salt
+r15b	childnamed & found & borrowed & broken	!bow

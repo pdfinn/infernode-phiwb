@@ -1,0 +1,11 @@
+atom	night	the thing was finished at night
+atom	promised	the thing was promised twice
+atom	borrowed	the thing was borrowed
+atom	given	the thing was given away
+atom	zelgu	the thing is zelgu, as the Kevagu say
+atom	carried	it is carried back
+atom	salt	salt is put on it
+P1	-	zelgu <-> carried
+P2	-	zelgu <-> salt
+P3	-	!borrowed -> zelgu
+P4	-	given -> zelgu

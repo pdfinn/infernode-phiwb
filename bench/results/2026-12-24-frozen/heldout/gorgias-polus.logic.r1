@@ -1,0 +1,18 @@
+# reading 2 of gorgias-polus.md by gpt-6.3-astra
+atom	more_disgraceful	doing wrong is more disgraceful than suffering wrong
+atom	more_painful	doing wrong exceeds suffering wrong in pain
+atom	more_evil	doing wrong exceeds suffering wrong in evil (is a greater evil)
+# S15 is instantiated for doing and suffering wrong. Its "must" expresses an inference, as does S20's.
+P1	S15	more_disgraceful → more_painful ∨ more_evil	kind conceptual
+# S18 also reports Polus's earlier claim that suffering wrong is more evil. The supplied atoms cannot distinguish that claim from equality by negating more_evil.
+P2	S18	more_disgraceful	says polus
+P3	S18	more_disgraceful
+# S20 explicitly says "must be more painful" as well as "must exceed in pain or in evil or both".
+C1	S20	more_disgraceful → more_painful ∧ (more_painful ∨ more_evil)	from P1
+P4	S23	¬more_painful	kind empirical
+C2	S24	¬more_painful	from P4
+C3	S26	¬more_painful → ¬(more_painful ∧ more_evil)	from C2
+C4	S30	more_evil	from P3 C1 C2 C3
+C5	S32	more_evil	from C4
+C	S36	more_evil	from C5
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

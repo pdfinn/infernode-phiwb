@@ -12,9 +12,13 @@
 # InferNode's own (bind -a), so nothing of InferNode's is hidden, and
 # nothing is copied.
 #
+# Where Veltro is, the workbench is an agent's too: the phil tool in
+# /dis/veltro/tools, with its authority manifest and documentation, and
+# the philosopher persona in /lib/veltro/agents.  Run philns before
+# tools9p and veltro start, and veltro -a philosopher works a problem.
+#
 # ϕwb reads prose through the Writer's Workbench: its sentence
-# numbering, its markup removal, its prose library and its way to a
-# model (wwb/ask).  If /dis/wwb is not here already, wwbdir's wwbns is
+# numbering, its markup removal and its prose library.  If /dis/wwb is not here already, wwbdir's wwbns is
 # run first; wwbdir is by default infernode-wwb beside this checkout.
 load std
 self=$0
@@ -49,6 +53,26 @@ if {ftest -d ϕwb} {
 bind -a . /dis
 cd $here
 bind -a $phildir/lib /lib
+# the workbench as an agent's: the phil tool where tools9p(8) finds
+# it, with its authority manifest and documentation, and the
+# philosopher persona; each beside InferNode's own
+if {ftest -d /dis/veltro/tools} {
+	bind -a $phildir/dis/veltro/tools /dis/veltro/tools
+	bind -a $phildir/lib/veltro/nsaudit/authorities /lib/veltro/nsaudit/authorities
+	bind -a $phildir/lib/veltro/tools /lib/veltro/tools
+	bind -a $phildir/lib/veltro/agents /lib/veltro/agents
+}
+# mount points: for the model service (/mnt/llm; a fresh clone of
+# InferNode has none), for the readers' (/mnt/reader: another family's
+# model, or a directory of them, so that a text's readers, or a case's
+# author and its reader, are not one model), for the objector's
+# harness (/mnt/objector), for who judges a theory's cases (/mnt/judge), and for the web (/mnt/web, webfs(4)).  See mnt/*/README.
+if {! ftest -d /mnt/llm || ! ftest -d /mnt/reader || ! ftest -d /mnt/judge || ! ftest -d /mnt/objector || ! ftest -d /mnt/web} {
+	# -c: tools9p and veltrosrv make mount points of their own, and a
+	# union takes a new name only in a member bound so; they are made
+	# here (.gitignore has them), not in InferNode's tree
+	bind -ac $phildir/mnt /mnt
+}
 if {ftest -d /man} {
 	bind -a $phildir/man/1 /man/1
 } {

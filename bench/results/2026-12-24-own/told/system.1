@@ -1,0 +1,18 @@
+atom	believes(x,y)	person x believes claim y
+atom	true(y)	claim y is so
+atom	saw(x,y)	person x observed firsthand that y, by looking, measuring or checking it personally
+atom	hears(x,z)	person x listened to person z speaking to them
+atom	asserts(z,y)	person z said, as a plain statement and not as a joke or guess, that y
+atom	hearsay(x,y)	x has been told y by someone they listened to, and has not checked y personally
+D1	-	all x: all y: (hearsay(x,y) <-> (!saw(x,y) & some z: (hears(x,z) & asserts(z,y))))
+atom	good_source(z,y)	z says that y and has seen for themselves that y
+D2	-	all z: all y: (good_source(z,y) <-> (asserts(z,y) & saw(z,y)))
+atom	knows(x,y)	x believes y, y is true, and x either saw it or heard it from someone who saw it
+D3	-	all x: all y: (knows(x,y) <-> (believes(x,y) & true(y) & (saw(x,y) | some z: (hears(x,z) & good_source(z,y)))))
+P1	-	all x: all y: (saw(x,y) -> true(y))
+# why P1: Observation as used here is a success term, so you cannot have seen what is not so; a skeptic who thinks every observation might be illusion would deny it.
+P2	-	all x: all z: all y: ((hears(x,z) & asserts(z,y)) -> believes(x,y))
+# why P2: People by default believe what they are plainly told; reductionists, who say a hearer believes only after checking the teller's record, would deny it.
+P3	-	some x: some z: some y: (hears(x,z) & asserts(z,y) & saw(z,y) & !saw(x,y))
+# why P3: Someone has at some point heard an eyewitness report a thing the hearer never checked; only a solipsist about speech would deny it.
+# title: Knowledge passed along by being told

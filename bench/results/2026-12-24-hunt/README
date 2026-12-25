@@ -1,0 +1,6 @@
+Theorem hunt, first trial. hobbes.logic is seven principles of Leviathan (chapters 14, 15, 18), put in
+logic by hand, each with its source. hunt.md asks a model for theorems of it and for impossibilities: ordinary
+claims that cannot all be held with some of its principles. hunt.py asks three times, and phil/entails keeps
+a result only if it follows and none of the premises named can be left out. checked.json has every proposal
+and what became of it; many say the same thing twice. q2 has further questions put by hand.
+The English beside a formula is the model's, and nothing checks it. Hobbes drew several of these conclusions himself.

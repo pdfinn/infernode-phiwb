@@ -1,0 +1,10 @@
+later/1.again.1.1: rival/alike: later/1.again.1.2: they allow the same cases: the puzzle cannot tell them apart
+later/1.again.1.1: rival/differs: later/1.again.1.other: it allows, and the other does not, the case where worse_off(c,f) true and poorer(c,f), dependent(c,f), worth_living(f), trivial_gain(c), wrong(c) false; the other allows, and it does not, the case where worse_off(c,f), wrong(c) true and poorer(c,f), dependent(c,f), worth_living(f), trivial_gain(c) false
+later/1.again.1.2: rival/differs: later/1.again.1.other: it allows, and the other does not, the case where worse_off(c,f) true and poorer(c,f), dependent(c,f), worth_living(f), trivial_gain(c), wrong(c) false; the other allows, and it does not, the case where worse_off(c,f), wrong(c) true and poorer(c,f), dependent(c,f), worth_living(f), trivial_gain(c) false
+rival/theories 3
+rival/kinds 2
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 2

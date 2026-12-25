@@ -1,0 +1,46 @@
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+# changed: "act" is no longer a separate term, and "or kept" is gone. The checker found lost too crowded, and the cap of seven basic terms made me fold act in. Every atom already speaks of an act x, so a separate act(x) did no work. "Kept" added nothing that "held" lacks, and it brought back the dispute about whose a thing is.
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child too young to judge it, the guardian's no counts
+# changed: the wording is shorter, and the guardian clause is now one sentence. The checker's count made me do it. The content is the same as before, and Sam's father still does not wrong Sam.
+atom	invaded(x,y)	act x physically pressed on, entered or confined y's body or a thing y holds, by any means including sound and smoke
+# changed: the old reached has been split. Its physical half is this term. The checker found ten "or"s in reached, and that showed it was two things joined. What touching, holding, blocking and noise through the wall share is that each physically enters or presses on y's body or holdings, or closes them in. Dana's blocked driveway is confining, so it still counts. Lena's music still counts. A home is a thing y holds.
+atom	exposed(x,y)	act x let the doer or others perceive what y had screened off from them
+# changed: this is the other half of reached, now a term of its own. The same finding made me do it. The watcher at the curtains, the lodger at the door, Sue telling the office and the reference all count. The coworker who guessed the pregnancy and the tourist's photograph do not.
+atom	misled(x,y)	act x led y, or others about y, to rely on something false the doer had no evidence for, or on a promise to y the doer broke
+# changed: belied has been renamed and narrowed into one thing. The checker found four "or"s in it. A lie, a reckless claim, misleading silence and a broken promise all share one thing: each invites reliance that the doer had no right to invite. A lie told knowingly falls under "no evidence". The host who openly declines to give his salary invites no false reliance, so he does not mislead.
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hands on, confine or expose y or what y holds
+# changed: the wording is shorter. The checker's count made me do it. Blackmail still counts as a threat, and withholding what one may withhold still does not.
+atom	ended(x,y)	act x only took back from y, for z, a thing y holds that z held before and asked back, or that y got by an act z refused
+# changed: "told y to give back" is gone, and removing y from something is now covered by taking it back. The checker's count made me do it. A demand to return a thing neither invades nor exposes y, so the clause did no work. Removing B from a field is taking the field back.
+atom	laid_hold(x,y)	act x lays hold of y: it physically invades y or y's holdings, or exposes what y screened
+atom	harms(x,y)	act x harms y in the narrow sense: it costs y pain, a power, or a held thing
+atom	wrongs(x,y)	act x goes against y's will by laying hold of y, by misleading, or by threatening to lay hold, and does not merely take back
+atom	mere_harm(x,y)	act x harms y without wronging y
+D1	-	all x: all y: (laid_hold(x,y) <-> (invaded(x,y) | exposed(x,y)))
+# changed: laying hold is now defined in the open as invading or exposing, where before it was hidden inside one basic term. The checker's finding on reached made me do it. One thing can now be proved about it: a threat is a threat to do what D1 counts as laying hold.
+D2	-	all x: all y: (harms(x,y) <-> lost(x,y))
+D3	-	all x: all y: (wrongs(x,y) <-> (refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D4	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	some x: some y: (exposed(x,y) & refused(y,x) & !ended(x,y) & !lost(x,y))
+# why P1: a man can watch a woman through her drawn curtains against her will and leave her with no pain and nothing missing. Those who think every unwanted exposure takes something from its victim would deny it.
+P2	-	some x: some y: (invaded(x,y) & !refused(y,x) & !lost(x,y))
+# why P2: people are touched in ways they would gladly allow, like a tap on the arm to return a dropped glove. Those who hold that every unasked touch is unwelcome would deny it.
+P3	-	some x: some y: (lost(x,y) & refused(y,x) & !invaded(x,y) & !exposed(x,y) & !misled(x,y) & !threatened(x,y))
+# why P3: a rival can take a shopkeeper's customers and leave him short, against his will, without laying hold of him and without any word. Those who think any unwanted loss is an injury would deny it.
+P4	-	some x: some y: (ended(x,y) & invaded(x,y) & refused(y,x) & lost(x,y))
+# why P4: an owner can take her book back from the man who would not return it. He objects, and he loses what he held. Those who think a wrongful holder never really holds anything would deny it.
+P5	-	all x: all y: ((misled(x,y) & lost(x,y)) -> refused(y,x))
+# why P5: nobody, told beforehand what it was, would agree to be misled or let down at a cost to themselves. Those who think costly deceptions can be soberly accepted, say for a game, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> refused(y,x)), from D3: nothing welcome is a wrong.
+# T2: some x: some y: (wrongs(x,y) & !harms(x,y)), from P1, D1, D2 and D3: exposure can wrong without harming.
+# T3: some x: some y: (laid_hold(x,y) & !wrongs(x,y)), from P2, D1 and D3.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P3 and D1 to D4.
+# T5: some x: some y: (mere_harm(x,y) & laid_hold(x,y) & refused(y,x)), from P4 and D1 to D4: taking back what one is owed, by one's own hand, is a mere harm.
+# T6: all x: all y: ((misled(x,y) & harms(x,y) & !ended(x,y)) -> wrongs(x,y)), from P5, D2 and D3.
+# T7: from threatened and D1: a word wrongs by threat only when the deed it announces would be laying hold. So blackmail is a wrong and hard bargaining is not.
+# keeps: the father who does not feed his child harms the child but does not wrong him in this sense. Neglect is the failure of a duty to give, owed because of a role. Folding such duties in would threaten P3.
+# keeps: Aunt Rose wrongs Paul, slightly and blamelessly, by laying hold of him against his real will. The "unclear" answers named the two senses, and the "no" answers judged her blame.
+# keeps: Mo's honest contempt and the cake refusal are not wrongs in this sense. What is bad in them is disrespect and unfairness, which are other relations.
+# keeps: the firefighter, the arrest, the lifeguard, testimony against a promise, the truthful reference and the broken engagement all wrong the person they are done to. The common "no" judges each wrong to be justified.
+# keeps: refused, "screened" and "guardian" carry facts about wills and conduct. Where those facts are unclear, so is the wrong.
+# title: wronging as laying hold, misleading or threatening, short of taking back

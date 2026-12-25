@@ -1,0 +1,20 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# name: Bound and Needed
+atom	bound(x)	x is still held by the promise because the one x promised has not let x off
+atom	eff_waived(x,y)	y has told x that x need not do the promised act for y, and y could understand what giving up that claim means, so the claim is really given up
+P1	-	all x: all y: (promised_to(x,y) -> (bound(x) <-> !released(x,y)))
+P2	-	all x: all y: (eff_waived(x,y) <-> (waived(x,y) & can_waive(y)))
+P3	-	all x: all z: (promised_for(x,z) -> (wrongs(x,z) <-> (bound(x) & fails(x) & helpless(z) & !eff_waived(x,z))))
+# why P1: the promise binds the promiser only through the one it was made to, so that person's release removes the bond whole, for everyone.
+# why P2: a word of giving up counts as a waiver only when the speaker can grasp what is being given up; a child's or confused person's "you needn't" is said, but it does not waive anything.
+# why P3: the one the promise was for is wronged only when a binding promise is broken, that person depends on the act, and that person has not truly given up the claim; a mere benefit that is not a need gives them no claim of their own.
+# gives up: puzzle P2, that failing a dependent beneficiary always wrongs them. It seemed true because in the usual case nobody has let the promiser off, but once the promisee releases the promiser the bond is gone (c1, c5). Remaining duties of rescue fall outside the promise.
+# gives up: puzzle P3 and P4 as stated, which treat "has told x they need not" as if it were a valid waiver. They hold for eff_waived: a person who can waive and does so cannot be wronged, and a person who cannot waive cannot effectively waive. They fail for bare words, because the incapable can still say the words (c19, c20).
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

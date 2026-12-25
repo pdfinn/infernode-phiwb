@@ -1,0 +1,24 @@
+# one: the act was unforced: no one got the doer to do it by threatening harm. This matters to anyone who blames the threatener, or who will not hold someone to what was wrung out of them.
+# other: the act was self-governed: the doer was clear-headed and old enough, could have done otherwise, and no one secretly planted the belief or desire behind it. This matters to anyone who asks whether the act truly expresses the person's own judgment, and so whether they answer for it.
+# apart: lies, grooming, sleep loss, drink, childhood, compulsion and desperation leave an act unforced but not self-governed. A threat met with a clear head and a real refusal open, like Dana's boss threatening to fire her, leaves an act self-governed but forced. One word serves both because the usual enemy of each, another person bending your will, usually defeats both together.
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the doer would have done had they tried to
+atom	threat(w,y)	person w's words or deeds led the doer of act y to expect that someone would be harmed unless y was done
+atom	because(w,y)	the doer of act y would not have done y had w not made the threat
+atom	steered(w,y)	person w deliberately produced the belief or desire the doer of y acted on, by lying, drugging or long working on them, without the doer seeing it
+atom	sound(x,y)	when doing y, x was of an age and a clear enough head to weigh what doing y would bring
+atom	pressed(x,y)	x did y because someone threatened harm unless x did it
+D1	-	all x: all y: (pressed(x,y) <-> (does(x,y) & some w: (threat(w,y) & because(w,y))))
+atom	one(x,y)	x did y unforced: no one's threat is what got x to do it
+D2	-	all x: all y: (one(x,y) <-> (does(x,y) & !pressed(x,y)))
+atom	other(x,y)	x did y self-governed: clear-headed, able to do otherwise, acting on beliefs and desires no one secretly planted
+D3	-	all x: all y: (other(x,y) <-> (does(x,y) & sound(x,y) & (some z: alt(y,z)) & !(some w: steered(w,y))))
+atom	free(x,y)	x did y freely: both unforced and self-governed
+D4	-	all x: all y: (free(x,y) <-> (one(x,y) & other(x,y)))
+P1	-	all x: all y: (pressed(x,y) -> some z: alt(y,z))
+# why P1: a threat works only by making refusal costly, so refusing must still be possible; someone who thinks coercion removes every alternative would deny it.
+P2	-	some x: some y: (other(x,y) & !one(x,y))
+# why P2: a clear-headed person who weighs a threat and gives in still governs her own choice, as Dana does with her boss; someone who thinks a threat always clouds judgment would deny it.
+P3	-	some x: some y: (one(x,y) & !other(x,y))
+# why P3: con victims, groomed children and addicts act with no one threatening them, yet not as their own judgment would direct; someone who thinks only force can make an act unfree would deny it.
+# title: Unforced and self-governed

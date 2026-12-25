@@ -1,0 +1,5 @@
+both_blameless	P1 P2 P4 P5 P6	all x: all y: all r: all z: ((by_sovereign(x) & subject(y) & innocent(y) & kills(x,y) & self_defence(r)) -> (!injures(x,y) & !injures(r,z)))
+competitor	P1 P2	all x: all y: ((damages(x,y) & !covenant_broken(x,y)) -> !injures(x,y))
+sleeper	P1 P2	all x: all y: (!covenant_broken(x,y) -> !injures(x,y))
+unharmed_injury_forced	P1 P2 P3 P4 P5 P6 P7	some x: some y: (injures(x,y) & !damages(x,y))
+injury_needs_damage	P1 P2 P3 P4 P5 P6 P7	all x: all y: (injures(x,y) -> damages(x,y))

@@ -1,0 +1,19 @@
+atom	grain(x)	x is one of the grains of rice in the sack on the table
+atom	light(x)	x weighs less than one gram
+atom	sack_light	the sack of rice on the table, taken as a whole, weighs less than one gram
+atom	reducible	the weight of the sack of rice is nothing over and above the weights of its grains: fixing the grains' weights fixes the sack's weight with no further fact
+# name: summative, not distributive, reduction
+atom	additive	the sack's weight is fixed from the grains' weights by summing them, so the sack weighs what the grains weigh together
+atom	heavy_total	the grains of the sack, weighed together, come to a gram or more
+P1	-	all x: (grain(x) -> light(x))
+P2	-	reducible
+P3	-	reducible -> additive
+P4	-	additive -> (sack_light <-> !heavy_total)
+P5	-	heavy_total
+# why P1: each grain is weighed and found to be under a gram, and the theory keeps that.
+# why P2: the sack's weight is wholly fixed by its grains' weights. Nothing extra appears when the grains are bagged together.
+# why P3: the grains fix the sack's weight in one way only, by adding their weights together. So reducing the whole to its parts here means summing them.
+# why P4: if the sack's weight is the grains' sum, the sack is under a gram just when the grains together are under a gram.
+# why P5: there are thousands of grains, and thousands of tenths of a gram come to far more than a gram.
+# gives up: the puzzle's P4, which says that reducing the sack's weight to the grains' weights makes the sack light if every grain is light. It seemed true because "nothing over and above the parts" was heard as "has only what each part has." Those are two different things. Being fixed by the parts is one. Inheriting a property the parts share is another, and that holds only for properties that are not summed, such as being made of rice. A bound on each part's magnitude is no bound on a sum. The theory also settles cases not put to it. Volume and price are summed too, so small, cheap grains can make a large, dear sack. Colour and being organic are not summed, so they do pass from the grains to the sack.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

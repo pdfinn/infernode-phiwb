@@ -1,0 +1,35 @@
+atom	does(x,y)	person x performs act y, where acts are individuated by description, so that taking the umbrella in one's hand and taking Bea's umbrella count as two acts even when one movement does both
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	aware(x,y)	x, asked sincerely at the time what they were doing, would give a description that y fits
+# changed: added aware as a basic term. Both new cases forced it, and they have one thing in common. The woman who signed the loan did not know she was taking out a loan. The woman who took Bea's umbrella did not know it was Bea's. In each case the act the system judged under one description was done under another. The old system judged acts without asking under what description the doer saw them. Whether a description fits what someone would say they are doing is something two opponents can check. So it is plain enough to be basic.
+atom	warned(w,y)	person w told the doer of act y that w would do something w would not otherwise have done unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+atom	moved(w,y)	the doer of act y would not have done y had w not said what w said to them
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone announced they would do something x did not want, and would not otherwise have done, unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (warned(w,y) & moved(w,y))))
+atom	chose(x,y)	x chose y: x did y knowing it was y, while able to do otherwise, and wanting as things stood to do it
+D3	-	all x: all y: (chose(x,y) <-> (open(x,y) & aware(x,y) & wants(x,y)))
+# changed: chose now requires aware. This was forced by the umbrella case. Ann chose to take the umbrella she was holding, and that act is aware, open and wanted. She did not choose to take Bea's umbrella, because she would not have described what she was doing that way. The one answer of "unclear" separates the same two acts that the fine-grained individuation of acts separates, so it is not a disagreement with the system.
+atom	free(x,y)	x did y freely: knowing it was y, able to do otherwise, and not got to do it by anyone's announcement of something unwanted
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & aware(x,y) & !coerced(x,y)))
+# changed: free now requires aware. This was forced by the loan case. Ann was open and was not coerced, but she would not have described her act as taking out a loan, so she did not freely take out the loan. The fraud works on what she knew, while a threat works on what she wanted. That is why the defect is located in aware and not in a new clause about lies. I did not add a separate term for deception. If a lie is believed, aware fails, and that already covers it. If a lie is told but not believed, it does nothing to the act.
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach. Someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> (wants(x,y) & aware(x,y)))
+# why P2: the person who hands over the wallet at gunpoint wants, given the gun, to hand it over, and knows that handing it over is what they are doing. A threat must name what it demands. Someone who thinks the coerced never want what they do would deny it.
+# changed: P2 now also says that the coerced are aware of their act. Without this, the theorem that coercion works through choice would have been lost when chose came to require aware. The addition is true for the reason given above: a warning names the act it demands.
+# keeps: every coerced act is chosen. Coercion does not bypass choice. It works through choice, and that is why unfreedom belongs to the source of an act and not to the will.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise. Only someone who denies that such announcements ever move anyone would deny it.
+P4	-	some x: some y: (open(x,y) & aware(x,y) & !wants(x,y) & !(some w: (warned(w,y) & moved(w,y))))
+# why P4: people sometimes knowingly do, unpressed, what they would say they do not want, as when they act from duty. Someone who thinks every unpressed act is wanted would deny it.
+P5	-	some x: some y: (open(x,y) & !aware(x,y))
+# why P5: people sometimes do something they could have avoided without knowing that it is what they are doing, as when they take the wrong umbrella or sign the wrong paper. Only someone who thinks every act is transparent to its doer under every description would deny it.
+# changed: added P5, so that the new term does work. With P5, being open and uncoerced is no longer enough for freedom, and choosing is no longer just being open and wanting.
+# keeps: the theorem that whoever knowingly acts with alternatives and against their own wants, unpressed, acts freely. It is the duty case generalized.
+# keeps: Mia and the first Ann, the one who went to the concert, still come out chosen and unfree. Grading how serious a threat was measures how much it cost the person, not where their act came from.
+# title: Freedom fails by threat or by ignorance, choice only by ignorance or reluctance
+
+The result is this. Every coerced act is open, aware and chosen, so some chosen acts are not free. By P4 some free acts are not chosen. By P5 some open acts are neither free nor chosen. Being open and uncoerced was once enough for freedom; now an act must also be done knowingly. This shows that freedom can be defeated in two ways. Another person can change what the agent wants, by threat. Or something, whether a liar or a mistake, can separate the act from the description the agent would give of it. Choice is defeated by the second way but never by the first.

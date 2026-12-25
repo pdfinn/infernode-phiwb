@@ -1,0 +1,25 @@
+atom	covenant_broken(x,y)	act x breaks a covenant that is in force and was made to y
+atom	injures(x,y)	act x does y an injury, in Hobbes's sense
+atom	unjust_to(x,y)	act x is an injustice, and y is the one it is done to
+atom	damages(x,y)	act x leaves y worse off in goods, body or prospects
+atom	willed(x,y)	y has signified to the doer of x his own will that x be done
+atom	by_sovereign(x)	act x is done by the sovereign representative
+atom	subject(y)	y is a subject of that sovereign
+atom	author(x,y)	y is an author of act x: it is done by y's authority
+atom	self_defence(x)	act x is its doer's defending himself by force against force
+atom	kills(x,y)	act x puts y to death
+atom	innocent(y)	y has broken no law
+P1	-	all x: all y: (unjust_to(x,y) <-> covenant_broken(x,y))
+# source P1: ch. 15: "the definition of INJUSTICE, is no other than The Not Performance Of Covenant"
+P2	-	all x: all y: (injures(x,y) <-> unjust_to(x,y))
+# source P2: ch. 15: "the Injustice of an Action, (that is to say Injury,) supposeth an individuall person Injured; namely him, to whom the Covenant was made"
+P3	-	all x: all y: (willed(x,y) -> !covenant_broken(x,y))
+# source P3: ch. 15: "his Will to have it done being signified, is a release of that Covenant"
+P4	-	all x: all y: ((by_sovereign(x) & subject(y)) -> author(x,y))
+# source P4: ch. 18: "every Subject is by this Institution Author of all the Actions, and Judgements of the Soveraigne Instituted"
+P5	-	all x: all y: (author(x,y) -> !injures(x,y))
+# source P5: ch. 18: "he that doth any thing by authority from another, doth therein no injury to him by whose authority he acteth"
+P6	-	all x: all y: (self_defence(x) -> !covenant_broken(x,y))
+# source P6: ch. 14: a covenant not to defend oneself from force, by force, is always void
+P7	-	some x: some y: some z: (injures(x,y) & damages(x,z) & !injures(x,z))
+# source P7: ch. 15: the servant told to give money to a stranger: injury to the master, damage to the stranger

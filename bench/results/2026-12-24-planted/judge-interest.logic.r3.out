@@ -1,0 +1,14 @@
+# 3 readings by claude-opus-5-5, compared
+judge-interest.logic.r3: argue/readings-agree 3
+judge-interest.logic.r3: argue/readings-differ 0
+judge-interest.logic.r3: argue/verdicts-agree 1
+judge-interest.logic.r3: argue/mismatches 0
+judge-interest.logic.r3.2: argue/mismatches 0
+judge-interest.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: judge-interest.logic.r3
+# argument written to judge-interest.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+judge-interest.md:1: argue/invalid: C (S3): does not follow: when "another may sit in judgment", "another takes an interest in (attends to each detail of) the case before her" and "another is a judge worthy of the name" are true, every premise holds and the conclusion fails; this is a generalization: what holds of the cases named need not hold of every case
+judge-interest.md:1: argue/countermodel: C (S3): D = {another}; attends = {another}, may_sit = {another}, stake = ∅, worthy = {another}
+judge-interest.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "x has an interest (a stake) in the case before her": as written it cannot bear on the conclusion; was the same thing named two ways?
+judge-interest.md:1: argue/unlinked: P2 (S2): P2 is the only statement about "x takes an interest in (attends to each detail of) the case before her": as written it cannot bear on the conclusion; was the same thing named two ways?
+judge-interest.logic.r3: argue/valid 0

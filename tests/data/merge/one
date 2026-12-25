@@ -1,0 +1,7 @@
+atom	bond(x,y)	x is under a bond to y
+atom	taken_on(x,y)	x took something on toward y
+atom	let_go(x,y)	y has let x go from what x took on
+# name: bonds last until they are let go
+P1	-	all x: all y: (bond(x,y) <-> (taken_on(x,y) & !let_go(x,y)))
+P2	-	all x: all y: (lent(y,x) -> (taken_on(x,y) & (let_go(x,y) <-> released(y,x)) & (must_return(x,y) <-> bond(x,y))))
+P3	-	all x: all y: (vowed(x,y) -> (taken_on(x,y) & (let_go(x,y) <-> released_2(x,y)) & (held(x,y) <-> bond(x,y))))

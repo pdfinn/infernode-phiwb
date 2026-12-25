@@ -1,0 +1,6 @@
+# name: trust without end
+atom	trusts(x,y)	x takes y at their word because of someone
+atom	sees(x)	x has seen it for themselves
+P1	-	all x: some y: trusts(x,y)
+P2	-	all x: !trusts(x,x)
+P3	-	all x: all y: all z: ((trusts(x,y) & trusts(y,z)) -> trusts(x,z))

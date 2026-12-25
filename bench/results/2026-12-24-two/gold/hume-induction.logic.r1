@@ -1,0 +1,21 @@
+# reading 2 of hume-induction.md by gpt-6.3-astra
+atom	justified	we are engaged by arguments to put trust in past experience and make it the standard of our future judgement
+atom	demo	there is a demonstrative argument that the future will be conformable to the past
+atom	moral	there is a probable argument (regarding matter of fact and existence) that the future will be conformable to the past
+atom	conceiv	that the course of nature may change can be clearly and distinctly conceived
+atom	contra	that the course of nature may change implies a contradiction
+atom	causal	all arguments concerning existence are founded on the relation of cause and effect, known from experience
+atom	presup	all experimental conclusions proceed upon the supposition that the future will be conformable to the past
+atom	circular	proving that supposition by probable arguments is going in a circle, taking for granted the very point in question
+P1	S1	justified → demo ∨ moral	kind conceptual
+P2	S2	¬contra
+P3	S3	conceiv
+P4	S5	conceiv → ¬contra ∧ ¬demo	kind conceptual
+C1	S2	¬demo	from P2 P3 P4
+C2	S6	justified → moral	from P1 C1
+P5	S8	causal
+P6	S8	presup
+C3	S9	circular	from P5 P6
+A1	-	circular → ¬moral
+C	S7	¬moral	from C3 A1
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

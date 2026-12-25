@@ -1,0 +1,27 @@
+# title: Knowledge passed along by being told, through trust and short chains
+atom	believes(x,y)	person x believes claim y
+atom	true(y)	claim y is so
+atom	saw(x,y)	person x observed firsthand that y, by looking, measuring or checking it personally
+atom	hears(x,z)	person x listened to person z speaking to them
+atom	asserts(z,y)	person z said, as a plain statement and not as a joke or guess, that y
+atom	trusts(x,z)	person x takes person z at their word, by accepting what z says without asking for proof
+# changed: added the basic term trusts. The impossibility showed that if hearers believe whatever they are plainly told, nobody can ever hear a falsehood without believing it. Hearers who refuse a teller must be possible.
+atom	hearsay(x,y)	x has been told y by someone they listened to, and has not checked y personally
+D1	-	all x: all y: (hearsay(x,y) <-> (!saw(x,y) & some z: (hears(x,z) & asserts(z,y))))
+atom	good_source(z,y)	z says that y, and either saw it or was told it by someone they listened to who said it and saw it
+D2	-	all z: all y: (good_source(z,y) <-> (asserts(z,y) & (saw(z,y) | some w: (hears(z,w) & asserts(w,y) & saw(w,y)))))
+# changed: good_source now also counts a teller who passes on what an eyewitness told them. The old result "nobody knows anything unless somebody observed it" held only for one step, and that limit made knowledge stop at the second link of any chain. A relay should be able to pass knowledge on. Now chains of two tellers count, and grounding in some observation can still be proved.
+atom	knows(x,y)	x believes y, y is true, and x either saw it or heard it from a source who saw it or relayed an eyewitness
+D3	-	all x: all y: (knows(x,y) <-> (believes(x,y) & true(y) & (saw(x,y) | some z: (hears(x,z) & good_source(z,y)))))
+P1	-	all x: all y: (saw(x,y) -> true(y))
+# why P1: Observation as used here is a success term, so you cannot have seen what is not so; a skeptic who thinks every observation might be illusion would deny it.
+# keeps: P1 means that no eyewitness can plainly say a falsehood about what they saw, and that a relay of an eyewitness never passes on anything false. This removes honest misperception from the system. It is worth it because "saw" is defined to be firsthand checking that succeeded, and mistakes can be modeled as cases of not seeing.
+P2	-	all x: all z: all y: ((hears(x,z) & asserts(z,y) & trusts(x,z)) -> believes(x,y))
+# why P2: People believe what they are plainly told by those they take at their word; reductionists, who say even trusted tellers must have their record checked first, would deny it.
+# changed: P2 now applies only when the hearer trusts the teller. The impossibility and the theorem "anyone told a falsehood believes it" showed that the old P2 made everyone believe every lie they heard. It also made belief in hearsay a theorem rather than a matter of trust.
+P3	-	some x: some z: some y: (hears(x,z) & trusts(x,z) & asserts(z,y) & saw(z,y) & !saw(x,y))
+# why P3: Someone has at some point trustingly heard an eyewitness report a thing the hearer never checked; only a solipsist about speech would deny it.
+# changed: P3 now includes trust, because without it P2 no longer yields the case where knowledge is passed on by being told.
+P4	-	some x: some z: some y: (hears(x,z) & asserts(z,y) & !true(y))
+# why P4: Someone has heard a plain falsehood; only someone who thinks all sincere speech is true would deny it.
+# changed: added P4 to require that falsehoods are told. The impossibility is now a substantive claim: P1 and P4 together imply that whoever is told a falsehood has a teller who is not a good source. Whether the hearer is misled depends on trust alone.

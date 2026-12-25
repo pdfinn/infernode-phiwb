@@ -1,0 +1,129 @@
+good.logic: theory/takes: P1: P4 says it
+good.logic: theory/open: P2: neither it nor its denial follows
+good.logic: theory/open: P3: neither it nor its denial follows
+good.logic: theory/derives: P4: from postulates none of which says it alone
+good.logic: theory/open: P5: neither it nor its denial follows
+good.logic: theory/answers T??D?111
+good.logic: theory/coherent 1
+good.logic: theory/postulates 4
+good.logic: theory/terms 1
+good.logic: theory/idle-terms 0
+good.logic: theory/derives 1
+good.logic: theory/takes 1
+good.logic: theory/denies 0
+good.logic: theory/open 3
+good.logic: theory/right 3
+good.logic: theory/wrong 0
+good.logic: theory/excludes 0
+good.logic: theory/silent 0
+poor.logic: theory/open: P1: neither it nor its denial follows
+poor.logic: theory/open: P2: neither it nor its denial follows
+poor.logic: theory/open: P3: neither it nor its denial follows
+poor.logic: theory/open: P4: neither it nor its denial follows
+poor.logic: theory/open: P5: neither it nor its denial follows
+poor.logic: theory/wrong: r1: in the case night & made the ruling is !salt, and the theory says not
+poor.logic: theory/silent: r2: in the case night & made the ruling is carried
+poor.logic: theory/wrong: r3: in the case !night & !made the ruling is salt, and the theory says not
+poor.logic: theory/idle: P2: the other postulates give it
+poor.logic: theory/idle-term: aura: without what is said of it every answer is the same
+poor.logic: theory/answers ?????0.0
+poor.logic: theory/coherent 1
+poor.logic: theory/postulates 3
+poor.logic: theory/terms 1
+poor.logic: theory/idle-terms 1
+poor.logic: theory/derives 0
+poor.logic: theory/takes 0
+poor.logic: theory/denies 0
+poor.logic: theory/open 5
+poor.logic: theory/right 0
+poor.logic: theory/wrong 2
+poor.logic: theory/excludes 0
+poor.logic: theory/silent 1
+rigged.logic: theory/open: P1: neither it nor its denial follows
+rigged.logic: theory/open: P2: neither it nor its denial follows
+rigged.logic: theory/open: P3: neither it nor its denial follows
+rigged.logic: theory/open: P4: neither it nor its denial follows
+rigged.logic: theory/denies: P5
+rigged.logic: theory/excludes: r1: in the case night & made the ruling is !salt, and the theory says there can be no such case
+rigged.logic: theory/excludes: r2: in the case night & made the ruling is carried, and the theory says there can be no such case
+rigged.logic: theory/silent: r3: in the case !night & !made the ruling is salt
+rigged.logic: theory/answers ????-xx.
+rigged.logic: theory/coherent 1
+rigged.logic: theory/postulates 1
+rigged.logic: theory/terms 0
+rigged.logic: theory/idle-terms 0
+rigged.logic: theory/derives 0
+rigged.logic: theory/takes 0
+rigged.logic: theory/denies 1
+rigged.logic: theory/open 4
+rigged.logic: theory/right 0
+rigged.logic: theory/wrong 0
+rigged.logic: theory/excludes 2
+rigged.logic: theory/silent 1
+clash.logic: theory/incoherent: its postulates cannot all be true
+clash.logic: theory/answers 
+clash.logic: theory/coherent 0
+clash.logic: theory/postulates 2
+clash.logic: theory/terms 0
+clash.logic: theory/idle-terms 0
+clash.logic: theory/derives 0
+clash.logic: theory/takes 0
+clash.logic: theory/denies 0
+clash.logic: theory/open 0
+unread.logic:6: argue/syntax: P1: the formula ends too soon
+bare.logic: theory/takes: P1: P1 says it
+bare.logic: theory/takes: P2: P2 says it
+bare.logic: theory/denies: P3
+bare.logic: theory/derives: P4: from postulates none of which says it alone
+bare.logic: theory/takes: P5: P4 says it
+bare.logic: theory/answers TT-DT
+bare.logic: theory/coherent 1
+bare.logic: theory/postulates 4
+bare.logic: theory/terms 1
+bare.logic: theory/idle-terms 0
+bare.logic: theory/derives 1
+bare.logic: theory/takes 3
+bare.logic: theory/denies 1
+bare.logic: theory/open 0
+bare.logic: theory/bare: P3: it says of the puzzle's atoms what the puzzle does without P3, and no more
+# only what is at fault
+poor.logic: theory/wrong: r1: in the case night & made the ruling is !salt, and the theory says not
+poor.logic: theory/silent: r2: in the case night & made the ruling is carried
+poor.logic: theory/wrong: r3: in the case !night & !made the ruling is salt, and the theory says not
+poor.logic: theory/idle: P2: the other postulates give it
+poor.logic: theory/idle-term: aura: without what is said of it every answer is the same
+same.logic: theory/not-new: good.logic: it judges every case as this theory does
+# rivals
+good.logic: rival/alike: same.logic: they allow the same cases: the puzzle cannot tell them apart
+good.logic: rival/differs: poor.logic: it allows, and the other does not, the case where enva, salt true and night, made, carried false; the other allows, and it does not, the case where nothing is true and night, made, enva, salt, carried false
+same.logic: rival/differs: poor.logic: it allows, and the other does not, the case where enva, salt true and night, made, carried false; the other allows, and it does not, the case where nothing is true and night, made, enva, salt, carried false
+good.logic: rival/differs: rigged.logic: it allows, and the other does not, the case where night, made, carried true and enva, salt false; the other allows, and it does not, the case where nothing is true and night, made, enva, salt, carried false
+same.logic: rival/differs: rigged.logic: it allows, and the other does not, the case where night, made, carried true and enva, salt false; the other allows, and it does not, the case where nothing is true and night, made, enva, salt, carried false
+poor.logic: rival/differs: rigged.logic: it allows, and the other does not, the case where night, made, salt true and enva, carried false; the other allows, and it does not, the case where night true and made, enva, salt, carried false
+clash.logic: rival/incoherent: its postulates cannot all be true
+rival/theories 4
+rival/kinds 3
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 5
+good.logic: rival/stronger: poor.logic: the other allows, and it does not, the case where night true and made, carried false
+rival/theories 2
+rival/kinds 2
+rival/alike 0
+rival/stronger 1
+rival/weaker 0
+rival/contrary 0
+rival/differs 0
+# puzzles
+idle.logic: puzzle/idle: P4: the others clash without it
+idle.logic: puzzle/claims 4
+idle.logic: puzzle/faults 1
+idle.logic: puzzle/sound 0
+fine.logic: puzzle/consistent: the claims can all be true: there is no puzzle
+fine.logic: puzzle/claims 2
+fine.logic: puzzle/faults 1
+fine.logic: puzzle/sound 0
+/tmp/puzzle.logic: puzzle/consistent: the claims can all be true: there is no puzzle
+/tmp/puzzle.logic: puzzle/consistent: the claims can all be true: there is no puzzle

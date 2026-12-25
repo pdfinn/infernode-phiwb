@@ -1,0 +1,14 @@
+atom	knows	the person's belief, formed by adopting the source's answer, is knowledge
+atom	source_better	the source is reliably more accurate than the person on questions of this kind
+atom	can_spot_errors	the person is able, in this domain, to tell when the source's answer is wrong
+atom	good_reason	the person has good evidence, available to them, that the source is more accurate than they are on this kind of question
+atom	answer_true	the source's answer on this occasion is true
+# name: Safe deference: knowledge from a reliable source or from checking
+atom	safe_basis	the belief could not easily have been false given how it was formed, because either the source itself is reliable or the person's own checking would catch the source's errors
+P1	-	safe_basis <-> (source_better | can_spot_errors)
+P2	-	knows <-> (safe_basis & good_reason & answer_true)
+# why P1: What protects a belief from easily being false can come from the outside (a source more reliable than oneself) or from the inside (one's own ability to catch the source's mistakes), and either one is enough.
+# why P2: Adopting an answer gives knowledge when three things hold: the answer is true, the person has good evidence for deferring to the source, and the way the belief was formed is safe.
+# gives up: puzzle claim P3 (knowledge requires being able to spot the source's errors). It seemed true because the familiar cases of knowing by checking, like c3, c7 and c12, involve error-detection. But error-detection is only one way to make a belief safe; a reliable source can do the same job by itself (as in the farmer case if the forecast had been right). Puzzle claim P1 (superiority brings evidence of it) is not asserted: evidence of superiority is required as a separate condition, so a better source whose superiority the person cannot see gives no knowledge.
+# new verdict: a person with good evidence who can catch errors, consulting a source that is in fact not better than them, knows when the answer is true (!source_better & can_spot_errors & good_reason & answer_true -> knows). The existing theory denies this.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

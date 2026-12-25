@@ -1,0 +1,46 @@
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+atom	given_to(x,y)	x is given to y
+atom	refused(x,y)	y, at an earlier time when she was able to decide about her own care, explicitly and firmly refused x in writing for a later time when she might be unable to decide
+atom	welcomes(x,y)	y presently asks for x or contentedly accepts it
+atom	benefits(x,y)	x serves the present wellbeing of y, as those caring for y judge it
+atom	lacks_capacity(y)	y is at present unable to make decisions about her own care
+atom	keeps_self(y)	y still has the memories of her earlier life and holds the values she held when she earlier made decisions about her care
+atom	wrongs_3(x,y)	giving x wrongs y
+# name: wrong as override or imperilment
+atom	overrides(x,y)	x goes against a say that y holds over whether x be done: a promise made to y, a right vested in y, or y's present competent refusal
+atom	imperils(x,y)	x lays serious harm or its likely risk on y, culpably or while y cannot guard herself by deciding
+atom	wronged(x,y)	y is wronged by x
+P1	-	all x: all y: (wronged(x,y) <-> (overrides(x,y) | imperils(x,y)))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> overrides(x,y))
+P3	-	all x: all y: (made_to(x,y) -> (wrongs(x,y) <-> wronged(x,y)))
+P4	-	all x: all y: (overrides(x,y) <-> claim(x,y))
+P5	-	all x: all y: (imperils(x,y) <-> foreseen(x,y))
+P6	-	all x: all y: (wrongs_2(x,y) <-> wronged(x,y))
+P7	-	all x: all y: (given_to(x,y) -> (overrides(x,y) <-> (!lacks_capacity(y) & !welcomes(x,y))))
+P8	-	all x: all y: (given_to(x,y) -> (imperils(x,y) <-> (lacks_capacity(y) & !benefits(x,y))))
+P9	-	all x: all y: (given_to(x,y) -> (wrongs_3(x,y) <-> wronged(x,y)))
+# why P1: There are two ways to wrong someone. One is to go against a say she holds. The other is to lay harm on her that she cannot fend off. Neither way needs the other.
+# why P2: A promise gives the promisee a say over its keeping, so breaking it overrides that say whatever then becomes of her.
+# why P3: For promises, the question's wronging is the law's wronged.
+# why P4: Holding a claim against the agent that x not be done is the same thing as having a say that x overrides.
+# why P5: For acts, imperilling someone is knowingly making serious harm very probable for whoever comes to be in her position.
+# why P6: For acts, the question's wronging is the law's wronged.
+# why P7: In care, the say that counts is the patient's present competent refusal. A past written refusal is not a say she now holds.
+# why P8: In care, a patient who cannot decide is imperilled by care that does not serve her wellbeing.
+# why P9: For care, the question's wronging is the law's wronged.
+# gives up: P2, that wronging requires setting back an interest. It seemed true because the wrongs we notice usually come with harm, but a broken promise overrides the promisee's say even when nothing goes worse for her. P3 and P4 are then idle for the question.
+# gives up: P6, that only a holder of a present claim can be wronged. It seemed true because overriding a say does require a holder, but imperilment wrongs a later person without any claim. P7 stands.
+# gives up: P8, that a firm advance refusal makes later care wrong. It seemed true because the refusal looks like a standing say, but the patient no longer holds that say once she cannot decide. Care that serves her, or that she competently accepts, does not wrong her. P9 and P10 stand.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

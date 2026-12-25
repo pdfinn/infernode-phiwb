@@ -1,0 +1,94 @@
+#!/dis/sh.dis
+# phil/theorize [-1] [-n builders] [-m model] [-r rulings] [-a held ...] -o out
+#	puzzle.md puzzle.logic - theories that resolve a puzzle, each by a builder
+# of its own.
+#
+# The builders are phil/read's readers: each in a name space of its own,
+# where it can see neither the others' theories nor any file, given
+# the instructions in /lib/phil/theorize, the puzzle in words
+# (puzzle.md) and its atoms, and nothing else.  phil/weigh -f looks at
+# what each writes: a theory that cannot be read, cannot be true, gets
+# a judged case wrong (rulings) or has a part that does no work goes
+# back with what is wrong, twice at most.  -1 sends none back.  -a names
+# a theory already held (again for another): the builder is shown
+# them and asked for one that judges some case differently, and one
+# that comes to the same as any is sent back too.  The theories
+# are out, or out.1 ... out.n; phil/weigh weighs them and phil/rival
+# sets them against each other.
+load std
+
+fn usage {
+	echo 'usage: phil/theorize [-1] [-n builders] [-m model] [-r rulings ...] [-a held ...] -o out puzzle.md puzzle.logic' >[1=2]
+	raise fail:usage
+}
+
+n=1
+m=()
+r=()
+held=()
+out=()
+once=0
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $opt -1} {
+		once=1
+	} {~ $#args 0} {
+		usage
+	} {~ $opt -n} {
+		n=${hd $args}
+		args=${tl $args}
+	} {~ $opt -m} {
+		m=(-m ${hd $args})
+		args=${tl $args}
+	} {~ $opt -r} {
+		r=($r -r ${hd $args})
+		args=${tl $args}
+	} {~ $opt -a} {
+		held=($held ${hd $args})
+		args=${tl $args}
+	} {~ $opt -o} {
+		out=${hd $args}
+		args=${tl $args}
+	} {
+		usage
+	}
+}
+if {! ~ $#args 2 || ~ $#out 0} {usage}
+words=${hd $args}
+puzzle=${hd ${tl $args}}
+for f in $words $puzzle {
+	if {! ftest -f $f} {
+		echo 'phil/theorize: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+q=$out^.question
+{
+	cat $words
+	echo
+	echo 'The puzzle''s atoms:'
+	echo
+	grep '^(atom|domain|logic)	' $puzzle
+	if {! ~ $#held 0} {
+		echo
+		echo 'These theories are held already. They fit every case judged so far, and that does not make them right. Build one that fits those cases as well or better and judges some case differently that nobody has judged yet:'
+		for h in $held {
+			echo
+			grep '^(# name|atom|P[0-9]+)' $h
+		}
+	}
+} > $q
+new=()
+for h in $held {
+	new=($new -n $h)
+}
+check=(-c 'phil/weigh -f '^$"r^' '^$"new^' '^$puzzle)
+if {~ $once 1} {
+	check=()
+}
+phil/read -k $n $m $check -K $puzzle -o $out /lib/phil/theorize $q
+s=$status
+rm -f $q
+exit $s

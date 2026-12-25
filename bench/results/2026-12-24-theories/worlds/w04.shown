@@ -1,0 +1,10 @@
+r05a	!night & promised & !borrowed & given	carried
+r05b	!night & promised & !borrowed & given	salt
+r09a	night & !promised & !borrowed & given	carried
+r09b	night & !promised & !borrowed & given	salt
+r10a	night & !promised & borrowed & !given	!carried
+r10b	night & !promised & borrowed & !given	!salt
+r11a	night & !promised & borrowed & given	carried
+r11b	night & !promised & borrowed & given	!salt
+r14a	night & promised & borrowed & !given	!carried
+r14b	night & promised & borrowed & !given	!salt

@@ -1,0 +1,87 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+atom	same_party	the one who now wishes about the promise is the very same party the promise was made to
+atom	sincere_wish	that party now sincerely and persistently wishes the promise not to be kept
+atom	grasps_release	the party now wishing can understand what giving up the promise would mean
+atom	made_for_incapacity	the promise was asked for specifically to govern a time when the promisee could no longer judge the matter
+atom	binding	the promise still gives the promisor a reason to do what was promised
+atom	binds	The person's earlier resolution gives them some reason, now, to do what they resolved, even though they no longer want to do it.
+atom	self_letdown	The person as they were when they made the resolution would be let down by their breaking it now.
+atom	other_letdown	Some person other than the resolver, living or dead, would be let down by the resolver's breaking the resolution.
+atom	pref_gone	No one, including any part of the resolver, still holds the preference that led to the resolution.
+atom	foresaw	When making the resolution, the resolver expected that they might later stop wanting what they resolved and meant the resolution to hold even then.
+atom	told	At least one person other than the resolver knew of the resolution.
+atom	wronged_7	Breaking the promise wrongs the person the promise was made to, as distinct from wronging anyone else.
+atom	wish_frustrated	Something the person promised wanted to come about for its own sake fails to come about because the promise is broken.
+atom	subject_exists	At the time the promise is broken, the person promised exists as a subject capable of some experience.
+atom	promisee_dead	At the time the promise is broken, the person promised has died in the ordinary bodily sense.
+atom	promisee_aware	The person promised learns, at the time or afterwards, that the promise was broken.
+atom	others_harmed	Someone other than the person promised is made worse off by the promise being broken.
+# name: standing claims and their lifting
+atom	claim(x,y)	there stands a ground that calls for a particular act of x's toward y, for y's sake
+atom	lifted(x,y)	that ground has been given up by someone with standing to give it up, so it no longer calls on x toward y
+atom	owed(x,y)	the act is still owed by x toward y: the ground stands and has not been given up
+P1	-	all x: all y: (owed(x,y) <-> (claim(x,y) & !lifted(x,y)))
+P2	-	all x: all z: (promised_for(x,z) -> (claim(x,z) <-> helpless(z)))
+P3	-	all x: all y: all z: ((promised_to(x,y) & promised_for(x,z)) -> (lifted(x,z) <-> (released(x,y) | waived(x,z))))
+P4	-	all x: all z: (promised_for(x,z) -> (wrongs(x,z) <-> (owed(x,z) & fails(x))))
+P5	-	all x: all y: (needs(x,y) -> (claim(x,y) <-> distressing(y,x)))
+P6	-	all x: all y: (needs(x,y) -> (lifted(x,y) <-> asks_for(x,y)))
+P7	-	all x: all y: (needs(x,y) -> (withheld(x,y) <-> owed(x,y)))
+P8	-	all x: all y: (wronged(y,x) -> !claim(x,y))
+P9	-	all x: all y: (wronged(y,x) -> (owes_forgiveness(x,y) <-> owed(x,y)))
+P10	-	all x: all y: (lives_after(y,x) -> (claim(x,y) <-> trivial_gain(x)))
+P11	-	all x: all y: (lives_after(y,x) -> !lifted(x,y))
+P12	-	all x: all y: (lives_after(y,x) -> (wrong(x) <-> owed(x,y)))
+P13	-	!binding <-> (sincere_wish & grasps_release & (same_party | !made_for_incapacity))
+P14	-	binds <-> (self_letdown | other_letdown)
+P15	-	wronged_7 <-> (wish_frustrated | subject_exists)
+# why P1: whether something is owed always depends on two things: a ground that calls for an act toward someone, and that ground not having been given up by whoever has standing to give it up.
+# why P2: a promise made for z's good gives z a ground of z's own against the promiser only where z depends on the act for z's safety or needs.
+# why P3: the ground can be given up by the promisee, who made it, or by the beneficiary, if the beneficiary tells the promiser so.
+# why P4: the promiser wrongs the beneficiary when an act still owed to the beneficiary is not done.
+# why P5: what grounds holding back a needed treatment is the pain and distress it would cause the person now, not a directive she wrote in the past.
+# why P6: the person's present asking for the treatment gives up that ground.
+# why P7: withholding is required exactly when the ground to withhold stands and has not been given up.
+# why P8: being wronged never by itself gives the wrongdoer a ground that calls on the victim, whether or not he has repented.
+# why P9: forgiveness is owed only if such a ground stands and has not been given up.
+# why P10: a choice made for a small gain at a large cost to later people gives them a ground against it, whoever they turn out to be.
+# why P11: people who come later have given nothing up.
+# why P12: the choice is wrong exactly when it goes against a standing ground of the later people.
+# why P13: the promisee herself can give up a promise if she grasps what she is doing, and so can a successor, unless the promise was made to govern a time of incapacity; a promise made for that time cannot be given up on the strength of a wish formed in that time or by someone else.
+# why P14: a resolution binds only through someone it would let down.
+# why P15: a broken promise wrongs the one it was made to if there is still someone there to be wronged or something that person wanted for its own sake goes undone; a promise to the dead about nothing they wanted wrongs no one.
+# gives up: P2 of Q1. The one who made the promise can give it up on the beneficiary's behalf, so the beneficiary's helplessness does not make failing a wrong once the promisee has released the promiser. P2 seemed true because in most cases the promisee does not let the promiser off.
+# gives up: P4 of Q1. Telling the promiser to go counts as giving up the claim, but where the person who said it lacked the capacity, the promisee's release does the real work. P4 seemed true because we suppose only someone able to waive can waive.
+# gives up: P5 of Q2. An earlier directive is not a ground that stands now; only present distress is.
+# gives up: P7 of Q3. Repentance and amends make forgiveness fitting but never give the wrongdoer a ground that calls on the victim. It seemed true because forgiveness is fitting in such cases.
+# gives up: P10 of Q4. A choice is wrong when it goes against a ground that the later people hold, not when it makes those same people worse off than they would have been. It seemed true because a wrong usually makes someone worse off.
+# gives up: P17 of Q6. Where no one would be let down, the resolution does not bind. P15 of Q6 is kept only where someone would be let down.
+# gives up: P21 and P22 of Q7. The wrong can lie in frustrating what the dead wanted, or in breaking faith with a living subject, without both. They seemed true because a broken promise usually does both.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

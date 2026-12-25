@@ -1,0 +1,12 @@
+# question: when must a borrower give a thing back?
+# who b: the borrower
+# who l: the lender
+atom	lent(x,y)	x lent y a thing
+atom	released(x,y)	x has told y that y may keep it
+atom	must_return(x,y)	x must give the thing back to y
+# given: lent(l,b)
+# ask: released(l,b)
+# judged: must_return(b,l)
+P1	-	all x: all y: (lent(x,y) -> must_return(y,x))
+# case c1: a spade.
+# case c2: a book.

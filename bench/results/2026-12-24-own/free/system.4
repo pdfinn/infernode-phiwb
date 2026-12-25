@@ -1,0 +1,29 @@
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	warned(w,y)	person w told the doer of act y that w would do something w would not otherwise have done unless y was done, and the doer, asked sincerely at the time, would say they did not want w to do that thing
+atom	moved(w,y)	the doer of act y would not have done y had w not said what w said to them
+atom	open(x,y)	x did y while able to do otherwise
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	coerced(x,y)	x did y because someone announced they would do something x did not want, and would not otherwise have done, unless x did it
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (warned(w,y) & moved(w,y))))
+atom	chose(x,y)	x chose y: x did y while able to do otherwise, and wanted, as things stood, to do it
+D3	-	all x: all y: (chose(x,y) <-> (open(x,y) & wants(x,y)))
+# changed: "owned", which was doing and wanting, is replaced by "chose", which is having alternatives and wanting. The Mia case made me change it, and the Ann case confirmed the change. Asked whether Mia chose to eat her peas, everyone said yes, and they gave the same reason each time: she weighed the options and could have left them. That reason is exactly open plus wanting given the circumstances. The old system had no term for it, so it could only answer about freedom, and it seemed to deny that she chose. Now it says what they said: Mia chose to eat the peas. Owned added nothing that chose does not add, because an act done with no alternative and wanted is not what anyone means by acting on one's own inclination in this dispute.
+atom	free(x,y)	x chose y freely: x could have done otherwise, and no one's announcement of something unwanted is what got x to do it
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & !coerced(x,y)))
+P1	-	all w: all y: (warned(w,y) -> some z: alt(y,z))
+# why P1: a warning works only by making refusal unwanted, so refusal must still be within reach. Someone who thinks pressure removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the person who hands over the wallet at gunpoint does want, given the gun, to hand it over. Someone who thinks the coerced never want what they do would deny it.
+# keeps: P2 still commits the system to the claim that whoever acts because of a warning wants, as things stand, what they do. With D3 this now yields that every coerced act is chosen. That is the point. Coercion does not bypass choice. It works through choice, and that is why it is wrong to locate unfreedom in the will.
+P3	-	some x: some y: coerced(x,y)
+# why P3: people do act because they were told something unwanted would follow otherwise. Only someone who denies that such announcements ever move anyone would deny it.
+P4	-	some x: some y: (open(x,y) & !wants(x,y) & !(some w: (warned(w,y) & moved(w,y))))
+# why P4: people sometimes do, unpressed, what they would say they do not want, as when they act from duty. Someone who thinks every unpressed act is wanted would deny it.
+# keeps: Ann's going to the concert comes out chosen but not free. The people asked split on this, and their reasons show why. Those who said yes spoke of "her own choice rather than one forced on her" and of "an incentive". That is the sense captured by chose, and in that sense the system agrees with them. The one who said no spoke of coercion, which is the sense captured by free. Sam departed from his own course in order to get her to go, and his saying so is what made the difference. Calling the threat mild measures how much it cost her, not where her act came from. The system does not grade seriousness, and it should not, since a mild threat that works is still a threat that worked.
+# keeps: Mia's eating likewise comes out chosen and unfree. The father departed from his usual practice of serving pudding in order to get the peas eaten, and that is what got them eaten. Nobody was asked whether she ate freely in this sense. The judgement that she chose is now a theorem, so the case no longer conflicts with the system. The wrongfulness of such pressure is still left to a later term. Unfree is not the same as wronged.
+# keeps: the theorem that whoever acts with alternatives against their own wants acts freely. It follows from P2. It is worth keeping because it is the duty case generalized: going against one's present wants is never itself the mark of pressure, since pressure works by changing what one wants.
+# title: Coercion works through choice, so freedom is a matter of source
+
+The result is this. By P1, D1 and D2 every coerced act is open, and by P2 and D3 every coerced act is chosen. By P3 some chosen act is not free. By P4 and D4 some free act is not chosen. Choosing and choosing freely therefore come apart in both directions. The cases of Mia and Ann sit in the first gap: each weighed the options and chose, and neither did so freely, because another person's announced departure from their own course made the difference. The dutiful nephew sits in the second gap: he acted freely without choosing in the sense of wanting. Disputes over whether such people "chose freely" are disputes between these two terms, and the system separates them.

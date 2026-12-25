@@ -1,0 +1,979 @@
+#!/usr/bin/env python3
+# tools/verify-certificate dir ... - check phil/verdict's certificates
+# outside InferNode, trusting nothing of phil/prove's.  A directory is a
+# certificate (it has argument.logic) or holds certificates below it.
+# For each (a refutation; a certificate with a file consistent is a
+# side's claims, and Z3 must find a model of them, checked here by
+# evaluating every premise in it):
+#
+#  1. argument.logic is read here, by a parser of its own, and the
+#     argument decided by Z3: the premises with the conclusion denied
+#     must be unsatisfiable: S5 over worlds counted here, K, KT and KD
+#     by the standard translation.  (s5kd is not read: said, not
+#     passed.)
+#  2. argument.p, the TPTP phil/prove wrote, is decided by Z3 too
+#     (tests/fof2z3.py), and must agree.
+#  3. premises names the same premises as argument.logic, formula for
+#     formula.
+#  4. every sentence premises quotes is in source, the problem's text
+#     kept with it, at the characters it names, word for word.
+#
+# What is checked is that the conclusion follows from the premises as
+# written, and that each is pinned to the sentence it came from; not
+# that a premise is true, or that a reading is faithful.  Exit status 0
+# when every certificate passes every check it can be given.
+import os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FOF2Z3 = os.path.join(HERE, "..", "tests", "fof2z3.py")
+try:
+    import z3
+except ImportError:
+    z3 = None
+
+class Unread(Exception):
+    pass
+
+class Undecided(Exception):
+    pass
+
+# --- the logic file's formulas ----------------------------------------
+# Read as prove(1) reads them, by a parser of this checker's own: not,
+# and, or, implies (to the right), iff, loosest last, in symbols or
+# words; all and some (every, each, forall, exists) with : or . before
+# a body that runs as far as it can; [] and <> (nec, pos) for necessity
+# and possibility.  A formula is a tree of tuples.
+SYMS = [("<->", "iff"), ("<=>", "iff"), ("↔", "iff"), ("->", "imp"), ("=>", "imp"), ("→", "imp"),
+        ("&&", "and"), ("&", "and"), ("∧", "and"), ("||", "or"), ("|", "or"), ("∨", "or"),
+        ("!", "not"), ("~", "not"), ("¬", "not"), ("[]", "nec"), ("□", "nec"), ("<>", "pos"), ("◇", "pos"),
+        ("∀", "all!"), ("∃", "some!"), ("(", "("), (")", ")"), (",", ","), (":", ":"), (".", ".")]
+WORDOPS = {"and": "and", "or": "or", "not": "not", "implies": "imp", "iff": "iff",
+           "nec": "nec", "necessarily": "nec", "pos": "pos", "possibly": "pos"}
+QWORDS = {"all": "all", "every": "all", "each": "all", "forall": "all", "some": "some", "exists": "some"}
+
+def tokens(s):
+    out, i = [], 0
+    while i < len(s):
+        if s[i].isspace():
+            i += 1
+            continue
+        for sym, name in SYMS:
+            if s.startswith(sym, i):
+                out.append(("op", name)); i += len(sym); break
+        else:
+            m = re.compile(r"[A-Za-z0-9_]+").match(s, i)
+            if not m:
+                raise Unread("a character this checker does not read (%r)" % s[i])
+            out.append(("w", m.group(0))); i = m.end()
+    return out
+
+class Parser:
+    def __init__(self, toks, deontic=False):
+        self.t, self.i, self.deontic = toks, 0, deontic
+    def peek(self, k=0):
+        return self.t[self.i + k] if self.i + k < len(self.t) else (None, None)
+    def isop(self, name, k=0):
+        kind, v = self.peek(k)
+        return (kind == "op" and v == name) or (kind == "w" and WORDOPS.get(v) == name)
+    def eat(self):
+        self.i += 1
+        return self.t[self.i - 1]
+    def formula(self):
+        f = self.iff()
+        if self.i != len(self.t):
+            raise Unread("more after the formula (%r)" % (self.t[self.i:],))
+        return f
+    def iff(self):
+        f = self.imp()
+        while self.isop("iff"):
+            self.eat(); f = ("iff", f, self.imp())
+        return f
+    def imp(self):
+        f = self.orr()
+        if self.isop("imp"):
+            self.eat(); return ("imp", f, self.imp())
+        return f
+    def orr(self):
+        f = self.andd()
+        while self.isop("or"):
+            self.eat(); f = ("or", f, self.andd())
+        return f
+    def andd(self):
+        f = self.un()
+        while self.isop("and"):
+            self.eat(); f = ("and", f, self.un())
+        return f
+    def un(self):
+        kind, v = self.peek()
+        if kind is None:
+            raise Unread("a formula that ends too soon")
+        if self.isop("not"):
+            self.eat(); return ("not", self.un())
+        if self.deontic and kind == "w" and v in ("ought", "O", "permitted", "P"):
+            # KD's ought and permitted are its necessity and possibility
+            self.eat(); return ("nec" if v in ("ought", "O") else "pos", self.un())
+        if self.isop("nec") or self.isop("pos"):
+            op = "nec" if self.isop("nec") else "pos"
+            self.eat(); return (op, self.un())
+        if kind == "op" and v in ("all!", "some!"):
+            self.eat()
+            k, var = self.eat()
+            if self.isop(":") or self.isop("."):
+                self.eat()
+            return (v[:-1], var, self.iff())
+        if kind == "op" and v == "(":
+            self.eat(); f = self.iff()
+            if not self.isop(")"):
+                raise Unread("a ( not closed")
+            self.eat(); return f
+        if kind != "w":
+            raise Unread("an operator where a formula was wanted (%s)" % v)
+        if v in QWORDS and self.peek(1)[0] == "w" and self.peek(2) in (("op", ":"), ("op", ".")):
+            self.eat(); var = self.eat()[1]; self.eat()
+            return (QWORDS[v], var, self.iff())
+        self.eat()
+        if v in ("true", "T"):
+            return ("true",)
+        args = []
+        if self.isop("("):
+            self.eat()
+            while True:
+                k, a = self.eat()
+                if k != "w":
+                    raise Unread("an argument that is not a name")
+                args.append(a)
+                if self.isop(","):
+                    self.eat(); continue
+                if self.isop(")"):
+                    self.eat(); break
+                raise Unread("an argument list not closed")
+        return ("atom", v, tuple(args))
+
+def parse(text, deontic=False):
+    return Parser(tokens(text), deontic).formula()
+
+def hasmodal(f):
+    if f[0] in ("nec", "pos"):
+        return True
+    return f[0] != "atom" and any(hasmodal(x) for x in f[1:] if isinstance(x, tuple))
+
+def toz3(f, env, bound=None):
+    """f as first-order logic over an unbounded domain, for Z3."""
+    bound = bound or {}
+    op = f[0]
+    if op == "true":
+        return z3.BoolVal(True)
+    if op == "not":
+        return z3.Not(toz3(f[1], env, bound))
+    if op in ("and", "or", "imp", "iff"):
+        a, b = toz3(f[1], env, bound), toz3(f[2], env, bound)
+        return {"and": z3.And, "or": z3.Or, "imp": z3.Implies}.get(op, lambda x, y: x == y)(a, b)
+    if op in ("all", "some"):
+        x = z3.Const(f[1], env["U"])
+        body = toz3(f[2], env, dict(bound, **{f[1]: x}))
+        return z3.ForAll([x], body) if op == "all" else z3.Exists([x], body)
+    if op in ("nec", "pos"):
+        raise Unread("a modal formula")
+    name, args = f[1], f[2]
+    if not args:
+        if name not in env["props"]:
+            env["props"][name] = z3.Bool(name)
+        return env["props"][name]
+    key = (name, len(args))
+    if key not in env["preds"]:
+        env["preds"][key] = z3.Function(name, *([env["U"]] * len(args)), z3.BoolSort())
+    terms = []
+    for a in args:
+        if a in bound:
+            terms.append(bound[a])
+        else:
+            if a not in env["consts"]:
+                env["consts"][a] = z3.Const(a, env["U"])
+            terms.append(env["consts"][a])
+    return env["preds"][key](*terms)
+
+def constants(f, bound=()):
+    if f[0] == "atom":
+        return {a for a in f[2] if a not in bound}
+    if f[0] in ("all", "some"):
+        return constants(f[2], bound + (f[1],))
+    return set().union(*[constants(x, bound) for x in f[1:] if isinstance(x, tuple)])
+
+def ground(f, domain, worlds, atoms, w=0, env=None):
+    """f with all and some taken over domain and [] and <> over worlds
+    (S5: every world sees every one), its atoms the Bools of atoms by
+    prove's names: name(a,b), and @wN at a world past the first."""
+    env = env or {}
+    op = f[0]
+    if op == "true":
+        return z3.BoolVal(True)
+    if op == "not":
+        return z3.Not(ground(f[1], domain, worlds, atoms, w, env))
+    if op in ("and", "or", "imp", "iff"):
+        a, b = ground(f[1], domain, worlds, atoms, w, env), ground(f[2], domain, worlds, atoms, w, env)
+        return {"and": z3.And, "or": z3.Or, "imp": z3.Implies}.get(op, lambda x, y: x == y)(a, b)
+    if op in ("all", "some"):
+        parts = [ground(f[2], domain, worlds, atoms, w, dict(env, **{f[1]: c})) for c in domain]
+        if not parts:
+            return z3.BoolVal(op == "all")
+        return z3.And(parts) if op == "all" else z3.Or(parts)
+    if op in ("nec", "pos"):
+        parts = [ground(f[1], domain, worlds, atoms, v, env) for v in range(worlds)]
+        return z3.And(parts) if op == "nec" else z3.Or(parts)
+    name = f[1]
+    if f[2]:
+        name += "(" + ",".join(env.get(a, a) for a in f[2]) + ")"
+    if w > 0:
+        name += "@w%d" % w
+    if name not in atoms:
+        atoms[name] = z3.Bool(name)
+    return atoms[name]
+
+def readlogic(path):
+    prem, concl = [], None
+    for line in open(path, encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if not f or not f[0] or f[0].startswith("#") or f[0] in ("atom", "rivals", "domain", "logic"):
+            continue
+        if len(f) < 3:
+            continue
+        if f[0] == "C":
+            concl = f[2]
+        else:
+            prem.append((f[0], f[2]))
+    return prem, concl
+
+def s5forms(texts):
+    """In S5, the formulas grounded over worlds enough that whatever has
+    a model has one among them: one more than the modal operators."""
+    trees = [parse(t) for t in texts]
+    n = sum(str(t).count("'nec'") + str(t).count("'pos'") for t in trees)
+    atoms = {}
+    return [ground(t, [], min(n + 1, 2048), atoms) for t in trees]
+
+def model(prem, logic="classical"):
+    if logic in KLOGICS:
+        env = kenv()
+        fs = [stform(parse(t, logic == "kd"), env["w0"], env) for _, t in prem]
+        # Z3 looks for a model of the standard translation; with
+        # quantifiers it may not find one, or not end, so it is given a
+        # time.  Unknown is said, not failed: sat's assignment is read
+        # as a model and every premise evaluated in it (checkclauses).
+        s = z3.Solver()
+        s.set("timeout", KTIME)
+        s.add(*kframeaxioms(logic, env))
+        s.add(*fs)
+        r = s.check()
+        if r == z3.unknown:
+            raise Undecided("Z3 found no model of the standard translation in %d seconds (with quantifiers it need not); sat's model is checked below" % (KTIME // 1000))
+        if r != z3.sat:
+            return None, "no model: the premises contradict each other"
+        return s.model(), None
+    if logic == "s5":
+        fs = s5forms([t for _, t in prem])
+    elif logic != "classical":
+        raise Unread("%s logic" % logic)
+    else:
+        env = {"U": z3.DeclareSort("U"), "preds": {}, "props": {}, "consts": {}}
+        fs = [toz3(parse(t), env) for _, t in prem]
+    s = z3.Solver()
+    s.add(*fs)
+    if s.check() != z3.sat:
+        return None, "no model: the premises contradict each other"
+    m = s.model()
+    for (n, _), f in zip(prem, fs):
+        if not z3.is_true(m.eval(f, model_completion=True)):
+            return None, "the model Z3 gave does not make %s true" % n
+    return m, None
+
+KLOGICS = ("k", "kt", "kd")
+KTIME = 30000	# ms Z3 is given for the standard translation
+
+def stform(f, w, env, n=[0]):
+    """f at world w by the standard translation: each atom a predicate
+    of worlds, [] every world w sees, <> some."""
+    op = f[0]
+    if op == "true":
+        return z3.BoolVal(True)
+    if op == "not":
+        return z3.Not(stform(f[1], w, env))
+    if op in ("and", "or", "imp", "iff"):
+        a, b = stform(f[1], w, env), stform(f[2], w, env)
+        return {"and": z3.And, "or": z3.Or, "imp": z3.Implies}.get(op, lambda x, y: x == y)(a, b)
+    if op in ("nec", "pos"):
+        n[0] += 1
+        v = z3.Const("v%d" % n[0], env["W"])
+        body = stform(f[1], v, env)
+        if op == "nec":
+            return z3.ForAll([v], z3.Implies(env["R"](w, v), body))
+        return z3.Exists([v], z3.And(env["R"](w, v), body))
+    if op in ("all", "some"):
+        raise Unread("all and some in a modal logic of worlds made as needed")
+    name = f[1] + ("(" + ",".join(f[2]) + ")" if f[2] else "")
+    if name not in env["p"]:
+        env["p"][name] = z3.Function(name, env["W"], z3.BoolSort())
+    return env["p"][name](w)
+
+def kframeaxioms(logic, env):
+    W, R = env["W"], env["R"]
+    x, y = z3.Const("fx", W), z3.Const("fy", W)
+    if logic == "kt":
+        return [z3.ForAll([x], R(x, x))]
+    if logic == "kd":
+        return [z3.ForAll([x], z3.Exists([y], R(x, y)))]
+    return []
+
+def kenv():
+    W = z3.DeclareSort("World")
+    return {"W": W, "R": z3.Function("R", W, W, z3.BoolSort()), "p": {}, "w0": z3.Const("w0", W)}
+
+def decide(prem, concl, logic="classical"):
+    s = z3.Solver()
+    if logic in KLOGICS:
+        env = kenv()
+        s.set("timeout", KTIME)
+        s.add(*kframeaxioms(logic, env))
+        for _, t in prem:
+            s.add(stform(parse(t, logic == "kd"), env["w0"], env))
+        s.add(z3.Not(stform(parse(concl, logic == "kd"), env["w0"], env)))
+    elif logic == "s5":
+        fs = s5forms([t for _, t in prem] + [concl])
+        s.add(*fs[:-1])
+        s.add(z3.Not(fs[-1]))
+    elif logic != "classical":
+        raise Unread("%s logic" % logic)
+    else:
+        env = {"U": z3.DeclareSort("U"), "preds": {}, "props": {}, "consts": {}}
+        for _, t in prem:
+            s.add(toz3(parse(t), env))
+        s.add(z3.Not(toz3(parse(concl), env)))
+    r = s.check()
+    if r == z3.unsat:
+        return "valid"
+    if r == z3.sat:
+        return "invalid"
+    return "unknown"
+
+# --- the clauses: argument.cnf, sat's answer, the DRAT proof -------------
+def readcnf(path, groups=None):
+    nv, cl, names, cur = None, [], {}, []
+    group = None
+    for line in open(path, encoding="utf-8"):
+        t = line.split()
+        if not t:
+            continue
+        if t[0] == "c":
+            if len(t) == 4 and t[1] == "atom":
+                names[int(t[2])] = t[3]
+            if len(t) == 3 and t[1] == "from" and groups is not None:
+                group = t[2]
+                groups.append((group, []))
+            continue
+        if t[0] == "p":
+            nv = int(t[2])
+            continue
+        for x in map(int, t):
+            if x == 0:
+                cl.append(cur)
+                if groups is not None:
+                    if group is None:
+                        groups.append((None, []))
+                        group = ""
+                    groups[-1][1].append(cur)
+                cur = []
+            else:
+                cur.append(x)
+    return nv, cl, names
+
+def rup(clauses, lemma):
+    """Whether lemma's literals all false lead by unit propagation over
+    clauses to a conflict: this checker's own, sharing nothing with
+    sat(1) or drat."""
+    asg = {}
+    for l in lemma:
+        if asg.get(abs(l)) == (l > 0):
+            return True
+        asg[abs(l)] = l < 0
+    changed = True
+    while changed:
+        changed = False
+        for c in clauses:
+            # a literal written twice is one literal (as drat-trim reads it)
+            unset, sat = set(), False
+            for l in c:
+                v = asg.get(abs(l))
+                if v is None:
+                    unset.add(l)
+                elif v == (l > 0):
+                    sat = True
+                    break
+            if sat:
+                continue
+            if not unset:
+                return True
+            if len(unset) == 1:
+                (u,) = unset
+                asg[abs(u)] = u > 0
+                changed = True
+    return False
+
+def checkdrat(cnf, drat):
+    nv, clauses, _ = readcnf(cnf)
+    clauses = [list(c) for c in clauses]
+    cur, n = [], 0
+    for line in open(drat, encoding="utf-8"):
+        n += 1
+        t = line.split()
+        if not t or t[0] == "c":
+            continue
+        dele = t[0] == "d"
+        for x in map(int, t[1:] if dele else t):
+            if x != 0:
+                cur.append(x); continue
+            if dele:
+                for c in clauses:
+                    if sorted(c) == sorted(cur):
+                        clauses.remove(c); break
+            else:
+                if not rup(clauses, cur):
+                    return "step %d (%s) is not RUP" % (n, " ".join(map(str, cur + [0])))
+                if not cur:
+                    return None
+                clauses.append(cur)
+            cur = []
+    # no empty clause written, but the clauses and the proof's make a
+    # conflict by unit propagation: the empty clause is RUP (as drat and
+    # drat-trim take it)
+    if rup(clauses, []):
+        return None
+    return "the proof does not reach the empty clause"
+
+def cnfinfo(path):
+    """What argument.cnf says it is over: its logic, its worlds (S5's
+    number, or None, or 'made' for K, KT, KD), its individuals."""
+    logic, worlds, domain = "classical", None, None
+    for line in open(path, encoding="utf-8"):
+        t = line.split()
+        if not t or t[0] != "c":
+            if t and t[0] == "p":
+                break
+            continue
+        if len(t) >= 3 and t[1] == "logic":
+            logic = t[2].rstrip(":")
+        if len(t) == 3 and t[1] == "worlds":
+            worlds = int(t[2])
+        if len(t) >= 3 and t[1] == "worlds" and t[2] == "made":
+            worlds = "made"
+        if len(t) >= 2 and t[1] == "domain":
+            domain = t[2:]
+    return logic, worlds, domain
+
+def arglogic(path):
+    for line in open(path, encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if f and f[0] == "logic" and len(f) > 1:
+            return f[1].strip()
+    return "classical"
+
+MODAL = re.compile(r"^modal\d+$")
+
+def checkclauses(cd, prem, concl, consistent, say):
+    cnf = os.path.join(cd, "argument.cnf")
+    if not os.path.exists(cnf):
+        print("NOTE: %s: no argument.cnf (a certificate from before the clauses were kept)" % cd)
+        return
+    nv, clauses, names = readcnf(cnf)
+    answer = open(os.path.join(cd, "sat"), encoding="utf-8").read() if os.path.exists(os.path.join(cd, "sat")) else ""
+    vals = [int(x) for l in answer.splitlines() if l.startswith("v ") for x in l.split()[1:]]
+    if consistent:
+        asg = {abs(x): x > 0 for x in vals if x}
+        say("s SATISFIABLE" in answer and all(any(asg.get(abs(l)) == (l > 0) for l in c) for c in clauses),
+            "sat's assignment, evaluated here, makes every clause of argument.cnf true")
+    else:
+        say("s UNSATISFIABLE" in answer, "sat finds argument.cnf unsatisfiable")
+        drat = os.path.join(cd, "argument.drat")
+        why = checkdrat(cnf, drat) if os.path.exists(drat) else "there is no argument.drat"
+        say(why is None, "argument.drat, checked here step by step (unit propagation), refutes argument.cnf" + ("" if why is None else ": " + why))
+        dout = open(os.path.join(cd, "drat"), encoding="utf-8").read() if os.path.exists(os.path.join(cd, "drat")) else ""
+        say("s VERIFIED" in dout, "drat, in InferNode, verified it when the certificate was made (its output, kept)")
+    if z3 is None:
+        print("SKIP: %s: no z3: the link from argument.logic to argument.cnf not checked" % cd)
+        return
+    # what the clauses are over, as argument.logic and argument.cnf say
+    logic = arglogic(os.path.join(cd, "argument.logic"))
+    clogic, worlds, domain = cnfinfo(cnf)
+    if logic in KLOGICS:
+        if clogic != logic:
+            say(False, "argument.cnf says it is in %s logic, argument.logic in %s" % (clogic, logic))
+            return
+        try:
+            checkk(cd, cnf, logic, prem, concl, nv, names, consistent, vals, say)
+        except Unread as e:
+            print("NOTE: %s: argument.cnf is not checked against argument.logic here: it has %s" % (cd, e))
+        return
+    if logic == "s5kd":
+        print("NOTE: %s: argument.cnf is not checked against argument.logic here: in s5kd prove makes worlds as the formulas ask for them, two kinds at once, which this checker does not do" % cd)
+        return
+    texts = list(prem) + ([("C", concl)] if concl is not None else [])
+    try:
+        trees = {n: parse(t) for n, t in texts}
+    except (Unread, ValueError) as e:
+        print("NOTE: %s: argument.cnf is not checked against argument.logic here: it has %s" % (cd, e))
+        return
+    if clogic != logic:
+        say(False, "argument.cnf says it is in %s logic, argument.logic in %s" % (clogic, logic))
+        return
+    nw, claim = 1, []
+    if logic == "s5" and worlds is None and not any(hasmodal(t) for t in trees.values()):
+        worlds = 1	# no necessity or possibility: the actual world alone
+    if logic == "s5":
+        if not isinstance(worlds, int):
+            say(False, "argument.cnf, in S5, does not say how many worlds")
+            return
+        nw = worlds
+        ops = sum(str(t).count("'nec'") + str(t).count("'pos'") for t in trees.values())
+        claim.append("over %d worlds%s" % (nw, ", enough for S5 (%d modal operators)" % ops if nw >= min(ops + 1, 2048) else ", fewer than S5 wants (%d modal operators): valid over those alone" % ops))
+    named = set().union(*[constants(t) for t in trees.values()]) if trees else set()
+    quantified = any(re.search(r"'(all|some)'", str(t)) for t in trees.values())
+    dom = []
+    if quantified:
+        if domain is None:
+            say(False, "argument.cnf, of a quantified argument, does not say its individuals")
+            return
+        dom = domain
+        missing = named - set(dom)
+        if missing:
+            say(False, "argument.cnf's individuals leave out %s, which argument.logic names" % ", ".join(sorted(missing)))
+            return
+        claim.append("all and some over %s" % ", ".join(dom))
+    atoms = {}
+    fs = {n: ground(t, dom, nw, atoms) for n, t in trees.items()}
+    if "C" in fs:
+        fs["C"] = z3.Not(fs["C"])
+    var, defined = {}, set()
+    for n, name in names.items():
+        if MODAL.match(name):
+            defined.add(n)
+            continue
+        if name not in atoms:
+            atoms[name] = z3.Bool(name)
+        var[n] = atoms[name]
+    over = " (" + "; ".join(claim) + ")" if claim else ""
+    if consistent:
+        sub = [(var[abs(x)], z3.BoolVal(x > 0)) for x in vals if x and abs(x) in var]
+        sub += [(b, z3.BoolVal(True)) for nm, b in atoms.items() if nm not in names.values()]
+        ok = all(z3.is_true(z3.simplify(z3.substitute(f, *sub) if sub else f)) for f in fs.values())
+        say(ok, "sat's assignment, its atoms read by name, makes every premise of argument.logic, grounded here, true: the model is a model of the claims" + over)
+        return
+    # Each statement's clauses against that statement alone, grounded
+    # here: every case of the statement extends to one of its clauses,
+    # the variables for its parts set as they may be.  The groups share
+    # no such variable but those of c from modal, which define S5's
+    # necessities and possibilities: those must be fixed by the atoms
+    # (one value for each case), so that what each group's case sets
+    # them to agrees.  Then every case of the argument extends to one of
+    # all the clauses, and clauses that cannot all be true show it has
+    # none.  A statement alone is rarely impossible, so this is not the
+    # argument's validity decided again; a group may be missing (prove
+    # stops at a contradiction), never one from nowhere.
+    groups = []
+    readcnf(cnf, groups)
+    modalcls = [c for g, cls in groups if g == "modal" for c in cls]
+    shared = {abs(l) for c in modalcls for l in c if abs(l) not in var} | defined
+    aux = {v: z3.Bool("x%d" % v) for v in range(1, nv + 1) if v not in var}
+    def lit(l):
+        b = var.get(abs(l), aux.get(abs(l)))
+        return b if l > 0 else z3.Not(b)
+    def conj(cls):
+        return z3.And([z3.Or([lit(l) for l in c]) if c else z3.BoolVal(False) for c in cls]) if cls else z3.BoolVal(True)
+    bad = []
+    if modalcls:
+        # fixed by the atoms: two settings of the shared variables that
+        # both satisfy c from modal are one setting
+        twin = {v: z3.Bool("y%d" % v) for v in shared}
+        def lit2(l):
+            b = var.get(abs(l), twin.get(abs(l), aux.get(abs(l))))
+            return b if l > 0 else z3.Not(b)
+        sv = z3.Solver()
+        sv.add(conj(modalcls))
+        sv.add(z3.And([z3.Or([lit2(l) for l in c]) for c in modalcls]))
+        sv.add(z3.Or([aux[v] != twin[v] for v in shared]))
+        if sv.check() != z3.unsat:
+            bad.append("the clauses from modal do not fix what they define")
+    seen = {}
+    for g, cls in groups:
+        if g == "modal":
+            continue
+        if g not in fs:
+            bad.append("clauses from %s, which argument.logic does not have" % g); continue
+        own = set()
+        for c in cls:
+            for l in c:
+                v = abs(l)
+                if v in var or v in shared:
+                    continue
+                if seen.get(v, g) != g:
+                    bad.append("%s and %s share variable %d, which is not an atom" % (seen[v], g, v))
+                seen[v] = g
+                own.add(v)
+        ex = [aux[v] for v in own | shared if v in aux]
+        sv = z3.Solver()
+        sv.add(fs[g])
+        if modalcls:
+            body = z3.And(conj(cls), conj(modalcls))
+            sv.add(z3.ForAll(ex, z3.Not(body)) if ex else z3.Not(body))
+        else:
+            # The variables for the statement's parts given values read
+            # off its clauses, each the case in which a clause holding it
+            # true has every other literal false, from the lowest up: a
+            # witness for each, so that one question with no quantifier
+            # asks whether a case of the statement leaves a clause
+            # false.  A wrong reading fails the check; it never passes
+            # clauses that do not say what the statement says.
+            val = {}
+            for v in sorted(own):
+                ways = []
+                for c in cls:
+                    if v in c and all(abs(l) == v or abs(l) in var or (abs(l) in val and abs(l) < v) for l in c):
+                        ways.append(z3.And([z3.Not(var[abs(l)] if l > 0 else z3.Not(var[abs(l)])) if abs(l) in var
+                                            else z3.Not(val[abs(l)] if l > 0 else z3.Not(val[abs(l)]))
+                                            for l in c if abs(l) != v]))
+                val[v] = z3.Or(ways) if ways else z3.BoolVal(False)
+            def wlit(l):
+                b = var[abs(l)] if abs(l) in var else val.get(abs(l), aux.get(abs(l)))
+                return b if l > 0 else z3.Not(b)
+            sv.add(z3.Not(z3.And([z3.Or([wlit(l) for l in c]) if c else z3.BoolVal(False) for c in cls])))
+        r = sv.check()
+        if r != z3.unsat:
+            bad.append("%s: a case of it does not extend to its clauses (Z3: %s)" % (g, r))
+    n = sum(1 for g, _ in groups if g != "modal")
+    say(n > 0 and not bad, "argument.cnf says what argument.logic says%s: each statement's clauses, read and grounded here, are true in every case of the statement (%d statements checked by Z3)" % (over, n) + "".join("; " + b for b in bad))
+
+# --- K, KT, KD: worlds made as the formulas ask for them ---------------
+# prove(1) decides these after Sebastiani and Vescovi's Km2SAT: each
+# possibility or necessity met at a world, asserted or denied, is an
+# atom of its own there, bound one way only.  Asserted possibilities and
+# denied necessities (witnesses) by a world of their own below, there
+# and where the body holds (fails); the rest by every world below that
+# is there.  In KT a world sees itself too; in KD every world that sees
+# any sees one that is there.  argument.cnf lists the worlds (c world N
+# P: N below P) and the atoms (c entry A W S STMT PATH K: the operator
+# at PATH of STMT, met at world W, asserted + or denied -, K its own
+# world below).  This checker takes from those lines only the shape:
+# it reads each formula itself, finds each operator by its path, and
+# builds every binding from what the formula says.  The shape is held
+# to a tree, a witness's world its own and below the world it is met
+# at.  Over any such shape the bindings are sound: a model of the
+# premises with the conclusion false, mapped onto the tree (the actual
+# world to w0, a witness's world to the world that witnesses it, the
+# rest to any world seen or, in K and KT, to none), gives values to
+# every atom that make every binding and every statement true.  So
+# clauses that follow from the bindings and statements built here, and
+# cannot all be true, show the argument has no such model.
+
+def kframe(cnf):
+    parent, entries = {}, []
+    for line in open(cnf, encoding="utf-8"):
+        t = line.split()
+        if len(t) == 4 and t[:2] == ["c", "world"]:
+            if int(t[2]) in parent:
+                raise ValueError("world %s is below two worlds" % t[2])
+            parent[int(t[2])] = int(t[3])
+        elif len(t) == 8 and t[:2] == ["c", "entry"]:
+            entries.append((t[2], int(t[3]), 1 if t[4] == "+" else -1, t[5], t[6], None if t[7] == "-" else int(t[7])))
+        elif t and t[0] == "p":
+            break
+    return parent, entries
+
+def at(tree, path):
+    for c in "" if path == "." else path:
+        kids = [] if tree[0] == "atom" else [x for x in tree[1:] if isinstance(x, tuple)]
+        i = "lr".index(c)
+        if i >= len(kids):
+            return None
+        tree = kids[i]
+    return tree
+
+def checkk(cd, cnf, logic, prem, concl, nv, names, consistent, vals, say):
+    dk = logic == "kd"
+    texts = list(prem) + ([("C", concl)] if concl is not None else [])
+    trees = {n: parse(t, dk) for n, t in texts}
+    for t in trees.values():
+        if re.search(r"'(all|some)'", str(t)):
+            raise Unread("all and some, which prove does not take in %s" % logic)
+    try:
+        parent, entries = kframe(cnf)
+    except ValueError as e:
+        say(False, "argument.cnf's worlds: %s" % e)
+        return
+    kids = {}
+    for w, p in parent.items():
+        kids.setdefault(p, []).append(w)
+    bad = []
+    for w, p in parent.items():
+        if not (0 <= p < w):
+            bad.append("world %d is below world %d, not one made before it" % (w, p))
+    byname, bykey, owner = {}, {}, {}
+    for a, w, pol, st, path, k in entries:
+        node = at(trees[st], path) if st in trees else None
+        if node is None or node[0] not in ("nec", "pos"):
+            bad.append("%s names no possibility or necessity (%s at %s)" % (a, st, path)); continue
+        if not MODAL.match(a) or a in byname:
+            bad.append("%s is not an atom of its own" % a); continue
+        if w != 0 and w not in parent:
+            bad.append("%s is met at world %d, which is not there" % (a, w)); continue
+        key = (w, st, path, pol)
+        if key in bykey:
+            bad.append("%s and %s are one operator at one world" % (bykey[key], a)); continue
+        witness = (node[0] == "pos") == (pol > 0)
+        if witness:
+            if k is None or parent.get(k) != w:
+                bad.append("%s, a witness, has no world of its own below w%d" % (a, w)); continue
+            if k in owner:
+                bad.append("%s and %s have one world (w%d) for their witness" % (owner[k], a, k)); continue
+            owner[k] = a
+        elif k is not None:
+            bad.append("%s, met at every world below, claims a world of its own" % a); continue
+        byname[a] = (w, pol, st, path, k, node, witness)
+        bykey[key] = a
+    if bad:
+        say(False, "argument.cnf's worlds are not a shape the bindings are sound over: " + "; ".join(bad))
+        return
+    atoms = {}
+    def atom(n):
+        if n not in atoms:
+            atoms[n] = z3.Bool(n)
+        return atoms[n]
+    def there(w):
+        return z3.BoolVal(True) if w == 0 else atom("world%d" % w)
+    def hasop(f):
+        return f[0] in ("nec", "pos") or f[0] != "atom" and any(hasop(x) for x in f[1:] if isinstance(x, tuple))
+    def g(f, st, path, w, pol):
+        sub = lambda i, p: (path if path != "." else "") + "lr"[i]
+        op = f[0]
+        if op == "true":
+            return z3.BoolVal(True)
+        if op == "not":
+            return z3.Not(g(f[1], st, sub(0, 0), w, -pol))
+        if op == "imp":
+            return z3.Implies(g(f[1], st, sub(0, 0), w, -pol), g(f[2], st, sub(1, 0), w, pol))
+        if op == "iff" and hasop(f):
+            a1, b2 = g(f[1], st, sub(0, 0), w, -pol), g(f[2], st, sub(1, 0), w, -pol)
+            b1, a2 = g(f[2], st, sub(1, 0), w, pol), g(f[1], st, sub(0, 0), w, pol)
+            return z3.And(z3.Implies(a1, b1), z3.Implies(b2, a2))
+        if op in ("and", "or", "iff"):
+            a, b = g(f[1], st, sub(0, 0), w, pol), g(f[2], st, sub(1, 0), w, pol)
+            return {"and": z3.And, "or": z3.Or}.get(op, lambda x, y: x == y)(a, b)
+        if op in ("nec", "pos"):
+            a = bykey.get((w, st, path, pol))
+            if a is None:
+                raise KeyError("%s at %s, met at w%d %s, has no atom" % (st, path, w, "asserted" if pol > 0 else "denied"))
+            return atom(a)
+        return atom(f[1] + ("(" + ",".join(f[2]) + ")" if f[2] else "") + ("@w%d" % w if w > 0 else ""))
+    def body(a, x):
+        w, pol, st, path, k, node, witness = byname[a]
+        b = g(node[1], st, (path if path != "." else "") + "l", x, pol)
+        return b if pol > 0 else z3.Not(b)
+    try:
+        if consistent:
+            ksat(cd, logic, trees, parent, kids, names, vals, say)
+            return
+        defs = []
+        for a, (w, pol, st, path, k, node, witness) in byname.items():
+            own = [body(a, w)] if logic == "kt" else []
+            if witness:
+                f = z3.Or([z3.And(there(k), body(a, k))] + own)
+            else:
+                f = z3.And(own + [z3.Implies(there(x), body(a, x)) for x in kids.get(w, [])])
+            lit = atom(a) if pol > 0 else z3.Not(atom(a))
+            defs.append(z3.Implies(lit, f))
+        if logic == "kd":
+            defs += [z3.Or([there(x) for x in xs]) for w, xs in kids.items()]
+        fs = {n: g(t, n, ".", 0, 1) for n, t in trees.items() if n != "C"}
+        if "C" in trees:
+            fs["C"] = z3.Not(g(trees["C"], "C", ".", 0, -1))
+    except KeyError as e:
+        say(False, "argument.cnf's atoms do not cover the argument: %s" % e.args[0])
+        return
+    fs["modal"] = z3.And(defs) if defs else z3.BoolVal(True)
+    var = {n: atom(nm) for n, nm in names.items()}
+    groups = []
+    readcnf(cnf, groups)
+    bad = linkgroups(groups, fs, var, nv)
+    n = sum(1 for gname, _ in groups if gname != "modal")
+    say(n > 0 and not bad, "argument.cnf says what argument.logic says (in %s, over %d worlds made as the formulas ask, %d bindings built here): each statement's clauses, and the bindings', read and grounded here, are true in every case of them (%d statements checked by Z3)" % (logic.upper(), len(parent) + 1, len(byname), n) + "".join("; " + b for b in bad))
+
+def ksat(cd, logic, trees, parent, kids, names, vals, say):
+    """A satisfiable certificate in K, KT or KD: sat's assignment read as
+    a Kripke model, its worlds those there, and every premise evaluated
+    in it here.  A model checked is a model, whatever made it."""
+    asg = {names[abs(x)]: x > 0 for x in vals if x and abs(x) in names}
+    worlds = [0] + sorted(w for w in parent if asg.get("world%d" % w))
+    sees = {w: [x for x in kids.get(w, []) if x in worlds] for w in worlds}
+    if logic == "kt":
+        for w in worlds:
+            sees[w].append(w)
+    if logic == "kd":
+        for w in worlds:
+            if not sees[w]:
+                sees[w].append(w)
+    def ev(f, w):
+        op = f[0]
+        if op == "true":
+            return True
+        if op == "not":
+            return not ev(f[1], w)
+        if op == "and":
+            return ev(f[1], w) and ev(f[2], w)
+        if op == "or":
+            return ev(f[1], w) or ev(f[2], w)
+        if op == "imp":
+            return (not ev(f[1], w)) or ev(f[2], w)
+        if op == "iff":
+            return ev(f[1], w) == ev(f[2], w)
+        if op == "nec":
+            return all(ev(f[1], x) for x in sees[w])
+        if op == "pos":
+            return any(ev(f[1], x) for x in sees[w])
+        return asg.get(f[1] + ("(" + ",".join(f[2]) + ")" if f[2] else "") + ("@w%d" % w if w > 0 else ""), False)
+    false = [n for n, t in trees.items() if not ev(t, 0)]
+    say(not false, "sat's assignment, read as a %s model of %d worlds (the worlds it puts there), makes every premise of argument.logic, evaluated here, true at w0" % (logic.upper(), len(worlds)) + ("" if not false else ": not " + ", ".join(false)))
+
+def linkgroups(groups, fs, var, nv):
+    """Each group's clauses follow from its formula: every case of the
+    formula extends to a case of the clauses, the variables for its
+    parts (no other group's) given values read off its clauses, so
+    that one question with no quantifier asks it."""
+    aux = {v: z3.Bool("x%d" % v) for v in range(1, nv + 1) if v not in var}
+    bad, seen = [], {}
+    for gname, cls in groups:
+        if gname not in fs:
+            bad.append("clauses from %s, which argument.logic does not have" % gname); continue
+        own = set()
+        for c in cls:
+            for l in c:
+                v = abs(l)
+                if v in var:
+                    continue
+                if seen.get(v, gname) != gname:
+                    bad.append("%s and %s share variable %d, which is not an atom" % (seen[v], gname, v))
+                seen[v] = gname
+                own.add(v)
+        val = {}
+        for v in sorted(own):
+            ways = []
+            for c in cls:
+                if v in c and all(abs(l) == v or abs(l) in var or (abs(l) in val and abs(l) < v) for l in c):
+                    ways.append(z3.And([z3.Not(var[abs(l)] if l > 0 else z3.Not(var[abs(l)])) if abs(l) in var
+                                        else z3.Not(val[abs(l)] if l > 0 else z3.Not(val[abs(l)]))
+                                        for l in c if abs(l) != v]))
+            val[v] = z3.Or(ways) if ways else z3.BoolVal(False)
+        def wlit(l):
+            b = var[abs(l)] if abs(l) in var else val.get(abs(l), aux.get(abs(l)))
+            return b if l > 0 else z3.Not(b)
+        sv = z3.Solver()
+        sv.add(fs[gname])
+        sv.add(z3.Not(z3.And([z3.Or([wlit(l) for l in c]) if c else z3.BoolVal(False) for c in cls])))
+        r = sv.check()
+        if r != z3.unsat:
+            bad.append("%s: a case of it does not extend to its clauses (Z3: %s)" % (gname, r))
+    return bad
+
+# --- a certificate ----------------------------------------------------
+QUOTE = re.compile(r'\((S\d+), [^,]*:(\d+), characters (\d+)-(\d+): "(.*)"\)')
+
+def check(cd):
+    res = []
+    def say(ok, what):
+        res.append(ok)
+        print(("PASS" if ok else "FAIL") + ": %s: %s" % (cd, what))
+    prem, concl = readlogic(os.path.join(cd, "argument.logic"))
+    if os.path.exists(os.path.join(cd, "consistent")):
+        if z3 is None:
+            print("SKIP: %s: no z3 for python3: consistency not checked" % cd)
+        else:
+            try:
+                m, err = model(prem, arglogic(os.path.join(cd, "argument.logic")))
+                if m is not None:
+                    shown = ", ".join("%s=%s" % (d.name(), m[d]) for d in sorted(m.decls(), key=lambda d: d.name()) if d.arity() == 0)
+                    say(True, "the claims, read here, have a model, every premise true in it: %s" % shown)
+                else:
+                    say(False, err)
+            except Unread as e:
+                print("SKIP: %s: argument.logic has %s, which this checker does not read" % (cd, e))
+            except Undecided as e:
+                print("NOTE: %s: %s" % (cd, e))
+        plines = [l.rstrip("\n").split("\t") for l in open(os.path.join(cd, "premises"), encoding="utf-8") if l.strip()]
+        pf = {f[0]: f[-1] for f in plines}
+        say(all(pf.get(n) == t for n, t in prem) and len(pf) == len(prem), "premises names argument.logic's premises, formula for formula")
+        checkclauses(cd, prem, None, True, say)
+        return all(res)
+    if concl is None:
+        say(False, "argument.logic has no conclusion")
+        return False
+    if z3 is None:
+        print("SKIP: %s: no z3 for python3 (pip install z3-solver): validity not checked" % cd)
+    else:
+        try:
+            lg = arglogic(os.path.join(cd, "argument.logic"))
+            v = decide(prem, concl, lg)
+            if v == "unknown" and lg in KLOGICS:
+                print("NOTE: %s: argument.logic, read here by the standard translation, not decided by Z3 in %d seconds; its proof, linked below, is the check" % (cd, KTIME // 1000))
+            else:
+                say(v == "valid", "argument.logic, read here, decided by Z3: %s" % v)
+        except Unread as e:
+            print("SKIP: %s: argument.logic has %s, which this checker does not read" % (cd, e))
+        try:
+            out = subprocess.run([sys.executable, "-I", FOF2Z3, os.path.join(cd, "argument.p")],
+                                 capture_output=True, text=True, timeout=120).stdout.strip()
+            say("Theorem" in out, "argument.p, the TPTP, decided by Z3: %s" % (out or "nothing"))
+        except Exception as e:
+            say(False, "argument.p could not be decided: %s" % e)
+    checkclauses(cd, prem, concl, False, say)
+    # premises: the same premises, formula for formula
+    plines = [l.rstrip("\n").split("\t") for l in open(os.path.join(cd, "premises"), encoding="utf-8") if l.strip()]
+    pf = {f[0]: f[-1] for f in plines}
+    same = all(pf.get(n) == t for n, t in prem) and pf.get("C") == concl and len(pf) == len(prem) + 1
+    say(same, "premises names argument.logic's premises and conclusion, formula for formula")
+    # the quotes
+    src = os.path.join(cd, "source")
+    text = open(src, encoding="utf-8").read() if os.path.exists(src) else None
+    nq = 0
+    for f in plines:
+        for m in QUOTE.finditer(f[1] if len(f) > 1 else ""):
+            nq += 1
+            sn, line, q0, q1, quoted = m.groups()
+            if text is None:
+                say(False, "%s quotes %s, and there is no source to check it against" % (f[0], sn))
+                continue
+            got = " ".join(text[int(q0):int(q1)].split())
+            say(got == " ".join(quoted.split()), "%s's sentence %s is source's characters %s-%s, word for word" % (f[0], sn, q0, q1))
+    if nq == 0:
+        print("NOTE: %s: no premise quotes a sentence (each is the text's unstated premise or a case's)" % cd)
+    return all(res)
+
+def certificates(paths):
+    for p in paths:
+        if os.path.exists(os.path.join(p, "argument.logic")):
+            yield p
+            continue
+        for root, dirs, files in os.walk(p):
+            dirs.sort()
+            if "argument.logic" in files:
+                yield root
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: tools/verify-certificate dir ...", file=sys.stderr)
+        sys.exit(2)
+    ok, n = True, 0
+    for cd in certificates(sys.argv[1:]):
+        n += 1
+        ok = check(cd) and ok
+    if n == 0:
+        print("FAIL: no certificate under %s" % " ".join(sys.argv[1:]))
+        sys.exit(1)
+    print("%d certificate(s): %s" % (n, "all pass" if ok else "some FAIL"))
+    sys.exit(0 if ok else 1)
+
+main()

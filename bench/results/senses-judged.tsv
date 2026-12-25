@@ -1,4 +1,4 @@
-# phil/senses (prompt f4c9d13865f3), 19 October 2026, judged by hand.
+# phil/senses (prompt f4c9d13865f3), 19 October 2026, judged by Claude, no person.
 # On the gold set it was run alone on the readings already made with
 # argue 48e3990c5a0a; on the held-out set, argue -e -n 3 -k 3 read each
 # passage afresh.  found: argue/equivocates on the word the literature

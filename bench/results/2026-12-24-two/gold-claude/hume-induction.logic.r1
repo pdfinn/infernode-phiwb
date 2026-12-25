@@ -1,0 +1,24 @@
+# reading 2 of hume-induction.md by claude-opus-5-5
+logic	s5
+atom	arg	there is an argument that engages us to put trust in past experience and make it the standard of our future judgement
+atom	demo	that argument is demonstrative, concerning relations of ideas
+atom	prob	that argument is probable, concerning matter of fact and existence
+atom	contra	it implies a contradiction that the course of nature may change
+atom	change	the course of nature changes, so that an object like those experienced is attended with different or contrary effects
+atom	cause	all arguments concerning existence are founded on the relation of cause and effect
+atom	exper	our knowledge of the relation of cause and effect is derived entirely from experience
+atom	suppose	all our experimental conclusions proceed upon the supposition that the future will be conformable to the past
+atom	circle	proving that supposition by probable arguments goes in a circle, taking for granted the point in question
+P1	S1	arg → demo ∨ prob	kind conceptual
+P2	S2	¬contra
+P3	S2	◇change
+P4	S5	◇change → ¬contra	kind conceptual
+P5	S5	¬contra → ¬demo	kind conceptual
+C1	S2	¬demo	from P2 P5
+P6	S6	arg → prob
+P7	S8	cause ∧ exper ∧ suppose
+P8	S9	cause ∧ exper ∧ suppose → circle
+A1	-	circle → ¬prob
+C2	S9	¬prob	from P7 P8 A1
+C	S7	¬arg	from P6 C2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

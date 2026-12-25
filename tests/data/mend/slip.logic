@@ -1,0 +1,12 @@
+# an assumption the reading states, left out of the step that needs it
+atom	natural	natural things come from nature
+atom	willed	willed things come from the will
+atom	few	a few principles account for everything
+atom	idle	it is idle to suppose another
+P1	S1	few -> idle
+P2	S2	natural
+P3	S3	willed
+C1	S4	few	kind conceptual	from P2 P3
+A1	-	natural & willed -> few
+C	S5	idle	from P1 C1
+# read model=some-model

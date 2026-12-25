@@ -1,0 +1,32 @@
+# reading 2 of aquinas-second-way.md by gpt-6.3-astra
+logic	s5
+atom	ordered_causes	In the world of sense there is an order of efficient causes
+atom	known_self_cause	There is a known case of a thing being the efficient cause of itself
+atom	self_cause	A thing is the efficient cause of itself
+atom	prior_to_itself	A thing is prior to itself
+atom	infinite_regress	In efficient causes one goes on to infinity
+atom	first_causes_intermediate	In ordered efficient causes the first is the cause of the intermediate cause
+atom	intermediate_causes_ultimate	In ordered efficient causes the intermediate is the cause of the ultimate cause, whether the intermediate be several or only one
+atom	cause_removed	The cause is taken away
+atom	effect_removed	The effect is taken away
+atom	first	There is a first efficient cause
+atom	intermediate	There is an intermediate efficient cause
+atom	ultimate	There is an ultimate effect in the order of efficient causes
+atom	named_god	Everyone gives the first efficient cause the name of God
+P1	S2	ordered_causes	kind empirical
+P2	S3	¬known_self_cause	kind empirical
+P3	S3	□(self_cause → prior_to_itself)	kind conceptual
+P4	S3	¬◇prior_to_itself	kind conceptual
+C1	S3	¬◇self_cause	from P3 P4
+P5	S4	first_causes_intermediate ∧ intermediate_causes_ultimate
+P6	S5	cause_removed → effect_removed
+C2	S6	¬first → ¬ultimate ∧ ¬intermediate	from P5 P6
+P7	S7	◇infinite_regress → ¬first
+C3	S7	◇infinite_regress → ¬first ∧ ¬ultimate ∧ ¬intermediate	from P7 C2
+# I read "all of which is plainly false" as rejecting each of the three absences.
+P8	S7	first ∧ ultimate ∧ intermediate	kind empirical
+C4	S4	¬◇infinite_regress	from C3 P8
+# I read "necessary to admit" as asserting the necessity of a first efficient cause.
+C	S8	□first	from P1 C1 C2 C4 P8
+P9	S8	named_god	kind empirical
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

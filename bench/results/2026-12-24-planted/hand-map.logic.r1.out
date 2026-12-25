@@ -1,0 +1,17 @@
+# 3 readings by claude-opus-5-5, compared
+hand-map.md:1: argue/readings: S2 is read 2 ways: hand-map.logic.r1 and hand-map.logic.r1.3 have "handmade(map)"; hand-map.logic.r1.2 has "handmade(map1)"; they differ when only "map is made by hand" is true, which the first allows
+hand-map.md:1: argue/answered: S2: answered no, which keeps hand-map.logic.r1.2, to: Suppose "map is made by hand" is true and "map1 is made by hand" is false. Is S2, "The map in the lower drawer was made by hand, by a surveyor of the old harbour.", true then?
+hand-map.logic.r1: argue/readings-agree 2
+hand-map.logic.r1: argue/readings-differ 1
+hand-map.logic.r1: argue/verdicts-agree 1
+hand-map.logic.r1: argue/mismatches 0
+hand-map.logic.r1.2: argue/mismatches 0
+hand-map.logic.r1.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hand-map.logic.r1.2
+# argument written to hand-map.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+hand-map.md:1: argue/unlinked: C (S3): the conclusion speaks of "the map shows the coast as it was", which no premise mentions: nothing links it to them
+hand-map.md:1: argue/invalid: C (S3): does not follow: when "map1 bears its maker's intention" and "map1 is made by hand" are true, "the map shows the coast as it was" is false, every premise holds and the conclusion fails
+hand-map.md:1: argue/countermodel: C (S3): D = {map1}; shows_coast = F, handmade = {map1}, intention = {map1}
+hand-map.md:1: argue/missing: C (S3): it would follow given "intention(map1) → shows_coast", or "handmade(map1) → shows_coast"
+hand-map.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "x bears its maker's intention": as written it cannot bear on the conclusion; was the same thing named two ways?
+hand-map.logic.r1: argue/valid 0

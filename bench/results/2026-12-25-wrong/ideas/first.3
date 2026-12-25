@@ -1,0 +1,27 @@
+# one: an infringement means B's own sphere was crossed against B's will. That sphere is B's body, holdings and screened affairs, B's reliance on A's word, and B's freedom from extortion. It records what B can complain of, whoever is at fault.
+# other: culpability toward B means A, at fault and with nothing that law, custom or necessity allows on A's side, did what B refused. It records whether A is to blame for how A treated B.
+# apart: An infringement can come with no blame: an accident, a missed estimate, a promise rightly broken in court, an expected kiss, a justified override. Blame can come with no infringement: an unwelcome, unallowed act that touches nothing of B's. People use one word for both because the two usually travel together, and each grounds an apology or redress owed to B.
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve only a guardian's no counts
+atom	came_upon(x,y)	act x came upon what y keeps for y alone, such as y's body, the things y holds or what y screened from view
+atom	broke_faith(x,y)	act x led y, or people concerned with y, to rely on something false, or failed to do what the doer had told y would be done
+atom	threatened(x,y)	in act x the doer demanded from y something not owed to the doer, on pain of coming upon someone or spreading a falsehood
+atom	deed(x)	x was done by a person past early childhood and of sound mind, not a movement forced on them by outside events
+atom	at_fault(x)	x was done knowingly or without the care an ordinary person would have taken
+atom	permitted(x)	x is something law or common custom there allows, or something that was needed to prevent serious harm
+atom	one(x,y)	act x infringes y: it crosses y's sphere against y's will
+atom	other(x,y)	the doer of x is to blame toward y for x
+atom	wrongs(x,y)	act x wrongs y
+D1	-	all x: all y: (one(x,y) <-> (deed(x) & refused(y,x) & (came_upon(x,y) | broke_faith(x,y) | threatened(x,y))))
+D2	-	all x: all y: (other(x,y) <-> (deed(x) & refused(y,x) & at_fault(x) & !permitted(x)))
+D3	-	all x: all y: (wrongs(x,y) <-> (one(x,y) & other(x,y)))
+P1	-	some x: some y: (one(x,y) & permitted(x) & at_fault(x))
+# why P1: a witness who testifies against a friend he swore to shield breaks his word to her knowingly, yet the law requires it of him. Those who hold that a justified act infringes nothing would deny it.
+P2	-	some x: some y: (one(x,y) & !at_fault(x))
+# why P2: a man stepping back on a crowded bus can tread on a foot without any lack of care. Those who think only a faulty act can cross anyone's sphere would deny it.
+P3	-	some x: some y: (other(x,y) & !one(x,y))
+# why P3: a rival can knowingly, and with nothing to allow it, drain a shop of custom against the owner's will while touching, deceiving and threatening no one. Those who think all blame toward a person tracks a crossing of that person's sphere would deny it.
+P4	-	all x: all y: (threatened(x,y) -> !permitted(x))
+# why P4: neither law, custom nor necessity allows demanding what is not owed on pain of intrusion or lies. Those who would allow blackmail of the guilty would deny it.
+# keeps: P1 and P2 make one and other come apart, so neither of them is the same as wrongs. P3 shows the split runs both ways. P4 makes every faulty, refused threat a wrong.
+# keeps: three cases fit badly. In the April fool and in the lifeguard, the system predicts a split where everyone said no. In Ada's case, the system yields an infringement through her coming upon what Ben held.
+# title: wronging as infringement plus blame

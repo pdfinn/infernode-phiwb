@@ -97,7 +97,7 @@ failed.
   locke`. Both are true to the sentence; the objection form carries no
   attribution, so `phil/corpus` loses the report. Not fixed: an
   objection or reply may need a `says` field of its own.
-- **The gold set.** Judged by hand: inference faults found in 21 runs
+- **The gold set.** Judged by Claude: inference faults found in 21 runs
   of 39 (18 before), in part in 4, named only in the reader's comment
   in 3 (Boethius's scope, in every run), missed in 11 (15); the
   quantifier shift in `aristotle-chief-good` found in every run (none

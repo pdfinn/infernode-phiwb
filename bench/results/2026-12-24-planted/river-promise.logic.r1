@@ -1,0 +1,11 @@
+# the argument of river-promise.md as claude-opus-5-5 read it: check that it says what the text says
+atom	binds	a promise made to a river binds
+atom	can_release	the one to whom the promise is made (the river) can release the one who made it
+atom	speaks	a river speaks
+atom	wills	a river wills
+P1	S1	binds → can_release	kind conceptual
+P2	S2	¬(speaks ∨ wills)	kind empirical
+P3	S2	¬(speaks ∨ wills) → ¬can_release
+C1	S2	¬can_release	from P2 P3
+C	S3	¬binds	from P1 C1
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

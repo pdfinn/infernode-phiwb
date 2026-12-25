@@ -1,0 +1,58 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+euthydemus-perish.logic.r2: agree/within pairs=2 agree=10 differ=3
+euthydemus-perish.logic.r2: agree/across pairs=4 agree=12 differ=16
+euthydemus-perish.md:7: argue/readings: S4 is read 2 ways: euthydemus-perish.logic.r2 and euthydemus-perish.logic.r2.3 have "not_wise"; euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.4 have nothing from it; they differ when nothing is true, which the second allows
+euthydemus-perish.md:7: argue/answered: S4: answered yes, which keeps euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.4, to: Suppose "Cleinias is not wise as yet" is false. Is S4, "At least his modesty will not allow him to say that he is.", true then?
+euthydemus-perish.md:11: argue/readings: S6 is read 2 ways: euthydemus-perish.logic.r2 and euthydemus-perish.logic.r2.3 have "wish_not_ignorant"; euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.4 have "wish_wise ∧ wish_not_ignorant"; they differ when only "We wish Cleinias not to be ignorant" is true, which the first allows
+euthydemus-perish.md:11: argue/answered: S6: answered no, which keeps euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.4, to: Suppose "We wish Cleinias not to be ignorant" is true and "We wish Cleinias to become wise" is false. Is S6, "That we do.", true then?
+euthydemus-perish.md:17: argue/readings: S9 is read 2 ways: euthydemus-perish.logic.r2, euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.4 have "wish_not_exist → wish_perish"; euthydemus-perish.logic.r2.3 has "wish_not_be_what_is → wish_perish"; they differ when only "We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)" is true, which the first allows
+euthydemus-perish.md:17: argue/answered: S9: answered no, which keeps euthydemus-perish.logic.r2.3, to: Suppose "We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)" is true and "We wish Cleinias no longer to be at all" and "We wish Cleinias to perish" are false. Is S9, "Taking advantage of my consternation he added: You wish him no longer to be what he is, which can only mean that you wish him to perish.", true then?
+euthydemus-perish.md:17: argue/readings: S10 is read 2 ways: euthydemus-perish.logic.r2 has "wish_perish → bad_lovers"; euthydemus-perish.logic.r2.2, euthydemus-perish.logic.r2.3 and euthydemus-perish.logic.r2.4 have "wish_not_exist ∨ wish_perish → bad_lovers"; they differ when only "We wish Cleinias no longer to be at all" is true, which the first allows
+euthydemus-perish.md:17: argue/answered: S10: answered no, which keeps euthydemus-perish.logic.r2.2, euthydemus-perish.logic.r2.3 and euthydemus-perish.logic.r2.4, to: Suppose "We wish Cleinias no longer to be at all" is true and "We wish Cleinias to perish" and "We are poor lovers and friends of our favourite" are false. Is S10, "Pretty lovers and friends they must be who want their favourite not to be, or to perish!", true then?
+euthydemus-perish.logic.r2: argue/readings: what the text leaves unstated is read 3 ways: euthydemus-perish.logic.r2 has nothing from it; euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.4 have "not_wise"; they differ when nothing is true, which the first allows; euthydemus-perish.logic.r2.3 has "wish_wise ∧ not_wise → wish_not_be_what_is"
+euthydemus-perish.logic.r2: argue/readings: U1: euthydemus-perish.logic.r2.3 takes for granted "if (We wish Cleinias to become wise and Cleinias is not wise as yet), then We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)"; euthydemus-perish.logic.r2, euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.4 do not
+euthydemus-perish.logic.r2: argue/answered: U1: answered yes, which keeps euthydemus-perish.logic.r2.3, to: Does the text's argument take this for granted, whether or not it says so: "if (We wish Cleinias to become wise and Cleinias is not wise as yet), then We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)"? Answer yes if the author would accept it as part of the argument.
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r2 P1 (S2): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r2 P2 (S4): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r2 P3 (S6): the sentence has no word of "We wish Cleinias not to be ignorant": is it the sentence P3 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r2.2 P1 (S2): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r2.2 P2 (S6): the sentence has no word of "We wish Cleinias not to be ignorant": is it the sentence P2 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r2.2 P2 (S6): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P2 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r2.2 P4 (S10): the sentence has no word of "We wish Cleinias no longer to be at all": is it the sentence P4 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r2.3 P1 (S2): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r2.3 P2 (S4): the sentence has no word of "Cleinias is not wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r2.3 P3 (S6): the sentence has no word of "We wish Cleinias not to be ignorant": is it the sentence P3 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r2.3 P5 (S10): the sentence has no word of "We wish Cleinias no longer to be at all": is it the sentence P5 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r2.4 P1 (S2): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r2.4 P2 (S6): the sentence has no word of "We wish Cleinias not to be ignorant": is it the sentence P2 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r2.4 P2 (S6): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P2 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r2.4 P4 (S10): the sentence has no word of "We wish Cleinias no longer to be at all": is it the sentence P4 came from?
+euthydemus-perish.logic.r2: argue/verdicts: valid as euthydemus-perish.logic.r2.3 reads it, not as the others do: which reading is right decides the verdict
+euthydemus-perish.logic.r2: argue/readings-agree 2
+euthydemus-perish.logic.r2: argue/readings-differ 5
+euthydemus-perish.logic.r2: argue/verdicts-agree 0
+euthydemus-perish.logic.r2: argue/answers-split: no reading agrees with all 5 answers (euthydemus-perish.logic.r2 0, euthydemus-perish.logic.r2.2 3, euthydemus-perish.logic.r2.3 3, euthydemus-perish.logic.r2.4 3 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+euthydemus-perish.logic.r2: argue/mismatches 3
+euthydemus-perish.logic.r2.2: argue/mismatches 4
+euthydemus-perish.logic.r2.3: argue/mismatches 4
+euthydemus-perish.logic.r2.4: argue/mismatches 4
+euthydemus-perish.logic.r2: argue/assumption-left: the answers say the text takes "if (We wish Cleinias to become wise and Cleinias is not wise as yet), then We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)" for granted, but euthydemus-perish.logic.r2.2 has no atoms for it: add it by hand
+# kept the reading that best fits the words and the other readings: euthydemus-perish.logic.r2.2
+# argument written to euthydemus-perish.logic.r2 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+euthydemus-perish.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:11: argue/unfaithful: P2 (S6): the sentence has no word of "We wish Cleinias not to be ignorant": is it the sentence P2 came from?
+euthydemus-perish.md:11: argue/unfaithful: P2 (S6): the sentence has no word of "We wish Cleinias to become wise": is it the sentence P2 came from?
+euthydemus-perish.md:17: argue/unfaithful: P4 (S10): the sentence has no word of "We wish Cleinias no longer to be at all": is it the sentence P4 came from?
+euthydemus-perish.md:13: argue/invalid: C1 (S7): does not follow: when "We wish Cleinias to become wise", "Cleinias is not wise as yet" and "We wish Cleinias not to be ignorant" are true, "We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)" is false, every premise holds and the conclusion fails
+euthydemus-perish.md:13: argue/countermodel: C1 (S7): not_wise = T, wish_not_be_what_is = F, wish_not_ignorant = T, wish_wise = T
+euthydemus-perish.md:13: argue/missing: C1 (S7): it would follow given "wish_wise → wish_not_be_what_is", or "not_wise → wish_not_be_what_is", or "wish_not_ignorant → wish_not_be_what_is"
+euthydemus-perish.logic.r2:11: argue/unlinked: A1: A1 is the only statement about "Cleinias is not wise as yet": as written it cannot bear on the conclusion; was the same thing named two ways?
+euthydemus-perish.md:11: argue/unlinked: P2 (S6): P2 is the only statement about "We wish Cleinias not to be ignorant": as written it cannot bear on the conclusion; was the same thing named two ways?
+euthydemus-perish.md:17: argue/invalid: C2 (S9): does not follow: when "We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)" is true, "We wish Cleinias no longer to be at all" is false, every premise holds and the conclusion fails
+euthydemus-perish.md:17: argue/countermodel: C2 (S9): wish_not_be_what_is = T, wish_not_exist = F
+euthydemus-perish.md:17: argue/missing: C2 (S9): it would follow given "wish_not_be_what_is → wish_not_exist"
+euthydemus-perish.md:13: argue/unlinked: C1 (S7): C1 is the only statement about "We wish Cleinias no longer to be what he is (no longer to be ignorant, as he now is)": as written it cannot bear on the conclusion; was the same thing named two ways?
+euthydemus-perish.md:17: argue/own-sentence: C3 (S9): needs P3, read from the conclusion's own sentence: check that S9 gives it as its reason and does not conclude it
+euthydemus-perish.md:17: argue/unused: C2 (S9): C2 is not needed: the conclusion follows from C3 and P4 without it
+euthydemus-perish.md:17: argue/own-sentence: C (S10): needs P4, read from the conclusion's own sentence: check that S10 gives it as its reason and does not conclude it
+euthydemus-perish.logic.r2: argue/valid 0

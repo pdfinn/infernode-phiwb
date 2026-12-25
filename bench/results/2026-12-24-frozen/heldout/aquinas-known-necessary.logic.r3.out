@@ -1,0 +1,23 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-known-necessary.logic.r3: agree/within pairs=2 agree=6 differ=0
+aquinas-known-necessary.logic.r3: agree/across pairs=4 agree=12 differ=0
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r3 P1 (S2): the sentence has no word of "the thing f is (comes to be)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r3.2 P1 (S2): the sentence has no word of "the thing f is (comes to be)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r3.3 P1 (S2): the sentence has no word of "the thing f is (comes to be)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r3.4 P1 (S2): the sentence has no word of "the thing f is (comes to be)": is it the sentence P1 came from?
+aquinas-known-necessary.logic.r3: argue/readings-agree 3
+aquinas-known-necessary.logic.r3: argue/readings-differ 0
+aquinas-known-necessary.logic.r3: argue/verdicts-agree 1
+aquinas-known-necessary.logic.r3: argue/mismatches 1
+aquinas-known-necessary.logic.r3.2: argue/mismatches 1
+aquinas-known-necessary.logic.r3.3: argue/mismatches 1
+aquinas-known-necessary.logic.r3.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: aquinas-known-necessary.logic.r3
+# argument written to aquinas-known-necessary.logic.r3
+aquinas-known-necessary.md:1: argue/unfaithful: P1 (S2): the sentence has no word of "the thing f is (comes to be)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: C1 (S2): the sentence has no word of "the thing f is (comes to be)": is it the sentence C1 came from?
+aquinas-known-necessary.md:1: argue/invalid: C1 (S2): does not follow: when "f is known by God" and "the knowledge of God is much more certain than ours" are true, "necessarily, the thing f is (comes to be)" is false, and nothing else is true, every premise holds and the conclusion fails
+aquinas-known-necessary.md:1: argue/countermodel: C1 (S2): W = {w0, w1, w2, w3}; R = W × W; w0: be = F, god_more_certain = T, known_god = T, known_us = F; w1: be = F; w2: be = F; w3: be = F
+aquinas-known-necessary.md:1: argue/unlinked: P1 (S2): P1 is the only statement about "f is known by us": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-known-necessary.md:1: argue/unlinked: P2 (S2): P2 is the only statement about "the knowledge of God is much more certain than ours": as written it cannot bear on the conclusion; was the same thing named two ways?
+aquinas-known-necessary.logic.r3: argue/valid 0

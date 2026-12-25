@@ -1,0 +1,36 @@
+# reading 4 of aquinas-third-way.md by gpt-6.3-astra
+logic	s5
+# Modal logic is used throughout. Claims about all or some beings are expressed as whole propositions.
+atom	generated_and_corrupt	Things in nature are found to be generated and to corrupt.
+atom	contingent_things	There are things in nature possible to be and not to be.
+atom	contingent_sometimes_absent	Whatever is possible not to be at some time is not.
+atom	contingent_always_exist	Things possible to be and not to be always exist.
+atom	all_contingent	Everything is possible not to be.
+atom	nothing_once	At one time nothing was in existence.
+atom	nothing_now	Even now nothing is in existence.
+atom	prior_being_required	That which does not exist only begins to exist by something already existing.
+atom	anything_began	Anything began to exist after the time when nothing was in existence.
+atom	necessary_being	There exists something the existence of which is necessary.
+atom	necessary_division	Every necessary thing either has its necessity caused by another or does not.
+atom	infinite_regress	There is an infinite regress of necessary things having their necessity caused by another.
+atom	self_necessary_cause	There exists a being having of itself its own necessity, receiving it from no other and causing in others their necessity.
+atom	called_god	All men speak of this being as God.
+P1	S2	generated_and_corrupt	kind empirical
+C1	S2	contingent_things	from P1
+P2	S3	contingent_sometimes_absent
+C2	S3	¬◇contingent_always_exist	from C1 P2
+C3	S4	all_contingent → ◇nothing_once	from C2 P2
+P3	S5	prior_being_required
+C4	S6	nothing_once → ¬◇anything_began	from P3
+# S5 states the conditional that S6 draws out in two steps.
+C5	S6	nothing_once → nothing_now	from C4
+P4	S6	¬nothing_now	kind empirical
+# S7 takes the existence of a necessary being to follow from the denial that all beings are merely possible.
+C6	S7	¬all_contingent	from C3 C5 P4
+C7	S7	□necessary_being	from C6
+P5	S8	necessary_division	kind conceptual
+P6	S9	¬◇infinite_regress
+# I read “cannot but postulate” as expressing the necessity of the inference, rather than an obligation to act.
+C	S10	□self_necessary_cause	from C7 P5 P6
+P7	S11	called_god	kind empirical
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

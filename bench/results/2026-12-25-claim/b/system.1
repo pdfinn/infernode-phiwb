@@ -1,0 +1,24 @@
+# title: Leave as standing over what lands on you
+atom	does(x,y)	person y is the one who performs act x
+atom	touches(x,y)	in act x, its doer's body or a tool in their hands makes contact with the body of person y, who is not the doer
+atom	handles(x,y)	in act x, its doer moves or alters an object that person y, who is not the doer, is holding or wearing at that moment
+atom	leave(x,y)	before act x, person y told its doer that they may do it
+atom	refuses(x,y)	before act x, person y told its doer not to do it
+atom	complains(x,y)	after act x, person y objects to it having been done
+atom	bears(x,y)	act x lands on person y: it reaches y's body or what y holds or wears, not y's property or interests at large
+atom	yours(x,y)	it was for person y to say whether act x was done, so its doer needed y's leave
+atom	trespass(x,y)	act x was for y to say, and was done without y's leave
+atom	free(x)	act x was for no one to say, so its doer needed nobody's leave
+D1	-	all x: all y: (bears(x,y) <-> (touches(x,y) | handles(x,y)))
+D2	-	all x: all y: (yours(x,y) <-> (bears(x,y) & !does(x,y) & some z: does(x,z)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !leave(x,y)))
+D4	-	all x: (free(x) <-> all y: !yours(x,y))
+P1	-	all x: all y: !(leave(x,y) & refuses(x,y))
+# why P1: a person cannot at once grant and withhold leave for the same act; someone who holds that mixed signals count as both would deny it.
+P2	-	all x: all y: ((yours(x,y) & leave(x,y)) -> !complains(x,y))
+# why P2: one who gave leave for what was theirs to decide has given up the standing to object; someone who holds that regret restores standing would deny it.
+P3	-	all x: all y: (complains(x,y) -> bears(x,y))
+# why P3: only one on whom an act lands has standing to object to it; someone who holds that bystanders, owners of land or goods not in hand, or those whose interests suffer may object would deny it.
+P4	-	some x: some y: (trespass(x,y) & refuses(x,y) & complains(x,y))
+# why P4: there are acts done to people against their stated refusal, and those people object; only someone who thought no one ever overrides another would deny it.
+# changed: bears hid two disputes: whether an act "uses the body" of the very person who does it, and whether owning a thing (a lawn, a painting once sold, a site under contract) counts as having it in hand, or an act's effects on someone count as landing on them. Now the basic terms are touches and handles, which exclude the doer and require bodily contact or an object held or worn at that moment. D1 makes bears exactly their union. That deliberately leaves out property not held, contracts and economic outcomes, a definition those who count ownership or interests will reject, and P3 now openly carries that dispute.

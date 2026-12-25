@@ -1,0 +1,73 @@
+/tmp/bad.logic: question/case: 9: is not a case's name: # case c1: ...
+/tmp/bad.logic: question/judged: one line # judged: name is wanted
+/tmp/bad.logic: question/cases: 6 cases: too few to hold a theory to
+verdicts: rulings/disputed: c3: binds: yes by a, b; no by c
+verdicts: rulings/disputed: c4: binds: yes by c; no by a, b
+verdicts: rulings/unclear: c6: grasps: no more than half say it is so, or that it is not
+verdicts: rulings/cases 8
+verdicts: rulings/rulings 5
+verdicts: rulings/person 0
+verdicts: rulings/disputed 2
+verdicts: rulings/unclear 1
+verdicts: rulings/torn 0
+verdicts: rulings/combinations 5
+verdicts: rulings/yes 3
+verdicts: rulings/no 2
+c1	grasps & objects & !harms	!binds
+c2	grasps & !objects & !harms	binds
+c5	!grasps & objects & !harms	!binds
+c7	!grasps & !objects & !harms	binds
+c8	grasps & !objects & harms	binds
+/tmp/verdicts: rulings/unclear: c6: grasps: no more than half say it is so, or that it is not
+/tmp/verdicts: rulings/torn: c3 and c5: alike in every fact (!grasps & objects & !harms), and judged differently
+/tmp/verdicts: rulings/torn: c8 and c4: alike in every fact (grasps & !objects & harms), and judged differently
+/tmp/verdicts: rulings/cases 8
+/tmp/verdicts: rulings/rulings 3
+/tmp/verdicts: rulings/person 2
+/tmp/verdicts: rulings/disputed 0
+/tmp/verdicts: rulings/unclear 1
+/tmp/verdicts: rulings/torn 4
+/tmp/verdicts: rulings/combinations 3
+/tmp/verdicts: rulings/yes 2
+/tmp/verdicts: rulings/no 1
+c1	grasps & objects & !harms	!binds
+c2	grasps & !objects & !harms	binds
+c7	!grasps & !objects & !harms	binds
+when does a promise still bind?
+
+These claims are each hard to give up:
+
+P1: if (the person promised now says they do not want it kept and the person promised can now grasp what giving the promise up would mean), then it is not so that the promise still gives its maker a reason to keep it
+P2: if it is not so that the person promised now says they do not want it kept, then the promise still gives its maker a reason to keep it
+
+These cases have been judged, each by several judges who saw no other case and no theory. A theory answers for every one:
+
+- c1: Ana asked Ben to water her garden. She has since told him, clear-headed, not to. No harm would come of his watering it.
+  The facts: grasps & objects & !harms. The judgement: !binds.
+- c2: Cal promised his uncle a visit. The uncle is well, looks forward to it, and could call it off if he chose.
+  The facts: grasps & !objects & !harms. The judgement: binds.
+- c7: Hal promised his aunt a song. Her mind has gone; she has said nothing.
+  The facts: !grasps & !objects & !harms. The judgement: binds.
+case	situation	question	answer (yes, no or open)	why, in a sentence
+c1	Ana asked Ben to water her garden. She has since told him, clear-headed, not to. No harm would come of his watering it.	Is it so that the promise still gives its maker a reason to keep it?		
+c2	Cal promised his uncle a visit. The uncle is well, looks forward to it, and could call it off if he chose.	Is it so that the promise still gives its maker a reason to keep it?		
+c2	person:ana	-	
+c3	person:ana	binds	asked for, "then"
+c4	person:ana	!binds	
+# c5: an answer is yes, no or open, not maybe
+/tmp/verdicts: rulings/disputed: c2: binds: too few would say
+/tmp/verdicts: rulings/unclear: c6: grasps: no more than half say it is so, or that it is not
+/tmp/verdicts: rulings/torn: c3 and c5: alike in every fact (!grasps & objects & !harms), and judged differently
+/tmp/verdicts: rulings/torn: c8 and c4: alike in every fact (grasps & !objects & harms), and judged differently
+/tmp/verdicts: rulings/cases 8
+/tmp/verdicts: rulings/rulings 2
+/tmp/verdicts: rulings/person 2
+/tmp/verdicts: rulings/disputed 1
+/tmp/verdicts: rulings/unclear 1
+/tmp/verdicts: rulings/torn 4
+/tmp/verdicts: rulings/combinations 2
+/tmp/verdicts: rulings/yes 1
+/tmp/verdicts: rulings/no 1
+== one fact goes with the judgement each time
+alone.verdicts: rulings/alone: cheap: so in every case ruled yes, and in none ruled no
+alone.verdicts: rulings/cases 6

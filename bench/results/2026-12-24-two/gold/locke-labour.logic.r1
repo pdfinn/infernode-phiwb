@@ -1,0 +1,23 @@
+# the argument of locke-labour.md as claude-opus-5-5 read it: check that it says what the text says
+atom	common	the earth and all inferior creatures are common to all men
+atom	own_person	every man has a property in his own person
+atom	labour_his	the labour of his body and the work of his hands are properly his
+atom	removed	he removes a thing out of the state that nature hath provided
+atom	mixed	he hath mixed his labour with it and joined to it something that is his own
+atom	enough_left	there is enough, and as good, left in common for others
+atom	excludes	something annexed to it excludes the common right of other men
+atom	property	he thereby makes it his property
+P1	S1	common	kind empirical
+P2	S1	own_person
+P3	S2	own_person → labour_his
+C1	S2	labour_his	from P2 P3
+P4	S3	removed → mixed
+P5	S4	labour_his ∧ mixed ∧ enough_left → excludes
+P6	-	excludes → property
+A1	-	removed
+A2	-	enough_left
+C2	S4	excludes	from C1 P4 P5 A1 A2
+C	S3	removed → property	from C2 P6
+# P6 assumed: excluding others' common right is what making it property amounts to.
+# A1/A2 treat the removal and the proviso as given for the case discussed; unsure.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

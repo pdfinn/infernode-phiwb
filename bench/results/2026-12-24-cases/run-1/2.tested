@@ -1,0 +1,13 @@
+d/2.theory.1: theory/right 5
+d/2.theory.1: theory/wrong 0
+d/2.theory.1: theory/excludes 0
+d/2.theory.1: theory/silent 0
+d/2.theory.2: theory/right 5
+d/2.theory.2: theory/wrong 0
+d/2.theory.2: theory/excludes 0
+d/2.theory.2: theory/silent 0
+d/2.theory.other: theory/wrong: c6: in the case source_reliable & source_right & !evidence_against & !own_agrees the ruling is knows, and the theory says not
+d/2.theory.other: theory/right 4
+d/2.theory.other: theory/wrong 1
+d/2.theory.other: theory/excludes 0
+d/2.theory.other: theory/silent 0

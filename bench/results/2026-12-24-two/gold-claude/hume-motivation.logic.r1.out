@@ -1,0 +1,14 @@
+# 4 readings by claude-opus-5-5, compared
+hume-motivation.md:1: argue/readings: S1 is read 2 ways: hume-motivation.logic.r1, hume-motivation.logic.r1.3 and hume-motivation.logic.r1.4 have nothing from it; hume-motivation.logic.r1.2 has "influence" and "¬reason_influence"; they differ when only "morals have an influence on the actions and affections (excite passions, produce or prevent actions)" and "reason alone can have such an influence on actions and affections" are true, which the first allows
+hume-motivation.md:1: argue/answered: S1: answered no, which keeps hume-motivation.logic.r1.2, to: Suppose "morals have an influence on the actions and affections (excite passions, produce or prevent actions)" and "reason alone can have such an influence on actions and affections" are true. Is S1, "Since morals, therefore, have an influence on the actions and affections, it follows, that they cannot be derived from reason; and that because reason alone, as we have already proved, can never have any such influence.", true then?
+hume-motivation.logic.r1: argue/readings-agree 4
+hume-motivation.logic.r1: argue/readings-differ 1
+hume-motivation.logic.r1: argue/verdicts-agree 1
+hume-motivation.logic.r1: argue/mismatches 0
+hume-motivation.logic.r1.2: argue/mismatches 0
+hume-motivation.logic.r1.3: argue/mismatches 0
+hume-motivation.logic.r1.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hume-motivation.logic.r1.2
+# argument written to hume-motivation.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+hume-motivation.md:1: argue/assumed: C (S4): follows only by A1, which the text never states: state it, or argue for it
+hume-motivation.logic.r1: argue/valid 1

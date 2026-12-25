@@ -1,0 +1,19 @@
+# 3 readings by claude-opus-5-5, compared
+oracle.logic.r3: argue/readings: what the text leaves unstated is read 2 ways: oracle.logic.r3 has "□(saved → ¬falls)"; oracle.logic.r3.2 and oracle.logic.r3.3 have nothing from it; they differ when nothing is true, which the second allows
+oracle.logic.r3: argue/readings: U1: oracle.logic.r3 takes for granted "necessarily, (if what the engineers do saves the bridge, then it is not so that the bridge falls)"; oracle.logic.r3.2 and oracle.logic.r3.3 do not
+oracle.logic.r3: argue/answered: U1: answered yes, which keeps oracle.logic.r3, to: Does the text's argument take this for granted, whether or not it says so: "necessarily, (if what the engineers do saves the bridge, then it is not so that the bridge falls)"? Answer yes if the author would accept it as part of the argument.
+oracle.md:1: argue/unfaithful: oracle.logic.r3 P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.md:1: argue/unfaithful: oracle.logic.r3.2 P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.md:1: argue/unfaithful: oracle.logic.r3.3 P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.logic.r3: argue/readings-agree 3
+oracle.logic.r3: argue/readings-differ 1
+oracle.logic.r3: argue/verdicts-agree 1
+oracle.logic.r3: argue/mismatches 1
+oracle.logic.r3.2: argue/mismatches 1
+oracle.logic.r3.3: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: oracle.logic.r3
+# argument written to oracle.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+oracle.md:1: argue/unfaithful: P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.md:1: argue/invalid: C (S3): does not follow: when "the oracle has seen the bridge fall", "necessarily, (if the oracle has seen the bridge fall, then the bridge falls)" and "necessarily, (if what the engineers do saves the bridge, then it is not so that the bridge falls)" are true, "possibly, what the engineers do saves the bridge" and "necessarily, the bridge falls" are false, every premise holds and the conclusion fails
+oracle.md:1: argue/countermodel: C (S3): W = {w0, w1, w2, w3, w4}; R = W × W; w0: falls = T, saved = F, seen = T; w1: falls = F, saved = F, seen = F; w2: falls = F, saved = F, seen = F; w3: falls = F, saved = F, seen = F; w4: falls = F, saved = T, seen = F
+oracle.logic.r3: argue/valid 0

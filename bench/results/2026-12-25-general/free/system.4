@@ -1,0 +1,21 @@
+# changed: Trickery lies in someone deliberately producing a false belief, not in saying something false; this mends the misleading-truth case (Carl and the flooded car), which the system called untricked, and the honest-mistake case (Mia and the bakery), which it called unfree. It costs a basic term that now turns on what the other person intended, which is harder to establish than whether a sentence was false.
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	wants(x,y)	x, asked sincerely at the time, would say they want to do y in the circumstances as they stand
+atom	threat(w,y)	person w threatened the doer of act y with harm unless y was done
+atom	induced(w,y)	person w brought the doer of act y to do it by deliberately leading them to believe something false or by giving them a drug, without the doer knowing it
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	open(x,y)	x did y while able to do otherwise
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: threat(w,y)))
+atom	coerced(x,y)	x did y under someone's threat
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & wants(x,y) & !some w: induced(w,y)))
+atom	owned(x,y)	x did y and wanted to, and no one secretly produced that wanting, so the act is x's own
+D4	-	all x: all y: (free(x,y) <-> (open(x,y) & owned(x,y) & !coerced(x,y)))
+atom	free(x,y)	x chose y freely: it was x's own, x could have done otherwise, and no one forced it
+P1	-	all w: all y: (threat(w,y) -> some z: alt(y,z))
+# why P1: a threat works only by making the refusal costly, so refusing must still be possible; someone who thinks coercion removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> wants(x,y))
+# why P2: the victim who hands over the wallet at gunpoint does want, given the gun, to hand it over; someone who thinks the coerced never want what they do would deny it.
+P3	-	some x: some y: (coerced(x,y) & !some w: induced(w,y))
+# why P3: coercion without trickery happens in the world, as in the open holdup; only someone who denies that any plain threat ever moves anyone would deny it.
+# title: Coercion leaves the will and the alternatives intact

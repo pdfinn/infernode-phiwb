@@ -1,5 +1,5 @@
 # The gold runs read with lib/phil/argue at 48e3990c5a0a (19 October
-# 2026), judged by hand as gold-judged.tsv judges the runs at
+# 2026), judged by Claude as gold-judged.tsv judges the runs at
 # a036b21b8816, by the same rule; "comment" is a run whose reader names
 # the fault in a comment in its reading while no finding of the tool's
 # does.

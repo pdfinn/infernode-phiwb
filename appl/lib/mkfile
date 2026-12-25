@@ -1,0 +1,20 @@
+<$ROOT/mkconfig
+
+TARG=\
+	inquiry.dis\
+	sat.dis\
+
+MODULES=\
+	../../module/inquiry.m\
+	../../module/sat.m\
+
+SYSMODULES=\
+	bufio.m\
+	draw.m\
+	sh.m\
+	sys.m\
+
+DISBIN=../../dis/phil/lib
+
+<$ROOT/mkfiles/mkdis
+LIMBOFLAGS=-I../../module -I$ROOT/module

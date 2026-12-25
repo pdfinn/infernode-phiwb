@@ -2,3 +2,6 @@
 # and Diels-Kranz, resolved against lib/phil/canon, or refused
 load std
 phil/canon -t ../lib/phil/canon data/canon/cites.md
+phil/canon -t ../lib/phil/canon data/canon/bare.md
+# the ways a title and its passage are written; and numbers that are no passage
+phil/canon -t ../lib/phil/canon data/canon/ways.md data/canon/not.md

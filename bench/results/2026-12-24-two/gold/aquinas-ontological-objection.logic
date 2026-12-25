@@ -1,0 +1,22 @@
+# reading 3 of aquinas-ontological-objection.md by claude-opus-5-5
+atom	known_terms	the signification of the word "God" is understood
+atom	exists_mentally	God exists mentally
+atom	exists_actually	God exists actually
+atom	nothing_greater	God is that than which nothing greater can be conceived
+atom	actual_greater	that which exists actually and mentally is greater than that which exists only mentally
+atom	seen_at_once	as soon as the word "God" is understood it is at once seen that God exists
+atom	self_evident	the proposition "God exists" is self-evident
+# This is an objection (Obj. 2) from Aquinas; written as its own argument.
+P1	S2	seen_at_once → self_evident	kind conceptual
+P2	S5	nothing_greater	kind conceptual
+P3	S6	actual_greater
+P4	S7	known_terms → exists_mentally
+A1	-	known_terms
+# The step from greatness to actual existence is left implicit in the text.
+A2	-	nothing_greater ∧ actual_greater ∧ exists_mentally → exists_actually
+C1	S7	exists_actually	from P2 P3 P4 A1 A2
+# S4: the existence follows at once from understanding the term.
+A3	-	(known_terms → exists_actually) → seen_at_once
+P5	S4	seen_at_once
+C	S8	self_evident	from P1 P5
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

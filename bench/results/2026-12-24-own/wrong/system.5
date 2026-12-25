@@ -1,0 +1,39 @@
+atom	act(x)	x is something a person did
+atom	lost(x,y)	because of act x, person y felt pain, or came to lack a bodily power or a thing y was holding or kept just before it
+atom	refused(y,x)	person y said no to act x before it was done, or would have said no if asked then and told what it was
+# changed: replaced agreed(y,x) with refused(y,x). Four cases made me do it: the two rescues, the surprise party lies and the tap to return a glove. Each was judged not against the person, and each has one feature in common. The person would have said yes if asked. The old system counted a missing prior yes as enough. So an unconscious or unasked person was treated as refusing, which mistook silence for objection. "Against y" means against y's will, and a will that cannot be voiced is shown by what y would answer. Two people who disagree about morals can still usually agree on what a given person would have said.
+atom	reached(x,y)	act x physically reached person y's body, or a thing y was holding or kept
+atom	misled(x,y)	in doing act x, the doer told person y, or told someone else about y, something the doer knew to be false
+# changed: deceived widened to misled, to cover lies told to others about y. The slander cases made me do it: the false theft report to the boss and the false report to the hiring manager. What they share with lying to y is that y's standing among people is shaped by the doer's knowing falsehood. This makes "lies about y" a route to wronging, alongside "lies to y". Loss does not come back into wronging, so the earlier keeps is undone without that cost.
+atom	threatened(x,y)	in doing act x, the doer told person y that the doer would do something unless y did or did not do something
+# changed: dropped the restriction to reaching y or y's things. The blackmail case made me do it, a threat to report someone to the manager. What makes a threat a threat is the conditional pressure, not the kind of act threatened. The old restriction was a holdover from tying everything to the body.
+atom	broke(x,y)	act x was the doer's not doing what the doer had earlier told person y the doer would do
+# changed: added broke. The airport promise case made me do it. A sincere promise later broken is not a lie, a touch or a threat. Yet it is the same kind of thing as a lie: the doer's word to y fails, here by the doer's later choice.
+# changed: dropped person(x). It now sits in the wording of the other atoms, to stay within seven basic terms.
+atom	harms(x,y)	act x harms person y, in the narrow sense of costing y pain, a power, or a held thing
+atom	wrongs(x,y)	act x wrongs person y: it is done against y's will by touch or by word, not merely bad for y
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & lost(x,y)))
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & refused(y,x) & (reached(x,y) | misled(x,y) | threatened(x,y) | broke(x,y))))
+# changed: refusal is now required for every route, not only for reaching. The surprise party lies made me do it: a lie the person would have welcomed is not against them. This also removes the old T5, the consensual game threat that counted as a wrong. A threat that is agreed to no longer wrongs, and the "keeps" that paid for T5 is withdrawn.
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	some x: some y: (act(x) & misled(x,y) & refused(y,x) & !lost(x,y))
+# why P1: some unwanted lies cost nothing held or felt, as when the liar is found out at once; those who think every lie takes something would deny it.
+P2	-	some x: some y: (act(x) & reached(x,y) & !refused(y,x) & !lost(x,y))
+# why P2: people are touched in ways they would gladly allow, like a tap to return a glove; those who hold that every unasked touch is unwelcome would deny it.
+P3	-	some x: some y: (act(x) & lost(x,y) & refused(y,x) & !reached(x,y) & !misled(x,y) & !threatened(x,y) & !broke(x,y))
+# why P3: a rival can take a shopkeeper's customers and leave him short, against his will, without touching him, lying, threatening or breaking his word; those who think any unwanted loss is an injury would deny it.
+P4	-	some x: some y: (act(x) & threatened(x,y) & refused(y,x) & !reached(x,y) & !misled(x,y))
+# why P4: sincere threats of mere exposure, as in blackmail, are made and refused without touch or lie; those who think only threats of force count would deny it.
+P5	-	all x: all y: ((misled(x,y) & lost(x,y)) -> refused(y,x))
+# why P5: nobody, asked beforehand and told what it was, would agree to a lie that would cost them; those who think people can soberly accept costly deceptions, say for a game or an experiment, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> refused(y,x)), from D2: nothing welcome is a wrong.
+# T2: some x: some y: (wrongs(x,y) & !harms(x,y)), from P1, D1 and D2.
+# T3: some x: some y: (reached(x,y) & !wrongs(x,y)), from P2 and D2: touch alone does not wrong.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P3, D1 to D3: being against one's will is not enough for a wrong.
+# T5: all x: all y: ((misled(x,y) & harms(x,y)) -> wrongs(x,y)), from P5, D1 and D2: every costly lie wrongs. This was not visible before P5 was set beside the new D2.
+# keeps: the mother's homework threat wrongs her son, since he would have refused it. People judged otherwise because it was legitimate and for his good. That is a judgement about whether the wrong is justified, which is a different question. A justified wrong is still done against someone, and parents do override their children's wills. I keep the line rather than build authority into a basic term.
+# keeps: a rescue of someone who would have refused it, such as a person set on dying, wrongs them. This is the price of reading "against" as against the will, and I accept it.
+# keeps: refused carries a counterfactual. Where what a person would have said is unclear, whether they were wronged is unclear too. That seems true of the subject, not a flaw.
+# keeps: harm stays narrow, as before. An undiscovered betrayal is not a harm, though it may wrong.
+# title: wronging as unwilled touch or failed word

@@ -1,0 +1,79 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+atom	gave(x,y)	x gave y something, whether care, work or goods
+atom	owes(x,y)	x owes y something in return for what y gave x
+atom	consented(x,y)	x agreed, before receiving it, to receive what y gave x
+atom	benefited(x,y)	what y gave x helped x greatly
+atom	costly(x,y)	giving x what y gave cost y a great deal of time, money or effort
+atom	for_sake(x,y)	y gave what y gave mainly for x's own good rather than for y's own ends
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+atom	same_party	the one who now wishes about the promise is the very same party the promise was made to
+atom	sincere_wish	that party now sincerely and persistently wishes the promise not to be kept
+atom	grasps_release	the party now wishing can understand what giving up the promise would mean
+atom	made_for_incapacity	the promise was asked for specifically to govern a time when the promisee could no longer judge the matter
+atom	binding	the promise still gives the promisor a reason to do what was promised
+atom	binds	The person's earlier resolution gives them some reason, now, to do what they resolved, even though they no longer want to do it.
+atom	self_letdown	The person as they were when they made the resolution would be let down by their breaking it now.
+atom	other_letdown	Some person other than the resolver, living or dead, would be let down by the resolver's breaking the resolution.
+atom	pref_gone	No one, including any part of the resolver, still holds the preference that led to the resolution.
+atom	foresaw	When making the resolution, the resolver expected that they might later stop wanting what they resolved and meant the resolution to hold even then.
+atom	told	At least one person other than the resolver knew of the resolution.
+atom	wronged_7	Breaking the promise wrongs the person the promise was made to, as distinct from wronging anyone else.
+atom	wish_frustrated	Something the person promised wanted to come about for its own sake fails to come about because the promise is broken.
+atom	subject_exists	At the time the promise is broken, the person promised exists as a subject capable of some experience.
+atom	promisee_dead	At the time the promise is broken, the person promised has died in the ordinary bodily sense.
+atom	promisee_aware	The person promised learns, at the time or afterwards, that the promise was broken.
+atom	others_harmed	Someone other than the person promised is made worse off by the promise being broken.
+# name: standing claims and their lifting
+atom	claim(x,y)	y holds a claim on x: x's conduct in the matter answers to y's good, and y depends on x for it
+atom	lifted(x,y)	the claim y holds on x has been given up or set aside by someone entitled to do so, or lacks the footing (y's agreement) it needed
+atom	demand(x,y)	x is bound to y, so that x's failing y in the matter is answerable to y
+P1	-	all x: all y: (demand(x,y) <-> (claim(x,y) & !lifted(x,y)))
+P2	-	all x: all y: (promised_for(x,y) -> (claim(x,y) <-> helpless(y)))
+P3	-	all x: all y: all z: ((promised_to(x,z) & promised_for(x,y) & released(x,z)) -> lifted(x,y))
+P4	-	all x: all y: all z: ((promised_to(x,z) & promised_for(x,y) & !released(x,z) & !waived(x,y)) -> !lifted(x,y))
+P5	-	all x: all y: (promised_for(x,y) -> (wrongs(x,y) <-> (fails(x) & demand(x,y))))
+P6	-	all x: all y: (needs(x,y) -> ((claim(y,x) <-> distressing(y,x)) & (lifted(y,x) <-> asks_for(x,y)) & (withheld(x,y) <-> demand(y,x))))
+P7	-	all x: all y: (gave(y,x) -> ((claim(x,y) <-> (benefited(x,y) & costly(x,y) & for_sake(x,y))) & (lifted(x,y) <-> !consented(x,y)) & (owes(x,y) <-> demand(x,y))))
+P8	-	all x: all y: (wronged(x,y) -> (!claim(y,x) & (owes_forgiveness(y,x) <-> demand(y,x))))
+P9	-	claim(o5,e5) & (lifted(o5,e5) <-> (sincere_wish & grasps_release & (same_party | !made_for_incapacity))) & (binding <-> demand(o5,e5))
+P10	-	(claim(o6,e6) <-> (self_letdown | other_letdown)) & !lifted(o6,e6) & (binds <-> demand(o6,e6))
+P11	-	(claim(o7,e7) <-> (wish_frustrated | subject_exists)) & !lifted(o7,e7) & (wronged_7 <-> demand(o7,e7))
+# why P1: in every question an obligation is a claim held by one party on another, and it stands until it is lifted; this is the one law the questions share.
+# why P2: a beneficiary holds a claim of their own on the promiser only when they depend on the promised act.
+# why P3: the promisee's release lifts the whole promise, and with it any claim that rests on it.
+# why P4: if neither the promisee nor the beneficiary gives up the promise, the beneficiary's claim stands.
+# why P5: a promiser wrongs the beneficiary when he fails while a claim of theirs still binds him.
+# why P6: a patient holds a claim to be spared a treatment that distresses her, and her asking for the treatment now lifts that claim.
+# why P7: a gift grounds a claim to a return only when it was costly, helped greatly and was given for the receiver's sake; without the receiver's prior agreement the claim lacks footing.
+# why P8: being wronged gives the wrongdoer no claim to forgiveness, however fully he repents and makes amends.
+# why P9: a promise is a claim of the promisee; a sincere wish, made with understanding, lifts it when the one wishing is the promisee or when no incapacity was in view; otherwise only the promisee could lift it.
+# why P10: a resolution binds only when someone, the earlier self or another person, holds a claim that breaking it would let down.
+# why P11: a promisee holds a claim either through a wish of theirs that breaking the promise frustrates or through being present as a subject, and this claim is not lifted.
+# gives up: Q1 P2 is narrowed: dependence grounds the beneficiary's claim only while the promisee has not released the promise. It seemed true because in most cases the promisee does not let the promiser off.
+# gives up: Q2 P5 is given up: the advance refusal counts for nothing in itself; what counts is distress and the patient's present asking. It seemed true because the refusal cases also involved distress.
+# gives up: Q3 P7 is narrowed: agreement is needed for owing, but it is not enough. It seemed true because agreement is the footing of the claim.
+# gives up: Q3 P8 is narrowed: benefit and cost also need agreement and the giver's acting for the receiver's sake. It seemed true because the ordinary cases of great benefit and great cost have these as well.
+# gives up: Q4 P9 is given up: repentance never turns forgiveness into a debt. It seemed true because repentance makes forgiveness fitting, though not owed.
+# gives up: Q5 P11 and P12 are narrowed: a wish releases a promise only with understanding, and a promise made for incapacity yields to the original promisee when they are lucid. They seemed true because in the usual cases the one wishing understands and is the promisee.
+# gives up: Q6 P14 is narrowed: a resolution gives reason only if someone would be let down. It seemed true because in most cases someone would be.
+# gives up: Q7 P20 and P21 are given up: a living subject holds a claim without any frustrated wish, and a frustrated wish grounds a claim without any living subject. They seemed true because in the ordinary case a wish is frustrated and the promisee is alive.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

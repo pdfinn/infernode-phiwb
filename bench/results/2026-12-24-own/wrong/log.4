@@ -1,0 +1,115 @@
+=== system 3 of wrong4 sound
+atom	act(x)	x is something a person did
+atom	person(x)	x is a person
+atom	worse(x,y)	because of act x, person y is worse off than y was just before it
+atom	agreed(x,y)	person x said yes to act y before it was done
+atom	deceived(x,y)	in doing act x, the doer told person y something the doer knew to be false
+atom	touched(x,y)	act x physically reached person y's body or took or used a thing that was y's
+atom	threatened(x,y)	in doing act x, the doer told person y that the doer would reach y's body or things unless y did or did not do something
+# changed: added threatened as a basic term. The impossibility that no wrong can occur without reaching the body or things, or without lying, was the price I named last time and chose to keep. Seen as a proved result, it ruled out the plainest case of a wrong at a distance: the honest threat, where the extortioner means every word and touches nothing. Whether someone was told "do this or I will hurt you" is as checkable as whether they were touched, so it does not bring back a vague notion of "acting against".
+atom	harms(x,y)	act x harms person y
+atom	wrongs(x,y)	act x wrongs person y, meaning it is done against y and not merely bad for y
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & person(y) & worse(x,y)))
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & person(y) & ((touched(x,y) & !agreed(y,x)) | deceived(x,y) | threatened(x,y))))
+# changed: added threatening as a third way of wronging, which stands beside trespass and deceit. A threat wrongs even if agreed to: a yes cannot license being coerced, just as a yes cannot license being lied to. So consent defeats only trespass. The first (T) result now holds only for trespass, which is the reading it really had.
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	all x: all y: (deceived(x,y) -> !agreed(y,x))
+# why P1: a yes won by lies is not the person's own yes; those who count any spoken assent as consent, whatever produced it, would deny it.
+P2	-	some x: some y: (act(x) & person(y) & deceived(x,y) & !worse(x,y))
+# why P2: some lies leave the person no worse off, as when a liar is found out before anything follows; those who think a lie always costs the deceived something would deny it.
+P3	-	some x: some y: (act(x) & person(y) & worse(x,y) & !agreed(y,x) & !touched(x,y) & !deceived(x,y) & !threatened(x,y))
+# changed: P3 now also excludes threats. Without that change, fair competition could count as a wrong if read as a threat.
+# why P3: people are set back by acts that never reach them, tell them nothing false and threaten nothing, as when a rival wins the customers; those who think any unwelcome setback is an injury would deny it.
+P4	-	some x: some y: (act(x) & person(y) & touched(x,y) & !agreed(y,x) & !worse(x,y))
+# why P4: some trespasses cost nothing, as when someone borrows and returns your bicycle unnoticed; those who hold that only damage can be a violation would deny it.
+P5	-	some x: some y: (act(x) & person(y) & threatened(x,y) & !touched(x,y) & !deceived(x,y))
+# changed: new principle, so that the honest threat is a real case and not a vacant clause. It turns the third impossibility around: some wrongs neither touch nor lie.
+# why P5: some threats are sincere and are never carried out, so the threatened person is neither reached nor lied to; those who think every threat is a bluff, or that only what happens to the body counts, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> (touched(x,y) | deceived(x,y) | threatened(x,y))), from D2.
+# T2: some x: some y: (wrongs(x,y) & !touched(x,y) & !deceived(x,y)), from P5 and D2: there are wrongs at a distance without lies.
+# T3: some x: some y: (wrongs(x,y) & !harms(x,y)), from P2 or P4 with D1 and D2.
+# T4: some x: some y: (mere_harm(x,y) & !agreed(y,x)), from P3, D1 to D3.
+# T5: all x: all y: (agreed(y,x) -> (wrongs(x,y) <-> (act(x) & person(y) & threatened(x,y)))), from P1 and D2: once a yes is given, only a threat can still wrong. Consent cleans away trespass, and a lie already rules out consent.
+# keeps: slander told to third parties is still not a wrong to the person slandered, because it neither reaches nor addresses them. That is a cost. I keep it because counting it would require "acting about y" or reputational setback, and that would bring worse back into wronging. Separating worse from wronging is the main thing the system achieved.
+# keeps: a threat counts as a wrong even when the threatened person agreed to it, for example in a consensual game. This may be too strict. I accept it because it gives T5, a clear claim about what consent can and cannot do.
+# title: wronging as unconsented trespass, deceit, or threat
+ SMUGGLED touched	y's	Whether a thing "was y's" depends on a disputed theory of ownership, so a property theorist and someone who rejects that claim would disagree when a tenant's landlord removes a fence the tenant built on rented land, or when a state taxes wages.
+ SMUGGLED worse	worse off	Being "worse off" depends on a disputed account of well-being, so a hedonist and a desire or objective-list theorist would disagree whether someone is worse off after a betrayal they never discover, or after being painlessly killed.
+--- hunt 1: {'proposed': 14, 'not proved': 0, 'padded': 4, 'trivial': 2, 'repeats': 2}, kept 6
+ I says what is proved [D2+P5]
+     It cannot be that a person is wronged by an act only when the act physically reaches their body or takes or uses something of theirs, or when the doer tells them something the doer knows is false.
+     !((all x: all y: (wrongs(x,y) -> (touched(x,y) | deceived(x,y)))))
+ I says what is proved [D2+P2]
+     It cannot be that every act done against a person, as opposed to merely being bad for them, leaves that person worse off than they were just before it.
+     !((all x: all y: (wrongs(x,y) -> worse(x,y))))
+ I says what is proved [D2+P3]
+     It cannot be that whenever something a person did leaves another person worse off, and that person had not said yes to it beforehand, the act was done against that person rather than merely being bad for them.
+     !((all x: all y: ((act(x) & person(y) & worse(x,y) & !agreed(y,x)) -> wrongs(x,y))))
+ T says what is proved [D1+D2+P1+P2]
+     Some act is done against a person, not merely bad for them, because the doer told them something the doer knew was false, and the person did not say yes to it beforehand, yet the act did not leave them worse off than they were just before it.
+     some x: some y: (wrongs(x,y) & deceived(x,y) & !agreed(y,x) & !harms(x,y))
+ I says what is proved [D2] by definition alone
+     It cannot be that someone, in an act a person agreed to beforehand that left that person no worse off, told the person they would reach the person's body or things unless the person did or did not do something, and also that no act a person agreed to beforehand that left them no worse off is done against them as opposed to merely being bad for them.
+     !((some x: some y: (act(x) & person(y) & threatened(x,y) & agreed(y,x) & !worse(x,y))) & (all x: all y: ((act(x) & person(y) & agreed(y,x) & !worse(x,y)) -> !wrongs(x,y))))
+ I says what is proved [D2] by definition alone
+     It cannot be that some act is done against a person, as opposed to merely being bad for them, even though it never physically reached their body or took or used anything of theirs, the doer told them nothing the doer knew to be false, and the doer never told them the doer would reach their body or things unless they did or did not do something.
+     !((some x: some y: (wrongs(x,y) & !touched(x,y) & !deceived(x,y) & !threatened(x,y))))
+--- hunt 2: {'proposed': 14, 'not proved': 0, 'padded': 0, 'trivial': 4, 'repeats': 8}, kept 2
+ I says what is proved [P4+D1]
+     It cannot be that every act a person did that physically reached another person's body, or took or used something of theirs, without that person saying yes beforehand, left that person worse off than they were just before it.
+     !((all x: all y: ((act(x) & person(y) & touched(x,y) & !agreed(y,x)) -> harms(x,y))))
+ T says what is proved [D2+D3+P1]
+     Whenever, in something a person did, the doer told another person something the doer knew to be false, the act is done against that person, the person had not said yes to it beforehand, and it is not a case of harming them without doing it against them.
+     all x: all y: ((act(x) & person(y) & deceived(x,y)) -> (wrongs(x,y) & !agreed(y,x) & !mere_harm(x,y)))
+=== system 4 of wrong4 sound
+atom	act(x)	x is something a person did
+atom	person(x)	x is a person
+atom	lost(x,y)	because of act x, person y felt pain, or came to lack a bodily power or a thing y was holding or kept just before it
+# changed: replaced worse(x,y) with lost(x,y). The finding that "worse off" carries a disputed account of well-being, where a hedonist and an objective-list theorist split over an undiscovered betrayal, made me do it. Pain and the loss of a held thing or bodily power can be checked by anyone. The well-being dispute is no longer settled inside a basic term. It now sits openly in what "harms" is taken to mean, as a narrow reading.
+atom	agreed(x,y)	person x said yes to act y before it was done
+atom	deceived(x,y)	in doing act x, the doer told person y something the doer knew to be false
+atom	reached(x,y)	act x physically reached person y's body, or a thing y was holding or kept
+# changed: replaced touched(x,y) with reached(x,y). The finding that "a thing that was y's" relies on a disputed theory of ownership made me do it: the tenant's fence and taxed wages divide theorists. Holding and keeping are facts about possession, not title, and both sides agree on them.
+atom	threatened(x,y)	in doing act x, the doer told person y that the doer would reach y's body or things y holds or keeps unless y did or did not do something
+# changed: reworded to match reached, for the same ownership reason.
+atom	harms(x,y)	act x harms person y, in the narrow sense of costing y pain, a power, or a held thing
+atom	wrongs(x,y)	act x wrongs person y, meaning it is done against y and not merely bad for y
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & person(y) & lost(x,y)))
+# changed: D1 now rests on lost. The word "harms" is now narrower than the ordinary word, and the atom line says so.
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & person(y) & ((reached(x,y) & !agreed(y,x)) | deceived(x,y) | threatened(x,y))))
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	all x: all y: (deceived(x,y) -> !agreed(y,x))
+# why P1: a yes won by lies is not the person's own yes; those who count any spoken assent as consent, whatever produced it, would deny it.
+P2	-	some x: some y: (act(x) & person(y) & deceived(x,y) & !lost(x,y))
+# why P2: some lies cost the person no pain and nothing held, as when the liar is found out at once; those who think a lie always takes something from the deceived would deny it.
+P3	-	some x: some y: (act(x) & person(y) & lost(x,y) & !agreed(y,x) & !reached(x,y) & !deceived(x,y) & !threatened(x,y))
+# why P3: a rival who wins the customers can leave a shopkeeper without the money they kept, while never reaching them, lying to them, or threatening them; those who think any unwelcome loss is an injury would deny it.
+P4	-	some x: some y: (act(x) & person(y) & reached(x,y) & !agreed(y,x) & !lost(x,y))
+# why P4: a bicycle borrowed and returned unnoticed costs its keeper nothing; those who hold that only damage can be a violation would deny it.
+P5	-	some x: some y: (act(x) & person(y) & threatened(x,y) & !reached(x,y) & !deceived(x,y))
+# why P5: some threats are sincere and are never carried out; those who think every threat is a bluff, or that only what happens to the body counts, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> (reached(x,y) | deceived(x,y) | threatened(x,y))), from D2.
+# T2: some x: some y: (wrongs(x,y) & !reached(x,y) & !deceived(x,y)), from P5 and D2.
+# T3: some x: some y: (wrongs(x,y) & !harms(x,y)), from P2 or P4 with D1 and D2.
+# T4: some x: some y: (mere_harm(x,y) & !agreed(y,x)), from P3 and D1 to D3.
+# T5: all x: all y: (agreed(y,x) -> (wrongs(x,y) <-> (act(x) & person(y) & threatened(x,y)))), from P1 and D2.
+# keeps: an undiscovered betrayal, or a painless killing of someone holding nothing, is not a harm in the defined sense. That is a large cost, and it is chosen. The prover showed that any wider notion brings a contested theory of well-being into a basic term. The narrow reading also shows something: the painless killing still wrongs through reached, so wronging covers what the narrow harm misses. T3 says this in general.
+# keeps: wrongs of title without possession are lost. A landlord's removing a fence the tenant built counts only if the tenant kept it, and taxing wages not yet held reaches nothing. I accept this because the ownership dispute then appears as a dispute over whether reached holds. It is no longer hidden in the analysis of wronging.
+# keeps: a threat wrongs even when agreed to, for example in a consensual game. The prover's fifth impossibility shows this rules out "nothing agreed to and costless wrongs". I keep it for T5: consent cleans away only trespass.
+# keeps: slander told to third parties does not wrong the slandered person, since it neither reaches nor addresses them. Counting it would bring loss back into wronging.
+# title: wronging as unconsented reaching, deceit, or threat
+--- hunt 1: {'proposed': 16, 'not proved': 2, 'padded': 1, 'trivial': 2, 'repeats': 7}, kept 4
+ I says what is proved [P3+D1+D2]
+     It cannot be that every act which costs a person pain, a bodily power or something they held, without their having said yes to it beforehand, is an act done against that person.
+     !((all x: all y: ((harms(x,y) & !agreed(y,x)) -> wrongs(x,y))))
+ T says what is proved [P2+P1+D1+D2]
+     Some act is done against a person, in that the doer lied to them, though the person never said yes to it and it cost them no pain, no bodily power and nothing they held.
+     some x: some y: (wrongs(x,y) & deceived(x,y) & !agreed(y,x) & !harms(x,y))
+ T says what is proved [P1+D2]
+     Whenever someone, in doing something, tells a person what they know to be false, that act is done against the person, and the person did not say yes to it beforehand.
+     all x: all y: ((act(x) & person(y) & deceived(x,y)) -> (wrongs(x,y) & !agreed(y,x)))
+ T says what is proved [D1+D2+P4]
+     Some act physically reaches a person's body or a thing they hold or keep, without their prior yes, and so wrongs them (wronging meaning reaching without a prior yes, knowing lies to them, or threats to them), while costing them no pain, no bodily power and nothing they held or kept.
+     some x: some y: (wrongs(x,y) & !harms(x,y) & !agreed(y,x) & reached(x,y))

@@ -1,0 +1,45 @@
+# phil/wander's order of operations where cases are torn, with no model:
+# stand-ins, bound before /dis/phil, for the commands that ask one,
+# giving back what a run once got (bench/results, knows).  The fact
+# that parts the torn cases is taken into the question; one the
+# judges leave open is not.  With no puzzle found it stops there.
+load std
+mkdir -p /tmp/stand /tmp/given
+cp data/wander/* /tmp/given
+fn stand {
+	does := $2
+	{
+		echo '#!/dis/sh.dis'
+		echo load std
+		echo $does
+		echo exit
+	} > /tmp/stand/^$1
+	chmod 755 /tmp/stand/^$1
+}
+d=/tmp/given
+stand read 'a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; cp '^$d^'/puzzle.logic ${hd ${tl $a}}'
+stand vary 'a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; cp '^$d^'/question.logic ${hd ${tl $a}}'
+stand refine 'a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; cp '^$d^'/refined.logic ${hd ${tl $a}}'
+stand theorize 'a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; cp '^$d^'/theory ${hd ${tl $a}}^.1; cp '^$d^'/theory ${hd ${tl $a}}'
+echo when does a borrowed belief count as knowledge > /tmp/subject
+for asked in refined.verdicts parts.nothing {
+	echo '==' $asked
+	stand poll 'a=$*; if {~ ${hd $a} -a} {cat '^$d^/^$asked^'} {cat '^$d^'/verdicts}'
+	{
+		pctl forkns
+		bind -b /tmp/stand /dis/phil
+		phil/wander -r 1 -n 1 -t 0 -o /tmp/wd /tmp/subject | grep '^# (the question|a fact)|rulings/(rulings|torn) '
+	}
+	sed -n 's/^atom	([^	]*)	.*/\1/p' /tmp/wd/1.question.logic
+	wc -l < /tmp/wd/1.rulings
+	rm -rf /tmp/wd
+}
+echo '== no puzzle'
+stand read 'echo nothing found'
+{
+	pctl forkns
+	bind -b /tmp/stand /dis/phil
+	phil/wander -r 1 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2=1]
+}
+ls /tmp/wd | sed 's,.*/,,'
+rm -rf /tmp/wd /tmp/stand /tmp/given /tmp/subject

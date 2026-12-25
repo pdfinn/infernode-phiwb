@@ -1,0 +1,14 @@
+atom	promise(x)	x is a promise
+atom	released(x)	the one promised has let the promiser off x
+atom	gone(x)	the one x was made to has died
+atom	binds(x)	x gives its maker a reason to keep it
+# name: binding by standing claim
+atom	standing(x)	x is a promise whose promisee still holds the claim to its keeping, not having waived it
+P1	-	all x: (standing(x) <-> (promise(x) & !released(x)))
+P2	-	all x: (standing(x) -> binds(x))
+P3	-	all x: (released(x) -> !binds(x))
+# why P1: a promise hands the promisee a claim over the promiser's act, and that claim stands until the promisee alone gives it up; death does not give it up.
+# why P2: a reason to keep a promise is the promisee's standing claim, so wherever the claim stands the promise binds, even when the promisee has died.
+# why P3: waiving the claim takes away the only reason the promise itself supplied, so a released promise no longer binds.
+# gives up: the puzzle's P1, that every promise binds; it narrows to every standing promise binds. It seemed true because almost every promise we meet is unreleased, and release is an act of the promisee, not a defect in the promise, so it is easy to overlook.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

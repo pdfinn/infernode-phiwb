@@ -1,0 +1,16 @@
+# 3 readings by claude-opus-5-5, compared
+oracle.md:1: argue/unfaithful: oracle.logic.r2 P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.md:1: argue/unfaithful: oracle.logic.r2.2 P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.md:1: argue/unfaithful: oracle.logic.r2.3 P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.logic.r2: argue/readings-agree 4
+oracle.logic.r2: argue/readings-differ 0
+oracle.logic.r2: argue/verdicts-agree 1
+oracle.logic.r2: argue/mismatches 1
+oracle.logic.r2.2: argue/mismatches 1
+oracle.logic.r2.3: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: oracle.logic.r2
+# argument written to oracle.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+oracle.md:1: argue/unfaithful: P1 (S1): the sentence has no word of "the bridge falls": is it the sentence P1 came from?
+oracle.md:1: argue/invalid: C (S3): does not follow: when "the oracle has seen the bridge fall", "necessarily, (if the oracle has seen the bridge fall, then the bridge falls)" and "necessarily, (if the bridge falls, then it is not so that something the engineers do saves the bridge)" are true, "possibly, something the engineers do saves the bridge" and "necessarily, the bridge falls" are false, every premise holds and the conclusion fails
+oracle.md:1: argue/countermodel: C (S3): W = {w0, w1, w2, w3, w4}; R = W × W; w0: falls = T, saved = F, seen = T; w1: falls = F, saved = F, seen = F; w2: falls = F, saved = F, seen = F; w3: falls = F, saved = F, seen = F; w4: falls = F, saved = T, seen = F
+oracle.logic.r2: argue/valid 0

@@ -1,0 +1,11 @@
+atom	given	the thing was given away
+atom	promised	the thing was promised twice
+atom	worn	the thing has been worn at a burial
+atom	broken	the thing has been broken
+atom	kepol	the thing is kepol, as the Ropollu say
+atom	weighed	it is weighed
+atom	bow	its owner bows to it
+P1	-	kepol <-> weighed
+P2	-	kepol <-> bow
+P3	-	promised -> !kepol
+P4	-	!worn -> kepol

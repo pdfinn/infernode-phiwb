@@ -1,0 +1,21 @@
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x leaves a wound, mark or other change in the body of person y that is still there once the act is over
+atom	uses(x,y)	act x physically employs or changes a thing that person y made, or was willingly handed for keeps, and has not since willingly handed on for keeps
+atom	agrees(x,y)	before act x was done, person y told its doer that y was willing for x to be done
+atom	harms(x,y)	act x leaves person y worse off in health, ability and things y made or was willingly handed for keeps, than y would otherwise have been
+atom	repels(x,y)	act x stops or undoes something that person y did, unasked, to the body or belongings of x's doer
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what y came to have by making it or by a willing handing over for keeps
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D2	-	all x: all y: (yours(x,y) <-> (within(x,y) & !does(x,y) & !repels(x,y)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D4	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y) & !does(x,y)) -> within(x,y))
+# why P1: another can set you back against your will only by changing your body or what came to you by your making or a willing handing over; this is denied by those who count lost custom or lost reputation as a harm that another does to you.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave; it would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur; it would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: whoever does something unasked to another's body or belongings has no say over what that other does to stop or undo it, even where the stopping or undoing reaches into the intruder's own body or making. This mends the fault I rank fourth, that the victim needed the wrongdoer's leave. It covers Ann painting over Tom's graffiti, Ann punching the purse-snatcher who held her arm, and Ann carrying back the bench Tom built from her stolen planks. It also takes the sting out of the disputed "made" in the thief's bench, without deciding that dispute. The basic term now says the one thing these cases share: an unasked act done to the doer's body or belongings, stopped while under way or undone afterwards. The cost is that the principle sets no bound of proportion. Killing a purse-snatcher to make him let go, or burning the thief's bench, is no trespass on him either, and such excess must be condemned on another ground. It also means that the earlier theorem, that every unconsented harm by another was the harmed person's to decide, no longer holds for harms suffered by intruders. The rescues, the children's cases, the accidents and the authority cases stay as wrong as before.

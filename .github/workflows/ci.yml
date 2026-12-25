@@ -8,7 +8,8 @@ name: CI
 # trees are checked out side by side, as the defaults expect.
 #
 # infernode-wwb is private: a secret WWB_TOKEN, a token that can read
-# it, lets this job check it out. Without one, the checkout fails.
+# it, lets the tests check it out. Without one they are skipped, and show as
+# skipped, not as passed: nothing here can be built without it.
 
 on:
   push:
@@ -25,7 +26,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  wwb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      readable: ${{ steps.look.outputs.readable }}
+    steps:
+    - name: Whether the Writer's Workbench can be read
+      id: look
+      env:
+        TOKEN: ${{ secrets.WWB_TOKEN || github.token }}
+      run: |
+        code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $TOKEN" \
+          https://api.github.com/repos/pdfinn/infernode-wwb)
+        case $code in
+        200)	echo readable=yes >> "$GITHUB_OUTPUT";;
+        401|403|404)	echo readable=no >> "$GITHUB_OUTPUT"
+          echo "::notice::infernode-wwb cannot be read ($code): the tests are skipped";;
+        *)	echo "asking for infernode-wwb: $code" >&2; exit 1;;
+        esac
+
   test:
+    needs: wwb
+    if: needs.wwb.outputs.readable == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -107,6 +130,18 @@ jobs:
       working-directory: infernode-phiwb
       run: tests/senses_test.sh
 
+    - name: phil/theorize, theories sent back until the prover finds no fault
+      working-directory: infernode-phiwb
+      run: tests/theorize_test.sh
+
+    - name: phil/poll, judges blind to what a case is for
+      working-directory: infernode-phiwb
+      run: tests/poll_test.sh
+
+    - name: phil/refine, the fact a question wants
+      working-directory: infernode-phiwb
+      run: tests/refine_test.sh
+
     - name: phil/claims, what a source claims
       working-directory: infernode-phiwb
       run: tests/claims_test.sh
@@ -123,6 +158,14 @@ jobs:
       working-directory: infernode-phiwb
       run: tests/prove_z3_test.sh
 
+    - name: phil/entails against Z3, on random theories of all and some
+      working-directory: infernode-phiwb
+      run: tests/entails_z3_test.sh
+
+    - name: phil/rules against the same rules found another way
+      working-directory: infernode-phiwb
+      run: tests/rules_test.sh
+
     - name: Logic files rewritten, countermodels checked, tableaux closed
       working-directory: infernode-phiwb
       run: tests/format_test.sh
@@ -138,3 +181,39 @@ jobs:
     - name: ./phil, the workbench from the host
       working-directory: infernode-phiwb
       run: tests/runner_test.sh
+
+    - name: the phil tool and the philosopher persona under Veltro
+      working-directory: infernode-phiwb
+      run: tests/agent_test.sh
+
+    - name: phil/drive, the objector and phil/judge over a scripted model
+      working-directory: infernode-phiwb
+      run: tests/drive_test.sh
+
+    - name: phil/verdict and tools/verify-certificate
+      working-directory: infernode-phiwb
+      run: tests/verdict_test.sh
+
+    - name: certificates linked to their clauses, quantified, in S5, K, KT and KD
+      working-directory: infernode-phiwb
+      run: tests/certlink_test.sh
+
+    - name: phil/judge with atoms that have places, over a scripted model
+      working-directory: infernode-phiwb
+      run: tests/judge_test.sh
+
+    - name: phil/sat and phil/drat against answers made by trying every assignment
+      working-directory: infernode-phiwb
+      run: tests/sat_test.sh
+
+    - name: a judge's packet, blind and whole, and judges' agreement
+      working-directory: infernode-phiwb
+      run: tests/packet_test.sh
+
+    - name: phil/cite against fake catalogues
+      working-directory: infernode-phiwb
+      run: tests/cite_test.sh
+
+    - name: phil/texts from a server on this machine
+      working-directory: infernode-phiwb
+      run: tests/texts_test.sh

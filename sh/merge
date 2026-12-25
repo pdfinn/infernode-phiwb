@@ -1,0 +1,83 @@
+#!/dis/sh.dis
+# phil/merge -o out question rulings question rulings ... - several questions as
+# one, so that a theory can be asked to answer them all:
+#
+#	out.logic	the atoms and claims of all, and all their cases
+#	out.md		what a builder is given, the questions in words in turn
+#	out.1.rulings, out.2.rulings ...	the rulings of each
+#
+#	phil/theorize -r out.1.rulings -r out.2.rulings -o t out.md out.logic
+#	phil/weigh -r out.1.rulings -r out.2.rulings out.logic t
+#
+# Case c7 of the second question is c207, and an atom that an earlier
+# question has too, with its own meaning there, is given its number: released
+# is released_2.  Claims are numbered through.  The names a question
+# has for those its cases are about are its own.
+#
+# A theory for each side by side also answers them all.  What shows more is a
+# law, in the theory's own notions, that does work in several (theory/law, by
+# phil/weigh with a -r for each), and what the theory says of a question that
+# was not among them (phil/carry).
+load std
+fn usage {
+	echo 'usage: phil/merge -o out question rulings question rulings ...' >[1=2]
+	raise fail:usage
+}
+args=$*
+if {! ~ ${hd $args} -o || ! ~ $#args 6 8 10 12 14 16 18} {usage}
+out=${hd ${tl $args}}
+args=${tl ${tl $args}}
+for f in $args {
+	if {! ftest -f $f} {
+		echo 'phil/merge: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+> $out^.logic
+{
+	echo 'Here are several questions. Build one theory that answers them all, and not a theory for each put side by side. Find what they have in common and say it once, in a law: a postulate that speaks only of notions of your own, three or more of them, and of none of the questions'' atoms, and that answers in more than one question hang on. A prover takes each law away and looks whether cases of two questions go unanswered. One name for what is settled separately in each question is no law.'
+	echo
+	echo 'Then say for each question, in as few postulates as its cases allow, what its facts come to in the notions of the law, and what the law''s outcome comes to in what that question asks. The judgement has to come by way of the law wherever it can. Give the notions places (a claim of one on another, a thing of someone''s to give up), so that one law can speak of all the questions. The law and the rest are all postulates, P1, P2 and so on, and no line has another name.'
+} > $out^.md
+i=0
+left=$args
+while {! ~ $#left 0} {
+	i=`{echo $i^' + 1' | calc}
+	(q r) := ${hd $left} ${hd ${tl $left}}
+	left=${tl ${tl $left}}
+	awk -F '	' -v 'n='^$i '
+		function name(s) { sub(/\(.*/, "", s); return s }
+		function put(f,   o, w) {
+			o = ""
+			while(match(f, /[A-Za-z_][A-Za-z0-9_]*/)) {
+				w = substr(f, RSTART, RLENGTH)
+				o = o substr(f, 1, RSTART - 1) (w in new ? new[w] : w)
+				f = substr(f, RSTART + RLENGTH)
+			}
+			return o f
+		}
+		function case_(id) { sub(/^c/, "", id); return "c" (n * 100 + id) }
+		FNR == 1 { file++ }
+		file == 1 && FILENAME != ARGV[1] { file = 2 }
+		file == 1 && $1 == "atom" { has[name($2)] = 1; next }
+		file == 1 && $1 ~ /^P[0-9]+$/ { np++; next }
+		file == 1 { next }
+		file == 2 && $1 == "atom" { a = name($2); if(a in has) new[a] = a "_" n; next }
+		file == 2 { next }
+		file == 4 { if(NF >= 3 && $1 !~ /^#/) print case_($1) "\t" put($2) "\t" put($3) > ARGV[5]; next }
+		$1 == "atom" { a = name($2); if(a in new) sub(a, new[a], $2); print "atom\t" $2 "\t" $3; next }
+		$1 ~ /^P[0-9]+$/ { print "P" ++np "\t-\t" put($3); next }
+		/^# case / { split($0, w, " "); id = w[3]; s = $0; sub(/^# case [^:]*: */, "", s); sub(/:$/, "", id); print "# case " case_(id) ": " s; next }
+		/^# (given|ask|judged):/ { s = $0; sub(/:.*/, ":", s); t = $0; sub(/^[^:]*:/, "", t); print s put(t); next }
+		/^# (who |question:)/ { print }
+		' $out^.logic $q $q $r $out^.^$i^.rulings > $out^.part
+	{
+		echo
+		echo '--- Question '^$i
+		echo
+		phil/brief $out^.part $out^.^$i^.rulings
+	} >> $out^.md
+	cat $out^.part >> $out^.logic
+}
+rm -f $out^.part
+exit

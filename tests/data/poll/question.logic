@@ -1,0 +1,10 @@
+# question: when does a promise still bind?
+atom	binds	the promise still gives its maker a reason to keep it
+atom	grasps	the person promised can now grasp what giving the promise up would mean
+atom	objects	the person promised now says they do not want it kept
+atom	harms	keeping the promise would do the person promised lasting harm
+# judged: binds
+P1	-	(objects & grasps) -> !binds
+P2	-	!objects -> binds
+# case c1: Ana asked Ben to water her garden. She has since told him, clear-headed, not to. No harm would come of his watering it.
+# case c2: Cal promised his uncle a visit. The uncle is well, looks forward to it, and could call it off if he chose.

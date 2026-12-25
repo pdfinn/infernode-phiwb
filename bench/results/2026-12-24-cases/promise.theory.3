@@ -1,0 +1,14 @@
+atom	same_party	the one who now wishes about the promise is the very same party the promise was made to
+atom	sincere_wish	that party now sincerely and persistently wishes the promise not to be kept
+atom	grasps_release	the party now wishing can understand what giving up the promise would mean
+atom	made_for_incapacity	the promise was asked for specifically to govern a time when the promisee could no longer judge the matter
+atom	binding	the promise still gives the promisor a reason to do what was promised
+# name: release by a competent promisee
+atom	valid_release	the very party the promise was made to now sincerely and persistently wishes it not kept, and understands what giving it up would mean
+P1	-	valid_release <-> (same_party & sincere_wish & grasps_release)
+P2	-	binding <-> !valid_release
+# why P1: a promise is owed to its promisee, so only that promisee can waive it, and only by a wish that is sincere and made with an understanding of what giving up the promise means.
+# why P2: a promise gives its promisor a reason until it is fulfilled or validly released, and nothing else ends that reason: the wishes of heirs, or the wishes of someone who cannot understand a release, leave it standing.
+# gives up: P1 is narrowed to P3, because a wish made without grasping what release means is not a release. It seemed true because in ordinary cases a sincere, persistent wish comes from someone who does understand.
+# gives up: P2 is narrowed to the cases where the promisee cannot now grasp a release. When she has recovered her judgement, as in c1 and c24, she can release the promise like any other. P2 seemed true because such promises are usually invoked exactly when the promisee cannot judge.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

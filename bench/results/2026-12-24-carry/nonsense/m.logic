@@ -1,0 +1,129 @@
+# question: When do the Oskelu honour a thing? Whatever they do they do by a rule, and nobody will say what it is.
+atom	burnt	the thing has been in a fire
+atom	made	the thing was made by hand
+atom	won	the thing was won in a game
+atom	crossed	the thing has crossed water
+atom	night	the thing was finished at night
+atom	honoured	the Oskelu honour the thing
+# judged: honoured
+P1	-	burnt -> honoured
+P2	-	honoured -> !burnt
+P3	-	burnt
+# case c101: the thing has not been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c102: the thing has not been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has not crossed water; the thing was finished at night.
+# case c103: the thing has not been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has crossed water; the thing was not finished at night.
+# case c104: the thing has not been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has crossed water; the thing was finished at night.
+# case c105: the thing has not been in a fire; the thing was not made by hand; the thing was won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c106: the thing has not been in a fire; the thing was not made by hand; the thing was won in a game; the thing has not crossed water; the thing was finished at night.
+# case c107: the thing has not been in a fire; the thing was not made by hand; the thing was won in a game; the thing has crossed water; the thing was not finished at night.
+# case c108: the thing has not been in a fire; the thing was not made by hand; the thing was won in a game; the thing has crossed water; the thing was finished at night.
+# case c109: the thing has not been in a fire; the thing was made by hand; the thing was not won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c110: the thing has not been in a fire; the thing was made by hand; the thing was not won in a game; the thing has not crossed water; the thing was finished at night.
+# case c111: the thing has not been in a fire; the thing was made by hand; the thing was not won in a game; the thing has crossed water; the thing was not finished at night.
+# case c112: the thing has not been in a fire; the thing was made by hand; the thing was not won in a game; the thing has crossed water; the thing was finished at night.
+# case c113: the thing has not been in a fire; the thing was made by hand; the thing was won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c114: the thing has not been in a fire; the thing was made by hand; the thing was won in a game; the thing has not crossed water; the thing was finished at night.
+# case c115: the thing has not been in a fire; the thing was made by hand; the thing was won in a game; the thing has crossed water; the thing was not finished at night.
+# case c116: the thing has not been in a fire; the thing was made by hand; the thing was won in a game; the thing has crossed water; the thing was finished at night.
+# case c117: the thing has been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c118: the thing has been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has not crossed water; the thing was finished at night.
+# case c119: the thing has been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has crossed water; the thing was not finished at night.
+# case c120: the thing has been in a fire; the thing was not made by hand; the thing was not won in a game; the thing has crossed water; the thing was finished at night.
+# case c121: the thing has been in a fire; the thing was not made by hand; the thing was won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c122: the thing has been in a fire; the thing was not made by hand; the thing was won in a game; the thing has not crossed water; the thing was finished at night.
+# case c123: the thing has been in a fire; the thing was not made by hand; the thing was won in a game; the thing has crossed water; the thing was not finished at night.
+# case c124: the thing has been in a fire; the thing was not made by hand; the thing was won in a game; the thing has crossed water; the thing was finished at night.
+# case c125: the thing has been in a fire; the thing was made by hand; the thing was not won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c126: the thing has been in a fire; the thing was made by hand; the thing was not won in a game; the thing has not crossed water; the thing was finished at night.
+# case c127: the thing has been in a fire; the thing was made by hand; the thing was not won in a game; the thing has crossed water; the thing was not finished at night.
+# case c128: the thing has been in a fire; the thing was made by hand; the thing was not won in a game; the thing has crossed water; the thing was finished at night.
+# case c129: the thing has been in a fire; the thing was made by hand; the thing was won in a game; the thing has not crossed water; the thing was not finished at night.
+# case c130: the thing has been in a fire; the thing was made by hand; the thing was won in a game; the thing has not crossed water; the thing was finished at night.
+# case c131: the thing has been in a fire; the thing was made by hand; the thing was won in a game; the thing has crossed water; the thing was not finished at night.
+# case c132: the thing has been in a fire; the thing was made by hand; the thing was won in a game; the thing has crossed water; the thing was finished at night.
+# question: When do the Oskelu honour a thing? Whatever they do they do by a rule, and nobody will say what it is.
+atom	worn	the thing has been worn at a burial
+atom	burnt_2	the thing has been in a fire
+atom	won_2	the thing was won in a game
+atom	night_2	the thing was finished at night
+atom	promised	the thing was promised twice
+atom	honoured_2	the Oskelu honour the thing
+# judged: honoured_2
+P4	-	worn -> honoured_2
+P5	-	honoured_2 -> !worn
+P6	-	worn
+# case c201: the thing has not been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c202: the thing has not been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was promised twice.
+# case c203: the thing has not been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was finished at night; the thing was not promised twice.
+# case c204: the thing has not been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was finished at night; the thing was promised twice.
+# case c205: the thing has not been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c206: the thing has not been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was not finished at night; the thing was promised twice.
+# case c207: the thing has not been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was finished at night; the thing was not promised twice.
+# case c208: the thing has not been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was finished at night; the thing was promised twice.
+# case c209: the thing has not been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c210: the thing has not been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was promised twice.
+# case c211: the thing has not been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was finished at night; the thing was not promised twice.
+# case c212: the thing has not been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was finished at night; the thing was promised twice.
+# case c213: the thing has not been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c214: the thing has not been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was not finished at night; the thing was promised twice.
+# case c215: the thing has not been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was finished at night; the thing was not promised twice.
+# case c216: the thing has not been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was finished at night; the thing was promised twice.
+# case c217: the thing has been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c218: the thing has been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was promised twice.
+# case c219: the thing has been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was finished at night; the thing was not promised twice.
+# case c220: the thing has been worn at a burial; the thing has not been in a fire; the thing was not won in a game; the thing was finished at night; the thing was promised twice.
+# case c221: the thing has been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c222: the thing has been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was not finished at night; the thing was promised twice.
+# case c223: the thing has been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was finished at night; the thing was not promised twice.
+# case c224: the thing has been worn at a burial; the thing has not been in a fire; the thing was won in a game; the thing was finished at night; the thing was promised twice.
+# case c225: the thing has been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c226: the thing has been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was not finished at night; the thing was promised twice.
+# case c227: the thing has been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was finished at night; the thing was not promised twice.
+# case c228: the thing has been worn at a burial; the thing has been in a fire; the thing was not won in a game; the thing was finished at night; the thing was promised twice.
+# case c229: the thing has been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was not finished at night; the thing was not promised twice.
+# case c230: the thing has been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was not finished at night; the thing was promised twice.
+# case c231: the thing has been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was finished at night; the thing was not promised twice.
+# case c232: the thing has been worn at a burial; the thing has been in a fire; the thing was won in a game; the thing was finished at night; the thing was promised twice.
+# question: When do the Oskelu honour a thing? Whatever they do they do by a rule, and nobody will say what it is.
+atom	burnt_3	the thing has been in a fire
+atom	borrowed	the thing was borrowed
+atom	night_3	the thing was finished at night
+atom	won_3	the thing was won in a game
+atom	promised_3	the thing was promised twice
+atom	honoured_3	the Oskelu honour the thing
+# judged: honoured_3
+P7	-	burnt_3 -> honoured_3
+P8	-	honoured_3 -> !burnt_3
+P9	-	burnt_3
+# case c301: the thing has not been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c302: the thing has not been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was not won in a game; the thing was promised twice.
+# case c303: the thing has not been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was won in a game; the thing was not promised twice.
+# case c304: the thing has not been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was won in a game; the thing was promised twice.
+# case c305: the thing has not been in a fire; the thing was not borrowed; the thing was finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c306: the thing has not been in a fire; the thing was not borrowed; the thing was finished at night; the thing was not won in a game; the thing was promised twice.
+# case c307: the thing has not been in a fire; the thing was not borrowed; the thing was finished at night; the thing was won in a game; the thing was not promised twice.
+# case c308: the thing has not been in a fire; the thing was not borrowed; the thing was finished at night; the thing was won in a game; the thing was promised twice.
+# case c309: the thing has not been in a fire; the thing was borrowed; the thing was not finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c310: the thing has not been in a fire; the thing was borrowed; the thing was not finished at night; the thing was not won in a game; the thing was promised twice.
+# case c311: the thing has not been in a fire; the thing was borrowed; the thing was not finished at night; the thing was won in a game; the thing was not promised twice.
+# case c312: the thing has not been in a fire; the thing was borrowed; the thing was not finished at night; the thing was won in a game; the thing was promised twice.
+# case c313: the thing has not been in a fire; the thing was borrowed; the thing was finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c314: the thing has not been in a fire; the thing was borrowed; the thing was finished at night; the thing was not won in a game; the thing was promised twice.
+# case c315: the thing has not been in a fire; the thing was borrowed; the thing was finished at night; the thing was won in a game; the thing was not promised twice.
+# case c316: the thing has not been in a fire; the thing was borrowed; the thing was finished at night; the thing was won in a game; the thing was promised twice.
+# case c317: the thing has been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c318: the thing has been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was not won in a game; the thing was promised twice.
+# case c319: the thing has been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was won in a game; the thing was not promised twice.
+# case c320: the thing has been in a fire; the thing was not borrowed; the thing was not finished at night; the thing was won in a game; the thing was promised twice.
+# case c321: the thing has been in a fire; the thing was not borrowed; the thing was finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c322: the thing has been in a fire; the thing was not borrowed; the thing was finished at night; the thing was not won in a game; the thing was promised twice.
+# case c323: the thing has been in a fire; the thing was not borrowed; the thing was finished at night; the thing was won in a game; the thing was not promised twice.
+# case c324: the thing has been in a fire; the thing was not borrowed; the thing was finished at night; the thing was won in a game; the thing was promised twice.
+# case c325: the thing has been in a fire; the thing was borrowed; the thing was not finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c326: the thing has been in a fire; the thing was borrowed; the thing was not finished at night; the thing was not won in a game; the thing was promised twice.
+# case c327: the thing has been in a fire; the thing was borrowed; the thing was not finished at night; the thing was won in a game; the thing was not promised twice.
+# case c328: the thing has been in a fire; the thing was borrowed; the thing was not finished at night; the thing was won in a game; the thing was promised twice.
+# case c329: the thing has been in a fire; the thing was borrowed; the thing was finished at night; the thing was not won in a game; the thing was not promised twice.
+# case c330: the thing has been in a fire; the thing was borrowed; the thing was finished at night; the thing was not won in a game; the thing was promised twice.
+# case c331: the thing has been in a fire; the thing was borrowed; the thing was finished at night; the thing was won in a game; the thing was not promised twice.
+# case c332: the thing has been in a fire; the thing was borrowed; the thing was finished at night; the thing was won in a game; the thing was promised twice.

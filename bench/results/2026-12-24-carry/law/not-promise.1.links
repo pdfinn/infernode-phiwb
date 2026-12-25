@@ -1,0 +1,71 @@
+# links from a theory to a question
+atom	same_party	the one who now wishes about the promise is the very same party the promise was made to
+atom	sincere_wish	that party now sincerely and persistently wishes the promise not to be kept
+atom	grasps_release	the party now wishing can understand what giving up the promise would mean
+atom	made_for_incapacity	the promise was asked for specifically to govern a time when the promisee could no longer judge the matter
+atom	binding	the promise still gives the promisor a reason to do what was promised
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+atom	gave(x,y)	x gave y something, whether care, work or goods
+atom	owes(x,y)	x owes y something in return for what y gave x
+atom	consented(x,y)	x agreed, before receiving it, to receive what y gave x
+atom	benefited(x,y)	what y gave x helped x greatly
+atom	costly(x,y)	giving x what y gave cost y a great deal of time, money or effort
+atom	for_sake(x,y)	y gave what y gave mainly for x's own good rather than for y's own ends
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+atom	binds	The person's earlier resolution gives them some reason, now, to do what they resolved, even though they no longer want to do it.
+atom	self_letdown	The person as they were when they made the resolution would be let down by their breaking it now.
+atom	other_letdown	Some person other than the resolver, living or dead, would be let down by the resolver's breaking the resolution.
+atom	pref_gone	No one, including any part of the resolver, still holds the preference that led to the resolution.
+atom	foresaw	When making the resolution, the resolver expected that they might later stop wanting what they resolved and meant the resolution to hold even then.
+atom	told	At least one person other than the resolver knew of the resolution.
+atom	wronged_7	Breaking the promise wrongs the person the promise was made to, as distinct from wronging anyone else.
+atom	wish_frustrated	Something the person promised wanted to come about for its own sake fails to come about because the promise is broken.
+atom	subject_exists	At the time the promise is broken, the person promised exists as a subject capable of some experience.
+atom	promisee_dead	At the time the promise is broken, the person promised has died in the ordinary bodily sense.
+atom	promisee_aware	The person promised learns, at the time or afterwards, that the promise was broken.
+atom	others_harmed	Someone other than the person promised is made worse off by the promise being broken.
+atom	holds_claim(y,x)	y holds a claim against x: x's acting or not acting matters for y in a way y can call on
+atom	gave_up(y,x)	y's claim against x has been given up, by y or by whoever's claim y's rests on
+atom	answers(x,y)	x does what y's claim against x calls for
+atom	due(x,y)	x has something outstanding to y: a claim of y's against x that stands live and unmet
+atom	resolves(x,y)	x is a resolver's present self and y the self who made the resolution (the pair Question 6 is about)
+atom	broke_promise(x,y)	x broke a promise made to y (the pair Question 7 is about)
+A1	-	promised_to(p,a)
+A2	-	promised_for(p,a)
+A3	-	binding <-> due(p,a)
+A4	-	(same_party & sincere_wish) -> waived(p,a)
+A5	-	same_party -> (can_waive(a) <-> grasps_release)
+A6	-	made_for_incapacity -> helpless(a)
+# why A1: each case is about a promise that p made to a, the party the question names as the one it was made to.
+# why A2: a promise the promisee now wants broken is treated as being for that promisee's good, which brings it under the theory's promise postulates.
+# why A3: there is still a reason to keep the promise exactly when the promisee holds a live, unmet, unwaived claim on its keeping, so this is the link from what the theory decides to what the question asks.
+# why A4: when the very party promised sincerely wishes the promise not to be kept and makes that known, she has told p that the promised act need not be done for her.
+# why A5: when the one wishing is the promisee herself, being able to understand what giving up the promise would mean is her ability to waive it.
+# why A6: a promise asked for to govern a time when the promisee can no longer judge the matter is one she depends on because she cannot look after herself in that matter.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/carry prompthash=0ae752d05d90 date=2026-12-24 confined=namespace net=none

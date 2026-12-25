@@ -1,0 +1,39 @@
+# question: When someone who can no longer decide left an earlier instruction that goes against what they now plainly want, can the one deciding for them have genuine standing to make the decision, and on what ground?
+# who s: the one deciding
+# who p: the person decided for
+atom	unable(x)	x cannot now make the decision for themself
+atom	appointed(x,y)	x was named by y, while y was still able to decide, to make such decisions for y
+atom	clear_instruction(x)	x left, while able to decide, a clear and considered instruction covering this very decision
+atom	follows(x,y)	x decides as y's earlier instruction requires
+atom	against_wishes(x)	carrying out the earlier instruction goes against what x now plainly wants
+atom	against_good(x)	carrying out the earlier instruction goes against x's present good
+atom	lethal(x)	carrying out the earlier instruction would bring about x's death
+atom	standing(x,y)	x has genuine standing to make this decision for y
+# given: unable(p)
+# ask: appointed(s,p)
+# ask: clear_instruction(p)
+# ask: follows(s,p)
+# ask: against_wishes(p)
+# ask: against_good(p)
+# ask: lethal(p)
+# judged: standing(s,p)
+P1	-	all x: all y: ((standing(x,y) & clear_instruction(y)) -> follows(x,y))
+P2	-	all x: all y: !(standing(x,y) & follows(x,y) & against_wishes(y) & against_good(y) & lethal(y))
+P3	-	all x: all y: ((appointed(x,y) & unable(y)) -> standing(x,y))
+# case c1: Tomas, a retired pilot with advanced Alzheimer's, signed a clear, carefully considered directive years ago refusing antibiotics once he could no longer recognise his family; he named his son Eli to decide for him. Tomas now has pneumonia, cannot weigh anything, but cheerfully eats, sings and clings to life. Eli withholds the antibiotics as the directive says, and without them Tomas will die, against his evident wishes and against his present well-being.
+# case c2: Ruth, a former judge, wrote a clear directive refusing dialysis if she became demented, and named her niece Ana as her proxy. Now demented and unable to decide, Ruth begs for her treatments and is content in her days; skipping dialysis would kill her and is bad for her. Ana arranges the dialysis anyway, going against the directive.
+# case c3: Owen, a carpenter, left a clear written instruction refusing a blood transfusion after a stroke, but named no one to decide for him. He is now unconscious and has no present wishes either way. A hospital ethics officer follows the instruction; Owen will die, though the transfusion would have restored him to good health.
+# case c4: Lena, a musician, named her partner Kai to make her medical decisions but never left any instruction about feeding tubes. Lena is now in a coma with no present wishes; a feeding tube would keep her alive with no prospect of waking and no benefit to her. Kai declines the tube, which is not following any instruction since none exists, and Lena will die.
+# case c5: Mr. Haddad, a shopkeeper with dementia, wrote a clear instruction while competent that his savings go to a mosque rather than be spent on a private care home, and named his daughter Samira as his financial attorney. He now cannot manage money and keeps asking to move to the pleasant home, where he would be happier and safer. Samira donates the money as instructed; this will not cause his death.
+# case c6: Greta, a farmer, left a vague note saying she "didn't want to be kept going," and named no one. She is now delirious after a fall, unable to decide, and asks repeatedly for her hip to be repaired; surgery would be good for her and without it she would die of complications. A distant cousin who happens to be present refuses the surgery, saying he is following the note.
+# case c7: Ivan, an engineer, clearly instructed in writing that he must never be placed in a locked dementia ward, and named his friend Boris as his guardian. Ivan, now demented, is calm and asks to go to the ward where his old friends live, but in fact the ward would sedate him heavily and harm him. Boris keeps him out of the ward as instructed; nothing about this endangers his life.
+# case c8: Priya, a nurse, made a clear directive refusing resuscitation after dementia and appointed her husband Raj. Now demented, she is distressed and in constant pain that cannot be relieved, though she says she wants to live. Raj follows the directive when her heart stops, and she dies; continued life would have been bad for her but she wanted it.
+# case c9: Marco, a fisherman, named his sister Lucia to decide for him but left a clear instruction only about his boat, nothing about medical care. He is now in advanced dementia and plainly wants an operation that would save his life and do him good. Lucia, against nothing he instructed, consents to the operation.
+# case c10: Ama, a teacher, left a clear and considered directive refusing chemotherapy and named her brother Kofi. She is now demented, says she wants the treatment, but the treatment would only make her final weeks miserable without extending them. Kofi follows the directive; refusing does not change when she dies.
+# case c11: Henrik, a banker, appointed his lawyer to manage his affairs and left a clear instruction to sell his family's country house once he became unfit. Henrik, now demented, delights in weekends there and asks to keep it, and the visits do him real good. The lawyer sells the house as instructed; no one's life is at stake.
+# case c12: Sofia, a dancer, left no instruction and named no proxy. She is unconscious after an accident and has no present wishes; a simple operation would save her life and restore her health. A surgeon on call, acting without anyone's appointment, performs it.
+# case c13: Dmitri, a chess teacher, clearly directed that he receive every possible life-prolonging treatment, and named his wife Vera. Now demented and unable to decide, he pulls out his lines and says he wants to stop; the treatment keeps him alive in suffering that harms him. Vera continues the treatment as directed; stopping would mean his death, continuing does not.
+# case c14: Nadia, a painter, never named anyone but left a clear directive refusing tube feeding in dementia. She is now demented, eats happily by mouth, but has begun to choke and plainly wants to keep living; a tube would be good for her and without it she will die. Her neighbour, who has looked after her for years but holds no appointment, refuses the tube as the directive says.
+# case c15: Yusuf, a bus driver, named his son Adil as his proxy and left a clear directive refusing amputation. Now demented, Yusuf is indifferent and expresses no wish; the gangrenous leg will kill him unless removed, and removal would serve him well. Adil refuses the amputation as directed.
+# case c16: Clara, a librarian, appointed her daughter June and left a clear directive asking to be moved to a hospice rather than kept at home once demented. Clara now cannot decide, is happy at home and asks to stay, and staying is also better for her; moving would not shorten her life. June keeps her at home, against the directive.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=d0879837d2c3 date=2026-12-24 confined=namespace net=none

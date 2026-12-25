@@ -1,0 +1,39 @@
+atom	act(x)	x is something a person did
+atom	lost(x,y)	because of act x, person y felt pain, or came to lack a bodily power or a thing y was holding or kept just before it
+atom	refused(y,x)	person y said no to act x before it was done, or would have said no if asked then and told what it was
+atom	reached(x,y)	act x physically reached person y's body, or a thing y was holding or kept
+atom	belied(x,y)	in doing act x, the doer told person y, or told someone else about y, something the doer knew to be false, or did not do what the doer had earlier told y the doer would do
+# changed: misled and broke merged into belied, the doer's word failing toward y, whether at the time or later. No result forced this directly. It frees a seventh basic term for the bicycle and shopkeeper cases, and the old system already said a broken promise is the same kind of thing as a lie.
+atom	threatened(x,y)	in doing act x, the doer told person y that the doer would do something unless y did or did not do something
+atom	ended(x,y)	act x did no more than take back from person y, or remove y from, something y had got or kept by an earlier act the doer had said no to
+# changed: added ended. The bicycle and the drunk trespasser made me do it. Neither man had a claim against the act. What the two cases share is that the act only undid what the man had done against the doer's own earlier no. The bicycle was taken without the owner's yes. The man stayed in the shop after the shopkeeper's no. "Rightful claim" carries the dispute inside it, so I use plainer terms instead: who said no to what, and what the act took back. Two people who disagree about property can still agree on those.
+atom	harms(x,y)	act x harms person y, in the narrow sense of costing y pain, a power, or a held thing
+atom	wrongs(x,y)	act x wrongs person y: it is done against y's will by touch or by word, and does not merely undo what y did against the doer's will
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & lost(x,y)))
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & refused(y,x) & !ended(x,y) & (reached(x,y) | belied(x,y) | threatened(x,y))))
+# changed: an act that only ends y's hold on what y got against the doer's no does not wrong y, whatever route it takes. The bicycle and the trespasser cases made me do it. The clause is general. It is not limited to bicycles, to shops, or to touch.
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	some x: some y: (act(x) & belied(x,y) & refused(y,x) & !ended(x,y) & !lost(x,y))
+# why P1: some unwanted lies and broken promises cost nothing held or felt, as when the liar is found out at once. Those who think every failed word takes something would deny it.
+P2	-	some x: some y: (act(x) & reached(x,y) & !refused(y,x) & !lost(x,y))
+# why P2: people are touched in ways they would gladly allow, like a tap to return a glove. Those who hold that every unasked touch is unwelcome would deny it.
+P3	-	some x: some y: (act(x) & lost(x,y) & refused(y,x) & !reached(x,y) & !belied(x,y) & !threatened(x,y))
+# why P3: a rival can take a shopkeeper's customers and leave him short, against his will, by no touch or word. Those who think any unwanted loss is an injury would deny it.
+P4	-	some x: some y: (act(x) & ended(x,y) & reached(x,y) & refused(y,x) & lost(x,y))
+# why P4: an owner can pull back his stolen bicycle from the thief's hands. The thief objects and loses what he held. Those who think a thief's hold on stolen goods is never a real holding would deny it.
+# changed: the old P4, the blackmail threat, was dropped to make room. Blackmail still wrongs under D2. Only the claim that such a case exists has gone.
+P5	-	all x: all y: ((belied(x,y) & lost(x,y)) -> refused(y,x))
+# why P5: nobody, asked beforehand and told what it was, would agree to a lie or broken word that would cost them. Those who think people can soberly accept costly deceptions, say for a game or an experiment, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> refused(y,x)), from D2: nothing welcome is a wrong.
+# T2: some x: some y: (wrongs(x,y) & !harms(x,y)), from P1, D1 and D2.
+# T3: some x: some y: (reached(x,y) & !wrongs(x,y)), from P2 and D2: touch alone does not wrong.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P3 and D1 to D3: being against one's will is not enough for a wrong.
+# T5: some x: some y: (mere_harm(x,y) & reached(x,y) & refused(y,x)), from P4 and D1 to D3: even an unwilled touch that costs something need not wrong. Self-help against a wrong is a mere harm.
+# T6: all x: all y: ((belied(x,y) & harms(x,y) & !ended(x,y)) -> wrongs(x,y)), from P5, D1 and D2: every costly failed word wrongs, unless it only takes back.
+# keeps: Zed's vaccination wrongs him, as the homework threat wrongs the son. The common judgement folds the parents' authority into "wrong". I read it as a judgement that the wrong is justified, which is a different question. Parents do override their children's wills, and the system says plainly that this is what they do. Building authority into a basic term would put the dispute about authority inside it.
+# keeps: ended counts only what the doer said no to. Taking back a thing stolen from a friend can still wrong the thief. That is the cost of not having a basic term for rights in general, and I accept it.
+# keeps: a rescue of someone who would have refused it wrongs them.
+# keeps: refused carries a counterfactual, so where a person's will is unclear, whether they were wronged is unclear too.
+# keeps: harm stays narrow. An undiscovered betrayal is not a harm, though it may wrong.
+# title: wronging as unwilled touch or failed word, short of taking back

@@ -1,0 +1,20 @@
+# the prover could not read judge-interest.logic.r1: claude-opus-5-5 is asked again
+judge-interest.logic.r1:10: argue/syntax: P1: all and some are not decided in modal logic here: its arguments are propositional
+judge-interest.logic.r1:11: argue/syntax: P2: all and some are not decided in modal logic here: its arguments are propositional
+judge-interest.logic.r1:12: argue/syntax: C: all and some are not decided in modal logic here: its arguments are propositional
+# 3 readings by claude-opus-5-5, compared
+judge-interest.md:1: argue/readings: S1 is read 3 ways: judge-interest.logic.r1 has "P sits → ¬stake"; judge-interest.logic.r1.2 has "sits → O ¬stake"; they differ when only "the judge has an interest (a stake) in the case before her" and "the judge sits in judgment" are true, which the first allows; judge-interest.logic.r1.3 has "O ¬stake"
+judge-interest.md:1: argue/answered: S1: answered no, which keeps judge-interest.logic.r1.2 and judge-interest.logic.r1.3, to: Suppose "the judge has an interest (a stake) in the case before her" and "the judge sits in judgment" are true and "it ought to be that it is not so that the judge has an interest (a stake) in the case before her", "it ought to be that it is not so that the judge has an interest (a stake) in the case before her" and "it is permitted that the judge sits in judgment" are false. Is S1, "A judge must have no interest in the case before her.", true then?
+judge-interest.logic.r1: argue/readings-agree 2
+judge-interest.logic.r1: argue/readings-differ 1
+judge-interest.logic.r1: argue/verdicts-agree 1
+judge-interest.logic.r1: argue/mismatches 0
+judge-interest.logic.r1.2: argue/mismatches 0
+judge-interest.logic.r1.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: judge-interest.logic.r1.2
+# argument written to judge-interest.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+judge-interest.md:1: argue/invalid: C (S3): does not follow: when only "the judge takes an interest in (attends to each detail of) the case before her", "the judge is worthy of the name" and "it is permitted that the judge sits in judgment" are true, every premise holds and the conclusion fails
+judge-interest.md:1: argue/countermodel: C (S3): W = {w0, w3}; R = {(w0, w3), (w3, w3)}; w0: attends = T, sits = F, stake = F, worthy = T; w3: sits = T, stake = F
+judge-interest.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "the judge has an interest (a stake) in the case before her": as written it cannot bear on the conclusion; was the same thing named two ways?
+judge-interest.md:1: argue/unlinked: P2 (S2): P2 is the only statement about "the judge takes an interest in (attends to each detail of) the case before her": as written it cannot bear on the conclusion; was the same thing named two ways?
+judge-interest.logic.r1: argue/valid 0

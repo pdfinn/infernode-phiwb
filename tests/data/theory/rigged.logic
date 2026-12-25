@@ -1,0 +1,6 @@
+atom	night	finished at night
+atom	made	made by hand
+atom	enva	it is enva
+atom	salt	salt is put on it
+atom	carried	it is carried back
+P1	-	!(night & made)

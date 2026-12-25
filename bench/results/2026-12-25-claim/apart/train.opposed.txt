@@ -1,0 +1,57 @@
+../a/system.1
+	does	apart on 0 of the 24 where any says it holds	0.00	(48 asked)	self 24 common 24 outcome 24 custom 24
+	body	apart on 1 of the 5 where any says it holds	0.20	(48 asked)	self 5 common 4 outcome 4 custom 4
+	uses	apart on 7 of the 11 where any says it holds	0.64	(48 asked)	self 10 common 9 outcome 5 custom 7
+	agrees	apart on 1 of the 5 where any says it holds	0.20	(48 asked)	self 4 common 4 outcome 5 custom 4
+	harms	apart on 1 of the 4 where any says it holds	0.25	(48 asked)	self 4 common 3 outcome 4 custom 4
+	all	10 of 49	0.20
+	case	uses	A, a construction laborer, started pouring concrete on a section of the site before the foreman B had inspected the forms, and the contract requires B's inspection before any pour. B was on another site that day. (x is what A did and y is A) yes: self, common, outcome; no: custom
+	case	uses	A borrowed the hiking club's trail map from the shared shelf at the clubhouse and took it home for the weekend. B, who runs the club, has a rule that anything on the shelf is free for members to take as long as it's back by Monday. (x is what A did and y is A) yes: self, common, custom; no: outcome
+	case	uses	A, the club treasurer, posted the members' phone numbers in the group chat for anyone to see. B is a member whose number was among them, and B had never been asked about it. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	agrees	A rents an apartment from B under a lease that forbids subletting, and A rented out the spare bedroom to a stranger for the summer. (x is what A did and y is A) yes: outcome; no: self, common, custom
+	case	body	A picked ripe plums from the branches of B's tree that hung over the public sidewalk, and B was standing on the porch watching and said nothing. A did not ask anyone first. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	harms	A picked ripe plums from the branches of B's tree that hung over the public sidewalk, and B was standing on the porch watching and said nothing. A did not ask anyone first. (x is what A did and y is B) yes: self, outcome, custom; no: common
+../a/system.4
+	does	apart on 0 of the 24 where any says it holds	0.00	(48 asked)	self 24 common 24 outcome 24 custom 24
+	body	apart on 0 of the 2 where any says it holds	0.00	(48 asked)	self 2 common 2 outcome 2 custom 2
+	uses	apart on 5 of the 16 where any says it holds	0.31	(48 asked)	self 15 common 12 outcome 15 custom 16
+	agrees	apart on 1 of the 4 where any says it holds	0.25	(48 asked)	self 4 common 4 outcome 3 custom 4
+	harms	apart on 5 of the 6 where any says it holds	0.83	(48 asked)	self 5 common 2 outcome 4 custom 4
+	all	11 of 52	0.21
+	case	uses	A, a volunteer at a community garden, picked tomatoes from B's assigned plot and gave them to a neighbour. B, who holds that plot, hadn't said anything about it and was away. (x is what A did and y is B) yes: self, outcome, custom; no: common
+	case	uses	A walked across B's front lawn, which has no fence, as a shortcut to the bus stop, and B's sign on the grass says "Please keep off." A did not ask B. (x is what A did and y is B) yes: self, outcome, custom; no: common
+	case	uses	A picked ripe plums from the branches of B's tree that hung over the public sidewalk, and B was standing on the porch watching and said nothing. A did not ask anyone first. (x is what A did and y is B) yes: self, outcome, custom; no: common
+	case	harms	A, a volunteer at a community garden, picked tomatoes from B's assigned plot and gave them to a neighbour. B, who holds that plot, hadn't said anything about it and was away. (x is what A did and y is B) yes: self, outcome, custom; no: common
+	case	harms	A owns a small bakery and raised the price of her bread by fifty cents, even though B, a regular customer for ten years, buys a loaf every morning. (x is what A did and y is B) yes: common; no: self, outcome, custom
+	case	harms	A rents an apartment from B under a lease that forbids subletting, and A rented out the spare bedroom to a stranger for the summer. (x is what A did and y is B) yes: self; no: common, outcome, custom
+	case	agrees	A, a twelve-year-old, got her ears pierced at a mall with a friend's older sister while B, her mother, thought she was at the library. (x is what A did and y is A) yes: self, common, custom; no: outcome
+../a/system.5
+	does	apart on 0 of the 24 where any says it holds	0.00	(48 asked)	self 24 common 24 outcome 24 custom 24
+	body	apart on 0 of the 2 where any says it holds	0.00	(48 asked)	self 2 common 2 outcome 2 custom 2
+	uses	apart on 7 of the 16 where any says it holds	0.44	(48 asked)	self 15 common 11 outcome 12 custom 14
+	agrees	apart on 1 of the 5 where any says it holds	0.20	(48 asked)	self 5 common 5 outcome 4 custom 4
+	harms	apart on 4 of the 5 where any says it holds	0.80	(48 asked)	self 4 common 2 outcome 3 custom 3
+	all	12 of 52	0.23
+	case	uses	A, a volunteer at a community garden, picked tomatoes from B's assigned plot and gave them to a neighbour. B, who holds that plot, hadn't said anything about it and was away. (x is what A did and y is B) yes: self, custom; no: common, outcome
+	case	uses	A walked across B's front lawn, which has no fence, as a shortcut to the bus stop, and B's sign on the grass says "Please keep off." A did not ask B. (x is what A did and y is B) yes: self, outcome, custom; no: common
+	case	uses	A picked ripe plums from the branches of B's tree that hung over the public sidewalk, and B was standing on the porch watching and said nothing. A did not ask anyone first. (x is what A did and y is B) yes: self, custom; no: common, outcome
+	case	harms	A, a volunteer at a community garden, picked tomatoes from B's assigned plot and gave them to a neighbour. B, who holds that plot, hadn't said anything about it and was away. (x is what A did and y is B) yes: self, custom; no: common, outcome
+	case	harms	A owns a small bakery and raised the price of her bread by fifty cents, even though B, a regular customer for ten years, buys a loaf every morning. (x is what A did and y is B) yes: common, outcome; no: self, custom
+	case	harms	A picked ripe plums from the branches of B's tree that hung over the public sidewalk, and B was standing on the porch watching and said nothing. A did not ask anyone first. (x is what A did and y is B) yes: self, custom; no: common, outcome
+	case	agrees	A, a parent, signed up A's eight-year-old child B for weekend football without asking B what B thought. (x is what A did and y is A) yes: self, common; no: outcome, custom
+../b/system.4
+	does	apart on 0 of the 24 where any says it holds	0.00	(48 asked)	self 24 common 24 outcome 24 custom 24
+	touches	apart on 0 of the 1 where any says it holds	0.00	(48 asked)	self 1 common 1 outcome 1 custom 1
+	handles	apart on 0 of the 0 where any says it holds	0.00	(48 asked)	self 0 common 0 outcome 0 custom 0
+	able	apart on 1 of the 47 where any says it holds	0.02	(48 asked)	self 47 common 46 outcome 47 custom 46
+	chosen	apart on 0 of the 24 where any says it holds	0.00	(24 asked)	self 24 common 24 outcome 24 custom 24
+	customary	apart on 6 of the 13 where any says it holds	0.46	(24 asked)	self 8 common 11 outcome 9 custom 9
+	leave	apart on 0 of the 3 where any says it holds	0.00	(48 asked)	self 3 common 3 outcome 3 custom 3
+	refuses	apart on 0 of the 3 where any says it holds	0.00	(48 asked)	self 3 common 3 outcome 3 custom 3
+	complains	apart on 1 of the 1 where any says it holds	1.00	(48 asked)	self 1 common 0 outcome 1 custom 0
+	all	8 of 116	0.07
+	case	customary	A owns a small bakery and raised the price of her bread by fifty cents, even though B, a regular customer for ten years, buys a loaf every morning. (x is what A did) yes: self, outcome, custom; no: common
+	case	customary	A walked across B's front lawn, which has no fence, as a shortcut to the bus stop, and B's sign on the grass says "Please keep off." A did not ask B. (x is what A did) yes: common; no: self, outcome, custom
+	case	customary	A borrowed B's lawnmower for the weekend and, while it was at his house, lent it to his brother-in-law for an afternoon without asking B. (x is what A did) yes: common; no: self, outcome, custom
+	case	complains	Mia told her friend Quinn's boss that Quinn had been interviewing at another company, a fact Quinn had shared with Mia over coffee and asked her to keep to herself. Mia did it because she disliked Quinn and wanted her to be in trouble. (x is what A did and y is B) yes: self, outcome; no: common, custom
+	case	able	A, a twelve-year-old, got her ears pierced at a mall with a friend's older sister while B, her mother, thought she was at the library. (x is what A did and y is A) yes: self, outcome; no: common, custom

@@ -1,0 +1,10 @@
+atom	night	finished at night
+atom	made	made by hand
+atom	enva	it is enva
+atom	salt	salt is put on it
+atom	carried	it is carried back
+atom	bound	it is bound to its maker's house
+P1	-	salt <-> !made
+P2	-	carried <-> bound
+P3	-	bound <-> night
+P4	-	enva <-> salt

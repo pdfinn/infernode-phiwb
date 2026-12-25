@@ -1,0 +1,37 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+euthydemus-learn.logic.r3: agree/within pairs=2 agree=13 differ=1
+euthydemus-learn.logic.r3: agree/across pairs=4 agree=16 differ=16
+euthydemus-learn.md:13: argue/readings: S7 is read 2 ways: euthydemus-learn.logic.r3 and euthydemus-learn.logic.r3.3 have "¬wise"; euthydemus-learn.logic.r3.2 and euthydemus-learn.logic.r3.4 have nothing from it; they differ when only "Cleinias was wise when learning (possessing knowledge)" is true, which the second allows
+euthydemus-learn.md:13: argue/answered: S7: answered no, which keeps euthydemus-learn.logic.r3 and euthydemus-learn.logic.r3.3, to: Suppose "Cleinias was wise when learning (possessing knowledge)" is true. Is S7, "And were you wise then?", true then?
+euthydemus-learn.md:15: argue/readings: S8 is read 2 ways: euthydemus-learn.logic.r3 and euthydemus-learn.logic.r3.3 have nothing from it; euthydemus-learn.logic.r3.2 and euthydemus-learn.logic.r3.4 have "¬wise"; they differ when only "Cleinias was wise when learning (possessing knowledge)" is true, which the first allows
+euthydemus-learn.md:15: argue/answered: S8: answered no, which keeps euthydemus-learn.logic.r3.2 and euthydemus-learn.logic.r3.4, to: Suppose "Cleinias was wise when learning (possessing knowledge)" is true. Is S8, "No, indeed, he said.", true then?
+euthydemus-learn.md:29: argue/readings: S16 is read 2 ways: euthydemus-learn.logic.r3 and euthydemus-learn.logic.r3.3 have "learn_dict → wise2"; euthydemus-learn.logic.r3.2 and euthydemus-learn.logic.r3.4 have "wise2"; they differ when nothing is true, which the first allows
+euthydemus-learn.md:29: argue/answered: S16: answered no, which keeps euthydemus-learn.logic.r3.2 and euthydemus-learn.logic.r3.4, to: Suppose "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)" and "the boys who learned the dictation were the wise ones (clever, apt)" are false. Is S16, "The wise, replied Cleinias.", true then?
+euthydemus-learn.md:25: argue/readings: the conclusion is read 3 ways: euthydemus-learn.logic.r3 has "learning → unlearned"; euthydemus-learn.logic.r3.2 and euthydemus-learn.logic.r3.4 have "(learn_dict → wise2) ∧ ¬(learning → unlearned ∧ ¬wise)"; they differ when only "Cleinias was learning, acquiring things he did not yet know (sense 1 of "learn")", "Cleinias was wise when learning (possessing knowledge)", "Cleinias was unlearned when learning" and "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)" are true, which the first allows; euthydemus-learn.logic.r3.3 has "wise2"
+euthydemus-learn.logic.r3: argue/readings: the main conclusion is read at 2 sentences: euthydemus-learn.logic.r3 puts it at S13, "Then the unlearned learn, and not the wise, Cleinias, as you imagine."; euthydemus-learn.logic.r3.2, euthydemus-learn.logic.r3.3 and euthydemus-learn.logic.r3.4 at S17, "Then after all the wise are the learners and not the unlearned; and your last answer to Euthydemus was wrong."
+euthydemus-learn.logic.r3: argue/answered: M: answered no, which keeps euthydemus-learn.logic.r3.2, euthydemus-learn.logic.r3.3 and euthydemus-learn.logic.r3.4, to: Is the text's main conclusion S13, "Then the unlearned learn, and not the wise, Cleinias, as you imagine.", rather than S17, "Then after all the wise are the learners and not the unlearned; and your last answer to Euthydemus was wrong."?
+euthydemus-learn.md:27: argue/negation: euthydemus-learn.logic.r3 P5 (S15): the sentence says "unlearned", but P5 denies nothing it speaks of: it reads "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)"
+euthydemus-learn.md:29: argue/unfaithful: euthydemus-learn.logic.r3 P6 (S16): the sentence has no word of "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)": is it the sentence P6 came from?
+euthydemus-learn.md:15: argue/unfaithful: euthydemus-learn.logic.r3.2 P3 (S8): the sentence has no word of "Cleinias was wise when learning (possessing knowledge)": is it the sentence P3 came from?
+euthydemus-learn.md:27: argue/negation: euthydemus-learn.logic.r3.2 P5 (S15): the sentence says "unlearned", but P5 denies nothing it speaks of: it reads "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)"
+euthydemus-learn.md:27: argue/negation: euthydemus-learn.logic.r3.3 P5 (S15): the sentence says "unlearned", but P5 denies nothing it speaks of: it reads "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)"
+euthydemus-learn.md:29: argue/unfaithful: euthydemus-learn.logic.r3.3 P6 (S16): the sentence has no word of "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)": is it the sentence P6 came from?
+euthydemus-learn.md:31: argue/negation: euthydemus-learn.logic.r3.3 C (S17): the sentence says "not", but C denies nothing it speaks of: it reads "the boys who learned the dictation were the wise ones (clever, apt)"
+euthydemus-learn.md:15: argue/unfaithful: euthydemus-learn.logic.r3.4 P3 (S8): the sentence has no word of "Cleinias was wise when learning (possessing knowledge)": is it the sentence P3 came from?
+euthydemus-learn.md:27: argue/negation: euthydemus-learn.logic.r3.4 P5 (S15): the sentence says "unlearned", but P5 denies nothing it speaks of: it reads "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)"
+euthydemus-learn.logic.r3: argue/verdicts: valid as euthydemus-learn.logic.r3, euthydemus-learn.logic.r3.3 read it, not as the others do: which reading is right decides the verdict
+euthydemus-learn.logic.r3: argue/readings-agree 4
+euthydemus-learn.logic.r3: argue/readings-differ 4
+euthydemus-learn.logic.r3: argue/verdicts-agree 0
+euthydemus-learn.logic.r3: argue/answers-split: no reading agrees with all 4 answers (euthydemus-learn.logic.r3 1, euthydemus-learn.logic.r3.2 3, euthydemus-learn.logic.r3.3 2, euthydemus-learn.logic.r3.4 3 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+euthydemus-learn.logic.r3: argue/mismatches 2
+euthydemus-learn.logic.r3.2: argue/mismatches 2
+euthydemus-learn.logic.r3.3: argue/mismatches 3
+euthydemus-learn.logic.r3.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: euthydemus-learn.logic.r3.2
+# argument written to euthydemus-learn.logic.r3
+euthydemus-learn.md:15: argue/unfaithful: P3 (S8): the sentence has no word of "Cleinias was wise when learning (possessing knowledge)": is it the sentence P3 came from?
+euthydemus-learn.md:27: argue/negation: P5 (S15): the sentence says "unlearned", but P5 denies nothing it speaks of: it reads "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)"
+euthydemus-learn.md:31: argue/invalid: C (S17): does not follow: when "the boys learned the dictation (sense 2 of "learn": taking in what was dictated)" and "the boys who learned the dictation were the wise ones (clever, apt)" are true, "Cleinias was learning, acquiring things he did not yet know (sense 1 of "learn")", "Cleinias was wise when learning (possessing knowledge)" and "Cleinias was unlearned when learning" are false, every premise holds and the conclusion fails
+euthydemus-learn.md:31: argue/countermodel: C (S17): learn_dict = T, learning = F, unlearned = F, wise = F, wise2 = T
+euthydemus-learn.logic.r3: argue/valid 0

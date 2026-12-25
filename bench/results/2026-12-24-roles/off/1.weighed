@@ -1,0 +1,68 @@
+off/1.theory.1: theory/derives: P1: from postulates none of which says it alone
+off/1.theory.1: theory/open: P2: neither it nor its denial follows
+off/1.theory.1: theory/takes: P3: P4 says it
+off/1.theory.1: theory/open: P4: neither it nor its denial follows
+off/1.theory.1: theory/answers D?T?1111111111
+off/1.theory.1: theory/coherent 1
+off/1.theory.1: theory/postulates 4
+off/1.theory.1: theory/terms 1
+off/1.theory.1: theory/idle-terms 0
+off/1.theory.1: theory/derives 1
+off/1.theory.1: theory/takes 1
+off/1.theory.1: theory/denies 0
+off/1.theory.1: theory/open 2
+off/1.theory.1: theory/right 10
+off/1.theory.1: theory/wrong 0
+off/1.theory.1: theory/excludes 0
+off/1.theory.1: theory/silent 0
+off/1.theory.2: theory/derives: P1: from postulates none of which says it alone
+off/1.theory.2: theory/open: P2: neither it nor its denial follows
+off/1.theory.2: theory/takes: P3: P5 says it
+off/1.theory.2: theory/open: P4: neither it nor its denial follows
+off/1.theory.2: theory/answers D?T?1111111111
+off/1.theory.2: theory/coherent 1
+off/1.theory.2: theory/postulates 5
+off/1.theory.2: theory/terms 1
+off/1.theory.2: theory/idle-terms 0
+off/1.theory.2: theory/derives 1
+off/1.theory.2: theory/takes 1
+off/1.theory.2: theory/denies 0
+off/1.theory.2: theory/open 2
+off/1.theory.2: theory/right 10
+off/1.theory.2: theory/wrong 0
+off/1.theory.2: theory/excludes 0
+off/1.theory.2: theory/silent 0
+off/1.theory.3: theory/derives: P1: from postulates none of which says it alone
+off/1.theory.3: theory/open: P2: neither it nor its denial follows
+off/1.theory.3: theory/open: P3: neither it nor its denial follows
+off/1.theory.3: theory/open: P4: neither it nor its denial follows
+off/1.theory.3: theory/answers D???1111111111
+off/1.theory.3: theory/coherent 1
+off/1.theory.3: theory/postulates 2
+off/1.theory.3: theory/terms 1
+off/1.theory.3: theory/idle-terms 0
+off/1.theory.3: theory/derives 1
+off/1.theory.3: theory/takes 0
+off/1.theory.3: theory/denies 0
+off/1.theory.3: theory/open 3
+off/1.theory.3: theory/right 10
+off/1.theory.3: theory/wrong 0
+off/1.theory.3: theory/excludes 0
+off/1.theory.3: theory/silent 0
+off/1.theory.other: theory/takes: P1: P1 says it
+off/1.theory.other: theory/open: P2: neither it nor its denial follows
+off/1.theory.other: theory/open: P3: neither it nor its denial follows
+off/1.theory.other: theory/open: P4: neither it nor its denial follows
+off/1.theory.other: theory/answers T???1111111111
+off/1.theory.other: theory/coherent 1
+off/1.theory.other: theory/postulates 2
+off/1.theory.other: theory/terms 0
+off/1.theory.other: theory/idle-terms 0
+off/1.theory.other: theory/derives 0
+off/1.theory.other: theory/takes 1
+off/1.theory.other: theory/denies 0
+off/1.theory.other: theory/open 3
+off/1.theory.other: theory/right 10
+off/1.theory.other: theory/wrong 0
+off/1.theory.other: theory/excludes 0
+off/1.theory.other: theory/silent 0

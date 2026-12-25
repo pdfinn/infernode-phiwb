@@ -1,0 +1,15 @@
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+# name: wrongness by unspared burden, not by personal harm
+atom	burdened(x,y)	x leaves y bearing a burden that would have been spared, whether to other people who would have lived in their place or to y themselves, or a life not worth living at all
+P1	-	all x: all y: (lives_after(y,x) -> (burdened(x,y) <-> (poorer(x,y) | worse_off(x,y) | !worth_living(y))))
+P2	-	all x: all y: (lives_after(y,x) -> (wrong(x) <-> (burdened(x,y) & trivial_gain(x))))
+# why P1: what matters to later people is the burden a choice lays on whoever comes to live under it, and that burden shows either against those who would have lived instead, against the same people's other future, or in a life that is a net loss in itself.
+# why P2: a choice that lays such a burden on later people is wrong exactly when its makers bought it for a gain small beside that burden; a large gain such as survival or lives saved excuses it.
+# gives up: the puzzle's P2, that a wrong to later people must leave those very people worse off than they would otherwise have been; it seemed true because in ordinary cases, where the same people exist either way, being burdened and being made worse off coincide, so the comparison with oneself looked like the whole of the matter. The puzzle's P3 is left unasserted: it is true of the ordinary dependent case but not needed, and a choice can still worsen a dependent person by a separate route, as in the sperm bank case.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

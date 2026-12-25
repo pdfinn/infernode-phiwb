@@ -1,0 +1,17 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-evil-objection.logic.r3: agree/within pairs=2 agree=9 differ=1
+aquinas-evil-objection.logic.r3: agree/across pairs=4 agree=18 differ=2
+aquinas-evil-objection.md:1: argue/readings: S1 is read 2 ways: aquinas-evil-objection.logic.r3 has "god_infinite_good ∧ god_exists → evil_destroyed"; aquinas-evil-objection.logic.r3.2, aquinas-evil-objection.logic.r3.3 and aquinas-evil-objection.logic.r3.4 have "god_infinite_good → evil_destroyed"; they differ when only "God is infinite goodness" is true, which the first allows
+aquinas-evil-objection.md:1: argue/answered: S1: answered no, which keeps aquinas-evil-objection.logic.r3.2, aquinas-evil-objection.logic.r3.3 and aquinas-evil-objection.logic.r3.4, to: Suppose "God is infinite goodness" is true and "God exists" and "evil would be altogether destroyed" are false. Is S1, "Objection 1: It seems that God does not exist; because if one of two contraries be infinite, the other would be altogether destroyed.", true then?
+aquinas-evil-objection.md:1: argue/negation: aquinas-evil-objection.logic.r3 P1 (S1): the sentence says "not", but P1 denies nothing it speaks of: it reads "if (God is infinite goodness and God exists), then evil would be altogether destroyed"
+aquinas-evil-objection.logic.r3: argue/readings-agree 4
+aquinas-evil-objection.logic.r3: argue/readings-differ 1
+aquinas-evil-objection.logic.r3: argue/verdicts-agree 1
+aquinas-evil-objection.logic.r3: argue/mismatches 1
+aquinas-evil-objection.logic.r3.2: argue/mismatches 0
+aquinas-evil-objection.logic.r3.3: argue/mismatches 0
+aquinas-evil-objection.logic.r3.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aquinas-evil-objection.logic.r3.2
+# argument written to aquinas-evil-objection.logic.r3
+aquinas-evil-objection.md:1: argue/assumed: C1 (S3): follows only by A1, which the text never states: state it, or argue for it
+aquinas-evil-objection.logic.r3: argue/valid 1

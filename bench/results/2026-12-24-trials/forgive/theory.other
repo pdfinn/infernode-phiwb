@@ -1,0 +1,17 @@
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+# name: forgiveness owed once repentance has fully made good the harm
+atom	made_whole(x,y)	the wrong x did to y has been fully set right: x has repented, apologized and made amends, the harm could be and was undone, and y no longer suffers from it
+P1	-	all x: all y: (wronged(x,y) -> (made_whole(x,y) <-> (repented(x,y) & !irreparable(x) & !still_harmed(y))))
+P2	-	all x: all y: (wronged(x,y) -> (owes_forgiveness(y,x) <-> made_whole(x,y)))
+# why P1: a wrong is made whole only when the wrongdoer has done all he can, what he did can in fact be undone, and the victim bears no remaining effect of it.
+# why P2: forgiveness is the giving up of a grievance. Once the wrong is made whole, no grievance is left that could justify holding on, so withholding forgiveness then wrongs the one who repented. While any loss remains, forgiveness stays a free gift.
+# gives up: the first claim in its unqualified form. Repentance does not oblige forgiveness when the harm cannot be undone or still weighs on the victim. The claim seemed true because a wrongdoer who does all he can seems to have earned release. But doing all one can is not the same as making the victim whole.
+# gives up: the second claim in its unqualified form. It seemed true because every judged case leaves the harm unrepaired, unrepented or still felt.
+# new verdict: a husband who repeats a betrayal but fully repents, repairs the marriage, and leaves his wife no longer hurt is owed forgiveness, close tie and repetition notwithstanding.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

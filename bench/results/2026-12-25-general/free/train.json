@@ -1,0 +1,1010 @@
+[
+ {
+  "case": "A's parents introduced her to B through a matchmaker. After meeting him several times she told her parents she wanted to marry him, though they had said they would happily find someone else if she declined.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe chose to marry B after meeting him several times, and her parents had made clear she could decline without consequence, so the decision was her own."
+ },
+ {
+  "case": "At their wedding A smiled, laughed and said her vows clearly. Her father had told her the week before that if she backed out he would put her on the street with nothing, and she was seventeen with no money of her own.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tShe married under a serious threat of destitution from her father while a dependent minor, so her outward cheerfulness doesn't make it a free choice."
+ },
+ {
+  "case": "A signed the prenuptial agreement B's family insisted on before the wedding. She had a well-paid job and had gone through it with her own lawyer, and she decided the marriage mattered more to her than the terms.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe had independent means, her own legal advice, and weighed the terms against what she valued, so the pressure from B's family didn't stop the choice from being hers."
+ },
+ {
+  "case": "A thanked her son warmly as she signed her house over to him. For months he had said she would never see her grandchildren again unless she did, and he was the only one who drove her to her medical appointments.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tShe signed under sustained coercion: her son threatened to cut her off from her grandchildren and she depended on him for medical care, so her warm thanks doesn't make the choice free."
+ },
+ {
+  "case": "A sobbed and told everyone she had no option but to give her brother B a kidney. The transplant doctor had privately offered to tell the family she was medically unsuitable so that no one would know she had refused, and she said no to that offer.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tShe had a real, risk-free way out offered by the doctor and turned it down, so despite feeling she had no option, giving the kidney was her own choice."
+ },
+ {
+  "case": "A told her friends she had decided to stay home with the baby rather than return to work. Her husband had secretly cancelled the daycare place she had booked, hidden her car keys, and told her employer she was not coming back.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tHer husband had secretly removed her real alternatives by cancelling daycare, hiding her keys and telling her employer she had quit, so her \"decision\" to stay home was not a genuinely free choice, even if she believed it was."
+ },
+ {
+  "case": "A's sisters pushed hard for her to quit her job and move in to care for their dying father. She had been wanting to leave that job for a year, the family could easily have paid for a nurse, and she said she wanted to be the one with him at the end.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDespite her sisters' pressure, A had her own longstanding reasons, a real alternative (a paid nurse), and a stated wish to be with her father, so the choice was her own."
+ },
+ {
+  "case": "A, who has advanced dementia, calmly wrote a new will leaving everything to her nephew. He had been telling her for weeks that her children had died in an accident, and she believed him.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's choice was driven by her nephew's deception and her dementia, so it wasn't her own free choice even though she wrote the will calmly."
+ },
+ {
+  "case": "A's husband B said he would move out unless they relocated to his hometown. A thought about it for a month, talked it over with friends, and decided she would rather move than lose the marriage.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberated for a month, consulted friends, and chose the option she preferred; B's condition was a hard choice he was entitled to put to her, not coercion that took the decision away from her."
+ },
+ {
+  "case": "Every night A apologizes to her husband for whatever upset him that day, though she says she has done nothing wrong. On the nights she has not apologized, he has beaten her.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tShe apologizes under the threat of being beaten, so her apology is coerced rather than a free choice."
+ },
+ {
+  "case": "A took her husband's surname because everyone in his family expected it. She had always liked the name and had planned to take it before anyone said a word.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe wanted the name and had planned to take it before anyone said anything, so the family's expectation wasn't what made her choose it."
+ },
+ {
+  "case": "A calmly signed the divorce papers her husband B put in front of her and said she agreed it was for the best. B had told her that if she did not sign, he would report her expired visa to immigration and she would be deported without her children.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA signed under B's threat of deportation and separation from her children, so the signing was coerced, not freely chosen, even though she appeared calm and said she agreed."
+ },
+ {
+  "case": "A spent every Sunday at his in-laws' house even though he found the visits tedious and grumbled about them all week. His wife had told him he was welcome to stay home, and he kept going because he knew it pleased her.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHe was explicitly free to stay home and chose to go for his own reason (pleasing his wife), so reluctance doesn't make the choice unfree."
+ },
+ {
+  "case": "A gave his elderly mother the savings he had set aside for his own retirement. His mother had been told by her pastor that God would punish her son if he refused, and A, who shares her beliefs completely, had been telling himself the same thing for weeks.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tNo one forced A; he acted on beliefs he fully holds and had reasoned through himself, so the choice was his own, even if fear of divine punishment shaped it."
+ },
+ {
+  "case": "A signed the resignation letter his manager slid across the desk, after she told him he could either sign and leave with two months' severance or be fired for the missed quotas and get nothing. He had been planning to look for a new job anyway and read the letter before signing.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tAlthough his manager narrowed his options, the alternative was a legitimate consequence rather than coercion, and A, who already meant to leave, read the letter and knowingly chose the better deal."
+ },
+ {
+  "case": "A's boss told him to work Saturday, and A, who needs the job to cover rent, said yes with no complaint. Nobody threatened him, and he had no other plans that day.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tIn the ordinary sense he chose freely: no one threatened him, he had nothing else planned, and he agreed without complaint, even though needing the rent money was part of why he said yes."
+ },
+ {
+  "case": "A, a nurse, gave a patient the dose her supervisor ordered after she checked the chart and found it correct. The supervisor stood nearby, and A would have refused if she had thought the dose was wrong.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA independently checked the dose and would have refused had it been wrong, so she acted on her own judgment despite the order and the supervisor's presence."
+ },
+ {
+  "case": "A took a promotion to regional manager that required moving across the country, knowing his wife would be upset. His boss had made clear the offer would be withdrawn within a day, but A had long wanted this kind of role.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA chose the promotion because he genuinely wanted the role; the deadline and his wife's likely upset made the choice harder but didn't force it, since he could have turned it down."
+ },
+ {
+  "case": "A falsified a safety log after her boss threatened to fire her if she didn't, and she was the sole earner for her three children. She hated doing it and told her boss it was wrong while she did it.",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tShe acted under coercion, since her boss threatened her job and her children's livelihood, and she openly objected, so in the ordinary sense she did it under duress rather than of her own free choice."
+ },
+ {
+  "case": "A stayed late every night for a month to finish a project, though nobody asked him to, because he wanted to impress the owner and earn a bonus. His coworkers said later he seemed exhausted and miserable.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tNobody asked or pressured him; he chose to stay late for his own goals, and being exhausted and miserable doesn't make the choice unfree."
+ },
+ {
+  "case": "A, a junior accountant, shredded documents after her boss said to, and she did not know the documents were evidence in an investigation. She would have kept them had she known.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tShe chose to shred the documents without coercion, following an ordinary instruction; her ignorance that they were evidence affects her blameworthiness, not whether the act of shredding was her own free choice."
+ },
+ {
+  "case": "A accepted a job at a company town's only factory, the only employer within a hundred miles, and has worked there happily for twenty years. He once had a job offer in the city but turned it down because he loves his hometown.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA had a real alternative (the city job) and chose to stay out of love for his hometown, so his choice was his own even though local options were limited."
+ },
+ {
+  "case": "A worked a double shift after his manager said it was voluntary, but he knew those who refused got worse shifts the next month. He privately liked the extra pay and would have volunteered anyway.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA wanted the extra pay and would have volunteered regardless, so the implicit pressure wasn't what moved him and he acted on his own choice."
+ },
+ {
+  "case": "A handed his boss's confidential memo to a reporter after a hypnotist at a company retreat suggested he would feel compelled to do it. He had earlier been angry at the boss, and he felt calm and certain as he did it.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tThe hypnotist's suggestion made him feel compelled, so the act came from implanted compulsion rather than his own free choice, even though his earlier anger and his calm made it feel like his own."
+ },
+ {
+  "case": "A signed a noncompete when hired because it was in the standard packet, and he never read it or thought to ask about it. Years later he left for a competitor in a different state, knowing the clause existed and choosing to go anyway.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly chose to leave for the competitor despite the clause, and even signing the unread contract was voluntary, so nothing forced his actions."
+ },
+ {
+  "case": "A fired a longtime employee on the owner's instructions, though he disagreed with it. The owner had said that A could refuse and be reassigned to his old, lower-paid job, and A decided to keep his current position.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA had a genuine, acceptable alternative (refusing and returning to his old job) and chose to do the firing to keep his position, so it was his own choice, even though he disagreed with it."
+ },
+ {
+  "case": "A, a warehouse worker, drove the forklift into the loading bay wall when a coworker's prank caused the engine to surge. He had been paying attention and had both hands on the controls.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe crash was caused by the prank-induced engine surge, not by A's choice, even though he was attentive and in control as far as he could be."
+ },
+ {
+  "case": "A repeated a false sales figure to clients because the company's training taught him to say it, and he believed it was true. He had never been told otherwise and had checked the sheet he was given.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tNo one forced A; he chose to repeat the figure himself, and his honest mistake about its truth bears on his blame, not on whether he acted freely."
+ },
+ {
+  "case": "A sobs while signing the papers to sell her childhood home, but she is selling it because she has accepted a job abroad that she badly wanted, and nobody urged her to sell.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHer sadness doesn't undermine the choice; she sold to pursue a job she wanted, with no one pressuring her, so it was her own free decision."
+ },
+ {
+  "case": "At an airport, A grumbles that the price is robbery but buys a coffee anyway, though a cheaper caf\u00e9 opens just outside the terminal in twenty minutes and A simply did not want to wait.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA had a real alternative (wait twenty minutes for the cheaper caf\u00e9) and chose to pay the high price for convenience; grumbling about a price is not coercion."
+ },
+ {
+  "case": "A car salesman tells A the offer ends today and A must sign now, and A signs, but A had already settled on that exact car after weeks of research and laughed at the pitch.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA had already decided on that car through independent research and was unmoved by the pressure tactic, so the signing reflected A's own choice."
+ },
+ {
+  "case": "At a noisy party after several drinks, A promises to lend a friend a large sum, and the next morning, fully sober, A reads over the friend's plan and transfers the money.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe transfer was made the next morning while A was fully sober and had read the plan, so whatever the drunken promise was worth, the act of lending was A's own free choice."
+ },
+ {
+  "case": "A buys every fund his financial advisor recommends without changing a thing, having hired the advisor himself, listened to the reasons, and agreed with them.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA chose the advisor, weighed the reasons, and agreed with them, so following the recommendations was his own reasoned decision rather than something forced on him."
+ },
+ {
+  "case": "A is a recovering compulsive shopper who buys an expensive sofa, after measuring the room, comparing prices for a month, and talking it over with her husband.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tHer careful measuring, month of price comparison, and discussion with her husband show a deliberate, reflective decision rather than a compulsive one, so she chose freely despite her history."
+ },
+ {
+  "case": "A's cousin spends an evening guilt-tripping A to lend money for a caf\u00e9, and A lends it, later explaining that the guilt-trip did not move A at all but the numbers in the business plan did.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA lent the money because A judged the business plan sound, not because of the guilt-trip, so the choice was A's own."
+ },
+ {
+  "case": "A signs a loan agreement at the bank, calm and smiling, because a man waiting outside with A's child has told A to smile and sign.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA signed under duress, with the child's safety threatened, so the calm, smiling signature was coerced rather than freely chosen."
+ },
+ {
+  "case": "A sells his shop to a rival at a fair market price with a friendly handshake, after the rival told him privately that the shop would burn down if he refused.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA sold under a threat of arson, so the sale was coerced, even though the price was fair and the handshake friendly."
+ },
+ {
+  "case": "A salesman slips a drug into A's drink during a presentation, and A cheerfully agrees to buy a costly timeshare.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's agreement came from a drug covertly given to manipulate them, so it wasn't A's own free choice even though A was cheerful about it."
+ },
+ {
+  "case": "A tells her grandson \"of course\" and lends him her savings, after he has said she will never see her great-grandchildren again if she does not.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tShe lent the money under emotional coercion, the threat of being cut off from her great-grandchildren, so her \"of course\" reflects pressure rather than a free choice."
+ },
+ {
+  "case": "A orders an expensive watch online and seems alert to her flatmate, but she was in a confused state from very low blood sugar and later remembers nothing of it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "No\tA was in a hypoglycemic confusional state and later remembered nothing, so the purchase wasn't a product of her own free choice, even though she seemed alert to her flatmate."
+ },
+ {
+  "case": "A's landlord says A must buy his old furniture at a high price or be thrown out that night in midwinter, and A pays and thanks him.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA paid under a coercive threat of being thrown out into the midwinter cold, so the choice was forced, not free, despite the thanks."
+ },
+ {
+  "case": "Every week A, a shopkeeper, hands a local gang member cartons of cigarettes without charge and calls it a favor, because the gang smashes the windows of shops that do not.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "No\tA hands over the cigarettes under a standing threat of having the shop's windows smashed, which is coercion, so calling it a \"favor\" doesn't make it a free choice."
+ },
+ {
+  "case": "A was queuing at a cash machine in the street when a stranger stepped close behind and pressed a knife against his back under a coat, telling him to withdraw money and smile. A smiled at passers-by, withdrew \u00a3300 and handed it over without anyone noticing anything wrong.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA acted under duress, with a knife at his back, so his compliance was coerced rather than freely chosen."
+ },
+ {
+  "case": "A has a condition that sometimes makes her body jerk without warning. While chatting to a stranger on the pavement, her arm shot out and knocked the coffee from his hand, and it looked exactly like a deliberate slap.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe jerk was an involuntary movement caused by her condition, not something she chose to do, however much it looked like a deliberate slap."
+ },
+ {
+  "case": "A, a retired man, sleepwalks. One night he got up, unlatched the neighbour's gate with his eyes open, and sat on their lawn, answering \"Fine, thanks\" in a calm voice when the neighbour greeted him.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tHe was sleepwalking, so despite his open eyes and calm reply he wasn't consciously choosing his actions."
+ },
+ {
+  "case": "At a street party, a stranger slipped a strong sedative into A's drink. A became relaxed and agreeable, and when the stranger asked for his house keys \"to borrow\", A smiled and handed them over.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA handed over the keys only because a stranger had covertly drugged him into compliance, so the choice was not genuinely his own."
+ },
+ {
+  "case": "A signed and posted a polite letter withdrawing his complaint about a neighbour's building work. A man sent by that neighbour had sat in A's kitchen the night before and calmly said it would be a shame if something happened to A's children.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA withdrew the complaint under a veiled threat to his children, which is coercion, so it was not his own free choice in the ordinary sense."
+ },
+ {
+  "case": "A has a tic disorder that makes him blurt out insults without any intention. Walking down the street, he called a passing stranger an offensive name, though he had never met her and was mortified.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's outburst was an involuntary tic he neither intended nor wanted, so it wasn't his free choice."
+ },
+ {
+  "case": "At a crowded street parade, a sudden surge pushed the whole crowd forward. A was carried several metres, couldn't stop, and crashed into a stranger's market stall, tipping it over.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was physically carried by the crowd surge and couldn't stop, so the crash was forced on A rather than chosen."
+ },
+ {
+  "case": "A smoker with a strong craving crossed the street to a kiosk and bought a pack of cigarettes. He had been trying to quit, and the kiosk was not on his way home.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tIn the ordinary sense he chose freely: nobody forced him, and he deliberately went out of his way to buy the pack, even though the craving made resisting hard and the choice went against his wish to quit."
+ },
+ {
+  "case": "A deliveryman's employer told him he would lose a day's pay if parcels came back undelivered. Nobody was in at number 12, so A decided to leave the parcel with the neighbour at number 14.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe pay threat pushed him to avoid bringing the parcel back, but choosing to leave it with the neighbour was his own reasonable decision, not something forced on him."
+ },
+ {
+  "case": "A knew that several drinks made him quarrelsome, and he drank six at a street party anyway. Drunk, he saw a stranger who had laughed at him earlier and deliberately shoved him into a hedge.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA chose to drink knowing the effect, and the shove was deliberate, so intoxication he brought on himself doesn't make the act unfree in the ordinary sense."
+ },
+ {
+  "case": "A charity collector in the street told A that \"nearly all\" donations went to the cause, which was an exaggeration. A liked the collector's manner and happily gave \u00a320.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA chose to give, happily and for their own reasons (liking the collector's manner), and the mild exaggeration didn't coerce them or appear to drive the decision."
+ },
+ {
+  "case": "A stranger shouted in A's face to get out of the way on the pavement, with no weapon and no one else nearby. Annoyed but unafraid, A shrugged and stepped onto the grass, though he could have stood his ground.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA was unafraid, faced no real threat, and could have stood his ground, so stepping aside was his own choice rather than something forced on him."
+ },
+ {
+  "case": "At a residents' meeting in the street, A publicly apologised to a neighbour about a fence dispute. A still thought he was in the right, but his wife had asked him to, and he decided keeping the peace mattered more.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA weighed his wife's request against his own view and decided for himself that keeping the peace mattered more, so the apology was his own choice, made without coercion."
+ },
+ {
+  "case": "A's neighbour said he would stop speaking to A and stop collecting his post unless A trimmed the hedge overhanging the path. A disliked the demand but got out the shears that afternoon and trimmed it.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tThe neighbour's threat was only to withdraw favours he had no duty to provide, so A, though reluctant, chose freely to trim the hedge rather than being coerced."
+ },
+ {
+  "case": "A's coach yelled at A to stay in the game, but A walked off the field because A had decided A was done playing for the season.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA walked off because of A's own decision, defying the coach's pressure rather than being forced by it."
+ },
+ {
+  "case": "A picked the red pawn at the start of a board game because B, A's older brother, had told A that A would be beaten up after dinner if A picked any other colour.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA picked red only because B threatened to beat A up otherwise, so the choice was coerced rather than free."
+ },
+ {
+  "case": "A's parents begged A for weeks to stay on the swim team, but A thought it over alone and quit anyway.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberated independently and acted against pressure rather than under coercion, so quitting was A's own free choice."
+ },
+ {
+  "case": "A raised a hand to volunteer for the class debate only because B, a classmate, was twisting A's wrist under the desk until A did.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA raised the hand only because B was physically hurting A until A did, so it was coerced rather than A's own free choice."
+ },
+ {
+  "case": "A was worried about losing a scholarship and studied all weekend for the maths exam instead of going to a friend's party, even though no one told A to.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA chose to study on their own initiative, weighing the scholarship worry against the party, and acting from one's own motives and fears is still free choice."
+ },
+ {
+  "case": "A threw the chess match to B after B said A's little sister would be hurt on the way home from school if A won.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tA threw the match under coercion, a threat to harm A's sister, so it was not A's own free choice in the ordinary sense, even though A technically chose it."
+ },
+ {
+  "case": "A's teacher strongly urged A to rewrite the essay, and A weighed it up and decided to hand it in unchanged.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA considered the teacher's urging and made their own decision against it, so the choice was A's own and freely made."
+ },
+ {
+  "case": "A signed up for the school play because a teacher secretly gave A a drug that left A unable to refuse anything A was asked.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was drugged into being unable to refuse, so signing up wasn't A's own free choice."
+ },
+ {
+  "case": "A ran the final lap even though A's ankle hurt badly and the coach had said A could stop, because A wanted to finish the race.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA was explicitly allowed to stop and chose to keep running out of A's own desire to finish, so the pain made it hard but did not force the choice."
+ },
+ {
+  "case": "A handed over the team's trophy money to B, a stranger in the locker room, because B was holding a knife.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA handed over the money under duress, coerced by the threat of B's knife, so it wasn't a free choice in the ordinary sense."
+ },
+ {
+  "case": "A's whole class agreed to skip the field trip, and A went on it alone because A wanted to see the museum.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA acted on A's own desire to see the museum, going against what everyone else chose, with nothing forcing A's hand."
+ },
+ {
+  "case": "A conceded the tennis point while sleepwalking during an overnight tournament camp, saying \"your point\" to B without being awake.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was asleep, so the concession was not a conscious choice A made."
+ },
+ {
+  "case": "A agreed to referee the younger children's football game after a long talk with the principal, who explained the school was short of help but said A could say no.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA was persuaded but explicitly told they could say no, so agreeing was A's own free choice."
+ },
+ {
+  "case": "A wrote a classmate's homework for B because B had threatened to post A's private diary online that night if A did not.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tA acted under coercion, writing the homework only because B threatened to post A's private diary online, so the choice was not freely made."
+ },
+ {
+  "case": "A's friend B sobbed and begged for an hour to be told that A would lie to B's parents about where B had been that night. A finally said yes, though A knew B could do nothing to A if A refused and would stay a friend either way. A told the lie the next morning.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's begging put emotional pressure on A, but A knew refusing carried no threat or loss, so agreeing and then lying the next morning was A's own choice."
+ },
+ {
+  "case": "A promised B, who was dying, to scatter B's ashes on a mountain B loved. B's family have since moved abroad and no one would ever learn whether A went, but A took a week off work, climbed the mountain, and scattered them.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tNo one compelled or would even check on A, so A kept the promise by A's own choice, moved by loyalty rather than coercion."
+ },
+ {
+  "case": "A was furious after learning B had spread a rumor about A, and A's hands were shaking as A typed. A waited a full day, reread it several times, then posted B's old embarrassing secret to the group chat.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA waited a full day and reread the post several times before posting it, so it was a deliberate choice rather than a reaction in the heat of anger."
+ },
+ {
+  "case": "A told B in a text, \"I had no choice, I'm sorry,\" when canceling a promised trip to help B move. In fact A had been offered a weekend of paid overtime, thought it over, and decided the money mattered more.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberated over the overtime offer and chose the money over the promise, so despite saying \"I had no choice,\" A acted of A's own free choice."
+ },
+ {
+  "case": "A's friend B confided that B had failed out of college and asked A to tell no one. A has always been known for blurting out other people's news, and says \"I just can't help it.\" That evening A weighed whether to tell A's sister, decided it would be fun, and told her.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberated that evening, weighed the option, and chose to tell because it would be fun, so despite the \"can't help it\" excuse, the act came from A's own considered choice."
+ },
+ {
+  "case": "A handed B's private diary to B's parents after they asked politely and said they were worried B was in danger. A hated doing it and cried afterward, but A thought it over for a night and decided it was right. No one pressured A or knew A had the diary.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberated overnight without any pressure and chose to hand over the diary despite hating it, so reluctance aside, it was A's own free choice."
+ },
+ {
+  "case": "A, wincing from a toothache, was given nitrous oxide at the dentist and began chatting happily. While giggling and drowsy, A told the hygienist the secret B had trusted A with, which A had never mentioned to anyone.",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tA disclosed the secret under the disinhibiting effect of nitrous oxide, which impaired A's judgment, so it wasn't a fully free choice even though no one forced A to speak."
+ },
+ {
+  "case": "A meant to send B's confession only to B's therapist-friend, but tapped the wrong chat on the phone and sent it to a group of twenty coworkers. A saw the mistake a second later and was horrified.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tA freely chose to send the message, but sending it to the coworkers' group was an accidental mis-tap that A never chose and immediately regretted."
+ },
+ {
+  "case": "A kept B's secret for years and everyone praised A's loyalty. In fact B had threatened to show A's family a damaging video of A if A ever spoke, and A kept quiet only out of fear of that.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA stayed silent only because B was blackmailing A with the video, so the silence was coerced, not freely chosen loyalty."
+ },
+ {
+  "case": "A cheerfully told the police that B had been at A's house all evening. B's older brother, who has beaten people before, had stood close to A the night before and said that A would be hurt if A said anything else.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA spoke under a credible threat of violence from someone known to beat people, so acting cheerfully doesn't make the statement freely chosen."
+ },
+ {
+  "case": "A, groggy after surgery and still on strong painkillers, told B on the phone, \"Sure, I'll take your dog for the whole summer.\" A has no memory of the call and found out about the promise from B's text a few days later.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was heavily drugged and doesn't even remember the call, so the promise didn't come from a clear-headed, genuine choice even though no one pressured A."
+ },
+ {
+  "case": "A wrote B a long, warm apology letter in A's own handwriting and signed it. A's partner, who controls A's money and had already smashed A's phone once, sat beside A and dictated every sentence, and A knew the beating that followed would be worse if A refused.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA wrote the letter under dictation and the threat of a worse beating from a controlling, violent partner, so it was coerced and not A's free choice."
+ },
+ {
+  "case": "A told B's secret to a coworker after the coworker said that all the others already knew and A might as well confirm it. That was not true, but A believed it, shrugged, and said that yes, it was true.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA was deceived about whether others knew, but no one forced A; A chose to confirm the secret, so the act was free even if A was misled."
+ },
+ {
+  "case": "A agreed to hide a bag for B, who is A's friend, after B calmly said that A's boss would hear about A's old conviction unless A helped. A took the bag home and said afterward that it was just a favor between friends.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA hid the bag because B threatened to expose A's conviction to A's boss, which is coercion, so calling it a favor afterward doesn't make the choice free."
+ },
+ {
+  "case": "A, a family court judge, wept as she signed an order removing a child from his mother, after a sleepless night of hating the decision; no one had pressured her, and the law left the ruling entirely to her.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tNo one pressured her and the decision was entirely hers, so hating it doesn't make it unfree; she chose it despite her feelings."
+ },
+ {
+  "case": "A, a passport officer, calmly stamped a visa for a smiling traveller and wished him a good trip; that morning the traveller's associates had told A that her daughter would be hurt if the visa was refused.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA stamped the visa under a threat that her daughter would be hurt, so it was coerced, not her own free choice, however calm she appeared."
+ },
+ {
+  "case": "A, a police sergeant, resigned the day his chief told him he would otherwise be moved to night shifts; he kept his pension either way and had other jobs he could take.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tNight shifts are an unwelcome but modest alternative, and since he kept his pension and had other jobs open to him, he wasn't coerced; he chose to resign over an option he disliked."
+ },
+ {
+  "case": "A, a junior city clerk, handed a cheque from her salary to the mayor's re-election fund with a polite note; her supervisor had told the staff that anyone who didn't give would lose their job before the month was out.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tShe gave under a threat of losing her job, so the donation was coerced rather than her own free choice, polite note or not."
+ },
+ {
+  "case": "A, a surgeon, was paged at 3 a.m. and operated because her contract required on-call duty; she had applied for that post knowing about the on-call rule and could have taken a daytime post at the same hospital.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA knowingly chose a post with on-call duty when a daytime post was open to her, so operating at 3 a.m. flowed from her own free choice even though the contract required it."
+ },
+ {
+  "case": "A, a police constable, signed his name to a glowing written tribute to his chief; the chief had told him privately that he would otherwise be charged with a theft he did not commit.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA signed under coercion, threatened with a false theft charge, so it was not of his own free choice."
+ },
+ {
+  "case": "A, a police officer, took the stand against his partner only after being served a subpoena; weeks earlier A had gone to the prosecutor offering to testify and had asked for the subpoena so colleagues would think he had been forced.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA volunteered to testify before any subpoena existed and requested the subpoena himself as cover, so the compulsion was only for appearances."
+ },
+ {
+  "case": "A, a surgeon in the middle of an operation, made a sudden cut that severed an artery; an undiagnosed seizure had jerked her hand at that moment.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe cut was caused by an involuntary seizure jerking her hand, not by any choice she made."
+ },
+ {
+  "case": "A, a mayor, vetoed the city budget after every one of her advisers urged her to; she had the power to sign it, and nothing would have happened to her if she had.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe had a real alternative (signing) with no penalty attached, and following her advisers' unanimous urging is persuasion, not coercion, so the veto was her own free choice."
+ },
+ {
+  "case": "A, a police recruit, put his name down for a dangerous border posting along with the rest of his unit; their commander had announced that anyone who did not volunteer would lose their pension.",
+  "judges": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "why": "no\tHe volunteered only because the commander threatened to take away the pension of anyone who didn't, so the choice was coerced rather than freely made."
+ },
+ {
+  "case": "A, a nurse, signed up to work Christmas Day only because her manager offered triple pay; she was comfortably off and could just as easily have stayed home.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe accepted an attractive incentive with no pressure or need, so working Christmas was genuinely her own free choice."
+ },
+ {
+  "case": "A, a suspect held at a police station, signed a confession after thirty hours without sleep; the interrogators had told him he could not rest or leave until he signed.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSigning after thirty sleepless hours under a threat that he couldn't rest or leave until he did is coerced, not a free choice."
+ },
+ {
+  "case": "A, a doctor, began prescribing a new drug a week after a drug company bought her an expensive dinner; she had read the trial results herself and judged that the drug was better than the old one.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tShe chose to prescribe the drug based on her own reading of the trial evidence, and while the dinner may have exerted some influence, nothing compelled or coerced her decision."
+ },
+ {
+  "case": "A, a clinic doctor, nodded and wrote a patient a prescription for strong painkillers; earlier in the visit the patient had shown A a gun in his bag and said he would use it if she refused.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA wrote the prescription under a direct threat of being shot, so she acted under coercion and not by her own free choice."
+ },
+ {
+  "case": "At the annual meeting A stood up, smiled, and warmly praised the club treasurer for his years of honest work. The week before, the treasurer had told A he would send A's old private messages to A's employer unless A gave that speech.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA gave the speech under blackmail, coerced by the treasurer's threat to expose A's private messages, so it was not A's own free choice."
+ },
+ {
+  "case": "A signed the club's open letter condemning B, in neat handwriting and first in line. The club leaders had told A that A's elderly mother would lose her room in the member-run care home if A did not sign.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA signed under a coercive threat to A's elderly mother's housing, so the signing was not a free choice even though A did it neatly and promptly."
+ },
+ {
+  "case": "A has gone to the Thursday support group every week for three years and always arrives early to set out the chairs. A has never wanted to be there, but a court order sends A to jail if A misses sessions.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tA attends only because a court order threatens jail and has never wanted to be there, so the attendance is coerced, though setting out the chairs early does look like A's own choice."
+ },
+ {
+  "case": "During choir rehearsal A knocked B off the back of the risers. A singer in the row behind had just shoved A hard between the shoulder blades, and A fell into B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was shoved from behind and fell into B, so knocking B off was not A's choice."
+ },
+ {
+  "case": "A told the committee that B had stolen the club's cash and described it in calm, steady detail. Detectives had questioned A for twenty hours without sleep and said A could go home only once A named someone.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA named B only after twenty sleepless hours of questioning with release made conditional on naming someone, which is coercion, and the calm delivery doesn't make the choice free."
+ },
+ {
+  "case": "A raised a hand, slowly and after a long pause, to vote B out of the residents' association. A man standing in the doorway had told A that A's family would be hurt if the vote went any other way.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA voted under a threat of harm to A's family, which is coercion, so the vote was not A's free choice."
+ },
+ {
+  "case": "At an overnight club retreat A said aloud, in a clear voice, that B had lied about her qualifications. A was asleep at the time and remembers nothing of it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was asleep when speaking, so the utterance was not a conscious choice and not done freely."
+ },
+ {
+  "case": "A sings in the church choir, as did A's parents and grandparents, and the whole family takes it for granted that A will. A's parents have said they would not mind if A quit, and A loves singing.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA loves singing and faces no real pressure, since the parents would accept quitting, so family expectation doesn't undermine that A sings by A's own free choice."
+ },
+ {
+  "case": "A told the book club that B had plagiarized parts of her memoir, after a rival author paid A two hundred dollars to say so. The claim was true.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tBeing paid is an incentive, not coercion; A chose to accept the money and make the claim."
+ },
+ {
+  "case": "A told the quiz league that B had cheated, and A believed it completely. The league captain, a trusted friend, had shown A scorecards that he had forged himself.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tA chose to report B without coercion, acting on beliefs A genuinely held; being deceived made the belief false, not the choice unfree."
+ },
+ {
+  "case": "A joined the village volunteer fire brigade after the mayor came to A's door and asked three times. A was the only candidate, and A has turned down the mayor's other requests before.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tPersistent asking is pressure but not coercion, and A has refused the mayor before, so A could have said no and chose to join."
+ },
+ {
+  "case": "A voted with all fifteen other members to expel B from the sailing club. A had made up A's mind before the meeting, and nobody had spoken to A about it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA decided independently beforehand with no one pressuring or persuading A, so the vote was A's own free choice even though the outcome would have been the same without it."
+ },
+ {
+  "case": "A has gone to the Tuesday gym club meeting every week for ten years without ever deciding to go. It is simply what A does on Tuesdays, and nothing would have happened had A stayed home.",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes\tHabit isn't coercion: nothing forced A to go, A could have stayed home without consequence, and the routine is A's own, so A went freely even without a fresh decision each week."
+ },
+ {
+  "case": "After many sleepless nights of weighing it up, A told the neighborhood watch that A's own brother was the one scratching cars. A knew the brother would be shunned by the group and A's family would be furious.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deliberated at length and chose to report despite foreseeing costly consequences, with no coercion, so the act was A's own free choice."
+ }
+]

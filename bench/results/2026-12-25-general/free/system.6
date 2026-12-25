@@ -1,0 +1,36 @@
+# changed: An act is the agent's own because it comes from the agent's own decision, not from the agent's wanting it, so the basic term "wants" gives way to "decided", which holds even when the agent dreaded the act. This mends the reluctant-duty cases (Mark visiting his dying uncle, and also Ann at the dentist, Maria and her dog, the father getting up at 3 a.m.), where the agent acts against his wishes on his own judgment and the system said "not free". The cost is that an act done on impulse, which the agent would not sincerely call a decision, now does not count as owned and so is not free, even with no threat and no trick; and a compulsion the agent decides to give in to (Gus) still counts as free.
+# changed: A threat takes away freedom only when it made the difference, that is, when the agent would not have done the act without it, and then whoever the threatened harm would fall on. This mends the threats against someone else (Ken and his daughter, the landlord and the son) and the threats that changed nothing (Sam, Cara, Ravi, Finn, Raj), all of which the system got wrong. It costs a new basic term, a counterfactual about what the agent would have done without the threat, which is harder to settle than whether a threat was made.
+# changed: A threat coerces only when the threatener had no lawful right to back that demand with that consequence, so a demand backed by a consequence he is entitled to impose is a hard offer and not coercion. This is kept as its own basic term, lawful, joined to threat in D2 and not hidden inside threat. This mends the lawful-pressure cases (the husband moving out, Dev's wife, the sergeant's night shifts, the deliveryman's lost pay, Raj's lawsuit), which the system called unfree. Blackmail still counts as coercion, because the landlord may lawfully report the theft but may not lawfully demand a lease in exchange for silence; this is how this idea and the previous one live together. The cost is that coercion now follows the law, so a wrongful demand the law happens to permit counts as a hard offer, and an unjust law makes pressure legitimate.
+# changed: Being secretly tricked or drugged into an act takes the act from you only if you would object once you learned of it, so a deception you would welcome afterwards leaves the act your own. This mends the benign-deception cases (Lena's surprise party and Maya's restaurant), which the system called unfree. The cost is that ownership now depends on how the doer would react on learning the truth, so someone manipulated thoroughly enough to approve of the manipulation counts as acting on their own.
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	decided(x,y)	x, asked sincerely at the time, would say they themselves decided to do y, whether or not they wanted to do it
+atom	threat(w,y)	person w told the doer of act y that someone would be harmed unless y was done
+atom	lawful(w,y)	person w had a lawful right to back the demand that y be done with the harm w named
+atom	because(w,y)	the doer of act y would not have done y had w not made the threat
+atom	induced(w,y)	person w brought the doer of act y to do it by deliberately leading them to believe something false or by giving them a drug, without the doer knowing it
+atom	objects(x,y)	x, on learning how they were brought to do y, would object to having been brought to it that way
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	open(x,y)	x did y while able to do otherwise
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (threat(w,y) & !lawful(w,y) & because(w,y))))
+atom	coerced(x,y)	x did y because of someone's unlawful threat, against x or against anyone else
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & decided(x,y) & !(some w: induced(w,y) & objects(x,y))))
+atom	owned(x,y)	x did y on x's own decision, and no one secretly produced that decision in a way x would object to, so the act is x's own even if x did not want it
+D4	-	all x: all y: (free(x,y) <-> (owned(x,y) & !coerced(x,y)))
+atom	free(x,y)	x chose y freely: it was x's own and no one forced it, whether or not x could have done otherwise
+P1	-	all w: all y: (threat(w,y) -> some z: alt(y,z))
+# why P1: a threat works only by making the refusal costly, so refusing must still be possible; someone who thinks coercion removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> decided(x,y))
+# why P2: the victim who hands over the wallet at gunpoint does decide, given the gun, to hand it over; someone who thinks the coerced make no decision at all, but are simply moved, would deny it.
+P3	-	some x: some y: (coerced(x,y) & !some w: induced(w,y))
+# why P3: coercion without trickery happens in the world, as in the open holdup; only someone who denies that any plain threat ever moves anyone would deny it.
+# title: Coercion leaves the will and the alternatives intact
+
+Ideas left out, and why:
+- The idea that an act is one's own through decision rather than inclination is the same idea as the first "# changed" line, and the system already has it.
+- The idea that another person can make the wanting itself, by deceit or drugging, is already in the system through `induced` in D3.
+- The idea that trickery lies in deliberately producing a false belief or in intended concealment, not in saying something false, is already in the system. `induced` already reads "deliberately leading them to believe something false", which covers Carl's misleading truth and leaves out Joe's honest mistake.
+- The idea that an interference counts only if it made the difference is, at bottom, the same idea as "done because of the threat", and it is brought in as `because`. Its extension to locks adds nothing, because D4 already does not require alternatives.
+- The idea that freedom depends on where the act came from, not on alternatives, is already the system's D4.
+
+Mended for the checker: the basic term `threat` now says one plain thing, that someone would be harmed unless the act was done. "Whoever the harm falls on" is now that single word "someone", not a list. The lawful-right condition has its own basic term, `lawful`, which D2 joins to `threat` in the open.

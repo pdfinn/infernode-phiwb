@@ -1,0 +1,15 @@
+<$ROOT/mkconfig
+
+# the workbench as a Veltro tool: philns binds this directory over
+# /dis/veltro/tools, where tools9p(8) finds it beside its manifest
+TARG=\
+	phil.dis\
+
+SYSMODULES=\
+	draw.m\
+	sh.m\
+	sys.m\
+
+DISBIN=../../dis/veltro/tools
+
+<$ROOT/mkfiles/mkdis

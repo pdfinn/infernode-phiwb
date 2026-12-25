@@ -1,0 +1,1135 @@
+[
+ {
+  "case": "A borrowed B's car for the afternoon without asking, while B was away, and returned it with a dent in the door that A said nothing about.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, a shop owner, refused to sell B a cake for B's wedding because B was marrying someone of the same sex.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A read B's private diary, which B had left open on the kitchen table, and told B's friends what was written in it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A promised to drive B to the airport at dawn, then overslept on purpose because A didn't feel like getting up, and B missed the flight.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, B's manager, gave B a poor performance review that honestly reflected B's many missed deadlines that year.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A opened a bakery across the street from B's bakery, charged lower prices, and won most of B's customers, so B's shop closed.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A broke off a two-year engagement with B a month before the wedding, telling B honestly that A no longer loved B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A, a surgeon, amputated B's leg without B's consent while B was unconscious after a car crash, because the leg was crushed and B would otherwise have died.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A pushed B hard to the ground on a busy sidewalk, bruising B's arm, to get B out of the path of a car that had jumped the curb.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A told B's employer, truthfully and when asked for a reference, that B had been fired from A's company for stealing money from the till.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A, who lent B money, politely asked B to repay it on the agreed date, though B was short of cash that month and had to cancel a holiday.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A, B's sister, voted against B in a town council election because A thought the other candidate had better plans.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A secretly put a tracking app on B's phone to keep watch on where B went, though B was an adult and had never agreed to it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, a teacher, gave B's essay a failing grade without reading it because A disliked B, even though the essay was good.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A borrowed her neighbor B's lawn mower for the afternoon and returned it that evening with a full tank of gas and the blades sharpened. B had said she could use it whenever she liked.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A told B's boss that B had been padding her expense reports, which A had no evidence of, and B was demoted the next month.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A took the last parking spot at the grocery store a few seconds before B's car reached it, though B had been signaling for it.",
+  "judges": [
+   "no",
+   "no",
+   "yes"
+  ]
+ },
+ {
+  "case": "A promised B she would repay the $500 loan by March, then spent the money on a vacation and never repaid it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A read B's private diary left on the coffee table while B was out of the room, then told B's sister what it said about B's health.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A, a referee, called B's goal offside after seeing the assistant referee's flag, and replays later showed B had been onside.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A fired B after B was caught stealing from the register on camera, following the company's written disciplinary procedure.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A beat B in a fair chess tournament final, and B lost the title and the prize money.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A sold B a used car and mentioned the transmission had been replaced, which was true, and B drove it happily for years.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A accidentally knocked B's phone off a caf\u00e9 table, cracking the screen, and then walked away without saying anything or offering to pay.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A told B the surprise party was canceled so B wouldn't be at home, then threw B the party that evening as planned.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A declined B's request to cosign a mortgage, explaining that A couldn't afford the risk.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "case": "A copied B's original short story and submitted it under A's own name to a magazine, which published it and paid A.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A sold B a used laptop and knew the battery was failing and about to die, but said nothing when B asked if it was in good shape and paid full price.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "case": "A department head, Priya, took credit in a leadership meeting for a report that her analyst Ben had written alone over several weeks. She presented it as her own work, and Ben's name was never mentioned, and he later missed out on a promotion that went to someone else.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPriya (A) wronged Ben (B) by presenting the report he wrote alone as her own work, which took credit he had earned, whether or not it caused him to miss the promotion."
+ },
+ {
+  "case": "Mina confided to Yusuf that she had cheated on a test years ago and asked him never to repeat it. Yusuf, angry after a fight, posted the story in a group chat of their classmates.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Yusuf and B as Mina, Yusuf wronged her by breaking her explicit request for confidence and exposing her secret to their classmates out of anger."
+ },
+ {
+  "case": "A, B's stepfather, told B's school friends a false story that B wet the bed, to make them laugh at dinner.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA told B's friends a humiliating falsehood about B to make them laugh at B, which is a wrong of defamation and humiliation, made worse by A's caretaking role as stepfather."
+ },
+ {
+  "case": "A, who sells sandwiches, quietly began using cheaper meat while keeping the sign that said the sandwiches were made with premium beef, and B bought one every day.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA deceived B by keeping a false \"premium beef\" sign, so B kept paying for something A knew B wasn't getting."
+ },
+ {
+  "case": "A shift supervisor named Luis read through his employee Mara's private messages on the company laptop she used, after she was out sick, because he suspected she was job hunting. He found nothing, told no one what he had seen, and she never learned of it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tLuis invaded Mara's privacy by reading her private messages without good reason. That wrongs her even though it was a company laptop, he found nothing, and she never found out."
+ },
+ {
+  "case": "Tom told Eli he had failed a licensing exam and asked him not to tell anyone. Eli told his own wife in private that night, and she never repeated it to anyone.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Eli and B as Tom, Eli broke Tom's explicit request for confidentiality by telling his wife, and that breach of trust wrongs Tom even though the secret spread no further and caused no harm."
+ },
+ {
+  "case": "A promised to partner B for the school science fair, then quietly signed up with someone else the day before the deadline, leaving B with no partner and no time to find one.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA broke a promise to B without warning, at a time that left B no way to recover, which is a clear wrong against B."
+ },
+ {
+  "case": "Maya told Dana in confidence that she was applying to leave the company, and Dana promised to keep it quiet. The next day Dana mentioned it to their manager to get ahead of a staffing problem, and Maya was passed over for a promotion.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Dana and B as Maya, Dana broke an explicit promise of confidence and Maya was harmed by losing the promotion, so Dana wronged her."
+ },
+ {
+  "case": "A, a goalkeeper, deliberately stamped on B's ankle after the whistle had blown, leaving B unable to walk for a week.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDeliberately stamping on someone's ankle after play has stopped is an intentional injury outside anything B agreed to by playing, so A wronged B."
+ },
+ {
+  "case": "B, A's elderly neighbor, offered to sell A an antique clock for fifty dollars; A knew it was worth several thousand, B did not, and A bought it without saying anything.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly exploited an elderly neighbor's ignorance to take something worth thousands for fifty dollars, which is taking unfair advantage even if no lie was told."
+ },
+ {
+  "case": "A manager, Dana, told her warehouse team on Monday that the Friday overtime shift would be paid at time and a half, and several workers rearranged their weekend plans to cover it. When payday came, Dana had the payroll office pay the overtime at regular rate to save her department's budget, and she told no one beforehand.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDana (A) wronged the workers (B) by breaking her promise of time-and-a-half pay after they relied on it to cover the shift, and she did it secretly for her own department's benefit."
+ },
+ {
+  "case": "A told the book club that B had been skipping meetings because B was home caring for a sick parent, which B had asked A to keep private. Several members then brought B casseroles and asked about the parent.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA broke B's explicit request for confidentiality by sharing private family information, which wronged B even though the members' response was kind."
+ },
+ {
+  "case": "A promised B, A's elderly father, to visit every Sunday, then stopped coming for three months without explanation, though A was not busy.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA broke a promise to an elderly parent without excuse or explanation, which wrongs B by disappointing the reliance and expectation the promise created."
+ },
+ {
+  "case": "A, a hospital nurse, gave B a double dose of a blood thinner because A misread the chart while hurrying, and B suffered internal bleeding that required surgery.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA negligently harmed B by carelessly misreading the chart, and causing serious injury through a lapse in the care a nurse owes a patient wrongs that patient even without intent."
+ },
+ {
+  "case": "A told the other players in the class that B still wet the bed, which B had told A in confidence.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA betrayed B's confidence by revealing an embarrassing private matter to classmates, which humiliates B and breaks trust."
+ },
+ {
+  "case": "A, married to B, spent most of the couple's joint savings on a car without mentioning it to B, though they had agreed to decide large purchases together.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA broke an explicit agreement with B and unilaterally spent most of their shared savings without telling B, which wrongs B."
+ },
+ {
+  "case": "A, a passport office manager, approved the applications of everyone in line except B, who had all the same documents, telling coworkers it was because of B's foreign-sounding name.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA denied B a service B was fully qualified for solely because of B's foreign-sounding name, which is unjust discrimination that harmed B."
+ },
+ {
+  "case": "A lent B money and, when B was a day late repaying, told B's employer and friends that B was a cheat who never paid debts.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA falsely and maliciously branded B a habitual cheat over a single one-day delay, damaging B's reputation with employer and friends, which is defamatory and wrongs B."
+ },
+ {
+  "case": "A, a stranger on the street, shouted a slur at B as B walked home, in front of several passers-by.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPublicly shouting a slur at someone is a demeaning insult that disrespects and humiliates them, which wrongs them even if no lasting harm follows."
+ },
+ {
+  "case": "A copied B's homework answers without asking while B was out of the classroom and handed them in as A's own work.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA took and used B's work without permission and passed it off as A's own, which appropriates B's effort and exposes B to suspicion of cheating."
+ },
+ {
+  "case": "A posted in the neighborhood group chat that B's dog had bitten a child, though the dog had only barked and the child was never touched. Several neighbors then crossed the street when B walked by.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA spread a false and damaging claim about B's dog that hurt B's standing among neighbors, which wrongs B whether A lied deliberately or was careless with the truth."
+ },
+ {
+  "case": "A parked his van across the end of B's driveway while he unloaded furniture, and B, who needed to leave for a hospital appointment, had to wait forty minutes before A moved it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBlocking someone's driveway for forty minutes without permission obstructs their access to their own property, and A wronged B by doing it even if A didn't know about the hospital appointment."
+ },
+ {
+  "case": "A, B's husband, took a job in another city that B had encouraged him to accept, and B now sees him only on weekends.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB encouraged A to take the job, so A's accepting it with her support doesn't wrong her, even though they now see each other only on weekends."
+ },
+ {
+  "case": "A, a car dealer, told B a model was \"the best value on the market,\" which was A's honest opinion, and B bought it, later finding a rival model that B liked more for the same price.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA gave an honest opinion that amounts to ordinary sales puffery, and B simply preferring another car later doesn't mean A deceived or wronged B."
+ },
+ {
+  "case": "A, B's mother, refused to let fourteen-year-old B go to an unsupervised overnight party, and B missed an event all her friends attended.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA parent refusing to let a fourteen-year-old attend an unsupervised overnight party is a reasonable exercise of parental authority, and B's disappointment doesn't make it a wrong."
+ },
+ {
+  "case": "A told a new member that B, the club's president, had once been arrested at a protest, a fact B had publicly mentioned in B's own speeches and newsletter column.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB had already made the arrest public in B's own speeches and newsletter column, so A repeating it revealed nothing private and, as described, did B no wrong."
+ },
+ {
+  "case": "A read aloud at a club meeting an email B had sent to the whole membership list, quoting B's proposal to raise fees so the group could discuss it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB had already sent the email to the whole membership, so reading it aloud at a meeting for discussion exposed nothing private and fairly served B's own aim of having the proposal considered."
+ },
+ {
+  "case": "A told the chess club's treasurer that B had been taking money from the dues box, after A had watched B do it and seen B put it in a pocket. B had in fact been taking it for a personal debt.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA truthfully reported what A had directly witnessed to the person responsible for the club's money, so B was not wronged; B's reason for taking it doesn't make the report unjust."
+ },
+ {
+  "case": "Nadia told her friend Beth that she had been diagnosed with a serious illness and wanted no one at work to know. Beth, worried, called Nadia's mother, who already knew about the diagnosis, to ask how to help.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTaking A as Beth and B as Nadia, Beth did not wrong her: Nadia only asked that no one at work know, and Beth spoke to Nadia's mother, who already knew, to find out how to help."
+ },
+ {
+  "case": "A told B, A's brother, that A could not lend him money for his wedding because A was saving for a house, which was true.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA truthfully declined to lend his own money for a legitimate reason, and declining a loan is not a wrong."
+ },
+ {
+  "case": "A bumped into B hard on a crowded pavement because a cyclist had swerved at A, and B dropped her shopping bag, though nothing broke.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was forced into B by the cyclist's swerve, so A didn't act culpably and the minor harm is not a wrong A committed."
+ },
+ {
+  "case": "A shop owner, Beth, docked a worker named Yusuf one hour of pay because he arrived an hour late without explanation, as her written policy states for unexcused lateness. Yusuf had been told of the policy at hiring, but he thought it was harsh.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tBeth applied a disclosed, agreed-upon policy proportionately to an unexcused hour of lateness, so docking that hour's pay did not wrong Yusuf even if he found the policy harsh."
+ },
+ {
+  "case": "A tackled B hard but within the rules during a football match, and B fell awkwardly and broke a wrist.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA lawful tackle within the rules is a risk B consented to by playing, so the injury is unfortunate but not a wrong done by A."
+ },
+ {
+  "case": "A voted against admitting B to the golf club, saying openly at the meeting that A found B rude after B had snapped at A's guest at a previous event.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA voted honestly on a legitimate, openly stated ground based on B's own conduct, which is within A's rights as a member and doesn't wrong B."
+ },
+ {
+  "case": "Owen's friend Raj confided that he was struggling with debt, and Owen promised to keep it between them. Owen kept quiet even when mutual friends asked why Raj had canceled a trip.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tOwen (A) kept his promise of confidentiality to Raj (B), which honors rather than wrongs him."
+ },
+ {
+  "case": "A lent B two hundred dollars, and when B repaid it a month later, A accepted the money and said nothing more about it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAccepting repayment of a loan you made is simply receiving what you're owed, and saying nothing more about it wrongs no one."
+ },
+ {
+  "case": "A, a coach, left B out of the starting team because B had missed three practices without explanation.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tBenching a player for missing three practices without explanation is a reasonable, proportionate coaching decision, not a wrong done to B."
+ },
+ {
+  "case": "A ran past B in the last metre of the school race and took first place, after B had slowed down early thinking the race was won.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA simply kept running and won fairly; B's early slowing was B's own mistake, not something A did to B."
+ },
+ {
+  "case": "A, a police officer, stopped B on the highway for going 20 miles over the limit and wrote B a ticket, which B later paid.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA lawfully enforced a speed limit B actually broke, so B got the penalty B was due and was not wronged."
+ },
+ {
+  "case": "A shovelled the snow from the pavement in front of B's house as well as his own, and B, an elderly neighbour, came out to find it done.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tShovelling an elderly neighbour's pavement is a kindness that saves B effort and makes the path safer, so it does B no wrong."
+ },
+ {
+  "case": "A restaurant owner, Tom, let a cook named Raj go after Raj missed three scheduled shifts in a month without calling in, a rule written in the handbook Raj signed. Tom gave him two weeks' notice and his final pay on time.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTom fired Raj for breaking a rule Raj had agreed to in writing, and he gave proper notice and paid him on time, so he did nothing that wronged Raj."
+ },
+ {
+  "case": "A saw a wallet drop from B's coat pocket on the pavement, picked it up, and handed it to B a few steps later with everything still inside.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA returned B's dropped wallet intact, which helps B rather than wronging B."
+ },
+ {
+  "case": "A, B's classmate, refused to lend B lecture notes because A wanted to keep them for revision that week.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was entitled to keep their own notes for their own revision, so declining to lend them breaks no duty owed to B."
+ },
+ {
+  "case": "A, a social services official, removed B's children from B's home after receiving a detailed, credible report that B had beaten them, and a court later confirmed the removal.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA acted on a detailed, credible abuse report within official duty, and a court confirmed the removal, so A was justified and did not wrong B."
+ },
+ {
+  "case": "Ann runs a market stall. Ben and Carl each buy the same loaf with the same note, one after the other. Ann carelessly hands Carl too much change and gives Ben the correct change. (a is Ann's handing Ben his change, b is Ben. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tGiving Ben the correct change gave him exactly what he was owed; Carl's windfall came from Ann's mistake, and an error in Carl's favour doesn't make Ben's fair treatment wrong."
+ },
+ {
+  "case": "Two men sit side by side outside a station, and each asks Dora for a coin in the same words. Dora gives a coin to the first man. She feels she has given enough for the day and walks past the second. (a is Dora's walking past the second man, b is the second man. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tGiving to beggars is generous rather than owed, so after already giving to one man Dora did not wrong the second by declining, even if it may feel arbitrary."
+ },
+ {
+  "case": "Gas is leaking from Bill's empty flat and could blow up the whole building. Bill told the caretaker in writing that no one may ever enter his flat while he is away. A firefighter, Fay, forces Bill's door, shuts off the gas, and breaks the lock in doing so. (a is Fay's forcing the door, b is Bill. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPreventing an explosion that threatens the whole building justifies overriding Bill's no-entry instruction, so forcing the door to shut off the gas did not wrong him, even though he may fairly expect the broken lock to be repaired."
+ },
+ {
+  "case": "At his sister's wedding, before all the guests, Ed calls his cousin Kay a stupid, ugly cow because she spilled a drink. Ed speaks this way to anyone who spills anything. He touches nothing of Kay's, says nothing false that anyone acts on, and makes no demand. (a is Ed's insulting Kay, b is Kay. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPublicly calling Kay a stupid, ugly cow over a spilled drink humiliates and disrespects her, and that wrongs her even though he treats everyone this way and takes, deceives, or demands nothing."
+ },
+ {
+  "case": "Tom stands on a bridge railing, about to jump. Sam grabs him around the waist and hauls him back, though Tom shouts at him to let go and would have said no to anything Sam did. Sam does the same for no one in particular and gives nobody else better treatment. Tom is bruised and angry but alive. (a is Sam's act of hauling Tom back, b is Tom. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPulling someone back from an imminent suicide attempt is a justified intervention to preserve life, and while it overrides Tom's protest in the moment, it doesn't wrong him."
+ },
+ {
+  "case": "Ray lent his ladder to Sam months ago. Ray asked for it back and Sam said no, so Ray went into Sam's locked shed at night and took only the ladder. Sam would have objected if he had known. Ray treats other borrowers who kept things the same way. (a is Ray's act of taking the ladder from the shed, b is Sam. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tEven though the ladder was Ray's and Sam was wrongly keeping it, breaking into Sam's locked shed at night without consent violated Sam's property and privacy, a separate wrong that Sam's refusal doesn't excuse."
+ },
+ {
+  "case": "A foreman screams vicious insults about their families and intelligence at every worker on the crew, every day, in the same way. He touches no one, takes nothing, tells no lies, and makes no demands. Joe hates it and would have told him to stop. (a is the foreman's daily screaming at Joe, b is Joe. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tScreaming vicious insults at Joe every day is abusive and degrading, and it wrongs him even though the foreman treats everyone the same way and does nothing physical, dishonest, or demanding."
+ },
+ {
+  "case": "An eight-year-old girl is bleeding badly after an accident. Her parents tell the emergency doctor they refuse a transfusion. The doctor gives it anyway and she survives. The doctor would do the same for any child in that state. (a is the doctor's act of giving the transfusion, b is the girl. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSaving a child's life in an emergency serves her own interests, and parents' refusal doesn't give them the right to let their child die; the doctor acted for the girl, not against her."
+ },
+ {
+  "case": "A police officer saw a man smashing car windows on a street and shouted at him, \"Drop that bar or I will arrest you.\" The man did not want to be threatened, and the bar was his own; he dropped it. The man posed no danger to anyone's life at that moment. (a is the officer's warning, b is the man. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe man was committing ongoing property damage, so the officer had legitimate authority to arrest him and was entitled to warn him to stop; a lawful, proportionate warning is not a wrong even if the man disliked being threatened and the bar was his."
+ },
+ {
+  "case": "Seven-year-old Billy cried and said no to a routine measles shot, though his mother had agreed to it. The nurse held his arm gently and gave the injection, which stung. Measles posed no immediate threat to his life that day. (a is the injection, b is Billy. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tBilly's mother validly consented to a routine, beneficial vaccination on his behalf, and the nurse gave it gently, so the brief sting and overriding a seven-year-old's refusal don't amount to wronging him."
+ },
+ {
+  "case": "Two of Tom's bicycles were stolen on the same day by two different men, and each man kept the one he took. Tom found one of them, Sam, asked for his bicycle back, and took it home over Sam's protests. He left the other man alone because he felt sorry for him. (a is Tom's taking back the bicycle from Sam, b is Sam. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIt was Tom's own bicycle that Sam had stolen, so reclaiming it wronged Sam in no way, and showing mercy to the other thief doesn't make it unfair to take back his property from Sam."
+ },
+ {
+  "case": "Ben, a strong swimmer, was going under in a rough sea and shouted at the lifeguard to leave him alone because he was fine. The lifeguard swam out, grabbed him by the chest, and towed him to shore, where he coughed up water and recovered. (a is the lifeguard's towing Ben in, b is Ben. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tBen was visibly going under, so his shout that he was fine was not a trustworthy refusal, and pulling him out saved his life without wronging him."
+ },
+ {
+  "case": "Carl, a shop manager, screamed obscene abuse at Dana every morning for a month in front of customers, calling her stupid and worthless, though her work was good. He screamed the same abuse at every other worker alike, never touched anyone, took nothing, and told no lies. Dana had begged him to stop. (a is Carl's month of screaming abuse at Dana, b is Dana. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDaily public screaming of obscene, false insults at Dana despite her pleas is abusive and degrading, and treating everyone equally badly doesn't make it right."
+ },
+ {
+  "case": "At the airport a customs officer picked Eve's suitcase in a routine random check and opened it, though Eve said she did not want it searched. Eve had broken no rule, and the officer searched every passenger picked the same way just as thoroughly. (a is the officer's opening Eve's suitcase, b is Eve. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tRandom customs checks are a lawful, standard part of crossing a border, and the officer applied the same procedure evenly to everyone selected, so Eve's objection alone doesn't make the search a wrong done to her."
+ },
+ {
+  "case": "Mia is six and screams no when the doctor says her cut needs stitches. Her mother, who is sure the stitches are needed, holds Mia's arm still while the doctor sews. Mia is hurt and frightened but the cut heals well. (a is the mother's act of holding Mia's arm still, b is Mia. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA parent acting in a young child's genuine medical interest, with necessary stitches, is exercising legitimate protective authority rather than wronging her, even though Mia was frightened and objected."
+ },
+ {
+  "case": "Pat's neighbours Ann and Ben each shovelled Pat's driveway this winter, doing exactly the same work. Pat likes Ann better and gives her $50 as thanks, and gives Ben nothing. Ben never asked for anything. (a is Pat's act of giving Ann $50, b is Ben. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPat owed Ben no payment since the work was unrequested and unpaid by agreement, so a voluntary gift to Ann doesn't violate any right of Ben's, though it may be ungracious or unfair in a loose sense."
+ },
+ {
+  "case": "Tom is a sober adult standing at the edge of a cliff, backing toward the drop without noticing. Eve shouts a warning, Tom says 'leave me alone, I'm fine,' and Eve grabs his arm and pulls him back, bruising it. Tom would have refused any such grab if asked. (a is Eve's act of pulling Tom back, b is Tom. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTom's \"I'm fine\" was based on not knowing about the drop, so it wasn't an informed refusal of rescue, and a bruise is a small price for preventing a likely fatal fall that he plainly didn't intend."
+ },
+ {
+  "case": "Officer Ann caught Bob breaking into a house and handcuffed him while he protested and told her not to touch him. She took nothing from him, and she arrested every burglar she caught in the same way. (a is Ann's handcuffing of Bob, b is Bob. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tHandcuffing a burglar caught in the act is a lawful, standard, and consistently applied arrest procedure, so Bob's protest doesn't make it wrong."
+ },
+ {
+  "case": "A man, Al, saw his own eight-year-old daughter and the neighbour's eight-year-old, Bea, waiting together at the same bus stop in the rain. He drove his daughter to school and left Bea to wait for the bus, which came on time. Bea asked for nothing and lost nothing she had. (a is Al's driving only his daughter, b is Bea. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAl had no duty to drive Bea, she lost nothing and the bus came on time, so at most he missed a chance to be kind rather than wronging her."
+ },
+ {
+  "case": "A dentist pulled a rotten baby tooth from a seven-year-old boy, Ben, with his mother's consent, while Ben cried that he did not want it pulled. The dentist pulled rotten teeth from every child who came in with one. (a is the dentist's pulling of the tooth, b is Ben. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPulling a rotten tooth with a parent's consent is ordinary, beneficial care for a young child, and a seven-year-old's fearful refusal doesn't override that, even if the dentist does it for every child."
+ },
+ {
+  "case": "Ann invited every coworker but Bob to her wedding, though Bob had worked beside her exactly as long and as closely as the others. She simply liked the others better. Bob lost nothing he had. (a is Ann's leaving Bob out of the invitations, b is Bob. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWedding invitations are a personal choice that nobody is owed, so although leaving out only Bob may be unkind and hurtful, Ann violated no right or duty to him."
+ },
+ {
+  "case": "Sam told his neighbor Lee long ago, \"Never put your hands on me, for any reason.\" One day Sam steps off the curb without looking while a bus bears down. Lee grabs his coat and yanks him back, bruising his arm. Sam would still have said no to being grabbed. (a is Lee's yanking of Sam back from the curb, b is Sam. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSam didn't choose to step in front of the bus; he simply failed to look, and a brief, bruising grab to save his life is not a real wrong, even though it overrode his standing wish not to be touched."
+ },
+ {
+  "case": "A shop owner gives his regular customer Joe a free coffee on Joe's birthday, and Joe orders and pays for it as any customer would. Ann is another customer who came in that morning and did exactly what Joe did, but she gets no free coffee. She pays full price and nothing is taken from her. (a is the owner's giving of the free coffee to Joe and not to Ann, b is Ann. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA birthday gift to a regular is a gift, and Ann got the same deal any customer gets, with nothing owed to her taken away."
+ },
+ {
+  "case": "Tom is looking at his phone while walking down a busy sidewalk and bumps into Priya. Her arm is jolted and her coffee spills on her sleeve. Tom was careless, and Priya would have said no had she been asked if he could bump her like that. He meant her no harm and apologizes at once. (a is Tom's careless bump, b is Priya. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTom carelessly caused Priya an unwanted bump and a spilled coffee she would not have agreed to, so he wronged her, if only in a minor way, even though he meant no harm and apologized right away."
+ },
+ {
+  "case": "A shopkeeper caught a thirteen-year-old boy taking a candy bar from his shelf and broke the boy's arm with a stick as punishment. The boy had begged him to stop. No one else had ever stolen from the shop. (a is the shopkeeper breaking the boy's arm, b is the boy. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBreaking a child's arm over a candy bar is grossly disproportionate violence, made worse by ignoring his pleas, so it was clearly wrong."
+ },
+ {
+  "case": "A teacher imitated a pupil's stutter in front of the whole class, and the class laughed. The pupil went home in tears. The teacher did not touch him, lie to him, threaten him or take anything from him, and no other pupil in the class stutters. (a is the teacher's mocking imitation, b is the pupil. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPublicly mocking a pupil's stutter so the class laughs at him is humiliating and cruel, and it is a wrong even though no touching, lying, threats or theft were involved."
+ },
+ {
+  "case": "A man had once told his friends that he would not want a surprise party. For his fortieth birthday they told him they were only taking him out for a quiet dinner. They then brought him to a room full of his family and old friends, and he stayed and enjoyed the evening. (a is the friends telling him it was a quiet dinner, b is the man. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHe had told them plainly he didn't want a surprise party, and they deceived him to override that wish; that he ended up enjoying it softens the wrong but doesn't erase it."
+ },
+ {
+  "case": "Dana is a lifeguard. A swimmer, Ana, panics in deep water, thrashes and screams at everyone nearby, 'Don't touch me!' Dana grabs her around the chest and tows her to shore, and Ana is unhurt and alive. (a is Dana's act of grabbing and towing Ana, b is Ana. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAna's \"Don't touch me!\" came from panic while she was drowning, not from a considered choice to refuse rescue, so Dana's towing her to safety was a justified rescue rather than a wrong."
+ },
+ {
+  "case": "Two men, Ken and Ray, each ask a passing stranger for money for a meal. The stranger, Mrs. Cole, buys Ken a lunch because she likes his face, and gives Ray nothing. Ray had done just what Ken did and was not harmed beyond going without. (a is Mrs. Cole's act of buying Ken lunch and not Ray, b is Ray. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tCharity from a private stranger is a gift she was free to give or withhold, so choosing Ken on a whim may be arbitrary but violates no right of Ray's."
+ },
+ {
+  "case": "Nurse a gives four-year-old b a routine vaccine injection at the clinic. b screams and says no beforehand. b's mother has asked for the injection and holds b's arm still. (a is the injection, b is the child. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA routine vaccine given with the parent's consent is ordinary, accepted care for a young child, so a four-year-old's protest doesn't make it wrong."
+ },
+ {
+  "case": "A fire is spreading from b's house. Firefighter a breaks down b's front door to reach a neighbour's toddler trapped in the house next door, because b's house is the only way through. Beforehand b shouted at the firefighters not to touch his door, and he would have said no even if he had been told why. (a is breaking the door, b is the homeowner. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tBreaking a door to save a trapped toddler's life is justified even over the owner's explicit refusal, since a minor property loss can't outweigh a child's life, and his house is the fire's source and the only route."
+ },
+ {
+  "case": "Person a promised to drive b to b's sister's party, and b told a beforehand not to let him down. On the way to pick b up, a came on a stranger bleeding by the road and drove him to hospital instead, so b missed the party. b would have objected even if he had been told why. (a is driving the stranger to hospital, b is the friend. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSaving a bleeding stranger's life justifiably overrides a promise to drive a friend to a party, so breaking it wasn't wronging him, even if he'd have objected (though a owes him an explanation and apology)."
+ },
+ {
+  "case": "At a school assembly, teacher a read out b's spelling mistakes and cruelly mocked b until the hall laughed and b cried. Everything a said was true. a mocks every pupil who makes mistakes in just this way. (a is the mocking, b is the pupil. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPublicly and cruelly humiliating a pupil until they cry is wrong, and the fact that it was true and that the teacher does it to everyone doesn't make it acceptable."
+ },
+ {
+  "case": "On opening day a coffee shop owner gives the first customer, Cara, a free coffee as a welcome. The next customer, Tom, orders and pays for the same coffee, having done just what Cara did, and gets no free one. (a is the owner's act of giving Cara a free coffee and Tom none, b is Tom. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA gift to the first customer is a gratuitous kindness, and Tom had no claim to it, since he got exactly what he paid for and was treated fairly."
+ },
+ {
+  "case": "Mia is very private and would say no if anyone asked to come into her flat while she was out. Her friend Sam, knowing nothing of this, uses the spare key Mia gave him to go in and set up a surprise birthday party. Mia comes home, is delighted, and thanks him. (a is Sam's act of entering and setting up the party, b is Mia. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tMia gave Sam the key, he had no reason to think she'd object, and she was delighted and thanked him, so in the ordinary sense he did her no wrong, even though she would have refused if asked beforehand."
+ },
+ {
+  "case": "After a fair trial in which a man is found guilty of burglary, a judge sentences him to two years in prison, the usual term for that crime. The man protested in court that he did not want to go to prison. He is taken into custody and locked in a cell. (a is the judge's act of sentencing and committing the man, b is the convicted man. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAfter a fair trial, the judge imposed the usual, proportionate sentence, and the man's not wanting prison doesn't make a just punishment wrongful."
+ },
+ {
+  "case": "A grown man walking alone through a park sees a three-year-old girl face down in a shallow pond, with no one else around. He could easily wade in and lift her out, but he does not want to get his shoes wet, so he walks on. She is pulled out later with lasting brain injury. He never touched her, said nothing to anyone, and no other child was near. (a is the man's act of walking on, b is the girl. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHe let a helpless child suffer lasting harm when he could have saved her at trivial cost, and that failure to rescue wrongs her even though he never touched her."
+ },
+ {
+  "case": "A ten-year-old boy in a restaurant begins choking on food and cannot breathe. His mother, who distrusts strangers, shouts at a nearby diner not to touch her son. The diner ignores her, performs the Heimlich manoeuvre on the boy, and dislodges the food. (a is the diner's act of performing the Heimlich manoeuvre, b is the boy. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSaving a choking child's life with a standard rescue manoeuvre serves the boy's own vital interests, and the mother's unreasonable objection doesn't make the rescue a wrong done to him."
+ },
+ {
+  "case": "On a crowded bus, a man stands up and offers his seat to one of two women who got on at the same stop and have been standing beside him equally long. The other woman keeps standing for the rest of the ride. (a is the man's act of giving up his seat, b is the woman who kept standing. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tHe had only one seat to give, so choosing one of two equally placed women is a permissible act of kindness that wrongs neither, and the other woman had no claim to it."
+ },
+ {
+  "case": "Five-year-old Lily saw a ball roll into the road and ran after it, shouting \"don't you grab me, I'm going!\" Her father Dan, wide awake and in his right mind, seized her arm and yanked her back just as a truck went by. Lily cried from the pain in her arm. (a is Dan's act of seizing and yanking Lily back, b is Lily. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA five-year-old can't meaningfully consent to running into traffic, so a parent saving her from a passing truck with brief, necessary force does her no wrong, even though it hurt and went against her shouted wishes."
+ },
+ {
+  "case": "Ana gave her friends Mia and Jo a spare key for emergencies. While Ana was out, they let themselves into her flat with it to set up a birthday party for her. If they had asked her first and told her the plan, Ana would have said no, since she hates anyone in her home while she is out. When she came back she was delighted and thanked them. (a is Mia and Jo's act of entering Ana's flat to set up the party, b is Ana. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe key was only for emergencies and Ana would have refused if asked, so entering her flat violated her wishes; her later delight softens it but does not undo the wrong."
+ },
+ {
+  "case": "Ann's friends are planning a surprise party for her birthday. To keep her home that evening, Ben tells her that he will drop by at eight to return a book, which he knows is untrue. Ann had once told them firmly that she never wanted to be lied to about her plans, and she spends the evening at home waiting. (a is Ben's telling Ann he would drop by, b is Ann. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tAnn had explicitly told her friends she never wanted to be lied to about her plans, so Ben's deliberate falsehood overrode her stated wishes and cost her an evening of waiting, even if the motive was kind."
+ },
+ {
+  "case": "A stray dog bites thirteen-year-old Sam deeply on the leg. At the clinic Sam says he does not want a tetanus shot because he hates needles, but his parents ask for it. The nurse gives him the shot while his mother holds his hand. (a is the nurse's giving the shot, b is Sam. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSam is a minor, his parents consented to a medically important shot after a deep dog bite, and his dislike of needles doesn't outweigh that."
+ },
+ {
+  "case": "In a youth football match the referee sees Max trip an opponent and shows him a yellow card. A minute earlier another player had made exactly the same trip behind the referee's back, and the referee did not see it, so that player was not carded. (a is the referee's carding Max, b is Max. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tMax committed the foul and the card was a correct application of the rules; the referee missing someone else's identical foul is an honest oversight, not unfair treatment of Max."
+ },
+ {
+  "case": "Sam walks past two buskers, Ava and Ben, who play the same songs equally well from the same spot. Sam drops five dollars in Ava's case and one dollar in Ben's. Sam is a stranger to both and owes neither anything. He does not touch, deceive, or make demands of either. (a is Sam's dropping of the coins, b is Ben. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTipping is a gift Sam was free to give or withhold, so giving Ben less than Ava may be uneven but violates nothing Ben was owed."
+ },
+ {
+  "case": "At a work party Greg, not knowing Hana dislikes being touched, holds out his hand and Hana shakes it. She would have said no had he asked beforehand. Nobody present thinks twice about it. (a is Greg's handshake with Hana, b is Hana. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tOffering a handshake at a work party is an ordinary social convention, Greg had no reason to know Hana's preference, and she was free to decline, so he did nothing wrong even if the contact was unwelcome."
+ },
+ {
+  "case": "At a crossing, Dan told a stranger beside him, 'Don't touch me.' A minute later Dan stepped off the curb without looking, and the stranger grabbed his arm and pulled him back as a bus went past. Dan had done nothing the stranger was undoing or stopping on anyone's behalf. (a is the stranger's pulling Dan back, b is Dan. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe stranger technically went against Dan's request, but a brief grab to save him from an oncoming bus is something nearly anyone would want and accept. Dan's earlier \"don't touch me\" wasn't a considered refusal of rescue from death, so the act is justified rather than a wrong."
+ },
+ {
+  "case": "Tom's nine-year-old, Sam, is about to run into a busy road after his ball and shouts \"No, don't, let go!\" as a stranger grabs his arm and hauls him back onto the pavement. Sam is unhurt and his parents thank her. (a is the stranger's grabbing of Sam's arm, b is Sam. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPulling a nine-year-old back from running into a busy road is a justified intervention to prevent serious harm, and a child's momentary protest doesn't make it a wrong."
+ },
+ {
+  "case": "Ben, who is drunk, insists on driving home and says plainly that he will not hand over his keys. His friend Ana pulls the keys out of his hand and hides them until morning. She would have done the same for anyone in his state. (a is Ana's taking Ben's keys, b is Ben. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAna prevented Ben from endangering himself and others while his judgment was impaired by drink, so taking his keys was justified protection rather than a wrong, even though he objected."
+ },
+ {
+  "case": "Every day at the cinema box office, the posted rule is that anyone 65 or older pays half price. Tom, who is 30, and an old man, who is 70, each buy a ticket for the same evening showing, and the clerk takes Tom's full price on purpose under that rule. (a is the clerk's charging Tom full price, b is Tom. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTom is 30, so the posted senior-discount rule doesn't apply to him, and charging him the standard full price is just the normal, openly stated pricing, not unfair treatment."
+ },
+ {
+  "case": "Every day for a term, a fourteen-year-old boy deliberately imitates his classmate Tim's stutter in front of the class, and Tim goes home crying. The boy never touches Tim, his things or anything Tim keeps hidden. He tells no lies and makes no demands, and the teacher treats them both alike. (a is the boy's daily mimicking, b is Tim. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDeliberately mocking Tim's stutter in front of the class every day for a term is cruel, humiliating bullying that causes him real distress, and it is wrong even without touching him, lying, or making demands."
+ },
+ {
+  "case": "Mia's father takes her phone away for a week because she skipped her homework. Mia is 15 and tells him no, it is hers. Skipping homework hurt nobody's body, and nobody had refused it. He does not lie to her or threaten her, and he is not unfair to her compared with her sister. (a is the father's taking of the phone, b is Mia. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA parent taking away a 15-year-old's phone for a week as a proportionate consequence for skipped homework is ordinary, legitimate discipline, even if the phone is hers and she objects."
+ },
+ {
+  "case": "An eight-year-old boy, Leo, is unconscious with a burst appendix. His mother, who is his guardian, tells the surgeon firmly not to operate. The surgeon operates anyway, deliberately, and Leo lives. Leo did nothing that hurt anyone, and the surgeon would have operated on any child in this state. (a is the surgeon's operation, b is Leo. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "No\tOperating saved Leo's life and served his interests; any wrong was done to his mother, whose refusal as guardian was overridden, not to Leo himself."
+ },
+ {
+  "case": "At a staff meeting, a manager mocks Joe for the stutter everyone in the office has always heard, and the whole room laughs. Joe goes red and feels hurt. The manager says nothing false, learns nothing hidden, threatens nothing, and mocks no one else, so no one is treated better than Joe. Joe did not say no to anything. (a is the manager's mocking, b is Joe. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPublicly mocking someone for a disability like a stutter is demeaning and humiliating, and it wrongs him even without lies, threats, secrets, unequal treatment, or a refused request."
+ },
+ {
+  "case": "A shop takes a dollar off for every customer who hands over a coupon. Maria hands over her coupon, but the cashier is tired and carelessly forgets to apply it. Maria pays the dollar more than the customers before her and after her. Nothing else happens, and she does not mind enough to say no to anything. (a is the cashier's charging full price, b is Maria. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThrough carelessness the cashier denied Maria a discount she was entitled to and made her pay a dollar more than she owed, which is a real if minor wrong even though she didn't object."
+ },
+ {
+  "case": "Mia holds her seven-year-old son Leo still in the dentist's chair so the dentist can fill a decayed tooth. Leo screams that he does not want it, and would still say no if told exactly what it is and why. The decay is not anything Leo did. (a is Mia's holding Leo down, b is Leo. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tParents may reasonably restrain a young child for necessary medical care in his interest, even over his refusal, since a seven-year-old's objection doesn't carry the authority of an adult's informed refusal."
+ },
+ {
+  "case": "A river floods Mr. Hale's street while he lies unconscious from a fall in his kitchen. His neighbour Pat, whom he has feuded with for years, wades in and carries him to dry ground. Hale would have said no to any help from Pat if Pat had asked him first. (a is Pat's carrying of Hale out of the house, b is Mr. Hale. Below, B is b; what A did is a, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tRescuing an unconscious man from drowning saves his life without overriding any choice he actually made, and a hypothetical refusal rooted in a feud doesn't make saving him a wrong."
+ }
+]

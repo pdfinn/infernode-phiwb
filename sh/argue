@@ -10,9 +10,8 @@
 # file for the document: the model reads the text cold, given only that
 # file's atoms, and phil/prove compares its reading with the writer's,
 # sentence by sentence, to show where the prose does not say what the
-# writer meant.  The model is reached through ask(1): $llm says
-# how (the Anthropic API with factotum's key, unless it names another
-# API, a command such as the host's Claude CLI, or /mnt/llm).
+# writer meant.  The model is the one at /mnt/llm (llmsrv(4), or one
+# mounted there), its sessions opened by /lib/phil/llm.
 #
 # A long work (a chapter, an article, a thesis) is read with -w part by
 # part: its sections, cut at paragraphs into pieces of -p sentences or
@@ -41,6 +40,7 @@
 # where its rule and its sentence are, whatever its statement is called.
 # argue/runs-agree says whether every run's verdict was the same.
 load std
+run /lib/phil/llm
 
 # the logic file's formulas in logic's own symbols, ¬ ∧ ∨ → ∀ □ O, as
 # the prover shows them; left as it is if the prover cannot read it
@@ -236,11 +236,22 @@ m=()
 if {! ~ $#model 0} {
 	m=(-m $model)
 }
-who=`{ask -n $m}
-if {~ $#who 0} {
+# who reads: the models at /mnt/reader in turn, if there are any, else
+# /mnt/llm's.  The parts of a long work are joined, and what readers
+# differ on is settled, by the model at /mnt/llm.
+llmreaders $m
+if {~ $#w 1 || ~ $#readers 0} {
+	llmopen $m
+	who=`{llmname}
+	who=$"who
+	echo close > $session/ctl
+} {
+	who=`{llmwho 1}
+	who=$"who
+}
+if {~ $who ''} {
 	raise 'fail:no model'
 }
-who=$"who
 r=()
 if {! ~ $#range 0} {
 	r=(-r $range)
@@ -356,16 +367,20 @@ if {~ $#w 1} {
 	steps=`{grep '^# steps:' $parts/joined | sed 's/^# steps://'}
 	na=`{grep '^A[0-9]+	' $parts/joined | wc -l}
 	nc=`{grep '^C[0-9]+	' $parts/joined | wc -l}
-	first=`{echo ${hd $pl} | sed 's/^S([0-9]+) S([0-9]+).*/\1-\2/'}
+	# (a number is matched to its end: here sed gives a group followed
+	# by .* as little as it can, 1 of S12)
+	first=`{echo ${hd $pl} | sed 's/^S([0-9]+) S([0-9]+)( .*)?$/\1-\2/'}
 	# the last part (a regular expression here matches the first)
 	for p in $pl {
 		lp=$p
 	}
-	last=`{echo $lp | sed 's/^S([0-9]+) S([0-9]+).*/\1-\2/'}
+	last=`{echo $lp | sed 's/^S([0-9]+) S([0-9]+)( .*)?$/\1-\2/'}
 	if {! ~ $#rs 0} {
 		first=${hd $rs}^-^`{echo ${hd $rs} + $psize | calc}
 		last=`{echo ${hd ${tl $rs}} - $psize | calc}^-^${hd ${tl $rs}}
 	}
+	llmopen $m
+	cat /lib/phil/argue-work > $session/system
 	{
 		echo 'The atoms:'
 		echo
@@ -376,7 +391,7 @@ if {~ $#w 1} {
 		for c in $steps {
 			line=`{grep '^'^$c^'	' $parts/joined}
 			echo $line
-			sn=`{grep '^'^$c^'	' $parts/joined | sed 's/^[^	]*	S([0-9]+).*/\1/'}
+			sn=`{grep '^'^$c^'	' $parts/joined | sed 's/^[^	]*	S([0-9]+)(	.*)?$/\1/'}
 			wwb/sentences -m -t -r $sn-$sn $f
 		}
 		echo
@@ -389,7 +404,9 @@ if {~ $#w 1} {
 		wwb/sentences -m -t -r $last $f
 		echo
 		echo 'Number further steps from C'^`{echo $nc + 1 | calc}^' and assumptions from A'^`{echo $na + 1 | calc}^'.'
-	} | ask $m /lib/phil/argue-work > $parts/top
+	} > $session/ask
+	cat $session/ask > $parts/top
+	echo close > $session/ctl
 	{
 		echo '#' the argument of $f as $who read it, part by part: check that it says what the text says
 		grep '^(#|atom	|A[0-9]+	|C[0-9]*	)' $parts/top > $parts/top.kept
@@ -399,6 +416,8 @@ if {~ $#w 1} {
 	if {grep -s 'argue/(syntax|no-sentence|no-conclusion|duplicate|undefined)' $parts/check} {
 		echo '#' the prover could not read how the parts are joined: $who is asked again
 		grep 'argue/(syntax|no-sentence|no-conclusion|duplicate|undefined)' $parts/check
+		llmopen $m
+		cat /lib/phil/argue-work > $session/system
 		{
 			echo 'You were asked to join the steps of this argument:'
 			echo
@@ -413,7 +432,9 @@ if {~ $#w 1} {
 			grep 'argue/(syntax|no-sentence|no-conclusion|duplicate|undefined)' $parts/check
 			echo
 			echo 'Write your lines again, corrected, and nothing else.'
-		} | ask $m /lib/phil/argue-work > $parts/top
+		} > $session/ask
+		cat $session/ask > $parts/top
+		echo close > $session/ctl
 		{
 			echo '#' the argument of $f as $who read it, part by part: check that it says what the text says
 			grep '^(#|atom	|A[0-9]+	|C[0-9]*	)' $parts/top > $parts/top.kept
@@ -426,6 +447,8 @@ if {~ $#w 1} {
 	asm=`{grep '^A[0-9]+	' $parts/top.kept | sed 's/	.*//'}
 	if {! ~ $#asm 0} {
 		phil/prove -e $logic > $parts/says >[2=1]
+		llmopen $m
+		cat /lib/phil/argue-work > $session/system
 		{
 			echo 'You joined the steps of this argument with these lines:'
 			echo
@@ -444,7 +467,9 @@ if {~ $#w 1} {
 			echo 'If one does not, because an atom is used in a sense other than the one'
 			echo 'it declares, write all your lines again, corrected, and nothing else:'
 			echo 'declare a new atom for a claim no atom states.'
-		} | ask $m /lib/phil/argue-work > $parts/top2
+		} > $session/ask
+		cat $session/ask > $parts/top2
+		echo close > $session/ctl
 		if {! grep -s '^# as meant' $parts/top2} {
 			if {grep -s '^C	' $parts/top2} {
 				cp $logic $parts/before
@@ -560,16 +585,32 @@ if {! ~ $k 1} {
 		cat $logic^.vocab
 	} > $logic^.question
 	files=$logic
+	whos=$who
 	for i in `{seq 2 $k} {
-		phil/read $m $pre -c phil/readable -d $f -r $logic^.sents -H 'reading '^$i^' of '^$f^' by '^$who -o $logic^.$i /lib/phil/argue $logic^.question
+		# the ith reader, in a name space with its model at /mnt/llm
+		iwho=$who
+		if {! ~ $#readers 0 1} {
+			iwho=`{llmwho $i}
+			iwho=$"iwho
+		}
+		@{pctl forkns; llmseat $i; phil/read $rm $pre -c phil/readable -d $f -r $logic^.sents -H 'reading '^$i^' of '^$f^' by '^$iwho -o $logic^.$i /lib/phil/argue $logic^.question}
 		# one reading the prover cannot read would stop the comparison
 		if {~ $status ''} {
 			files=($files $logic^.$i)
+			if {! ~ $iwho $whos} {
+				whos=($whos $iwho)
+			}
 		} {
-			echo '#' reading $i is left out: the prover still cannot read it
+			echo '#' reading $i, by $iwho, is left out: the prover still cannot read it
 		}
 	}
+	# the readings' models, named: agreement between two of one model
+	# is not agreement between two
+	who=${join ', ' $whos}
 	echo '#' $#files readings by $who, compared
+	if {! ~ $#whos 1} {
+		phil/agree -d $f $files
+	}
 	cp $logic $logic^.read1
 	phil/settle $q $x $m -p $logic^.sents -d $f $files
 	rm -f $logic^.vocab
@@ -588,7 +629,26 @@ if {~ $k 1} {
 	from=$logic^.read1
 }
 tidy $logic
+# a step that leaves out of its from an assumption the reading states
+# is given it (phil/mend), said, and proved again
+phil/prove $x $logic $f > $logic^.found
+found=$status
+phil/mend $logic < $logic^.found > $logic^.mended
+if {cmp -s $logic $logic^.mended} {
+	rm -f $logic^.mended
+} {
+	mv $logic^.mended $logic
+	grep '^# mended: ' $logic
+	phil/prove $x $logic $f > $logic^.found
+	found=$status
+}
 seal $logic $from
 rm -f $from
 echo '#' argument written to $logic by $who '(a language model, not a rule)'
-phil/prove $x $logic $f
+cat $logic^.found
+rm -f $logic^.found
+# the prover's status is argue's
+if {~ $"found ''} {
+	exit
+}
+raise $"found

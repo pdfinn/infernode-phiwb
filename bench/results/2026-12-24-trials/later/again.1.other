@@ -1,0 +1,13 @@
+atom	lives_after(y,x)	y live at a later time under the effects of x
+atom	poorer(x,y)	x leaves y living with fewer resources or harsher conditions than the people who would have lived in their place had x not been made
+atom	worse_off(x,y)	x leaves y worse off than y themselves would otherwise have been
+atom	dependent(x,y)	y would not have existed had x not been made
+atom	worth_living(y)	the lives of y are worth living
+atom	trivial_gain(x)	x was made for a gain to its makers that is small next to what it costs those who come later
+atom	wrong(x)	x was morally wrong to make
+# name: squandered cost, with ruin of the very people as a second ground
+P1	-	all x: all y: (lives_after(y,x) -> (wrong(x) <-> (trivial_gain(x) | (worse_off(x,y) & !worth_living(y)))))
+# why P1: a choice that affects later people is wrong on either of two grounds. Its makers may spend the future's goods for a gain too small for what it costs, whoever bears that cost. Or it may make the very people who come after it worse off than they would otherwise have been and leave their lives not worth living, whatever the gain.
+# gives up: the puzzle's P2, which says a choice is wrong only if it makes someone worse off. It seemed true because the clearest wrongs, such as theft from an heir, harm a particular person. But squandering is wrong because of its cost, whoever bears it, as c1 and c15 show. The puzzle's P3 is narrowed and left unstated: c10 shows that a person who owes their existence to a choice can still be made worse off by another part of that same choice.
+# differs: take a case nobody has judged yet, where a choice with a large gain makes people worse off than they would otherwise have been and leaves their lives not worth living. This theory judges that choice wrong. The held theory judges it not wrong.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,32 @@
+# 4 readings by claude-opus-5-5, compared
+aristotle-function.logic.r2: argue/readings: what the text leaves unstated is read 2 ways: aristotle-function.logic.r2 and aristotle-function.logic.r2.3 have "craftsmen_work ∧ members_work → man_work"; aristotle-function.logic.r2.2 and aristotle-function.logic.r2.4 have nothing from it; they differ when only "carpenter and cobbler have certain works and courses of action" and "each of man's members (eye, hand, foot) has manifestly some special work" are true, which the second allows
+aristotle-function.logic.r2: argue/readings: U1: aristotle-function.logic.r2 and aristotle-function.logic.r2.3 take for granted "if (carpenter and cobbler have certain works and courses of action and each of man's members (eye, hand, foot) has manifestly some special work), then Man as Man has some work of his own"; aristotle-function.logic.r2.2 and aristotle-function.logic.r2.4 do not
+aristotle-function.logic.r2: argue/answered: U1: answered yes, which keeps aristotle-function.logic.r2 and aristotle-function.logic.r2.3, to: Does the text's argument take this for granted, whether or not it says so: "if (carpenter and cobbler have certain works and courses of action and each of man's members (eye, hand, foot) has manifestly some special work), then Man as Man has some work of his own"? Answer yes if the author would accept it as part of the argument.
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "each of man's members (eye, hand, foot) has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "Man as Man has some work of his own"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.2 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.2 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "each of man's members (eye, hand, foot) has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.2 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "Man as Man has some work of his own"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.3 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.3 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "each of man's members (eye, hand, foot) has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.3 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "Man as Man has some work of his own"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.4 P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.4 P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "each of man's members (eye, hand, foot) has manifestly some special work"
+aristotle-function.md:1: argue/negation: aristotle-function.logic.r2.4 C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "Man as Man has some work of his own"
+aristotle-function.logic.r2: argue/verdicts: valid as aristotle-function.logic.r2, aristotle-function.logic.r2.3 read it, not as the others do: which reading is right decides the verdict
+aristotle-function.logic.r2: argue/readings-agree 2
+aristotle-function.logic.r2: argue/readings-differ 1
+aristotle-function.logic.r2: argue/verdicts-agree 0
+aristotle-function.logic.r2: argue/mismatches 3
+aristotle-function.logic.r2.2: argue/mismatches 3
+aristotle-function.logic.r2.3: argue/mismatches 3
+aristotle-function.logic.r2.4: argue/mismatches 3
+# kept the reading that best fits the words and the other readings: aristotle-function.logic.r2
+# argument written to aristotle-function.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+aristotle-function.md:1: argue/negation: P1 (S1): the sentence says "none", but P1 denies nothing it speaks of: it reads "carpenter and cobbler have certain works and courses of action"
+aristotle-function.md:1: argue/negation: P2 (S1): the sentence says "none", but P2 denies nothing it speaks of: it reads "each of man's members (eye, hand, foot) has manifestly some special work"
+aristotle-function.md:1: argue/negation: C (S1): the sentence says "none", but C denies nothing it speaks of: it reads "Man as Man has some work of his own"
+aristotle-function.md:1: argue/assumed: C (S1): follows only by A1, which the text never states: state it, or argue for it
+aristotle-function.md:1: argue/own-sentence: C (S1): needs P1 and P2, read from the conclusion's own sentence: check that S1 gives them as its reason and does not conclude them
+aristotle-function.logic.r2: argue/valid 1

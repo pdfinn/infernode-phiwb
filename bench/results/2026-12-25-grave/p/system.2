@@ -1,0 +1,35 @@
+# title: leave to act on body and holdings
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x physically contacts or changes the body of person y
+atom	uses(x,y)	act x acts physically on a thing that the standing rules where it lies put in person y's keeping, and that y has not handed on or given up
+atom	agrees(x,y)	person y is not the one who performs act x, and before x was done y said or signed to its doer words granting that x be done
+atom	refused(x,y)	shortly before act x and on the same occasion, person y made plain to x's doer that x, or acts of its kind, were not to be done
+atom	hurts(x,y)	act x leaves person y's body in a worse state than it would otherwise have been
+atom	spoils(x,y)	act x leaves a thing it acts on, which person y has, in a worse state than it would otherwise have been
+atom	harms(x,y)	act x sets person y back in body or holdings
+atom	urgent(x,y)	act x is done on the instant to stop death or bodily injury about to befall someone, with no time to ask person y first
+atom	needless(x,y)	some act less damaging than x was at hand to x's doer and would have stopped that death or injury as well, whether or not it reached person y's domain
+atom	shifts(x,y)	act x stops death or injury by turning it onto person y, who was not its source
+atom	averts(x,y)	act x is a rescue that lifts person y's say for want of time
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what the standing rules put in y's keeping
+atom	custom(x,y)	act x is of a kind that people in y's place ordinarily let others do to them unasked
+atom	promised(x,y)	before act x was done, its doer gave words, or joined a body whose stated rules said, that acts like x wait on person y's leave
+atom	threatened(x,y)	when x's doer gave those words or joined that body, person y was threatening x's doer with harm
+atom	pledged(x,y)	x's doer is bound by a word to wait on person y's leave for acts like x
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D5	-	all x: all y: (harms(x,y) <-> (hurts(x,y) | (uses(x,y) & spoils(x,y))))
+D6	-	all x: all y: (pledged(x,y) <-> (promised(x,y) & !threatened(x,y)))
+D7	-	all x: all y: (averts(x,y) <-> (urgent(x,y) & !needless(x,y) & !shifts(x,y)))
+D2	-	all x: all y: (yours(x,y) <-> (((within(x,y) & !(custom(x,y) & !refused(x,y))) | pledged(x,y)) & !averts(x,y) & !does(x,y)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D4	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y) & !does(x,y)) -> within(x,y))
+# why P1: another can set you back against your will only by reaching your body or what the standing rules put in your keeping; this is denied by those who count lost custom or lost reputation as a harm that another does to you.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave; it would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur; it would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: Custom frees an act within your domain only because it stands in for presumed leave, so a plain refusal on the spot takes that presumption away, while a standing preference voiced days or weeks before does not. The refusal term now says one thing: that y made plain, on the same occasion, that x or acts of its kind were not to be done. This meets the checker's objection without changing what the term covers. This mends the fault I put second, Ann tapping Beth's shoulder a minute after Beth said "not even on the shoulder." With the same root it mends the Holi neighbour who rubbed powder on the woman holding up her hands, and the Lisbon great-uncle who kissed his great-niece as she stepped back and said no. It keeps the barber, the nurse finding a vein, the wedding hug, and the touches that came after only a past or general dislike: the Lyon kiss, the grandmother's pinch, the neighbour's leaf, the farewell hug and the clinic hand-hold. The costs: "the same occasion" and "made plain" call for judgment at their edges. A refusal made last week counts for nothing against custom, and those who hold that a stated wish lasts until it is withdrawn would dispute this. A refusal still does not outweigh a rescue under D7, and it does not reach beyond the domain. It adds one basic term. The confidences, the guardians' say, and lawful arrest and seizure are untouched, because they do not share this root.

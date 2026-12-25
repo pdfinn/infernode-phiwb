@@ -1,0 +1,19 @@
+# an assumption stated and left out of a step's from is put there, and said; the argument then holds, by the assumption
+phil/prove data/mend/slip.logic | phil/mend data/mend/slip.logic > out/mended.logic
+cat out/mended.logic
+phil/prove data/mend/slip.logic | grep 'argue/valid'
+phil/prove out/mended.logic
+# two at once; a premise left out is not put in
+phil/prove data/mend/two.logic | phil/mend data/mend/two.logic
+phil/prove data/argue/steps/kalam-gap.logic | phil/mend data/argue/steps/kalam-gap.logic
+# an assumption and a premise both left out: neither is put in
+phil/prove data/mend/mixed.logic | grep 'its from'
+phil/prove data/mend/mixed.logic | phil/mend data/mend/mixed.logic | grep '^C1|mended'
+# nothing to mend: as it was, byte for byte
+phil/prove data/argue/steps/kalam.logic | phil/mend data/argue/steps/kalam.logic > out/mended.logic
+load std
+if {cmp data/argue/steps/kalam.logic out/mended.logic} {echo same}
+# the findings from a file, and a file that is not there
+phil/prove data/mend/slip.logic > out/mend.found
+phil/mend data/mend/slip.logic out/mend.found | grep '^C1|mended'
+phil/mend data/mend/slip.logic out/nofile >[2=1]

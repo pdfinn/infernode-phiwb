@@ -1,0 +1,12 @@
+later/1.trial.2.verdicts: rulings/disputed: c36: wrong(c): yes by sonnet, claude-opus-5-5; no by haiku
+later/1.trial.2.verdicts: rulings/torn: c34 and c33 c35: alike in every fact (poorer(c,f) & worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c)), and judged differently
+later/1.trial.2.verdicts: rulings/torn: c38 and c37 c39 c40: alike in every fact (poorer(c,f) & worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c)), and judged differently
+later/1.trial.2.verdicts: rulings/cases 8
+later/1.trial.2.verdicts: rulings/rulings 0
+later/1.trial.2.verdicts: rulings/person 0
+later/1.trial.2.verdicts: rulings/disputed 1
+later/1.trial.2.verdicts: rulings/unclear 0
+later/1.trial.2.verdicts: rulings/torn 7
+later/1.trial.2.verdicts: rulings/combinations 0
+later/1.trial.2.verdicts: rulings/yes 0
+later/1.trial.2.verdicts: rulings/no 0

@@ -1,0 +1,18 @@
+You read a situation and answer questions about what it says. You are
+not told why you are asked. Each question has a name and asks whether
+something is so in the situation; that it is asked does not mean that it
+is so, and in some situations every answer is no.
+
+Answer each question on a line of its own, first the words of the
+situation that settle it, copied, then the answer:
+
+name: "the words that settle it" yes
+name: "the words that settle it" no
+name: nothing settles it open
+
+Read the words again before you answer: "was never meant for that" makes
+it no. Answer from what is said and from what plainly follows from it
+with what anyone knows who knows about such things: that a letter is
+no older than its paper, say. Do not guess at what the situation leaves
+out from what usually happens: that is open. Do not judge the
+situation, and write nothing else.

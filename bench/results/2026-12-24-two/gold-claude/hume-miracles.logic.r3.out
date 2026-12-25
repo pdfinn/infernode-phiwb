@@ -1,0 +1,16 @@
+# 4 readings by claude-opus-5-5, compared
+hume-miracles.logic.r3: argue/readings: what the text leaves unstated is read 2 ways: hume-miracles.logic.r3 and hume-miracles.logic.r3.3 have "¬uniform_exp → common_course"; hume-miracles.logic.r3.2 and hume-miracles.logic.r3.4 have "laws_by_exp ∧ violates_laws → uniform_exp" and "¬uniform_exp → common_course"; they differ when only "the event is a violation of the laws of nature", "the event happens in the common course of nature" and "a firm and unalterable experience has established the laws of nature" are true, which the first allows
+hume-miracles.logic.r3: argue/readings: U1: hume-miracles.logic.r3.2 and hume-miracles.logic.r3.4 take for granted "if (a firm and unalterable experience has established the laws of nature and the event is a violation of the laws of nature), then there is a uniform experience against the event"; hume-miracles.logic.r3 and hume-miracles.logic.r3.3 do not
+hume-miracles.logic.r3: argue/answered: U1: answered yes, which keeps hume-miracles.logic.r3.2 and hume-miracles.logic.r3.4, to: Does the text's argument take this for granted, whether or not it says so: "if (a firm and unalterable experience has established the laws of nature and the event is a violation of the laws of nature), then there is a uniform experience against the event"? Answer yes if the author would accept it as part of the argument.
+hume-miracles.logic.r3: argue/readings-agree 4
+hume-miracles.logic.r3: argue/readings-differ 1
+hume-miracles.logic.r3: argue/verdicts-agree 1
+hume-miracles.logic.r3: argue/mismatches 0
+hume-miracles.logic.r3.2: argue/mismatches 0
+hume-miracles.logic.r3.3: argue/mismatches 0
+hume-miracles.logic.r3.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: hume-miracles.logic.r3.2
+# argument written to hume-miracles.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+hume-miracles.md:1: argue/assumed: C1 (S6): follows only by A2, which the text never states: state it, or argue for it
+hume-miracles.md:1: argue/own-sentence: C (S7): needs P4, read from the conclusion's own sentence: check that S7 gives it as its reason and does not conclude it
+hume-miracles.logic.r3: argue/valid 1

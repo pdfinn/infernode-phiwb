@@ -1,0 +1,29 @@
+[
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "P1",
+   "P2"
+  ],
+  "formula": "all x: all y: !(continues(x,y) & continues(y,x))",
+  "says": "No two states can each be a causally connected, closely resembling later successor of the other.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: !(continues(x,y) & continues(y,x))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "P1"
+  ],
+  "formula": "all x: all y: all u: ((rival(x,y) & continues(y,u)) -> !continues(u,x))",
+  "says": "If two states are competing successors of a common earlier state, then no successor of one of them can in turn have the other as its own successor.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: (rival(x,y) -> !(some z: (continues(x,z) & continues(z,y))))",
+  "clear": false
+ }
+]

@@ -1,0 +1,15 @@
+# 3 readings by claude-opus-5-5, compared
+crystal-order.logic.r3: argue/readings-agree 3
+crystal-order.logic.r3: argue/readings-differ 0
+crystal-order.logic.r3: argue/verdicts-agree 1
+crystal-order.logic.r3: argue/mismatches 0
+crystal-order.logic.r3.2: argue/mismatches 0
+crystal-order.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: crystal-order.logic.r3
+# argument written to crystal-order.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+crystal-order.md:1: argue/invalid: C (S3): does not follow: when "crystals grows in perfect order, face upon face, in the sense of a regular pattern (S2's sense)" is true, "someone gave crystals its order" is false, and nothing else is true, every premise holds and the conclusion fails
+crystal-order.md:1: argue/countermodel: C (S3): D = {crystals}; arranged = ∅, given = ∅, regular = {crystals}
+crystal-order.md:1: argue/missing: C (S3): it would follow given "arranged(crystals)" (there is order in crystals, in the sense of an arrangement such as is given by someone (S1's sense)), or "¬arranged(crystals) → given(crystals)", or "regular(crystals) → given(crystals)"
+crystal-order.md:1: argue/unlinked: P1 (S1): P1 is the only statement about "there is order in x, in the sense of an arrangement such as is given by someone (S1's sense)": as written it cannot bear on the conclusion; was the same thing named two ways?
+crystal-order.md:1: argue/unlinked: P2 (S2): P2 is the only statement about "x grows in perfect order, face upon face, in the sense of a regular pattern (S2's sense)": as written it cannot bear on the conclusion; was the same thing named two ways?
+crystal-order.logic.r3: argue/valid 0

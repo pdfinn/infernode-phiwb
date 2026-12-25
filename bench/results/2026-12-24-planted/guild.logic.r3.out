@@ -1,0 +1,13 @@
+# 3 readings by claude-opus-5-5, compared
+guild.logic.r3: argue/readings-agree 3
+guild.logic.r3: argue/readings-differ 0
+guild.logic.r3: argue/verdicts-agree 1
+guild.logic.r3: argue/mismatches 0
+guild.logic.r3.2: argue/mismatches 0
+guild.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: guild.logic.r3
+# argument written to guild.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+guild.md:1: argue/invalid: C (S3): does not follow: when "mira has served seven years at the furnace" is true, "the guild admits mira" is false, every premise holds and the conclusion fails; this is affirming the consequent (P1 and P2)
+guild.md:1: argue/countermodel: C (S3): D = {mira}; admitted = ∅, served = {mira}
+guild.md:1: argue/missing: C (S3): it would follow given "served(mira) → admitted(mira)"
+guild.logic.r3: argue/valid 0

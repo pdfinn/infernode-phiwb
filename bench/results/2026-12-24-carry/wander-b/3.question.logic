@@ -1,0 +1,37 @@
+# question: Does giving someone care she now welcomes and that is good for her wrong her when, while able to decide for herself, she firmly refused that care in advance?
+# who c: the care
+# who p: the patient
+atom	given_to(x,y)	x is given to y
+atom	refused(x,y)	y, at an earlier time when she was able to decide about her own care, explicitly and firmly refused x in writing for a later time when she might be unable to decide
+atom	welcomes(x,y)	y presently asks for x or contentedly accepts it
+atom	benefits(x,y)	x serves the present wellbeing of y, as those caring for y judge it
+atom	lacks_capacity(y)	y is at present unable to make decisions about her own care
+atom	keeps_self(y)	y still has the memories of her earlier life and holds the values she held when she earlier made decisions about her care
+atom	wrongs(x,y)	giving x wrongs y
+# given: given_to(c,p)
+# ask: refused(c,p)
+# ask: welcomes(c,p)
+# ask: benefits(c,p)
+# ask: lacks_capacity(p)
+# ask: keeps_self(p)
+# judged: wrongs(c,p)
+P1	-	all x: all y: ((given_to(x,y) & refused(x,y)) -> wrongs(x,y))
+P2	-	all x: all y: ((given_to(x,y) & welcomes(x,y) & benefits(x,y)) -> !wrongs(x,y))
+P3	-	some x: some y: (given_to(x,y) & refused(x,y) & welcomes(x,y) & benefits(x,y))
+# case c1: A retired schoolteacher wrote firmly, while fully able to decide, that she wanted no antibiotics if she became demented. Now in advanced dementia, she no longer remembers her career or the values she wrote from, cannot decide about her care, and asks cheerfully for the pills that clear a chest infection. Her doctors judge the antibiotics good for her, and give them.
+# case c2: A man who, while able to decide, signed a firm written refusal of blood transfusions on religious grounds is now in a delirium that leaves him unable to decide about his care. He still remembers his life and still speaks of his faith, yet in fear he asks for the transfusion, which his doctors judge he needs. They give it.
+# case c3: A former engineer wrote firmly, while able to decide, that she wanted no dialysis once demented. Now she cannot decide about her care, has lost her memories and former outlook, and pulls away and protests when the dialysis is started. Her doctors judge it keeps her well, and continue it.
+# case c4: A man with a past drinking problem wrote firmly, while able to decide, that he was never to be given alcohol in later care. Now in dementia, unable to decide and with no memory of that past or of his old resolve, he happily asks for wine at dinner; his carers judge it worsens his falls and confusion. They serve it.
+# case c5: A woman in advanced dementia, who never wrote any refusal of anything, has lost her memories and former tastes and cannot decide about her care. She smiles and sings along at weekly music sessions, which her carers judge lift her mood. They keep bringing her.
+# case c6: A man wrote firmly, while able to decide, that he refused intensive physiotherapy should a stroke ever leave him incapable. After a stroke he was briefly incapable, but has now regained the ability to decide, remembers his life, and holds his old values; even so he now asks for the physiotherapy, which his therapists judge is helping him. They give it.
+# case c7: A woman wrote firmly, while able to decide, that she refused tube feeding in dementia. Now unable to decide but still remembering her family and her views, she tugs at the tube and says she does not want it, and her doctors judge it does little for her wellbeing. It is kept in place.
+# case c8: A man in dementia who never refused anything in advance has lost his memories and former habits and cannot decide about his care. He resists and shouts during baths, which his carers judge keep his skin healthy and him comfortable. They bathe him.
+# case c9: A lifelong atheist wrote firmly, while able to decide, that she refused visits from chaplains if she lost capacity. Now unable to decide, remembering little and no longer holding her old views, she asks eagerly for the chaplain and enjoys the hymns, which staff judge calm and comfort her. The visits go on.
+# case c10: A competent man who remembers his life and holds his settled values, and who never refused anything in advance, asks for a larger dose of sleeping pills. His doctors judge the higher dose is bad for him, but give it because he wants it.
+# case c11: A woman wrote firmly, while able to decide, that she refused chemotherapy should she ever lose capacity. She has not lost capacity, remembers her life, holds the same values, and still declines it, though her doctors judge it would help her. It is given to her anyway.
+# case c12: A woman who wrote firmly, while able to decide, that she refused heavy sedation in dementia is now unable to decide but still remembers her life and holds her old values. In agitation she begs for the sedative, which her carers judge makes her fall and harms her. They give it.
+# case c13: A man in dementia who made no advance refusal cannot decide about his care but still remembers his life and holds his old values. He struggles against bed rails put up at night, which staff judge do him no good. They are kept up.
+# case c14: A man with a history of opioid addiction wrote firmly, while able to decide, that he refused opioids in any later care. After a brain injury he can decide about his care, but has lost his memories of his past and holds different values; he asks for opioids, which his doctors judge harm him more than they help. They give them.
+# case c15: A woman with severe amnesia after an illness can decide about her care but has lost her memories and former outlook; she never made any advance refusal. She asks for physiotherapy, which her therapists judge helps her. They give it.
+# case c16: A man wrote firmly, while able to decide, that he refused electroconvulsive therapy in any later care. After an illness he can decide, but has lost his memories and old values; he does not want the treatment, and his doctors do not judge it would help. It is given to him.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=772954330cd7 date=2026-12-24 confined=namespace net=none

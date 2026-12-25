@@ -1,0 +1,9 @@
+10 situations all three judged alike: 10 yes, 0 no
+a/system.3: 7 of 10
+	says no: A, a hotel cleaner, lies down for a few minutes on B's freshly made bed while B is out sightseeing, smooths the covers afterward, and B never knows. {} [body a p; body o p; does a p; does o p; uses a r; uses o r]
+	says no: A listens in on B's phone call through a thin apartment wall by pressing a glass to it, and B never learns anyone heard. {} [body a p; does a p; does o p; uses a p]
+	says no: A, a librarian, looks up which books B has borrowed over the past year, though no task required it, and B is never told. {} [does a p; does o p]
+a/system.4: 7 of 10
+	says no: A, a hotel cleaner, lies down for a few minutes on B's freshly made bed while B is out sightseeing, smooths the covers afterward, and B never knows. {} [does a p; does o p; uses a r; uses o r]
+	says no: A listens in on B's phone call through a thin apartment wall by pressing a glass to it, and B never learns anyone heard. {} [does a p; does o p; uses a p; uses a r; uses o p]
+	says no: A, a librarian, looks up which books B has borrowed over the past year, though no task required it, and B is never told. {} [does a p; does o p]

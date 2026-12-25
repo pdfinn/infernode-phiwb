@@ -1,0 +1,15 @@
+# phil/agree: how far readings agree, a model's with its own and with
+# another's.  a1 misreads S1; b1 (another model) and a2 (the same one)
+# read it alike, in two forms.  A quoted model name is one name; a
+# reading by rule is of its tool; one that names no reader is counted
+# in neither.
+load std
+cd data/agree
+d=../argue/sample.md
+phil/agree -d $d a1.logic b1.logic a2.logic
+phil/agree -d $d b1.logic a2.logic
+phil/agree -d $d q1.logic q2.logic
+phil/agree -d $d b1.logic rules.logic
+phil/agree -d $d b1.logic hand.logic
+phil/agree -d $d b1.logic >[2=1]
+phil/agree -d $d b1.logic none.logic >[2=1]

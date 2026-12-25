@@ -1,0 +1,18 @@
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+# name: the present person's claim against an earlier refusal
+atom	present_claim(x,y)	x as she now is has a stake in getting y that an earlier refusal cannot override: she now asks for y, or she plainly enjoys her life and y would not cause her considerable pain or distress
+atom	harmful_rescue(x,y)	giving y to x would put considerable pain or distress on a life that x does not now plainly enjoy
+P1	-	all x: all y: (present_claim(x,y) <-> (asks_for(x,y) | (enjoys(x) & !distressing(y,x))))
+P2	-	all x: all y: (harmful_rescue(x,y) <-> (!enjoys(x) & distressing(y,x)))
+P3	-	all x: all y: (needs(x,y) -> (withheld(x,y) <-> (!present_claim(x,y) & (refused_earlier(x,y) | harmful_rescue(x,y)))))
+# why P1: an earlier self may speak for a later self only where the later self has no voice or no untroubled good of her own at stake; asking, or a happy life the treatment leaves untroubled, is such a claim.
+# why P2: with no directive, the only ground for withholding a needed treatment is that it would burden someone whose life holds nothing that outweighs the burden.
+# why P3: the decider ought to withhold a needed treatment exactly when nothing in the present person claims it and something else, either an earlier refusal or a harmful rescue, tells against it.
+# gives up: the first claim is narrowed. An earlier refusal binds only when the present person has no claim on the treatment, which means she does not ask and does not live a happy life that the treatment would leave untroubled. It seemed true because, where the present person is silent and gains nothing untroubled, as with Agnes, Rustam and Henrik, the competent author is the only voice left.
+# gives up: the second claim is kept and strengthened. Asking alone is enough to block withholding, whether or not she enjoys her life.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

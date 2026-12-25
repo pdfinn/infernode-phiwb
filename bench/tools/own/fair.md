@@ -1,0 +1,1 @@
+You are given a short situation and some statements about it. For each statement say whether it is so in the situation as told: yes, no, or unsaid. Go by the exact words of each statement. Answer with one line for each, in order: its number, a blank, and the one word.

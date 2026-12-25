@@ -1,0 +1,23 @@
+# phil/weigh, phil/rival and phil/puzzled: what a theory does to a
+# puzzle and its rulings; the faults that send it back; the same theory
+# in other words, on every atom and on the judged ones; a puzzle that is
+# one, one with an idle claim and one that is none; a theory that only drops a claim
+load std
+cd data/theory
+phil/weigh -r rulings puzzle.logic good.logic poor.logic rigged.logic clash.logic unread.logic
+phil/weigh puzzle.logic bare.logic
+echo '#' only what is at fault
+phil/weigh -f -r rulings puzzle.logic good.logic
+phil/weigh -f -r rulings puzzle.logic poor.logic
+phil/weigh -f -r rulings -n poor.logic -n good.logic puzzle.logic same.logic
+echo '#' rivals
+phil/rival puzzle.logic good.logic same.logic poor.logic rigged.logic clash.logic
+phil/rival -a 'night made carried' puzzle.logic good.logic poor.logic
+echo '#' puzzles
+phil/puzzled idle.logic
+phil/puzzled fine.logic
+grep -v '^P5' puzzle.logic > /tmp/puzzle.logic
+phil/puzzled -f /tmp/puzzle.logic
+{grep '^atom' puzzle.logic; grep '^P[145]' puzzle.logic; echo 'P6	-	carried & night -> salt'} > /tmp/puzzle.logic
+phil/puzzled -f /tmp/puzzle.logic
+rm /tmp/puzzle.logic

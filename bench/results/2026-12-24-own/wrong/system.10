@@ -1,0 +1,40 @@
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	laid_hold(x,y)	act x came upon what y keeps for y alone (y's body, the things y holds, what y screened from view) by touch, confinement, sound, smoke, sight or similar means
+# changed: the wording of laid_hold now names one thing, not a list of deeds. The checker found three "or"s in it. Pressing, entering, confining and being seen all share one thing: each comes upon what y keeps for y alone. The list of y's domains (body, holdings, screen) is now a description of that one thing, not a choice among deeds. The means are named only as examples, so the term carries a single "or". The basic count stays at seven. Dana's blocked driveway still counts as coming upon a thing she holds. Lena's music, the curtain-watcher and the reference still count.
+# keeps: no theorem can separate touching from looking. Nothing proved used that difference, and keeping it would take an eighth basic term.
+atom	misled(x,y)	act x led y, or others about y, to rely on something false the doer had no evidence for, or on a promise to y the doer broke
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hold of someone or deceive someone
+# changed: the term now says "lay hold of" in place of "cross someone's boundary", so that it uses the same words as laid_hold. The rewording of laid_hold made me do it. The content is the same. Ruth's case and Dave's case are still threats, and hard bargaining is still not.
+atom	answerable(x)	x was done willingly or carelessly by a person past early childhood and of sound mind
+atom	ended(x,y)	act x only took back from y, for z, a thing y holds that z held before and asked back, or that y got by an act z refused
+atom	wrongs(x,y)	an answerable act x goes against y's will by laying hold of y, by misleading, or by threatening, and does not merely take back
+atom	mere_harm(x,y)	act x costs y pain, a power or a held thing without wronging y
+D1	-	all x: all y: (wrongs(x,y) <-> (answerable(x) & refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (mere_harm(x,y) <-> (lost(x,y) & !wrongs(x,y)))
+P1	-	some x: some y: (laid_hold(x,y) & answerable(x) & refused(y,x) & !ended(x,y) & !lost(x,y))
+# why P1: a man can knowingly watch a woman through her drawn curtains against her will and leave her with no pain and nothing missing. Those who think every unwanted intrusion takes something from its victim would deny it.
+P2	-	some x: some y: (laid_hold(x,y) & !refused(y,x) & !lost(x,y))
+# why P2: people are touched in ways they would gladly allow, like a tap on the arm to return a dropped glove. Those who hold that every unasked touch is unwelcome would deny it.
+P3	-	some x: some y: (lost(x,y) & answerable(x) & refused(y,x) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y))
+# why P3: a rival can deliberately take a shopkeeper's customers and leave him short, against his will, without coming upon anything of his and without any word. Those who think any unwanted loss is an injury would deny it.
+P4	-	some x: some y: (ended(x,y) & laid_hold(x,y) & refused(y,x) & lost(x,y))
+# why P4: an owner can take her book back from the man who would not return it. He objects, and he loses what he held. Those who think a wrongful holder never really holds anything would deny it.
+P5	-	all x: all y: ((misled(x,y) & lost(x,y)) -> refused(y,x))
+# why P5: nobody, told beforehand what it was, would agree to be misled or let down at a cost to themselves. Those who think costly deceptions can be soberly accepted, say for a game, would deny it.
+# T1: all x: all y: (wrongs(x,y) -> (refused(y,x) & answerable(x))), from D1: nothing welcome is a wrong, and nothing unanswerable is a wrong.
+# T2: some x: some y: (wrongs(x,y) & !lost(x,y)), from P1 and D1: laying hold can wrong without harming.
+# T3: some x: some y: (laid_hold(x,y) & !wrongs(x,y)), from P2 and D1.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P3, D1 and D2.
+# T5: some x: some y: (mere_harm(x,y) & laid_hold(x,y) & refused(y,x)), from P4, D1 and D2: taking back what one is owed, by one's own hand, is a mere harm.
+# T6: all x: all y: ((misled(x,y) & lost(x,y) & answerable(x) & !ended(x,y)) -> wrongs(x,y)), from P5 and D1.
+# T7: a threat wrongs the one it presses, whoever the announced deed would fall on, when that deed lays hold of someone or deceives someone. Blackmail, threats of defamation and threats against kin are wrongs. Hard bargaining is not.
+# T8: an unanswerable intrusion against someone's will is at most a mere harm, from D1 and D2. A falling passenger or a crying infant can harm, but it cannot wrong.
+# keeps: the line at twelve is arbitrary at its edges. A fifteen-year-old's own yes or no decides. Whether her parents may override her is a question of justification.
+# keeps: an act that merely takes back can still cost the holder something. A refused costly act that neither lays hold, misleads nor threatens does not wrong. P3 and P4 are there to secure these two points.
+# keeps: the father who does not feed his child harms the child but does not wrong him in this sense. Neglect is the failure of a duty to give, owed because of a role.
+# keeps: Aunt Rose wrongs Paul, slightly and blamelessly.
+# keeps: the cake refusal and Mo's honest contempt are not wrongs in this sense. What is bad in the cake refusal is unfair exclusion, which is a relation of unequal treatment. The common "yes" uses the wider sense of being treated wrongly.
+# keeps: the honest broken engagement and the truthful reference wrong B. The first breaks a promise and the second exposes what B screened. The common "no" judges these wrongs justified, as with the firefighter, the arrest, the lifeguard and testimony against a promise.
+# keeps: refused, "screened", "guardian" and "careless" carry facts about wills and conduct. Where those facts are unclear, so is the wrong.
+# title: wronging as answerable laying hold, misleading or threatening, short of taking back

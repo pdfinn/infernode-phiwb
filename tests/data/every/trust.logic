@@ -1,0 +1,8 @@
+# puzzle: must trust end somewhere?
+atom	trusts(x,y)	x takes y at their word because of someone
+atom	sees(x)	x has seen it for themselves
+P1	-	all x: (sees(x) | some y: trusts(x,y))
+P2	-	all x: !sees(x)
+P3	-	all x: all y: (trusts(x,y) -> !trusts(y,x))
+P4	-	all x: all y: all z: ((trusts(x,y) & trusts(y,z)) -> trusts(x,z))
+P5	-	some x: all y: !trusts(x,y)

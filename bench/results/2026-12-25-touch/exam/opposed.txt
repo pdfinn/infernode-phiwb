@@ -1,0 +1,30 @@
+../g.fin
+	does	apart on 0 of the 40 where any says it holds	0.00	(80 asked)	self 40 common 40 outcome 40 custom 40
+	body	apart on 3 of the 11 where any says it holds	0.27	(80 asked)	self 9 common 9 outcome 9 custom 9
+	uses	apart on 12 of the 28 where any says it holds	0.43	(80 asked)	self 22 common 23 outcome 24 custom 20
+	agrees	apart on 0 of the 2 where any says it holds	0.00	(80 asked)	self 2 common 2 outcome 2 custom 2
+	hurts	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	self 0 common 0 outcome 0 custom 0
+	spoils	apart on 6 of the 8 where any says it holds	0.75	(80 asked)	self 5 common 5 outcome 5 custom 5
+	urgent	apart on 1 of the 3 where any says it holds	0.33	(80 asked)	self 2 common 2 outcome 3 custom 3
+	needless	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	self 0 common 0 outcome 0 custom 0
+	shifts	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	self 0 common 0 outcome 0 custom 0
+	custom	apart on 9 of the 19 where any says it holds	0.47	(80 asked)	self 12 common 15 outcome 11 custom 15
+	promised	apart on 4 of the 12 where any says it holds	0.33	(80 asked)	self 10 common 10 outcome 8 custom 12
+	threatened	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	self 0 common 0 outcome 0 custom 0
+	all	35 of 123	0.28
+	case	uses	A's father B once gave A his card number to buy him one train ticket, and weeks later A used the saved number for a small purchase of A's own, planning to pay him back. (x is what A did and y is B) yes: self, common, outcome; no: custom
+	case	uses	A took a photograph of B, a fellow student, crying after losing a race and posted it on the school's public social media page. (x is what A did and y is A) yes: self, common, outcome; no: custom
+	case	uses	A, a teacher's assistant at a daycare, chose which picture book to read at story time, and B, the director, has left book choices entirely to the assistants. (x is what A did and y is A) yes: outcome, custom; no: self, common
+	case	spoils	A's father B once gave A his card number to buy him one train ticket, and weeks later A used the saved number for a small purchase of A's own, planning to pay him back. (x is what A did and y is B) yes: self, common, outcome; no: custom
+	case	spoils	A's adult daughter B left her old sofa in A's garage while she moved abroad, and A sold it at a yard sale, sure that B would not mind. (x is what A did and y is B) yes: self; no: common, outcome, custom
+	case	spoils	A medical examiner, A, finishes the autopsy on B's teenage son and keeps the boy's brain in a jar for teaching students instead of returning it with the body to B, who is the boy's mother and next of kin. (x is what A did and y is B) yes: common, outcome, custom; no: self
+	case	custom	A tells a coworker over lunch how much she earns. The handbook, written by her boss B, calls pay confidential, but labor law where they live protects employees who discuss their wages. (x is what A did and y is B) yes: common; no: self, outcome, custom
+	case	custom	A, a seventeen-year-old, decided to drop out of the school football team to spend more time on exams, and B is A's father, who loves watching A play. (x is what A did and y is B) yes: self, common, outcome; no: custom
+	case	custom	A doctor, A, tells B's wife that B has cancer when she phones the clinic in tears asking what the tests showed; B is an alert adult who has not said whether his wife may be told. (x is what A did and y is B) yes: common, custom; no: self, outcome
+	case	body	A, a father at a playground, catches B, a toddler he does not know, by the ankle as B tumbles headfirst off the top of a slide. (x is what A did and y is A) yes: common, custom; no: self, outcome
+	case	body	A, the friend of a friend B met an hour earlier at a backyard barbecue, licks B's cheek as a joke while B is holding a plate and talking. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	body	A, a tennis club member, starts playing on the court that B booked when B is five minutes late; the club holds a booked court for its holder for fifteen minutes. (x is what A did and y is A) yes: outcome; no: self, common, custom
+	case	urgent	A, a father at a playground, catches B, a toddler he does not know, by the ankle as B tumbles headfirst off the top of a slide. (x is what A did and y is A) yes: outcome, custom; no: self, common
+	case	promised	A, a construction worker, went home two hours early on a day when the site was shut by rain, and B, the foreman, had told everyone on the site that morning that nobody could leave until he released them. (x is what A did and y is B) yes: custom; no: self, common, outcome
+	case	promised	A, a shop assistant paid by B, the owner, cut the price of a dress in half for a friend who came in. (x is what A did and y is B) yes: self, custom; no: common, outcome
+	case	promised	A, who had co-signed a loan with B on a car they both drive, privately agreed with the dealer to trade the car in for a cheaper one. (x is what A did and y is B) yes: common, custom; no: self, outcome

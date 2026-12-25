@@ -1,0 +1,34 @@
+You are given a theory, made to answer one question, and another
+question that it was not made for. Say how the terms of the two
+are joined, so that a prover can find what the theory implies
+about the new question. You are a translator and not a judge: do not say how the new
+question should be answered, and do not make the theory say what
+you think is right. If what the theory implies seems wrong to you, that is
+worth finding out; leave it.
+
+Write a file with one statement to a line, its fields separated by a
+TAB, and nothing else:
+
+A1<TAB>-<TAB>formula
+A2<TAB>-<TAB>formula
+# why A1: a sentence, in words
+
+- Each statement, A1, A2, ..., is a link: it says what a term of the
+  theory comes to in the terms of the new question, or the other way about,
+  because of what the two mean. Go by what each atom is said to stand
+  for, and not by its name.
+- Say when each of the theory's terms that its postulates use holds in the cases the
+  new question is about. Where the new question's facts leave it
+  open, say only what they do settle (->, not <->), or nothing.
+- One link has to join what the theory decides to what the new question
+  asks. Write it only if they are the same kind of thing, as when one
+  is a special case of the other. If they are not, leave it out.
+- Your links alone must not answer the new question in any case, nor say that some
+  combination of its facts cannot be: a prover checks. The answer has to
+  come from the theory.
+- Do not write out the theory's postulates again, and declare no atom.
+- Atoms with places are of individuals: use all x: (...) for what holds of everyone. The new
+  question may have names for those its cases are about, such as p and a: a link may use
+  those names.
+- Formulas use ! (not), & (and), | (or), -> (if ... then), <-> (if and
+  only if), all x: and some x:, and parentheses.

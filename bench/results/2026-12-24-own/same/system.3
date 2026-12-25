@@ -1,0 +1,22 @@
+# keeps: continues is asymmetric: no two states each continue the other. This follows from D1, P1 and P2. If x continued y and y continued x, then P1 gives continues(x,x), so earlier(x,x), which P2 forbids. The cost is that closed time loops cannot hold lines of succession. That is worth it: survival is meant to run forward, and asymmetry is what lets "later successor" carry weight without a separate ordering principle.
+# keeps: if x and y are rivals, no state continues x and is continued by y. Such a chain would, by P1, make y continue x, which D2 forbids. The cost is that a split is permanent: one branch can never later flow back into the other's line. I keep this because it is what makes the third clause of D3 effective. A rival-bearing intermediate state blocks survival for good, and no detour through the other branch can repair it.
+# keeps: transitivity of persists_into is not guaranteed. Branching lines of succession are exactly where survival should be in doubt, so I accept this.
+# keeps: P1 together with fission still shows that bare causal resemblance (continues) cannot be survival. That is the intended discovery.
+# keeps: P3 still forces at least one state into which nothing persists, namely a state that has a rival. Fission ends the strict survival of what split, by design.
+atom	earlier(x,y)	x is a momentary state of affairs that occurs before the momentary state of affairs y
+atom	caused(x,y)	the momentary state x brings about, wholly or partly, the momentary state y
+atom	alike(x,y)	x and y closely resemble one another in make-up and arrangement
+atom	apart(x,y)	x and y are momentary states located in separate, non-overlapping places
+atom	continues(x,y)	y is a causally connected, closely resembling later successor of x
+D1	-	all x: all y: (continues(x,y) <-> (earlier(x,y) & caused(x,y) & alike(x,y)))
+atom	rival(x,y)	x and y are competing successors: separate states that both continue one common earlier state, yet neither continues the other
+D2	-	all x: all y: (rival(x,y) <-> ((some z: (continues(z,x) & continues(z,y))) & apart(x,y) & !continues(x,y) & !continues(y,x)))
+atom	persists_into(x,y)	the thing present in state x survives into the later state y, its line of succession unbroken by any split up to and including y
+D3	-	all x: all y: (persists_into(x,y) <-> (continues(x,y) & !(some z: rival(y,z)) & !(some w: some z: (continues(x,w) & continues(w,y) & rival(w,z)))))
+P1	-	all x: all y: all z: ((continues(x,y) & continues(y,z)) -> continues(x,z))
+# why P1: a chain of causally linked, closely resembling successors is itself one line of succession; someone moved by the ship of Theseus or the sorites, who holds that small resemblances do not add up, would deny it.
+P2	-	all x: !earlier(x,x)
+# why P2: nothing happens before itself; only someone who allows closed time loops would deny it.
+P3	-	some x: some y: rival(x,y)
+# why P3: things do split, as when an amoeba divides or a cutting grows into a second plant; someone who thinks every apparent split is really one survivor and one newcomer would deny that such cases count.
+# title: Survival as unsplit continuation

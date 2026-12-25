@@ -1,0 +1,11 @@
+atom	childnamed	the thing has been named by a child
+atom	found	the thing was found, not made
+atom	borrowed	the thing was borrowed
+atom	broken	the thing has been broken
+atom	thake	the thing is thake, as the Ensalu say
+atom	salt	salt is put on it
+atom	bow	its owner bows to it
+P1	-	found -> !thake
+P2	-	broken -> !thake
+P3	-	thake <-> bow
+P4	-	thake <-> salt

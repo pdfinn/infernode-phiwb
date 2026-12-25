@@ -1,0 +1,30 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-known-necessary.logic.r2: agree/within pairs=2 agree=5 differ=1
+aquinas-known-necessary.logic.r2: agree/across pairs=4 agree=10 differ=2
+aquinas-known-necessary.md:1: argue/readings: S2 is read 2 ways: aquinas-known-necessary.logic.r2, aquinas-known-necessary.logic.r2.2 and aquinas-known-necessary.logic.r2.4 have "known_us_f → □be_f" and "god_more_certain"; aquinas-known-necessary.logic.r2.3 has "known_us_f → □be_f" and "god_more_certain" and "(known_us_f → □be_f) ∧ god_more_certain → (known_god_f → □be_f)"; they differ when only "f is known by God" and "the knowledge of God is much more certain than ours" are true, which the first allows
+aquinas-known-necessary.md:1: argue/answered: S2: answered no, which keeps aquinas-known-necessary.logic.r2.3, to: Suppose "f is known by God" and "the knowledge of God is much more certain than ours" are true and "f is known by us", "necessarily, f is (exists / is so)", "necessarily, f is (exists / is so)", "necessarily, f is (exists / is so)", "necessarily, f is (exists / is so)", "necessarily, f is (exists / is so)" and "necessarily, f is (exists / is so)" are false. Is S2, "3: Further, everything known by God must necessarily be, because even what we ourselves know, must necessarily be; and, of course, the knowledge of God is much more certain than ours.", true then?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2 P1 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2 P3 (S3): the sentence has no word of "f is (exists / is so)": is it the sentence P3 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.2 P1 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.2 P3 (S3): the sentence has no word of "f is (exists / is so)": is it the sentence P3 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.3 P1 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.3 P3 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence P3 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.3 P4 (S3): the sentence has no word of "f is (exists / is so)": is it the sentence P4 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.4 P1 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: aquinas-known-necessary.logic.r2.4 P3 (S3): the sentence has no word of "f is (exists / is so)": is it the sentence P3 came from?
+aquinas-known-necessary.logic.r2: argue/verdicts: valid as aquinas-known-necessary.logic.r2.3 reads it, not as the others do: which reading is right decides the verdict
+aquinas-known-necessary.logic.r2: argue/readings-agree 2
+aquinas-known-necessary.logic.r2: argue/readings-differ 1
+aquinas-known-necessary.logic.r2: argue/verdicts-agree 0
+aquinas-known-necessary.logic.r2: argue/mismatches 2
+aquinas-known-necessary.logic.r2.2: argue/mismatches 2
+aquinas-known-necessary.logic.r2.3: argue/mismatches 3
+aquinas-known-necessary.logic.r2.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: aquinas-known-necessary.logic.r2.3
+# argument written to aquinas-known-necessary.logic.r2 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+aquinas-known-necessary.md:1: argue/unfaithful: P1 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence P1 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: P3 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence P3 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: P4 (S3): the sentence has no word of "f is (exists / is so)": is it the sentence P4 came from?
+aquinas-known-necessary.md:1: argue/unfaithful: C1 (S2): the sentence has no word of "f is (exists / is so)": is it the sentence C1 came from?
+aquinas-known-necessary.md:1: argue/own-sentence: C1 (S2): follows from P1, P2 and P3 alone, read from the conclusion's own sentence: unless S2 gives them as its reason, the reading has it assert what it concludes
+aquinas-known-necessary.logic.r2: argue/valid 1

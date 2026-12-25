@@ -1,0 +1,10 @@
+r00a	!given & !night & !made & !broken	!shown
+r00b	!given & !night & !made & !broken	carried
+r02a	!given & !night & made & !broken	!shown
+r02b	!given & !night & made & !broken	carried
+r05a	!given & night & !made & broken	shown
+r05b	!given & night & !made & broken	!carried
+r07a	!given & night & made & broken	!shown
+r07b	!given & night & made & broken	!carried
+r09a	given & !night & !made & broken	!shown
+r09b	given & !night & !made & broken	!carried

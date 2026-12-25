@@ -1,0 +1,14 @@
+# 3 readings by claude-opus-5-5, compared
+river-promise.md:1: argue/readings: S2 is read 2 ways: river-promise.logic.r1 and river-promise.logic.r1.2 have "¬(speaks ∨ wills)" and "¬(speaks ∨ wills) → ¬can_release"; river-promise.logic.r1.3 has "¬speaks ∧ ¬wills"; they differ when only "the one to whom the promise is made (the river) can release the one who made it" is true, which the second allows
+river-promise.md:1: argue/answered: S2: answered no, which keeps river-promise.logic.r1 and river-promise.logic.r1.2, to: Suppose "the one to whom the promise is made (the river) can release the one who made it" is true and "a river speaks" and "a river wills" are false. Is S2, "A river can release no one, for it neither speaks nor wills.", true then?
+river-promise.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: river-promise.logic.r1 and river-promise.logic.r1.2 have nothing from it; river-promise.logic.r1.3 has "can_release → speaks ∨ wills"; they differ when only "the one to whom the promise is made (the river) can release the one who made it" is true, which the first allows
+river-promise.logic.r1: argue/readings-agree 2
+river-promise.logic.r1: argue/readings-differ 2
+river-promise.logic.r1: argue/verdicts-agree 1
+river-promise.logic.r1: argue/mismatches 0
+river-promise.logic.r1.2: argue/mismatches 0
+river-promise.logic.r1.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: river-promise.logic.r1
+# argument written to river-promise.logic.r1 by claude-opus-5-5 (a language model, not a rule)
+river-promise.md:1: argue/own-sentence: C1 (S2): follows from P2 and P3 alone, read from the conclusion's own sentence: unless S2 gives them as its reason, the reading has it assert what it concludes
+river-promise.logic.r1: argue/valid 1

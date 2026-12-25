@@ -1,0 +1,7 @@
+logic	s5
+atom	g	God exists
+atom	w	the world exists
+P1	S1	w
+P2	S2	<>g -> []g
+P3	S2	<>g
+P4	S3	!g

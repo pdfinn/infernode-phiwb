@@ -1,0 +1,17 @@
+domain	socrates, plato, man, famous, pair
+atom	inst(x, f)	x instantiates f
+atom	wholly(f, x)	f is wholly present in x
+atom	universal(x)	x is a universal: one thing common to many
+atom	singular(x)	x is a singular thing
+atom	plural(x)	x is a plurality of things, not one thing
+atom	natural(f)	f is a natural kind, not a mere Cambridge predicate
+atom	kindof(f)	f is a kind each thing has on its own, not a relation of membership in a group
+P1	S1	inst(socrates, man) & inst(plato, man)
+P3	S3	all x: all f: (inst(x, f) & natural(f) & kindof(f)) -> wholly(f, x)
+P4	S4	all x: !plural(x) -> singular(x)
+A2	-	natural(man)
+A3	-	kindof(man)
+P9	S3	all f: (inst(socrates, f) & inst(plato, f) & natural(f) & kindof(f)) -> universal(f)
+P8	S4	all f: natural(f) -> !universal(f)
+A1	-	all x: universal(x) -> !singular(x)
+P5	S5	all f: !(wholly(f, socrates) & wholly(f, plato))

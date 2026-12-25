@@ -1,0 +1,26 @@
+# one: an infringement: against B's will, A's act reached into what B keeps for B alone, or into B's reliance on A's word, and A was not just taking back what was A's. It marks B as owed an apology or amends.
+# other: a culpable infringement: A knowingly crossed B in that way, with nothing weightier calling for it. It marks A as open to blame and resentment.
+# apart: A crosses B without knowing it or for good reason: Cal's heel, Aunt Rose's kiss, the late soup, Dan taking the keys, the testimony against a promise, Sam returning the stolen bike.
+atom	crossed(x,y)	act x, done by its doer and not merely suffered by the doer, reached into what y keeps for y alone
+# changed: the list of domains and means is gone. What they share is reaching into what y keeps for y alone, and that is now the whole term. Being thrown against someone is still excluded.
+atom	misled(x,y)	act x led y, or third parties about y, to rely on something false, or on a word given to y that the doer did not keep
+# changed: "others" became "third parties", so the wording no longer echoes a defined term.
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would reach into what someone keeps for that person alone, or deceive someone
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts instead
+atom	knowing(x,y)	the doer of x, of sound mind and past early childhood, did x willingly and knew or could easily have known that y was against it
+atom	warranted(x)	doing x prevented or undid a loss to someone greater than what x cost, or the law required x of the doer
+atom	ended(x,y)	act x only took back for its doer a thing y held that the doer held before and asked back, or that y got by an act the doer refused
+atom	one(x,y)	x infringes y: against y's will it crosses, misleads or threatens y, and is not the doer taking back what is the doer's
+atom	other(x,y)	x culpably infringes y: the doer knowingly crosses, misleads or threatens y with no weightier call for it
+D1	-	all x: all y: (one(x,y) <-> (refused(y,x) & !ended(x,y) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (other(x,y) <-> (knowing(x,y) & !warranted(x) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+P1	-	all x: all y: (knowing(x,y) -> refused(y,x))
+# why P1: no one can know that a person is against an act unless that person is against it. Only someone who counts a mistaken belief about another's will as knowledge would deny it.
+P2	-	all x: all y: (ended(x,y) -> warranted(x))
+# why P2: taking back what was taken from you undoes a loss larger than the holder's loss of what he had no claim to. Those who hold that a holder's loss always weighs as much as the owner's would deny it.
+P3	-	some x: some y: (one(x,y) & !other(x,y))
+# why P3: Cal's heel and Dan taking the keys cross people against their will without fault. Those who think there is no wrong without fault would deny that these are infringements at all.
+P4	-	some x: some y: (other(x,y) & crossed(x,y))
+# why P4: the man at the curtain knowingly crosses the woman for no reason. Only someone who denies that anyone is ever blameworthy would deny it.
+# T1: all x: all y: (other(x,y) -> one(x,y)), from P1, P2, D1 and D2: every culpable infringement is an infringement, so where people part, it is over infringements done without culpability.
+# title: infringing and culpably infringing

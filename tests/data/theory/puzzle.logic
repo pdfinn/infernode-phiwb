@@ -1,0 +1,10 @@
+atom	night	finished at night
+atom	made	made by hand
+atom	enva	it is enva
+atom	salt	salt is put on it
+atom	carried	it is carried back
+P1	-	enva <-> salt
+P2	-	enva <-> carried
+P3	-	night -> enva
+P4	-	made -> !enva
+P5	-	night & made

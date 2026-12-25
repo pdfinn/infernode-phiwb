@@ -1,0 +1,8 @@
+atom	resp	the agent is morally responsible for what he did
+atom	could	the agent could have done otherwise
+atom	own	the agent decided on his own
+atom	guard	a device stood ready to make him act had he wavered
+atom	acted	the device acted
+P1	S1	resp -> could
+A1	-	own & guard & !acted -> resp
+A2	-	guard & !acted -> !could

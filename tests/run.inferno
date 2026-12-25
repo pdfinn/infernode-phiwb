@@ -1,5 +1,5 @@
 #!/dis/sh.dis
-# run.inferno phildir wwbdir [-u] - the Philosopher's Workbench's tests, inside InferNode.
+# run.inferno phildir wwbdir tmpdir [-u] - the Philosopher's Workbench's tests, inside InferNode.
 # Each file in cases is a command, run from this directory; what it
 # writes must match the file of the same name in expect.  With -u,
 # write expect afresh instead (then read the diff before committing).
@@ -8,8 +8,8 @@ load std
 
 phil=$1
 wwb=${hd ${tl $*}}
-*=($phil ${tl ${tl $*}})
-update=${tl $*}
+bind -c ${hd ${tl ${tl $*}}} /tmp
+update=${tl ${tl ${tl $*}}}
 run $phil/philns $phil $wwb
 cd $phil/tests
 

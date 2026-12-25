@@ -1,0 +1,18 @@
+# puzzle: When Bea releases Al from his promise to her to look after her infant Cal, and Al then leaves Cal uncared for, has Cal been wronged, and if so how could Bea's release have freed Al?
+atom	b_releases	Bea, to whom Al promised to look after her infant Cal, tells Al he is let off that promise
+atom	a_bound	Al is still under an obligation to look after Cal
+atom	a_fails	Al leaves Cal uncared for during the time he had promised to look after him
+atom	c_wronged	Cal himself is wronged by Al's leaving him uncared for
+atom	c_claim	Cal holds a claim against Al that Al look after him
+atom	c_waived	Cal has himself given up his claim against Al that Al look after him
+P1	-	b_releases -> !a_bound
+P2	-	a_fails -> c_wronged
+P3	-	c_wronged -> c_claim
+P4	-	(c_claim & !c_waived) -> a_bound
+P5	-	b_releases & a_fails & !c_waived
+# why P1: The promise was made to Bea, and a promisee may release the person who promised her; that power is what makes her the one the promise is owed to.
+# why P2: Someone who took on the care of a helpless child and then abandons him does not merely let a bad thing happen; the child himself has been treated wrongly.
+# why P3: To wrong someone is to fail in something owed to that person, so if Cal was wronged he must have held a claim against Al.
+# why P4: A claim that belongs to Cal can be given up only by Cal; a third party such as Bea cannot cancel it, so while Cal has not waived it Al stays bound.
+# why P5: This is the case as described: Bea releases Al, Al leaves Cal uncared for, and an infant cannot waive anything.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=83fc54faac1f date=2026-12-24 confined=namespace net=none

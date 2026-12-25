@@ -1,0 +1,20 @@
+# reading 2 of euthydemus-perish.md by gpt-6.3-astra
+atom	wish_wise	you wish Cleinias to become wise
+atom	wise_now	Cleinias is wise as yet
+atom	wish_not_ignorant	you wish him not to be ignorant
+atom	wish_cease_as_is	you wish him no longer to be what he is (no longer to be as he now is, ignorant)
+atom	wish_cease_exist	you wish him no longer to be what he is (no longer to be at all)
+atom	wish_perish	you wish him to perish
+atom	bad_lovers	pretty lovers and friends they must be (who want their favourite not to be, or to perish)
+P1	S2	wish_wise
+# S4 stops short of affirming that Cleinias is not wise, but the questioner assumes it.
+A1	-	¬wise_now
+P2	S6	wish_wise ∧ wish_not_ignorant
+C1	S7	wish_cease_as_is	from P1 A1 P2
+# "To be" changes sense from being as he now is in S7 to existing at all in S9.
+P3	S9	wish_cease_exist → wish_perish	kind conceptual
+C2	S9	wish_perish	from C1 P3
+# S10 uses "pretty" ironically and "must" to express an inference.
+P4	S10	wish_cease_exist ∨ wish_perish → bad_lovers
+C	S10	bad_lovers	from C2 P4
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

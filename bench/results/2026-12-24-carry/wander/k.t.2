@@ -1,0 +1,46 @@
+atom	made(x,y)	x made y
+atom	made_to(x,y)	x was made to y
+atom	broken_by(x,y)	x has been broken by y
+atom	wrongs(x,y)	x wrongs y by breaking the promise x made to y
+atom	exists_then(y)	y exists at the time the promise is broken
+atom	worse_off(y)	the breaking of the promise makes things go worse for y, either in what y experiences or in y's bodily, mental or material condition
+atom	learns(y)	y at some time learns that the promise was broken
+atom	for_own_ease(x)	x broke the promise only to spare x some cost or trouble, with no other reason
+atom	others_hurt(x)	the breaking of x makes things go worse for at least one person other than the one who made it and the one it was made to
+atom	made_to_2(x,y)	x was made to y
+atom	made_by(x,z)	x was made by z
+atom	broken(x)	x was not kept to the letter
+atom	alive(y)	y was alive when the promise fell due
+atom	released(x,y)	y had said, before the promise fell due, that x need not be kept
+atom	sound_reason(x)	the maker of x had a reason, other than sparing themself effort or cost, not to do exactly what x said
+atom	set_back(y)	y is worse off, in experience or in bodily, mental or material condition, because of what was done about the promise
+atom	learned(y)	y knows exactly what was done in place of, or in keeping, what was promised
+atom	wronged(z,y)	z wronged y in what z did about the promise
+atom	deceived	the maker knowingly led or left the one the promise was made to believing something false about what was done
+# name: wrong as unexcused infringement of a claim
+atom	infringes(x,y)	x has failed a claim y holds on x, by departing from what x undertook to y without y's leave, or by misleading y about what x did
+atom	justified(x,y)	x had a reason to depart from what x owed y that is not merely sparing x effort or cost
+atom	harms(x,y)	what x did about x's undertaking to y left y, or some third party, worse off in experience or condition
+atom	wrongs_n(x,y)	x wrongs y in what x did about x's undertaking to y
+P1	-	all x: all y: (wrongs_n(x,y) <-> (infringes(x,y) & (!justified(x,y) | harms(x,y))))
+P2	-	all x: all y: all z: ((made(x,z) & made_to(z,y) & broken_by(z,x)) -> infringes(x,y))
+P3	-	all x: all y: all z: ((made(x,z) & made_to(z,y) & broken_by(z,x)) -> (justified(x,y) <-> !for_own_ease(x)))
+P4	-	all x: all y: all z: ((made(x,z) & made_to(z,y) & broken_by(z,x)) -> (harms(x,y) <-> (worse_off(y) | others_hurt(z))))
+P5	-	all x: all y: all z: ((made(x,z) & made_to(z,y) & broken_by(z,x)) -> (wrongs(x,y) <-> wrongs_n(x,y)))
+P6	-	all x: all y: all z: ((made_to_2(x,y) & made_by(x,z)) -> (infringes(z,y) <-> ((broken(x) & !released(x,y)) | deceived)))
+P7	-	all x: all y: all z: ((made_to_2(x,y) & made_by(x,z)) -> (justified(z,y) <-> sound_reason(x)))
+P8	-	all x: all y: all z: ((made_to_2(x,y) & made_by(x,z)) -> (harms(z,y) <-> set_back(y)))
+P9	-	all x: all y: all z: ((made_to_2(x,y) & made_by(x,z)) -> (wronged(z,y) <-> wrongs_n(z,y)))
+# why P1: A promise gives the promisee a claim, and failing that claim wrongs them. The only thing that excuses the failure is a good reason that also leaves no one worse off. This law alone settles the verdicts in both questions.
+# why P2: Breaking a promise, whatever the promisee's later state, fails the claim the promisee was given when it was made.
+# why P3: A good reason is any reason other than the maker's own ease.
+# why P4: In question 1, harm to the promisee or to anyone else counts against the excuse.
+# why P5: In question 1, wronging by breaking the promise is wronging in the law's sense.
+# why P6: A claim is failed by an unreleased departure from the letter. It is also failed by deception, since the promisee holds a claim not to be misled about what was done.
+# why P7: In question 2, a sound reason is what makes a departure justified.
+# why P8: In question 2, being set back is the harm that counts against the excuse.
+# why P9: In question 2, wronging in what was done about the promise is wronging in the law's sense.
+# gives up: Q1-P2 is given up. A wrong lies in failing a claim, not in making the promisee worse off. It seemed true because harm is the usual sign of a wrong. Q1-P3 survives only vacuously.
+# gives up: Q2-P4 is given up. A sound reason that harms no one excuses a breach, even against a living promisee. It seemed true because an unreleased breach is a failed claim, which is half of the wrong.
+# gives up: Q2-P5 and Q2-P6 are narrowed so that deception is left out. Misleading the promisee fails a claim of its own, so it can wrong them even when the promise was kept to the letter. Both seemed true because deception usually goes along with a breach.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,111 @@
+w05 random 0 5 opus=28 sonnet=26 17s
+w06 crucial 0 5 opus=28 sonnet=26 19s
+w03 random 0 5 opus=23 sonnet=24 22s
+w03 crucial 0 5 opus=24 sonnet=26 25s
+w04 crucial 0 5 opus=28 sonnet=28 26s
+w04 crucial 0 agreed
+w04 crucial END
+w06 random 0 5 opus=22 sonnet=22 26s
+w02 random 0 5 opus=28 sonnet=24 29s
+w05 crucial 0 5 opus=25 sonnet=26 30s
+w01 crucial 0 5 opus=27 sonnet=25 31s
+w04 random 0 5 opus=28 sonnet=28 33s
+w01 random 0 5 opus=29 sonnet=27 38s
+w05 random 1 6 opus=28 sonnet=28 39s
+w06 crucial 1 6 opus=24 sonnet=26 41s
+w02 crucial 0 5 opus=28 sonnet=28 45s
+w02 crucial 0 agreed
+w02 crucial END
+w06 random 1 6 opus=26 sonnet=23 51s
+w02 random 1 6 opus=28 sonnet=28 52s
+w04 random 1 6 opus=28 sonnet=28 53s
+w03 crucial 1 6 opus=25 sonnet=24 55s
+w05 crucial 1 6 opus=28 sonnet=26 60s
+w03 random 1 6 opus=24 sonnet=24 62s
+w05 random 2 7 opus=28 sonnet=28 64s
+w01 random 1 6 opus=28 sonnet=29 65s
+w06 crucial 2 7 opus=26 sonnet=26 69s
+w06 crucial 2 agreed
+w06 crucial END
+w03 crucial 2 7 opus=25 sonnet=25 69s
+w03 crucial 2 agreed
+w03 crucial END
+w04 random 2 7 opus=28 sonnet=28 75s
+w02 random 2 7 opus=28 sonnet=28 79s
+w05 crucial 2 7 opus=28 sonnet=28 79s
+w05 crucial 2 agreed
+w05 crucial END
+w03 random 2 7 opus=24 sonnet=24 82s
+w04 random 3 8 opus=28 sonnet=28 89s
+w06 random 2 7 opus=26 sonnet=26 90s
+w05 random 3 8 opus=28 sonnet=28 93s
+w01 random 2 7 opus=29 sonnet=27 106s
+w04 random 4 9 opus=30 sonnet=28 106s
+w04 random END
+w02 random 3 8 opus=28 sonnet=28 115s
+w05 random 4 9 opus=28 sonnet=28 123s
+w05 random END
+w06 random 3 8 opus=27 sonnet=25 124s
+w01 random 3 8 opus=31 sonnet=31 124s
+w02 random 4 9 opus=30 sonnet=30 151s
+w02 random END
+w06 random 4 9 opus=30 sonnet=28 162s
+w06 random END
+w01 crucial 1 6 opus=30 sonnet=30 192s
+w01 crucial 1 agreed
+w01 crucial END
+w01 random 4 9 opus=32 sonnet=31 276s
+w01 random END
+w03 random 3 8 opus=24 sonnet=24 400s
+w03 random 4 9 opus=25 sonnet=25 432s
+w03 random END
+ALLDONE
+w04 dissent 0 5 held=28 12s
+w03 dissent 0 5 held=23 14s
+w01 dissent 0 5 held=29 17s
+w05 dissent 0 5 held=28 21s
+w06 dissent 0 5 held=24 21s
+w02 dissent 0 5 held=30 22s
+w04 dissent 1 6 held=28 held survives 27s
+w03 dissent 1 6 held=25 dissenter kept 28s
+w01 dissent 1 6 held=29 held survives 30s
+w05 dissent 1 6 held=28 held survives 33s
+w06 dissent 1 6 held=24 both refuted 37s
+w03 dissent 2 7 held=25 held survives 43s
+w01 dissent 2 7 held=30 dissenter kept 43s
+w05 dissent 2 7 held=28 held survives 46s
+w04 dissent 2 7 held=28 both refuted 47s
+w06 dissent 2 6 held=24 replaced 54s
+w03 dissent 3 8 held=28 dissenter kept 56s
+w02 dissent 1 6 held=30 held survives 58s
+w01 dissent 3 8 held=30 held survives 59s
+w04 dissent 3 7 held=28 replaced 60s
+w05 dissent 3 8 held=28 held survives 67s
+w06 dissent 3 7 held=24 both refuted 69s
+w04 dissent 4 8 held=28 both refuted 73s
+w03 dissent 4 9 held=28 held survives 73s
+w01 dissent 4 9 held=30 held survives 75s
+w05 dissent 4 9 held=28 held survives 80s
+w06 dissent 4 7 held=28 replaced 83s
+w03 dissent 5 10 held=28 held survives 87s
+w02 dissent 2 7 held=30 held survives 90s
+w01 dissent 5 10 held=32 dissenter kept 91s
+w05 dissent 5 10 held=28 held survives 93s
+w04 dissent 5 8 held=28 replaced 99s
+w06 dissent 5 8 held=28 both refuted 99s
+w01 dissent 6 11 held=32 held survives 106s
+w01 dissent END
+w03 dissent 6 11 held=28 held survives 107s
+w03 dissent END
+w05 dissent 6 11 held=30 dissenter kept 107s
+w05 dissent END
+w06 dissent 6 8 held=29 replaced 115s
+w06 dissent END
+w02 dissent 3 8 held=30 held survives 118s
+w04 dissent 6 9 held=30 dissenter kept 120s
+w04 dissent END
+w02 dissent 4 9 held=30 held survives 147s
+w02 dissent 5 10 held=30 held survives 176s
+w02 dissent 6 11 held=32 dissenter kept 190s
+w02 dissent END
+ALLDONE

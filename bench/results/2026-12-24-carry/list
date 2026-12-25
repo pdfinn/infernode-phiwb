@@ -1,0 +1,11 @@
+# bench/tools/carry.py
+off	duty promise	../2026-12-24-roles/off/1.question.logic	../2026-12-24-roles/off/1.rulings	../2026-12-24-trials/off/2.theory.1
+decide	duty	../2026-12-24-roles/decide/1.question.logic	../2026-12-24-roles/decide/1.rulings	../2026-12-24-trials/decide/2.theory.1
+owe	duty	../2026-12-24-roles/owe/1.question.logic	../2026-12-24-roles/owe/1.rulings	../2026-12-24-trials/owe/2.theory.1
+forgive	duty	../2026-12-24-trials/forgive/question.logic	../2026-12-24-trials/forgive/rulings	../2026-12-24-trials/forgive/again.1.1
+later	duty	../2026-12-24-trials/later/question.logic	../2026-12-24-trials/later/rulings	../2026-12-24-trials/later/again.1.1
+promise	promise	../2026-12-24-cases/promise.question.logic	../2026-12-24-cases/promise.rulings	../2026-12-24-cases/promise.theory.1
+self	promise	../2026-12-24-cases/run-2/1.question.logic	../2026-12-24-cases/run-2/1.rulings	../2026-12-24-cases/run-2/1.theory.1
+absent	promise	../2026-12-24-cases/run-3/1.question.logic	../2026-12-24-cases/run-3/1.rulings	../2026-12-24-cases/run-3/1.theory.1
+source	know	../2026-12-24-cases/run-1/1.question.logic	../2026-12-24-cases/run-1/1.rulings	../2026-12-24-cases/run-1/1.theory.1
+trust	know	../2026-12-24-cases/run-1/2.question.logic	../2026-12-24-cases/run-1/2.rulings	../2026-12-24-cases/run-1/2.theory.1

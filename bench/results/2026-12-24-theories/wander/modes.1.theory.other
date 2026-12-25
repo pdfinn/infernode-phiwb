@@ -1,0 +1,17 @@
+atom	s	history and natural science each judge what is true by a standard of their own, and the two standards are different
+atom	c	some judgment that, on a question both address (such as the date of an ancient object), the verdict of one of these ways of understanding should yield to the other's is correct
+atom	n	every such comparative judgment is made under the standard of truth of one of the ways of understanding being compared
+atom	o	there is a standpoint for judging truth that belongs to none of the ways of understanding
+atom	k	history and natural science, though their full standards differ, share a common core of truth-standards (consistency of all evidence, preferring the account that explains every trace of the object, independence of sources) and judgments that one should yield on a shared question are made under that core
+P1	-	s
+P2	-	k
+P3	-	k -> c
+P4	-	k -> !n
+P5	-	!o
+# why P1: The historian's weighing of testimony and the scientist's weighing of measurement really are different standards taken whole, so the difference is kept.
+# why P2: When a chronicle yields to radiocarbon, both sides justify it by the same thing: one date must explain all the evidence, and a measurement tied to the object outranks a later report about it.
+# why P3: A yielding judgment made under a standard that both ways already hold begs no question between them, so it can be correct.
+# why P4: A judgment made under the core both share is not made under the standard of one side as against the other, so not every comparative judgment is made under one side's own standard.
+# why P5: The shared core belongs to both ways rather than to none, so no view from nowhere is needed and none is posited.
+# gives up: P3, the claim that a comparative judgment's standard must belong to exactly one compared way or to none; it seemed true because standards were pictured as wholes owned by one way, overlooking a part that two different standards hold in common.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

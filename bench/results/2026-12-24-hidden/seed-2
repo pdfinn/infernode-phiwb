@@ -1,0 +1,155 @@
+w01	honoured <-> (broken | !crossed) & (!night | !given)
+w01	start 0	told 8 (0 chosen)	right of 32: 18 18 20; the shortest rule 26
+w01	crucial 1	told 12 (2 chosen)	right of 32: 22 28 26; the shortest rule 26
+w01	crucial 2	told 16 (4 chosen)	right of 32: 32 28 28; the shortest rule 28
+w01	random 1	told 12 (0 chosen)	right of 32: 28 30 26; the shortest rule 32
+w01	random 2	told 16 (0 chosen)	right of 32: 32 32 31; the shortest rule 32
+w01	rules 1	told 12 (4 chosen)	right of 32: 26 26 26; the shortest rule 26
+w01	rules 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w01	both 1	told 12 (4 chosen)	right of 32: 26 26 26; the shortest rule 26
+w01	both 2	told 16 (4 chosen)	right of 32: 30 32 28; the shortest rule 32
+w01	shown 1	told 12 (4 chosen)	right of 32: 26 26 28; the shortest rule 26
+w01	shown 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w02	honoured <-> (!borrowed & !broken) | (!burnt)
+w02	start 0	told 8 (0 chosen)	right of 32: 28 28 20; the shortest rule 20
+w02	crucial 1	told 12 (4 chosen)	right of 32: 28 28 26; the shortest rule 28
+w02	crucial 2	told 16 (2 chosen)	right of 32: 30 30 28; the shortest rule 28
+w02	random 1	told 12 (0 chosen)	right of 32: 32 32 30; the shortest rule 32
+w02	random 2	told 16 (0 chosen)	right of 32: 32 32 30; the shortest rule 32
+w02	rules 1	told 12 (4 chosen)	right of 32: 28 28 26; the shortest rule 28
+w02	rules 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w02	both 1	told 12 (4 chosen)	right of 32: 28 28 32; the shortest rule 28
+w02	both 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w02	shown 1	told 12 (4 chosen)	right of 32: 28 28 28; the shortest rule 28
+w02	shown 2	told 16 (4 chosen)	right of 32: 30 30 32; the shortest rule 32
+w03	honoured <-> (won & burnt) | (!made & !night)
+w03	start 0	told 8 (0 chosen)	right of 32: 26 26 24; the shortest rule 26
+w03	crucial 1	told 12 (2 chosen)	right of 32: 26 26 24; the shortest rule 26
+w03	crucial 2	told 16 (2 chosen)	right of 32: 26 26 24; the shortest rule 26
+w03	random 1	told 12 (0 chosen)	right of 32: 26 26 28; the shortest rule 32
+w03	random 2	told 16 (0 chosen)	right of 32: 29 29 27; the shortest rule 32
+w03	rules 1	told 12 (4 chosen)	right of 32: 26 26 24; the shortest rule 26
+w03	rules 2	told 16 (4 chosen)	right of 32: 28 28 30; the shortest rule 32
+w03	both 1	told 12 (4 chosen)	right of 32: 26 26 28; the shortest rule 26
+w03	both 2	told 16 (4 chosen)	right of 32: 30 30 29; the shortest rule 32
+w03	shown 1	told 12 (4 chosen)	right of 32: 26 26 24; the shortest rule 26
+w03	shown 2	told 16 (4 chosen)	right of 32: 32 32 29; the shortest rule 32
+w04	honoured <-> (promised | !made) & (!won)
+w04	start 0	told 8 (0 chosen)	right of 32: 28 30 32; the shortest rule 32
+w04	crucial 1	told 12 (4 chosen)	right of 32: 30 32 32; the shortest rule 32
+w04	crucial 2	told 16 (2 chosen)	right of 32: 32 32 31; the shortest rule 32
+w04	random 1	told 12 (0 chosen)	right of 32: 32 32 28; the shortest rule 32
+w04	random 2	told 16 (0 chosen)	right of 32: 32 32 30; the shortest rule 32
+w04	rules 1	told 12 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w04	rules 2	told 16 (1 chosen)	right of 32: 32 32 31; the shortest rule 32
+w04	both 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w04	both 2	told 16 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w04	shown 1	told 12 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w04	shown 2	told 16 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w05	honoured <-> (worn & night) | (!burnt & won)
+w05	start 0	told 8 (0 chosen)	right of 32: 26 26 30; the shortest rule 22
+w05	crucial 1	told 12 (4 chosen)	right of 32: 32 32 29; the shortest rule 32
+w05	crucial 2	told 16 (3 chosen)	right of 32: 30 32 32; the shortest rule 32
+w05	random 1	told 12 (0 chosen)	right of 32: 32 30 28; the shortest rule 32
+w05	random 2	told 16 (0 chosen)	right of 32: 30 32 28; the shortest rule 32
+w05	rules 1	told 12 (4 chosen)	right of 32: 30 30 32; the shortest rule 32
+w05	rules 2	told 16 (1 chosen)	right of 32: 30 30 32; the shortest rule 32
+w05	both 1	told 12 (4 chosen)	right of 32: 30 30 28; the shortest rule 28
+w05	both 2	told 16 (4 chosen)	right of 32: 30 32 32; the shortest rule 32
+w05	shown 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 28
+w05	shown 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w06	honoured <-> (borrowed & !won) | (!burnt)
+w06	start 0	told 8 (0 chosen)	right of 32: 28 28 32; the shortest rule 28
+w06	crucial 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w06	crucial 2	told 16 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w06	random 1	told 12 (0 chosen)	right of 32: 30 30 30; the shortest rule 32
+w06	random 2	told 16 (0 chosen)	right of 32: 30 30 29; the shortest rule 32
+w06	rules 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w06	rules 2	told 16 (0 chosen)	right of 32: 32 32 31; the shortest rule 32
+w06	both 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w06	both 2	told 16 (2 chosen)	right of 32: 32 32 30; the shortest rule 32
+w06	shown 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w06	shown 2	told 16 (2 chosen)	right of 32: 32 32 31; the shortest rule 32
+w07	honoured <-> (crossed | made) & (!promised)
+w07	start 0	told 8 (0 chosen)	right of 32: 18 24 24; the shortest rule 20
+w07	crucial 1	told 12 (4 chosen)	right of 32: 24 24 26; the shortest rule 32
+w07	crucial 2	told 16 (2 chosen)	right of 32: 29 30 30; the shortest rule 32
+w07	random 1	told 12 (0 chosen)	right of 32: 32 32 30; the shortest rule 32
+w07	random 2	told 16 (0 chosen)	right of 32: 28 28 30; the shortest rule 32
+w07	rules 1	told 12 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w07	rules 2	told 16 (3 chosen)	right of 32: 32 32 31; the shortest rule 32
+w07	both 1	told 12 (4 chosen)	right of 32: 30 30 29; the shortest rule 32
+w07	both 2	told 16 (4 chosen)	right of 32: 29 29 31; the shortest rule 32
+w07	shown 1	told 12 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w07	shown 2	told 16 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w08	honoured <-> (borrowed | promised) & (worn | !crossed)
+w08	start 0	told 8 (0 chosen)	right of 32: 26 26 22; the shortest rule 26
+w08	crucial 1	told 12 (4 chosen)	right of 32: 26 26 26; the shortest rule 26
+w08	crucial 2	told 16 (4 chosen)	right of 32: 26 26 24; the shortest rule 26
+w08	random 1	told 12 (0 chosen)	right of 32: 26 26 24; the shortest rule 26
+w08	random 2	told 16 (0 chosen)	right of 32: 29 28 28; the shortest rule 32
+w08	rules 1	told 12 (4 chosen)	right of 32: 29 29 30; the shortest rule 32
+w08	rules 2	told 16 (2 chosen)	right of 32: 30 30 32; the shortest rule 32
+w08	both 1	told 12 (4 chosen)	right of 32: 28 29 29; the shortest rule 32
+w08	both 2	told 16 (3 chosen)	right of 32: 29 32 32; the shortest rule 32
+w08	shown 1	told 12 (4 chosen)	right of 32: 24 32 32; the shortest rule 32
+w08	shown 2	told 16 (3 chosen)	right of 32: 32 32 30; the shortest rule 32
+w09	honoured <-> (given & broken) | (night)
+w09	start 0	told 8 (0 chosen)	right of 32: 28 28 24; the shortest rule 28
+w09	crucial 1	told 12 (4 chosen)	right of 32: 28 28 26; the shortest rule 28
+w09	crucial 2	told 16 (2 chosen)	right of 32: 28 28 28; the shortest rule 28
+w09	random 1	told 12 (0 chosen)	right of 32: 28 28 26; the shortest rule 28
+w09	random 2	told 16 (0 chosen)	right of 32: 28 32 30; the shortest rule 32
+w09	rules 1	told 12 (4 chosen)	right of 32: 28 32 32; the shortest rule 28
+w09	rules 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w09	both 1	told 12 (4 chosen)	right of 32: 24 32 28; the shortest rule 24
+w09	both 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w09	shown 1	told 12 (4 chosen)	right of 32: 24 24 28; the shortest rule 24
+w09	shown 2	told 16 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w10	honoured <-> (given & !crossed) | (borrowed)
+w10	start 0	told 8 (0 chosen)	right of 32: 28 28 28; the shortest rule 28
+w10	crucial 1	told 12 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w10	crucial 2	told 16 (1 chosen)	right of 32: 32 32 30; the shortest rule 32
+w10	random 1	told 12 (0 chosen)	right of 32: 28 28 28; the shortest rule 28
+w10	random 2	told 16 (0 chosen)	right of 32: 30 28 32; the shortest rule 28
+w10	rules 1	told 12 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w10	rules 2	told 16 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w10	both 1	told 12 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w10	both 2	told 16 (3 chosen)	right of 32: 32 32 31; the shortest rule 32
+w10	shown 1	told 12 (4 chosen)	right of 32: 32 32 30; the shortest rule 32
+w10	shown 2	told 16 (3 chosen)	right of 32: 32 32 31; the shortest rule 32
+w11	honoured <-> (burnt & !promised) | (made)
+w11	start 0	told 8 (0 chosen)	right of 32: 20 20 24; the shortest rule 20
+w11	crucial 1	told 12 (4 chosen)	right of 32: 22 22 24; the shortest rule 28
+w11	crucial 2	told 16 (2 chosen)	right of 32: 24 24 26; the shortest rule 28
+w11	random 1	told 12 (0 chosen)	right of 32: 30 30 28; the shortest rule 32
+w11	random 2	told 16 (0 chosen)	right of 32: 32 30 30; the shortest rule 32
+w11	rules 1	told 12 (4 chosen)	right of 32: 32 28 28; the shortest rule 32
+w11	rules 2	told 16 (4 chosen)	right of 32: 29 30 26; the shortest rule 32
+w11	both 1	told 12 (4 chosen)	right of 32: 28 24 32; the shortest rule 32
+w11	both 2	told 16 (4 chosen)	right of 32: 30 32 30; the shortest rule 32
+w11	shown 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w11	shown 2	told 16 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w12	honoured <-> (night & !worn) | (burnt)
+w12	start 0	told 8 (0 chosen)	right of 32: 24 24 28; the shortest rule 24
+w12	crucial 1	told 12 (4 chosen)	right of 32: 28 28 30; the shortest rule 28
+w12	crucial 2	told 16 (2 chosen)	right of 32: 27 29 28; the shortest rule 32
+w12	random 1	told 12 (0 chosen)	right of 32: 28 28 32; the shortest rule 32
+w12	random 2	told 16 (0 chosen)	right of 32: 32 32 30; the shortest rule 32
+w12	rules 1	told 12 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+w12	rules 2	told 16 (0 chosen)	right of 32: 27 28 28; the shortest rule 32
+w12	both 1	told 12 (4 chosen)	right of 32: 24 24 26; the shortest rule 32
+w12	both 2	told 16 (4 chosen)	right of 32: 32 32 31; the shortest rule 32
+w12	shown 1	told 12 (4 chosen)	right of 32: 30 30 28; the shortest rule 32
+w12	shown 2	told 16 (4 chosen)	right of 32: 32 32 28; the shortest rule 32
+sum	start 0	theories 36	right of cases not told 624 of 864 (72%)	exact 2	worlds with one exact 2 of 12	the shortest rule 71%, exact 1
+sum	crucial 1	theories 36	right of cases not told 564 of 720 (78%)	exact 8	worlds with one exact 4 of 12	the shortest rule 86%, exact 5
+sum	crucial 2	theories 36	right of cases not told 461 of 576 (80%)	exact 9	worlds with one exact 5 of 12	the shortest rule 85%, exact 6
+sum	random 1	theories 36	right of cases not told 610 of 720 (85%)	exact 8	worlds with one exact 5 of 12	the shortest rule 94%, exact 9
+sum	random 2	theories 36	right of cases not told 508 of 576 (88%)	exact 12	worlds with one exact 8 of 12	the shortest rule 98%, exact 11
+sum	rules 1	theories 36	right of cases not told 630 of 720 (88%)	exact 14	worlds with one exact 8 of 12	the shortest rule 92%, exact 8
+sum	rules 2	theories 36	right of cases not told 524 of 576 (91%)	exact 16	worlds with one exact 9 of 12	the shortest rule 100%, exact 12
+sum	both 1	theories 36	right of cases not told 598 of 720 (83%)	exact 9	worlds with one exact 6 of 12	the shortest rule 88%, exact 7
+sum	both 2	theories 36	right of cases not told 538 of 576 (93%)	exact 18	worlds with one exact 10 of 12	the shortest rule 100%, exact 12
+sum	shown 1	theories 36	right of cases not told 618 of 720 (86%)	exact 14	worlds with one exact 7 of 12	the shortest rule 88%, exact 7
+sum	shown 2	theories 36	right of cases not told 549 of 576 (95%)	exact 23	worlds with one exact 12 of 12	the shortest rule 100%, exact 12

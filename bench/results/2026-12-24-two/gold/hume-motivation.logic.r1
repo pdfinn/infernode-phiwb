@@ -1,0 +1,13 @@
+# reading 2 of hume-motivation.md by gpt-6.3-astra
+logic	s5
+atom	morals_influence	morals have an influence on the actions and affections (excite passions, produce or prevent actions)
+atom	reason_influence	reason alone can have such an influence on actions and affections
+atom	derived_from_reason	morals (the rules of morality) are derived from reason, conclusions of our reason
+P1	S1	morals_influence	kind empirical
+P2	S1	¬reason_influence
+P3	S2	morals_influence	kind empirical
+P4	S3	¬reason_influence
+A1	-	morals_influence ∧ ¬reason_influence → ¬◇derived_from_reason
+C1	S1	¬◇derived_from_reason	from P1 P2 A1
+C	S4	¬derived_from_reason	from C1 P3 P4 A1
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

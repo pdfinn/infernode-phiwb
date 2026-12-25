@@ -1,0 +1,8 @@
+atom	a	a holds
+atom	b	b holds
+atom	c	c holds
+P1	S1	a
+P2	S2	a -> b
+C1	S3	c	from P1
+A1	-	b -> c
+C	S4	c	from C1

@@ -1,0 +1,19 @@
+# puzzle: When several bystanders could save a drowning child and nothing distinguishes them, whose duty is the rescue, given that every duty seems to need a bearer?
+atom	duty	there is a moral duty that this drowning child be rescued by one of the bystanders present
+atom	each_bound	each bystander individually is under a duty to rescue the child himself
+atom	one_bound	some particular bystander, and not all, is under a duty to rescue the child himself
+atom	stander_wrong	the bystanders who stood back while another bystander rescued the child failed in a duty of their own
+atom	asym	some morally relevant fact about one bystander singles that bystander out from the others
+P1	-	duty
+P2	-	duty -> (each_bound | one_bound)
+P3	-	each_bound -> stander_wrong
+P4	-	!stander_wrong
+P5	-	one_bound -> asym
+P6	-	!asym
+# why P1: A child drowning in front of several able people who could easily save it plainly calls for rescue, and saying no duty is in play is monstrous.
+# why P2: A duty that binds no one is no duty at all, so it must fall on every bystander or on some particular bystander.
+# why P3: If each bystander was bound to rescue the child himself, then those who did not rescue left their own duty undone, even if someone else did the job.
+# why P4: Once the child is safely out, nobody thinks the bystanders who waited while the strongest swimmer went in did anything wrong.
+# why P5: Placing the whole duty on one bystander rather than another needs a reason, some fact about that person that sets them apart.
+# why P6: The case is stipulated symmetric: all are equally near, able and unconnected to the child, so nothing sets any one of them apart.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=b769d8f78014 date=2026-12-24 confined=namespace net=none

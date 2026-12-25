@@ -1,0 +1,451 @@
+#!/dis/sh.dis
+# phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-b] [-c] [-w] -o dir subject -
+# philosophy with nobody asking the questions: from a subject, a file of
+# a line or more, a puzzle is found, theories of it built and held to
+# judged cases, and the next puzzle found in what the theories leave
+# unsettled.
+#
+# Each step is a command of its own, and this is only their order:
+#
+#	phil/read, with /lib/phil/puzzle	a puzzle, sent back until phil/puzzled finds it sound
+#	phil/vary			the question behind it, in general terms, and cases
+#	phil/poll			the cases judged, one at a time, by those at /mnt/judge
+#	phil/rulings			what the judges agree on, by rule
+#	phil/refine, phil/poll -a	where cases are torn, the fact wanting, if the judges bear it out;
+#					after a trial too, of all the cases together
+#	phil/theorize -n -r		theories, each builder blind to the others
+#	phil/theorize -a -r		one more, that must differ from the first
+#	phil/weigh -r			what each explains; and what it says of cases it was not shown
+#	phil/rival			which the puzzle cannot tell apart, and the case that parts the rest
+#	phil/trial			cases written where the theories part, judged, and the theories
+#					built again with those rulings; trials times, or until nothing parts them
+#	phil/crucial			where they still part: what the judges could not settle either
+#
+# Every third ruling is kept from the builders, to see whether a
+# theory says of new cases what the judges do.  -c leaves the cases out:
+# theories of the puzzle alone, which need explain nothing.  -w has the
+# question put with roles (phil/vary -w).
+#
+# Beside the theories of each question it keeps an account of all the questions so far
+# (phil/merge), which must have a law that rulings of more than one hang on.  Any
+# questions can be given a law by one who sees their rulings.  So each question, before
+# it is taken into the account, tries the account that was held: what that says of it is
+# found by phil/carry and set against its rulings, as it is and turned round, which is
+# the control: only an account that does much better than itself turned round has said
+# anything.  Then one is built of all the questions, that one among them; so the last
+# account answers for every question, and what those before it did with a question they
+# had not seen is its record.
+#
+# With -b each puzzle after the first is to come from another part of the subject, where the
+# theories held would have to say something if they are right and might say it
+# wrongly.  Without it the next puzzle is in what they leave unsettled, and tends to be the last one
+# put a little otherwise: good for settling a question, and no trial of a theory.
+#
+# Everything is kept in dir: N.puzzle.logic, N.question.logic, N.verdicts,
+# N.rulings (and N.told, N.held), N.puzzle.md (what a builder is given),
+# N.theory.1 ..., N.weighed, N.tested, N.rivals, N.rule; of trial K, N.trial.K.* and
+# the theories after it N.again.K.*, N.all.K.* the question and all that was judged by
+# then; and N.left; account.N.* the account of questions 1 to N, with account.N.tried
+# what it said of the next.  Nothing here says that a
+# theory is true.  The judges are models: a person who judges otherwise
+# adds a line to N.verdicts (phil/rulings), and the steps after it can
+# be run again.
+load std
+
+fn usage {
+	echo 'usage: phil/wander [-r rounds] [-n builders] [-t trials] [-m model] [-b] [-c] [-w] -o dir subject' >[1=2]
+	raise fail:usage
+}
+
+rounds=1
+n=2
+trials=1
+m=()
+bare=0
+dir=()
+w=()
+broad=0
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $#args 0} {usage}
+	if {~ $opt -b} {
+		broad=1
+		args=(-b $args)
+	} {~ $opt -c} {
+		bare=1
+		args=(-c $args)
+	} {~ $opt -w} {
+		w=-w
+		args=(-w $args)
+	} {~ $opt -r} {
+		rounds=${hd $args}
+	} {~ $opt -n} {
+		n=${hd $args}
+	} {~ $opt -t} {
+		trials=${hd $args}
+	} {~ $opt -m} {
+		m=(-m ${hd $args})
+	} {~ $opt -o} {
+		dir=${hd $args}
+	} {
+		usage
+	}
+	args=${tl $args}
+}
+if {! ~ $#args 1 || ~ $#dir 0} {usage}
+subject=$args
+if {! ftest -f $subject} {
+	echo 'phil/wander: no file '^$subject >[1=2]
+	raise 'fail:no file'
+}
+# found file what: a step that gave nothing ends the run
+fn found {
+	if {! ftest -s $1} {
+		echo 'phil/wander: '^$2^' was not given: nothing to go on with' >[1=2]
+		raise 'fail:nothing given'
+	}
+}
+
+# mend d [-m model]: where cases are torn, the question given the fact it
+# wants, if the judges, asked of it, tear fewer cases by it and lose no ruling.
+# What was tried is kept in d.refined.*
+fn mend {
+	d := $1
+	new := $d^.refined
+	{phil/refine ${tl $*} -o $new^.logic $d^.question.logic $d^.verdicts}
+	if {ftest -s $new^.logic} {
+		atom := `{sed -n 's/^atom	([^	]*)	.*/\1/p' $new^.logic | sed -n '$p'}
+		phil/poll -a $atom $new^.logic $d^.verdicts > $new^.verdicts
+		phil/rulings -o $new^.rulings $new^.logic $new^.verdicts > $new^.settled
+		if {cat $d^.settled $new^.settled | awk '
+			$2 == "rulings/rulings" { r[++nr] = $3 }
+			$2 == "rulings/torn" { t[++nt] = $3 }
+			END { exit !(nr == 2 && nt == 2 && t[2] < t[1] && r[2] >= r[1]) }'} {
+			cp $new^.logic $d^.question.logic
+			cp $new^.verdicts $d^.verdicts
+			cp $new^.rulings $d^.rulings
+			cp $new^.settled $d^.settled
+			echo '#' the question wanted a fact, and has it: $atom
+		} {
+			echo '#' a fact was tried and parts too few: $atom
+		}
+	}
+}
+
+# build p question words [-r rulings]: theories p.1 ..., each builder blind to the
+# others, and p.other, that must differ from the first; named in theories
+fn build {
+	p := $1
+	q := $2
+	given := $3
+	with := ${tl ${tl ${tl $*}}}
+	phil/theorize -n $n $m $with -o $p $given $q
+	if {~ $n 1} {
+		mv $p $p^.1
+	}
+	theories=()
+	for j in `{seq 1 $n} {
+		theories=($theories $p^.$j)
+	}
+	phil/theorize $m -a $p^.1 $with -o $p^.other $given $q
+	theories=($theories $p^.other)
+}
+
+# judge at question [-r rulings]: what is found of the theories, at.weighed,
+# at.rivals and at.tested, with at.rule, the shortest rule there is, and said
+fn judge {
+	at := $1
+	q := $2
+	with := ${tl ${tl $*}}
+	phil/weigh $with $q $theories > $at^.weighed
+	phil/rival $q $theories > $at^.rivals
+	grep '^# (name|gives up)' $theories
+	grep 'answers|incoherent|bare' $at^.weighed
+	cat $at^.rivals
+	if {~ $bare 0} {
+		phil/weigh -r $d^.held $q $theories | grep '/(right|wrong|excludes|silent)' > $at^.tested
+		echo '#' cases the builders were not shown
+		grep '(right|wrong|excludes|silent) [0-9]+$' $at^.tested
+		# what a search does with the same rulings and no reasons: a theory
+		# has to be better than that, or be worth having for its reasons
+		{phil/rules -t $q $d^.told > $at^.rule} >[2] /dev/null
+		if {ftest -s $at^.rule} {
+			echo '#' the shortest rule that gives the same rulings, on those cases
+			sed -n 's/^P1	-	//p' $at^.rule
+			phil/weigh -r $d^.held $q $at^.rule | grep '/(right|wrong|excludes|silent) [0-9]+$'
+		}
+	}
+}
+
+# turned theory at: sets turn, the atoms of it to turn (phil/carry -x): what its questions
+# judge, in at.logic, and what its laws decide, by at.weighed
+fn turned {
+	th := $1
+	at := $2
+	turn=()
+	for j in `{
+		sed -n 's/^# judged: *//p' $at^.logic | sed 's/[^a-zA-Z0-9_].*//'
+		if {ftest -f $at^.weighed} {
+			for p in `{sed -n 's|^'^$th^': theory/law: (P[0-9]+): .*|\1|p' $at^.weighed} {
+				sed -n 's/^'^$p^'	-	(all [a-z0-9]+: *)*\(*([a-zA-Z0-9_]+)(\([^)]*\))? <->.*/\2/p' $th
+				# or after it, alone
+				sed -n '/^'^$p^'	/s/^.*<-> *([a-zA-Z0-9_]+)(\([^()]*\))?\)*$/\1/p' $th
+			}
+		}
+	} {
+		if {grep -s '^P[0-9]+	.*[^a-zA-Z0-9_]'^$j^'([^a-zA-Z0-9_]|$)' $th} {
+			turn=($turn -x $j)
+		}
+	}
+	if {~ $#turn 0} {
+		echo 'phil/wander: '^$th^': nothing in it to turn round, so there is no control' >[1=2]
+	}
+}
+
+# try question rulings: what the account held says of a question it has not seen
+fn try {
+	q := $1
+	r := $2
+	> $account^.tried
+	for th in $accounts {
+		turned $th $account
+		rm -f $th^.carried $th^.turned
+		phil/carry $m -o $th^.carried $th $q
+		# with nothing turned it would be the same theory again, and no control
+		if {! ~ $#turn 0} {
+			phil/carry $m $turn -o $th^.turned $th $q
+		}
+		for c in carried turned {
+			if {ftest -s $th^.^$c} {
+				phil/weigh -r $r $q $th^.^$c >> $account^.tried
+			}
+		}
+	}
+	grep '(right|wrong|excludes|silent) [0-9]+$' $account^.tried
+}
+
+# take at: an account of all the questions in parts
+fn take {
+	at := $1
+	with := ()
+	k := 0
+	phil/merge -o $at $parts
+	for f in $parts {
+		if {~ $f *.ruled} {
+			k=`{echo $k^' + 1' | calc}
+			with=($with -r $at^.^$k^.rulings)
+		}
+	}
+	phil/theorize -n $n $m $with -o $at^.theory $at^.md $at^.logic
+	if {~ $n 1} {
+		mv $at^.theory $at^.theory.1
+	}
+	accounts=()
+	for j in `{seq 1 $n} {
+		accounts=($accounts $at^.theory.^$j)
+	}
+	account=$at
+	phil/weigh $with $at^.logic $accounts > $at^.weighed
+	echo '#' an account of $k questions
+	grep '^# (name|gives up)' $accounts
+	grep '(law|patchwork|incoherent|wrong|silent|excludes|undecided): |(laws|postulates|right|wrong|silent) [0-9]+$' $at^.weighed
+	for th in $accounts {
+		for p in `{sed -n 's|^'^$th^': theory/law: (P[0-9]+): .*|\1|p' $at^.weighed} {
+			echo '#' the law $p of $th
+			sed -n 's/^'^$p^'	-	//p' $th
+			sed -n 's/^# why '^$p^': //p' $th
+		}
+	}
+}
+
+mkdir -p $dir
+theories=()
+parts=()
+accounts=()
+account=()
+lastaccount=()
+last=()
+lastof=()
+lasttest=()
+for i in `{seq 1 $rounds} {
+	d=$dir^/^$i
+	before=`{echo $i^' - 1' | calc}
+	{
+		echo 'The subject:'
+		echo
+		cat $subject
+		if {! ~ $#last 0} {
+			echo
+			echo 'The last puzzle:'
+			echo
+			grep '^(# puzzle|# question|atom|P[0-9])' $lastof
+			if {ftest -f $last^.settled} {
+				echo
+				echo 'Cases of it on which the judges disagreed, or that its terms cannot tell apart:'
+				echo
+				grep '(disputed|torn): ' $last^.settled | sed 's/^[^ ]*: //'
+				awk '
+					FILENAME == ARGV[1] && /(disputed|torn): / { gsub(/[:,()]/, " "); for(i = 1; i <= NF; i++) if($i ~ /^c[0-9]+$/) want[$i] = 1; next }
+					FILENAME == ARGV[2] && /^# case / { id = $3; sub(/:$/, "", id); if(id in want) print }' $last^.settled $lastof
+			}
+			if {ftest -s $dir^/^$before^.left} {
+				echo
+				echo 'Combinations of its facts of which the theories still say different things, and no judges have settled:'
+				echo
+				sed 's/	.*//' $dir^/^$before^.left
+			}
+			echo
+			echo 'The theories held of it:'
+			for t in $theories {
+				echo
+				grep '^(#|atom|P[0-9])' $t | grep -v '^# read '
+			}
+			echo
+			if {! ~ $#parts 0 2} {
+				echo 'The account held of all the questions so far:'
+				for t in $accounts {
+					echo
+					grep '^(#|atom|P[0-9])' $t | grep -v '^# read '
+				}
+				if {grep -s 'carried: theory/(wrong|excludes): ' $lastaccount^.tried} {
+					echo
+					echo 'Where the account before it was wrong of the last question:'
+					echo
+					grep 'carried: theory/(wrong|excludes): ' $lastaccount^.tried | sed 's/^[^ ]* //'
+				}
+				echo
+			}
+			echo 'What the prover says of the theories of the last question:'
+			echo
+			grep '(denies|open|takes|bare|wrong):|rival/(alike|stronger|weaker|contrary|differs):' $last^.weighed $last^.rivals $lasttest | sed 's/^[^ ]*: ([^ ]*: )?(theory|rival)/\2/'
+		}
+		if {~ $broad 1 && ! ~ $#last 0} {
+			echo
+			echo 'These puzzles have been put already:'
+			echo
+			for j in `{seq 1 $before} {
+				sed -n 's/^# puzzle: /- /p' $dir^/^$j^.puzzle.logic
+			}
+			echo
+			echo 'That a theory answers for its own question shows little. Do not look this time in what these leave unsettled. Find the next puzzle in another part of the subject: about other people, other acts and another relation between them than in the puzzles above, where these theories, if they are right, would have to say something, and might say it wrongly. Do not mention the theories in it.'
+		}
+	} > $d^.asked
+	phil/read $m -c 'phil/puzzled -f' -o $d^.puzzle.logic /lib/phil/puzzle $d^.asked
+	found $d^.puzzle.logic 'a puzzle'
+	sed -n 's/^# puzzle: //p' $d^.puzzle.logic > $d^.puzzle.md
+	{
+		echo
+		echo 'These claims are each hard to give up, and they cannot all be true:'
+		echo
+		phil/worded $d^.puzzle.logic
+		grep '^# why' $d^.puzzle.logic
+	} >> $d^.puzzle.md
+	echo '#' puzzle $i
+	cat $d^.puzzle.md
+	# what the theories are of: the puzzle, or the question behind it and
+	# its cases, as they were judged
+	of=$d^.puzzle.logic
+	words=$d^.puzzle.md
+	told=()
+	if {~ $bare 0} {
+		of=$d^.question.logic
+		words=$d^.brief.md
+		phil/vary $m $w -o $of $d^.puzzle.logic
+		found $of 'a question'
+		phil/poll $of > $d^.verdicts
+		phil/rulings -o $d^.rulings $of $d^.verdicts > $d^.settled
+		if {grep -s 'rulings/torn: ' $d^.settled} {
+			mend $d $m
+		}
+		awk 'NR % 3 != 0' $d^.rulings > $d^.told
+		awk 'NR % 3 == 0' $d^.rulings > $d^.held
+		phil/brief $of $d^.told > $words
+		told=(-r $d^.told)
+		echo '#' question $i
+		sed -n 's/^# question: //p' $of
+		cat $d^.settled
+	}
+	build $d^.theory $of $words $told
+	echo '#' theories $i
+	judge $d $of $told
+	last=$d
+	lastof=$of
+	if {~ $bare 0} {
+		lasttest=$d^.tested
+		cp $d^.rulings $d^.ruled
+		cp $d^.held $d^.held.first
+		said=$d^.verdicts
+		> $d^.open
+		more=1
+		for k in `{seq 1 $trials} {
+			if {~ $more 1} {
+				t=$d^.trial.^$k
+				phil/trial $m -s $d^.open -o $t $of $d^.ruled $theories
+				if {! ftest -s $t^.crux} {
+					more=0
+				} {ftest -s $t^.logic} {
+					cat $t^.open >> $d^.open
+					echo '#' trial $k of puzzle $i, on cases made where the theories part
+					cat $t^.settled
+					grep '(right|wrong|excludes|silent) [0-9]+$' $t^.weighed
+					# all that was judged so far ruled on together, as a new case and an old
+					# one may be alike in every fact and judged differently; the
+					# question then wants a fact, and the theories are built in its terms
+					whole=$d^.all.^$k
+					cp $t^.logic $whole^.question.logic
+					cat $said $t^.verdicts > $whole^.verdicts
+					phil/rulings -o $whole^.rulings $whole^.question.logic $whole^.verdicts > $whole^.settled
+					if {grep -s 'rulings/torn: ' $whole^.settled} {
+						mend $whole $m
+						if {ftest -s $whole^.refined.logic && cmp -s $whole^.refined.logic $whole^.question.logic} {
+							> $d^.open
+						}
+					}
+					of=$whole^.question.logic
+					said=$whole^.verdicts
+					cp $whole^.rulings $d^.ruled
+					for part in told held {
+						awk -F '	' -v 'part='^$part '
+							FILENAME == ARGV[1] { kept[$1] = 1; next }
+							($1 in kept) == (part == "held")' $d^.held.first $d^.ruled > $d^.^$part
+					}
+				}
+				if {~ $more 1 && ftest -s $t^.logic} {
+					last=$d^.again.^$k
+					lastof=$of
+					lasttest=$last^.tested
+					phil/brief $of $d^.told > $words
+					build $last $of $words $told
+					cp $whole^.settled $last^.settled
+					echo '#' theories $i again, after trial $k
+					judge $last $of $told
+				}
+			}
+		}
+		if {ftest -s $d^.ruled} {
+			parts=($parts $of $d^.ruled)
+			if {! ~ $#accounts 0} {
+				echo '#' what the account held says of question $i, which it has not seen
+				try $of $d^.ruled
+			}
+			if {~ $#parts 2} {
+				# of one question the account is the first theory of it
+				account=$dir^/account.^$i
+				cp $of $account^.logic
+				cp ${hd $theories} $account^.theory.1
+				accounts=$account^.theory.1
+			} {
+				lastaccount=$account
+				take $dir^/account.^$i
+			}
+		}
+		phil/crucial -r $d^.ruled $of $theories > $d^.left
+		if {ftest -s $d^.left} {
+			echo '#' what the theories of puzzle $i still part on
+			cat $d^.left
+		}
+	}
+}
+exit

@@ -1,0 +1,13 @@
+c4	!distinct_standards & insider_standard & !neutral_standard & loser_concedes	yield_correct
+c6	distinct_standards & insider_standard & !neutral_standard & loser_concedes	yield_correct
+c8	distinct_standards & !insider_standard & neutral_standard & loser_concedes	yield_correct
+c10	!distinct_standards & insider_standard & !neutral_standard & !loser_concedes	!yield_correct
+c11	distinct_standards & insider_standard & !neutral_standard & loser_concedes	yield_correct
+c14	distinct_standards & insider_standard & !neutral_standard & loser_concedes	yield_correct
+c17	!distinct_standards & !insider_standard & !neutral_standard & !loser_concedes	!yield_correct
+c19	!distinct_standards & !insider_standard & neutral_standard & !loser_concedes	!yield_correct
+c20	!distinct_standards & !insider_standard & neutral_standard & loser_concedes	yield_correct
+c22	!distinct_standards & insider_standard & neutral_standard & loser_concedes	yield_correct
+c26	distinct_standards & insider_standard & neutral_standard & loser_concedes	yield_correct
+c28	!distinct_standards & insider_standard & !neutral_standard & loser_concedes	yield_correct
+c30	distinct_standards & insider_standard & !neutral_standard & loser_concedes	yield_correct

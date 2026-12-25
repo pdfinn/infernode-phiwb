@@ -1,0 +1,23 @@
+# changed: persists_as now also excludes any rival-bearing state lying between the two states, not just a rival at the later state. The result that made me change it: x persisted as z even when the first link x→y did not preserve sameness. That made identity across a split depend on which later branch one happens to look at. Under the old definition, the thing before a fission was the same as a remote descendant of one branch, though not the same as that branch's own first state. A split anywhere along the line should break sameness.
+# changed: persists_as is now described as holding only toward a later state, and renamed persists_into. The impossibility that nothing persists as itself showed that "one and the same" was the wrong gloss: the relation is irreflexive by construction. It now captures survival into a later time, not identity as such.
+# keeps: transitivity of persistence is no longer guaranteed. Take a chain x→y→z where each link is clean. A rival-bearing state that continues x and is continued by z, but is unrelated to y, would block x→z. Branching lines of succession are exactly where survival should be in doubt, so that cost is worth paying.
+# keeps: P1 still yields that bare causal resemblance cannot be sameness once splits exist (the first impossibility). That consequence is the intended discovery, not a defect.
+# keeps: P3 still forces at least one state into which nothing persists, namely a rival branch's state. Fission really does end the strict survival of what split, so this follows by design.
+
+atom	earlier(x,y)	x is a momentary state of affairs that occurs before the momentary state of affairs y
+atom	caused(x,y)	the momentary state x brings about, wholly or partly, the momentary state y
+atom	alike(x,y)	x and y closely resemble one another in make-up and arrangement
+atom	apart(x,y)	x and y are momentary states located in separate, non-overlapping places
+atom	continues(x,y)	y is a causally connected, closely resembling later successor of x
+D1	-	all x: all y: (continues(x,y) <-> (earlier(x,y) & caused(x,y) & alike(x,y)))
+atom	rival(x,y)	x and y are competing successors: separate states that both continue one common earlier state, yet neither continues the other
+D2	-	all x: all y: (rival(x,y) <-> ((some z: (continues(z,x) & continues(z,y))) & apart(x,y) & !continues(x,y) & !continues(y,x)))
+atom	persists_into(x,y)	the thing present in state x survives into the later state y, its line of succession unbroken by any split up to and including y
+D3	-	all x: all y: (persists_into(x,y) <-> (continues(x,y) & !(some z: rival(y,z)) & !(some w: some z: (continues(x,w) & continues(w,y) & rival(w,z)))))
+P1	-	all x: all y: all z: ((continues(x,y) & continues(y,z)) -> continues(x,z))
+# why P1: a chain of causally linked, closely resembling successors is itself one line of succession; someone moved by the ship of Theseus or the sorites, who holds that small resemblances do not add up, would deny it.
+P2	-	all x: !earlier(x,x)
+# why P2: nothing happens before itself; only someone who allows closed time loops would deny it.
+P3	-	some x: some y: rival(x,y)
+# why P3: things do split, as when an amoeba divides or a cutting grows into a second plant; someone who thinks every apparent split is really one survivor and one newcomer would deny that such cases count.
+# title: Survival as unsplit continuation

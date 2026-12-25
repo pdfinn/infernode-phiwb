@@ -1,0 +1,10 @@
+# the argument of crystal-order.md as claude-opus-5-5 read it: check that it says what the text says
+# "order" shifts sense: in S1 "there is order" means arrangement, but "gave the order" means issuing a command.
+# In S3 "gave the crystals their order" means bestowing an arrangement. Each sense gets its own atom.
+atom	orderly(x)	there is order (regular arrangement) in x
+atom	commanded(x)	someone gave the order (a command) concerning x
+atom	arranged(x)	someone gave x its order (arrangement)
+P1	S1	∀x (orderly(x) → commanded(x))
+P2	S2	orderly(crystals)	kind empirical
+C	S3	arranged(crystals)	from P1 P2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

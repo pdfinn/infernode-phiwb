@@ -1,0 +1,88 @@
+[
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D2",
+   "P1",
+   "P2"
+  ],
+  "formula": "some x: some y: (wrongs(x,y) & !harms(x,y) & !agreed(y,x))",
+  "says": "Some act is done against a person who never said yes to it beforehand, and yet it does not leave that person worse off than just before it.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "some x: some y: (act(x) & person(y) & wrongs(x,y) & !agreed(y,x) & !worse(x,y))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "P3"
+  ],
+  "claims": [
+   "all x: all y: ((act(x) & person(y) & worse(x,y) & !agreed(y,x)) -> wrongs(x,y))"
+  ],
+  "says": "It cannot be that every act that leaves a person worse off, when that person never said yes to it beforehand, is done against that person.",
+  "formula": "!((all x: all y: ((act(x) & person(y) & worse(x,y) & !agreed(y,x)) -> wrongs(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: (act(x) & person(y) & worse(x,y) & !agreed(y,x) -> wrongs(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2",
+   "P2"
+  ],
+  "claims": [
+   "all x: all y: ((deceived(x,y) & !worse(x,y)) -> !wrongs(x,y))"
+  ],
+  "says": "It cannot be that an act in which the doer told a person something they knew to be false is never done against that person when it leaves them no worse off.",
+  "formula": "!((all x: all y: ((deceived(x,y) & !worse(x,y)) -> !wrongs(x,y))))",
+  "definitions_alone": false,
+  "back": "!(all x: all y: ((act(x) & person(y) & deceived(x,y) & !worse(x,y)) -> !wrongs(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "D2"
+  ],
+  "claims": [
+   "some x: some y: (act(x) & person(y) & threatened(x,y) & agreed(y,x) & !wrongs(x,y))"
+  ],
+  "says": "It cannot be that someone who said yes beforehand to an act, such as a game, in which the doer told them the doer would reach their body or things unless they did something, is sometimes not acted against by it.",
+  "formula": "!((some x: some y: (act(x) & person(y) & threatened(x,y) & agreed(y,x) & !wrongs(x,y))))",
+  "definitions_alone": true,
+  "back": "!(some x: some y: (act(x) & person(y) & agreed(y,x) & threatened(x,y) & !wrongs(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "P1",
+   "P2",
+   "D2"
+  ],
+  "formula": "some x: some y: (wrongs(x,y) & deceived(x,y) & !worse(x,y) & !agreed(y,x))",
+  "says": "There is an act that wrongs a person by lying to them, leaves them no worse off, and was never agreed to by them.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "some x: some y: (act(x) & person(y) & wrongs(x,y) & deceived(x,y) & !worse(x,y) & !agreed(y,x))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "P1"
+  ],
+  "formula": "all x: all y: ((act(x) & person(y) & deceived(x,y)) -> (wrongs(x,y) & !agreed(y,x)))",
+  "says": "Every act in which the doer told a person something the doer knew to be false is done against that person, and that person never said yes to it beforehand.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: ((act(x) & person(y) & deceived(x,y)) -> (wrongs(x,y) & !agreed(y,x)))",
+  "clear": true
+ }
+]

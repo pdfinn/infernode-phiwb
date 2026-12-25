@@ -1,0 +1,31 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+berkeley-heat-pain.logic.r3: agree/within pairs=2 agree=9 differ=1
+berkeley-heat-pain.logic.r3: agree/across pairs=4 agree=18 differ=2
+berkeley-heat-pain.logic.r3: argue/readings: what the text leaves unstated is read 2 ways: berkeley-heat-pain.logic.r3, berkeley-heat-pain.logic.r3.2 and berkeley-heat-pain.logic.r3.3 have "matter_senseless ∧ ¬unperceiving_capable_pain → ¬matter_subject_pain" and "intense_heat_pain → (matter_subject_heat → matter_subject_pain)"; berkeley-heat-pain.logic.r3.4 has nothing from it; they differ when only "the most vehement and intense degree of heat is a very great pain", "an unperceiving thing is capable of pain or pleasure", "material substance is a senseless being" and "material substance can be the subject of the greatest heat perceived by sense" are true, which the second allows
+berkeley-heat-pain.logic.r3: argue/readings: U1: berkeley-heat-pain.logic.r3, berkeley-heat-pain.logic.r3.2 and berkeley-heat-pain.logic.r3.3 take for granted "if (material substance is a senseless being and it is not so that an unperceiving thing is capable of pain or pleasure), then it is not so that material substance can be the subject of pain"; berkeley-heat-pain.logic.r3.4 does not
+berkeley-heat-pain.logic.r3: argue/answered: U1: answered yes, which keeps berkeley-heat-pain.logic.r3, berkeley-heat-pain.logic.r3.2 and berkeley-heat-pain.logic.r3.3, to: Does the text's argument take this for granted, whether or not it says so: "if (material substance is a senseless being and it is not so that an unperceiving thing is capable of pain or pleasure), then it is not so that material substance can be the subject of pain"? Answer yes if the author would accept it as part of the argument.
+berkeley-heat-pain.logic.r3: argue/readings: U2: berkeley-heat-pain.logic.r3, berkeley-heat-pain.logic.r3.2 and berkeley-heat-pain.logic.r3.3 take for granted "if the most vehement and intense degree of heat is a very great pain, then (if material substance can be the subject of the greatest heat perceived by sense, then material substance can be the subject of pain)"; berkeley-heat-pain.logic.r3.4 does not
+berkeley-heat-pain.logic.r3: argue/answered: U2: answered yes, which keeps berkeley-heat-pain.logic.r3, berkeley-heat-pain.logic.r3.2 and berkeley-heat-pain.logic.r3.3, to: Does the text's argument take this for granted, whether or not it says so: "if the most vehement and intense degree of heat is a very great pain, then (if material substance can be the subject of the greatest heat perceived by sense, then material substance can be the subject of pain)"? Answer yes if the author would accept it as part of the argument.
+berkeley-heat-pain.md:3: argue/unfaithful: berkeley-heat-pain.logic.r3 P1 (S3): the sentence has no word of "the most vehement and intense degree of heat is a very great pain": is it the sentence P1 came from?
+berkeley-heat-pain.md:7: argue/unfaithful: berkeley-heat-pain.logic.r3 P2 (S7): the sentence has no word of "an unperceiving thing is capable of pain or pleasure": is it the sentence P2 came from?
+berkeley-heat-pain.md:3: argue/unfaithful: berkeley-heat-pain.logic.r3.2 P1 (S3): the sentence has no word of "the most vehement and intense degree of heat is a very great pain": is it the sentence P1 came from?
+berkeley-heat-pain.md:7: argue/unfaithful: berkeley-heat-pain.logic.r3.2 P2 (S7): the sentence has no word of "an unperceiving thing is capable of pain or pleasure": is it the sentence P2 came from?
+berkeley-heat-pain.md:3: argue/unfaithful: berkeley-heat-pain.logic.r3.3 P1 (S3): the sentence has no word of "the most vehement and intense degree of heat is a very great pain": is it the sentence P1 came from?
+berkeley-heat-pain.md:7: argue/unfaithful: berkeley-heat-pain.logic.r3.3 P2 (S7): the sentence has no word of "an unperceiving thing is capable of pain or pleasure": is it the sentence P2 came from?
+berkeley-heat-pain.md:3: argue/unfaithful: berkeley-heat-pain.logic.r3.4 P1 (S3): the sentence has no word of "the most vehement and intense degree of heat is a very great pain": is it the sentence P1 came from?
+berkeley-heat-pain.md:7: argue/unfaithful: berkeley-heat-pain.logic.r3.4 P2 (S7): the sentence has no word of "an unperceiving thing is capable of pain or pleasure": is it the sentence P2 came from?
+berkeley-heat-pain.logic.r3: argue/verdicts: valid as berkeley-heat-pain.logic.r3, berkeley-heat-pain.logic.r3.2, berkeley-heat-pain.logic.r3.3 read it, not as the others do: which reading is right decides the verdict
+berkeley-heat-pain.logic.r3: argue/readings-agree 4
+berkeley-heat-pain.logic.r3: argue/readings-differ 1
+berkeley-heat-pain.logic.r3: argue/verdicts-agree 0
+berkeley-heat-pain.logic.r3: argue/mismatches 2
+berkeley-heat-pain.logic.r3.2: argue/mismatches 2
+berkeley-heat-pain.logic.r3.3: argue/mismatches 2
+berkeley-heat-pain.logic.r3.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: berkeley-heat-pain.logic.r3
+# argument written to berkeley-heat-pain.logic.r3
+berkeley-heat-pain.md:3: argue/unfaithful: P1 (S3): the sentence has no word of "the most vehement and intense degree of heat is a very great pain": is it the sentence P1 came from?
+berkeley-heat-pain.md:7: argue/unfaithful: P2 (S7): the sentence has no word of "an unperceiving thing is capable of pain or pleasure": is it the sentence P2 came from?
+berkeley-heat-pain.md:13: argue/assumed: C1 (S13): follows only by A1, which the text never states: state it, or argue for it
+berkeley-heat-pain.md:17: argue/assumed: C (S17): follows only by A2, which the text never states: state it, or argue for it
+berkeley-heat-pain.logic.r3: argue/valid 1

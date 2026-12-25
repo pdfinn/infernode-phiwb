@@ -1,0 +1,13 @@
+# question: when does a guest owe thanks?
+atom	late	the guest came late
+atom	small	the meal was small
+atom	owed	the guest owes thanks
+# judged: owed
+P1	-	late -> owed
+P2	-	small -> !owed
+# case c1: guest 1.
+# case c2: guest 2.
+# case c3: guest 3.
+# case c4: guest 4.
+# case c5: guest 5.
+# case c6: guest 6.

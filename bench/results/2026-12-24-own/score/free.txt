@@ -1,0 +1,7 @@
+22 situations all three judged alike: 13 yes, 9 no
+free.1: 21 of 22
+	says no: Ben's coworker asked him to cover a shift, and Ben said yes only because he is a pushover and hates conflict. Nobody threatened him, and he had nothing else planned that evening. [alt a o; does p a]
+free.2: 20 of 22
+	says no: Maria's manager told her that if she didn't sign the new contract by Friday, the job offer would be withdrawn. She had two other offers pending and no money worries, and she signed it after reading it over the weekend. [alt a o; does p a; wants p a; warned q a]
+	says no: Ben's coworker asked him to cover a shift, and Ben said yes only because he is a pushover and hates conflict. Nobody threatened him, and he had nothing else planned that evening. [alt a o; does p a]
+free.3: 22 of 22

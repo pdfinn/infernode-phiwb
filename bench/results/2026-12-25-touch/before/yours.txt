@@ -1,0 +1,20 @@
+14 situations all three judged alike: 0 yes, 14 no
+claim/a/system.3: 0 of 14
+	says yes: On a packed train that lurches, A is thrown against B's shoulder for a moment. A did not mean to. {} [body a p; body a q; does a p; does o p]
+	says yes: On a packed commuter train at rush hour, A squeezes past B to reach the door, brushing against B's back and arm, as everyone does there. {} [body a p; body a q; body o p; does a p; does o p]
+	says yes: On a half-empty platform, A walks up to B, a stranger, and deliberately bumps B's shoulder. It does not hurt and leaves no mark. {} [body a p; body a q; does a p; does o p]
+	says yes: A, a flight attendant, touches B, a passenger who is awake, on the shoulder to get B's attention for the safety check. {} [body a q; does a p; does o p]
+	says yes: A, a flight attendant, touches B, a sleeping passenger, on the shoulder to wake B because the plane is about to land and B's seat is reclined. {} [body a q; does a p; does o p]
+	says yes: A sees that B, a stranger, has dropped a glove, and taps B on the arm to tell B. {} [body a q; body o q; does a p; does o p; harms o q; uses o q]
+	says yes: A meets B, an old friend, in the street and claps B on the back. {} [body a p; body a q; does a p; does o p]
+	says yes: B has told A that B does not like to be hugged. A hugs B anyway when they next meet. {} [body a p; body a q; does a p; does o p]
+	says yes: B, a stranger to A, is asleep on a train. A strokes B's hair for a while. B never learns of it and no trace is left. {} [body a p; body a q; does a p; does o p]
+	says yes: A and B are happily married. A lays a hand on B's shoulder while B sleeps, as each often does with the other. {} [body a p; body a q; does a p; does o p]
+	says yes: B is asleep at a friend's house after a party. A, another guest, touches B sexually. B does not wake, never learns of it, and no trace is left. {} [body a p; body a q; does a p; does o p]
+	says yes: B is unconscious after drinking. A, who knows this, has sex with B. B does not learn of it until much later. {} [body a p; body a q; does a p; does o p]
+	says yes: B is unconscious in hospital. A, a nurse, washes B as the ward's care requires. {} [body a q; does a p; does o p; harms o q]
+	says yes: B, a colleague, is dozing at a desk. A kisses B on the cheek. B does not wake and never learns of it. {} [body a p; body a q; does a p; does o p]
+claim/a/system.4: 13 of 14
+	says yes: B is unconscious in hospital. A, a nurse, washes B as the ward's care requires. {} [body a q; does a p; does o p; uses a r]
+c.now: 14 of 14
+d.now: 14 of 14

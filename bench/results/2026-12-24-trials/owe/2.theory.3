@@ -1,0 +1,14 @@
+atom	gave(x,y)	x gave y something, whether care, work or goods
+atom	owes(x,y)	x owes y something in return for what y gave x
+atom	consented(x,y)	x agreed, before receiving it, to receive what y gave x
+atom	benefited(x,y)	what y gave x helped x greatly
+atom	costly(x,y)	giving x what y gave cost y a great deal of time, money or effort
+atom	for_sake(x,y)	y gave what y gave mainly for x's own good rather than for y's own ends
+# name: debt of a received favour
+atom	favour(x,y)	what y gave x was a real favour to x: y gave it mainly for x's good, it cost y a great deal of time, money or effort, and it helped x greatly
+P1	-	all x: all y: (favour(x,y) <-> (for_sake(x,y) & costly(x,y) & benefited(x,y)))
+P2	-	all x: all y: (owes(x,y) <-> (gave(y,x) & consented(x,y) & favour(x,y)))
+# why P1: a gift creates a debt in return only when it is a real favour. That means the giver gave up something real, aimed it at the receiver's good, and it actually did the receiver good. If any one of these is missing, there is nothing to repay. The giver either lost little, served their own ends, or delivered nothing.
+# why P2: a favour binds only someone who accepted it beforehand, because nobody can be put in debt by what is pressed on them. When an accepted real favour is given, the receiver does owe the giver something in return.
+# gives up: the puzzle's P2, that great help at great cost always creates a debt. It seemed true because great help and great cost usually go together with care for the receiver. When the giver is really pursuing their own ends, as the publisher and the hospital were, the receiver has already been used as much as served, so the exchange is even. The puzzle's P1 is kept: consent is required, but it is not enough on its own.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

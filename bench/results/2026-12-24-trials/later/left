@@ -1,0 +1,4 @@
+lives_after(f,c) & !poorer(c,f) & worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c)	yes: later/1.again.1.other; no: later/1.again.1.1 later/1.again.1.2
+lives_after(f,c) & !poorer(c,f) & worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c)	yes: later/1.again.1.other; no: later/1.again.1.1 later/1.again.1.2
+lives_after(f,c) & poorer(c,f) & worse_off(c,f) & !dependent(c,f) & !worth_living(f) & !trivial_gain(c)	yes: later/1.again.1.other; no: later/1.again.1.1 later/1.again.1.2
+lives_after(f,c) & poorer(c,f) & worse_off(c,f) & dependent(c,f) & !worth_living(f) & !trivial_gain(c)	yes: later/1.again.1.other; no: later/1.again.1.1 later/1.again.1.2

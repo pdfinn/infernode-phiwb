@@ -21,6 +21,9 @@ tools moved, October 2026; update it as things move.
    in the right reading; what gets through is a paraphrase the words cannot
    show (an antonym, a synonym), which only a second, independent reader
    would catch.
+   Theories built and not only read are new and barely tried
+   ([THEORY.md](THEORY.md)): the puzzles found want judged cases, and the
+   theories quantifiers.
 2. **Exactness in `prove`.** Done as far as logic allows: the decidable
    fragments are decided, a proof is sought for the rest, and what is
    neither proved nor refuted is said to be undecided.
@@ -39,8 +42,20 @@ tools moved, October 2026; update it as things move.
    step 1 of [the namespace sketch](https://github.com/pdfinn/infernode-phiwb/issues/1),
    with no server. Measured on three commentaries and their sources
    ([bench/RESULTS.md](../bench/RESULTS.md)): a report and its source
-   now turn on the form two readers give one claim. The rest (cases,
-   ledger, agenda, the benchmark of settled debates) is not built.
+   now turn on the form two readers give one claim. Cases, ledger and
+   agenda are built over a problem (one directory: claims, cases,
+   positions) rather than a field's corpus: `prove -k` decides each
+   claim in a case, and `phil/cases`, `phil/ledger` and `phil/agenda`
+   run it and `prove -p` and say what fails, what each claim costs and
+   what is open. They are the driver's loop (PHIL.md), and an agent runs
+   it: the `phil` tool and the `philosopher` persona under Veltro
+   (README, "Working a problem"). `phil/drive` makes the rules, not the
+   model, say when the work is done (the agenda held to
+   `lib/phil/done`), with an objector session attacking what stands
+   and `phil/judge` a blinded reader of each case. Not built: the same
+   over a corpus's shared atoms, `split` and `contest` as tools of
+   their own (the agent and the objector make those moves by writing
+   files), `pending`, and the benchmark of settled debates.
 4. **The bench** ([bench/](../bench/)). The tools on primary texts:
    26 canonical arguments with what the literature says is wrong with
    them, 100 passages from 25 works, three commentaries with their
@@ -53,17 +68,18 @@ tools moved, October 2026; update it as things move.
    times. Three samples of one model agree where its error is
    systematic, the question `settle` would ask is never asked, and the
    vote is unanimous and wrong. The mechanism for readers of different
-   models is built (a different server at `/mnt/llm` for each,
-   CORPUS.md) and is not yet how a bench run is made. What is wanted:
+   models is built (`/mnt/reader`, a directory of model services;
+   CORPUS.md), agreement is counted within a model and across
+   (`phil/agree`), and it is not yet how a bench run is made. What is wanted:
    two model families in every gold run, agreement reported within a
    model and across models apart; a reader of another kind (the
    skeleton by rule, MECHANICAL.md) counted as more than a third
    sample; and the bench scoring canon passages, whose faults a model
    may have read in the literature, apart from held-out ones.
-6. **A second judge.** Every gold run was judged by the one person who
-   wrote the gold (RESULTS.md says so: "a development result, not a
-   test"). What is wanted: a second annotator over
-   `results/gold-judged.tsv` and the `kind` sample, agreement reported
+6. **A judge.** No person has judged a run. Claude wrote the gold and
+   judged the runs against it (RESULTS.md: "a development result, not a
+   test"). What is wanted: a person over a packet (`bench/judge/`) and
+   the `kind` sample, then a second, agreement reported
    (Krippendorff's alpha, with the bands named and their arbitrariness
    admitted), and keyed sets from outside the project beside the gold:
    forall x's exercises with its solutions booklet (CC BY 4.0), the
@@ -71,11 +87,13 @@ tools moved, October 2026; update it as things move.
    ontological-argument benchmark (294 theorems and 45 non-theorems in
    TPTP) for the fragment `prove` covers, and the Microtext corpus for
    `argue/missing`. See bench/README.md, "Next".
-7. **Sources.** Nothing here says whether a reference is on record, a
-   canonical citation names a passage that exists, or a quotation
-   matches its edition; `claims/attributed-unread` says which work
-   would let a check run and stops there. [SOURCES.md](SOURCES.md) is
-   the design, and [THREATS.md](THREATS.md) what the whole collection
+7. **Sources.** `phil/canon`, `phil/quote` and `phil/cite` say whether
+   a canonical citation names a passage that exists, a quotation
+   matches the passage it is cited to and a reference is on record; and
+   `phil/texts` fetches the editions of Plato and Aristotle. Not yet: a
+   corpus's `works`
+   and `claims/attributed-unread` looked up with them; PhilPapers.
+   [SOURCES.md](SOURCES.md) is the design and what of it is built, and [THREATS.md](THREATS.md) what the whole collection
    must defend against.
 
 ## What the research says

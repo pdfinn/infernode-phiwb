@@ -1,0 +1,34 @@
+# question: When does someone who received something from another owe that person something in return, and does that depend on having agreed to receive it, on how much it helped, on what it cost the giver, or on whom it was given for?
+# who c: the one who received
+# who g: the one who gave
+atom	gave(x,y)	x gave y something, whether care, work or goods
+atom	owes(x,y)	x owes y something in return for what y gave x
+atom	consented(x,y)	x agreed, before receiving it, to receive what y gave x
+atom	benefited(x,y)	what y gave x helped x greatly
+atom	costly(x,y)	giving x what y gave cost y a great deal of time, money or effort
+atom	for_sake(x,y)	y gave what y gave mainly for x's own good rather than for y's own ends
+# given: gave(g,c)
+# ask: consented(c,g)
+# ask: benefited(c,g)
+# ask: costly(c,g)
+# ask: for_sake(c,g)
+# judged: owes(c,g)
+P1	-	all x: all y: (owes(x,y) -> consented(x,y))
+P2	-	all x: all y: ((benefited(x,y) & costly(x,y)) -> owes(x,y))
+# case c1: A street performer plays a short tune at a man waiting for a bus, without being asked. The man never agreed to hear it. The tune does nothing much for him, and it cost the performer almost nothing. The performer played it hoping for coins, not for the man's good.
+# case c2: A neighbour, without asking, repaints a retired teacher's faded fence on a free afternoon. She did it mainly so the teacher would have a nicer home. The teacher never agreed to it. It cost the neighbour little, and it made little real difference to the teacher.
+# case c3: A firm spent heavily building a walking path past a woman's house to raise the value of its nearby flats. She was never asked and never agreed. The path does little for her. The firm built it for its own profit.
+# case c4: A volunteer spent weeks of evenings, unasked, cataloguing an old man's scattered papers so that he could find them. The man never agreed to it. In the end the catalogue made little difference to his life. The volunteer did it mainly for the man's sake.
+# case c5: A farmer's windbreak of trees, planted cheaply for his own crops, happens to shelter a neighbouring smallholder's field and saves her harvest from storms. She never asked for or agreed to it. The trees cost the farmer little. He planted them only for his own fields.
+# case c6: A passer-by shouts a quick warning that stops a cyclist from riding into an open trench. The cyclist never agreed to be warned. The warning cost the passer-by nothing to speak of, and it saved the cyclist from serious injury. The passer-by shouted purely for the cyclist's sake.
+# case c7: A company spent years and a fortune developing a cheap water filter so as to sell it widely, and handed one free as a promotion to a family whose well was fouled. The family never asked for it. It kept their children from illness. The company gave it out to win customers, not for the family's good.
+# case c8: Parents raised their daughter through childhood, at great cost in money, sleep and work, mainly for her own good. She could not have agreed to any of it, since she did not yet exist or understand anything when it began. The upbringing helped her enormously. She is now grown.
+# case c9: A young man signed up for a free trial lesson at a driving school. He agreed to it beforehand. The lesson cost the school very little and taught him almost nothing. The school offered it only to attract paying students.
+# case c10: A woman asked her friend to look over a short cover letter, and the friend did so in a few minutes, wanting only to help her. The woman had agreed to and asked for this. It cost the friend almost nothing, and the letter changed little.
+# case c11: A town council asked a resident to accept a costly new kerb outside his shop, which he agreed to. The kerb cost the council a great deal. It made little difference to the shop. The council built it to meet its own traffic targets.
+# case c12: A graduate student asked her supervisor to read a long draft chapter, and the supervisor spent many evenings on it for the student's own good. The student had asked and agreed. In the end the comments changed little about the work.
+# case c13: A man agreed to let a drug maker give him an experimental medicine that was cheap to make. It cured his illness. The company gave it to him only to gather results for its own trials.
+# case c14: A refugee asked a stranger for directions to the right office and agreed to be walked there. The walk took the stranger ten minutes and was done only to help. It got the refugee to the office in time to secure her papers, which mattered greatly to her.
+# case c15: An athlete agreed to join a club's expensive training scheme, paid for wholly by the club. The training turned her into a champion. The club ran the scheme chiefly to win trophies and sponsorship for itself.
+# case c16: A man with failing kidneys agreed to receive one from his brother, who underwent major surgery and a long recovery to give it. The transplant saved his life. The brother gave it purely for his sake.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=d0879837d2c3 date=2026-12-24 confined=namespace net=none

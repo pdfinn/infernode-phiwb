@@ -1,0 +1,157 @@
+=== system 1 of told sound
+atom	believes(x,y)	person x believes claim y
+atom	true(y)	claim y is so
+atom	saw(x,y)	person x observed firsthand that y, by looking, measuring or checking it personally
+atom	hears(x,z)	person x listened to person z speaking to them
+atom	asserts(z,y)	person z said, as a plain statement and not as a joke or guess, that y
+atom	hearsay(x,y)	x has been told y by someone they listened to, and has not checked y personally
+D1	-	all x: all y: (hearsay(x,y) <-> (!saw(x,y) & some z: (hears(x,z) & asserts(z,y))))
+atom	good_source(z,y)	z says that y and has seen for themselves that y
+D2	-	all z: all y: (good_source(z,y) <-> (asserts(z,y) & saw(z,y)))
+atom	knows(x,y)	x believes y, y is true, and x either saw it or heard it from someone who saw it
+D3	-	all x: all y: (knows(x,y) <-> (believes(x,y) & true(y) & (saw(x,y) | some z: (hears(x,z) & good_source(z,y)))))
+P1	-	all x: all y: (saw(x,y) -> true(y))
+# why P1: Observation as used here is a success term, so you cannot have seen what is not so; a skeptic who thinks every observation might be illusion would deny it.
+P2	-	all x: all z: all y: ((hears(x,z) & asserts(z,y)) -> believes(x,y))
+# why P2: People by default believe what they are plainly told; reductionists, who say a hearer believes only after checking the teller's record, would deny it.
+P3	-	some x: some z: some y: (hears(x,z) & asserts(z,y) & saw(z,y) & !saw(x,y))
+# why P3: Someone has at some point heard an eyewitness report a thing the hearer never checked; only a solipsist about speech would deny it.
+# title: Knowledge passed along by being told
+--- hunt 1: {'proposed': 17, 'not proved': 1, 'padded': 0, 'trivial': 0, 'repeats': 10}, kept 6
+ T WORDS DO NOT MATCH [D1+D2+D3+P1+P2+P3]
+     Someone believes a true thing that they never checked themselves but were told by a person they listened to, and they were told it by a person who said it plainly and had seen it firsthand.
+     some x: some y: (hearsay(x,y) & knows(x,y))
+ T says what is proved [D2+D3+P1+P2]
+     Whenever someone listens to a person who plainly says a thing and has seen it firsthand, the listener believes that thing, it is true, and they heard it from someone who saw it.
+     all x: all z: all y: ((hears(x,z) & good_source(z,y)) -> knows(x,y))
+ T WORDS DO NOT MATCH [D1+P2]
+     Anyone who was plainly told something by a person they listened to, and has not checked it personally, believes it.
+     all x: all y: (hearsay(x,y) -> believes(x,y))
+ T says what is proved [D3+P1]
+     Anyone who saw a thing firsthand and believes it believes a true thing that they saw.
+     all x: all y: ((saw(x,y) & believes(x,y)) -> knows(x,y))
+ I WORDS DO NOT MATCH [P2]
+     It cannot be both that someone has listened to a person plainly state something false, and that nobody believes a falsehood they listened to someone plainly state.
+     !((some x: some z: some y: (hears(x,z) & asserts(z,y) & !is_true(y))) & (all x: all z: all y: ((hears(x,z) & asserts(z,y) & !is_true(y)) -> !believes(x,y))))
+ T WORDS DO NOT MATCH [D2+D3]
+     Nobody knows anything unless somebody, somewhere, has observed it firsthand.
+     all x: all y: (knows(x,y) -> some w: saw(w,y))
+--- hunt 2: {'proposed': 15, 'not proved': 2, 'padded': 2, 'trivial': 1, 'repeats': 8}, kept 2
+ T says what is proved [D3+P2]
+     Anyone who listens to a person plainly say something false believes it but does not know it, where knowing a thing requires, among other things, that it be true.
+     all x: all z: all y: ((hears(x,z) & asserts(z,y) & !is_true(y)) -> (believes(x,y) & !knows(x,y)))
+ T says what is proved [D2+P1]
+     Nobody is ever a person who both plainly says a false thing and has seen that thing firsthand.
+     all z: all y: (!is_true(y) -> !good_source(z,y))
+=== system 2 of told sound
+# title: Knowledge passed along by being told, through trust and short chains
+atom	believes(x,y)	person x believes claim y
+atom	true(y)	claim y is so
+atom	saw(x,y)	person x observed firsthand that y, by looking, measuring or checking it personally
+atom	hears(x,z)	person x listened to person z speaking to them
+atom	asserts(z,y)	person z said, as a plain statement and not as a joke or guess, that y
+atom	trusts(x,z)	person x takes person z at their word, by accepting what z says without asking for proof
+# changed: added the basic term trusts. The impossibility showed that if hearers believe whatever they are plainly told, nobody can ever hear a falsehood without believing it. Hearers who refuse a teller must be possible.
+atom	hearsay(x,y)	x has been told y by someone they listened to, and has not checked y personally
+D1	-	all x: all y: (hearsay(x,y) <-> (!saw(x,y) & some z: (hears(x,z) & asserts(z,y))))
+atom	good_source(z,y)	z says that y, and either saw it or was told it by someone they listened to who said it and saw it
+D2	-	all z: all y: (good_source(z,y) <-> (asserts(z,y) & (saw(z,y) | some w: (hears(z,w) & asserts(w,y) & saw(w,y)))))
+# changed: good_source now also counts a teller who passes on what an eyewitness told them. The old result "nobody knows anything unless somebody observed it" held only for one step, and that limit made knowledge stop at the second link of any chain. A relay should be able to pass knowledge on. Now chains of two tellers count, and grounding in some observation can still be proved.
+atom	knows(x,y)	x believes y, y is true, and x either saw it or heard it from a source who saw it or relayed an eyewitness
+D3	-	all x: all y: (knows(x,y) <-> (believes(x,y) & true(y) & (saw(x,y) | some z: (hears(x,z) & good_source(z,y)))))
+P1	-	all x: all y: (saw(x,y) -> true(y))
+# why P1: Observation as used here is a success term, so you cannot have seen what is not so; a skeptic who thinks every observation might be illusion would deny it.
+# keeps: P1 means that no eyewitness can plainly say a falsehood about what they saw, and that a relay of an eyewitness never passes on anything false. This removes honest misperception from the system. It is worth it because "saw" is defined to be firsthand checking that succeeded, and mistakes can be modeled as cases of not seeing.
+P2	-	all x: all z: all y: ((hears(x,z) & asserts(z,y) & trusts(x,z)) -> believes(x,y))
+# why P2: People believe what they are plainly told by those they take at their word; reductionists, who say even trusted tellers must have their record checked first, would deny it.
+# changed: P2 now applies only when the hearer trusts the teller. The impossibility and the theorem "anyone told a falsehood believes it" showed that the old P2 made everyone believe every lie they heard. It also made belief in hearsay a theorem rather than a matter of trust.
+P3	-	some x: some z: some y: (hears(x,z) & trusts(x,z) & asserts(z,y) & saw(z,y) & !saw(x,y))
+# why P3: Someone has at some point trustingly heard an eyewitness report a thing the hearer never checked; only a solipsist about speech would deny it.
+# changed: P3 now includes trust, because without it P2 no longer yields the case where knowledge is passed on by being told.
+P4	-	some x: some z: some y: (hears(x,z) & asserts(z,y) & !true(y))
+# why P4: Someone has heard a plain falsehood; only someone who thinks all sincere speech is true would deny it.
+# changed: added P4 to require that falsehoods are told. The impossibility is now a substantive claim: P1 and P4 together imply that whoever is told a falsehood has a teller who is not a good source. Whether the hearer is misled depends on trust alone.
+--- hunt 1: {'proposed': 16, 'not proved': 7, 'padded': 0, 'trivial': 0, 'repeats': 5}, kept 4
+ T says what is proved [D1+D2+D3+P1+P2+P3]
+     Someone knows a thing that they never checked personally and were only told by someone they listened to, where knowing means believing a true thing that one saw oneself or heard from someone who saw it or was told it by an eyewitness.
+     some x: some y: (knows(x,y) & hearsay(x,y))
+ I WORDS DO NOT MATCH [P2+P4]
+     It cannot be both that nobody believes anything false and that everyone accepts, without asking for proof, whatever is said by anyone they listen to.
+     !((all x: all y: (believes(x,y) -> is_true(y))) & (all x: all z: (hears(x,z) -> trusts(x,z))))
+ T says what is proved [D1+P1+P4]
+     Someone has been told a false thing by a person they listened to, without having checked it personally.
+     some x: some y: (hearsay(x,y) & !is_true(y))
+ T WORDS DO NOT MATCH [D2+P1]
+     Anything plainly said by a person who saw it, or who heard it plainly said by someone they listened to who saw it, is true.
+     all z: all y: (good_source(z,y) -> is_true(y))
+--- hunt 2: {'proposed': 15, 'not proved': 8, 'padded': 0, 'trivial': 0, 'repeats': 2}, kept 5
+ T WORDS DO NOT MATCH [P3+D2]
+     Someone has listened to a person they take at their word, who plainly said a thing that they had seen themselves or had been plainly told by an eyewitness they listened to, and the listener never checked that thing personally.
+     some x: some z: some y: (hears(x,z) & trusts(x,z) & good_source(z,y) & !saw(x,y))
+ T says what is proved [D3+P1]
+     Anyone who believes a thing they observed firsthand knows it, that is, they believe it, it is true, and they saw it or heard it from someone who saw it or relayed an eyewitness.
+     all x: all y: ((saw(x,y) & believes(x,y)) -> knows(x,y))
+ I says what is proved [P1+P4]
+     It cannot be that people plainly say only things they have observed firsthand.
+     !((all z: all y: (asserts(z,y) -> saw(z,y))))
+ I WORDS DO NOT MATCH [P2+P4+D3]
+     It cannot be both that everyone accepts, without asking for proof, whatever is said by anyone they listen to, and that whenever someone believes what a person they listened to plainly told them, they know it, where knowing requires at least that the thing be true.
+     !((all x: all z: (hears(x,z) -> trusts(x,z))) & (all x: all z: all y: ((hears(x,z) & asserts(z,y) & believes(x,y)) -> knows(x,y))))
+ T says what is proved [D1+D3+P1+P2]
+     Anyone who takes at their word a person they listen to, and is plainly told something false, comes to believe it, holds it only by being told and not by checking it personally, and does not know it.
+     all x: all z: all y: ((hears(x,z) & asserts(z,y) & trusts(x,z) & !is_true(y)) -> (believes(x,y) & hearsay(x,y) & !knows(x,y)))
+=== system 3 of told sound
+# title: Knowledge passed along by being told, through trust and short chains
+atom	believes(x,y)	person x believes claim y
+atom	true(y)	claim y is so
+atom	saw(x,y)	person x observed firsthand that y, by looking, measuring or checking it personally
+atom	hears(x,z)	person x listened to person z speaking to them
+atom	asserts(z,y)	person z said, as a plain statement and not as a joke or guess, that y
+atom	trusts(x,z)	person x takes person z at their word, by accepting what z says without asking for proof
+atom	hearsay(x,y)	x has been told y by someone they listened to, and has not checked y personally
+D1	-	all x: all y: (hearsay(x,y) <-> (!saw(x,y) & some z: (hears(x,z) & asserts(z,y))))
+atom	good_source(z,y)	z says that y, and either saw it or was told it by someone they listened to who said it and saw it
+D2	-	all z: all y: (good_source(z,y) <-> (asserts(z,y) & (saw(z,y) | some w: (hears(z,w) & asserts(w,y) & saw(w,y)))))
+# keeps: good_source stops at two links, so a third-hand report can never pass on knowledge, however reliable the chain. The definitions cannot express a chain of any length. The result that whatever a good source says is true shows the cut is a safe place to stop. It is worth keeping one step that is grounded over a longer reach that cannot be stated.
+atom	knows(x,y)	x believes y, y is true, and x either saw it or heard it from a source who saw it or relayed an eyewitness
+D3	-	all x: all y: (knows(x,y) <-> (believes(x,y) & true(y) & (saw(x,y) | some z: (hears(x,z) & good_source(z,y)))))
+atom	misled(x,y)	x believes y and y is not so
+D4	-	all x: all y: (misled(x,y) <-> (believes(x,y) & !true(y)))
+# changed: added misled. The theorem that whoever trusts a teller and is told a falsehood believes it, but does not know it, named a state the system kept reaching without a name. Naming it lets the system state where false belief comes from (see P5).
+P1	-	all x: all y: (saw(x,y) -> true(y))
+# why P1: Observation as used here is a success term, so you cannot have seen what is not so; a skeptic who thinks every observation might be illusion would deny it.
+# keeps: no eyewitness or relay of an eyewitness ever passes on a falsehood. This rules honest misperception out, and it forces the result that people do not say only what they observed. It is worth it because mistakes are modeled as failures to see. Falsehood must then enter through speech that is not grounded, and that is where this system places it.
+P2	-	all x: all z: all y: ((hears(x,z) & asserts(z,y) & trusts(x,z)) -> believes(x,y))
+# why P2: People believe what they are plainly told by those they take at their word; reductionists, who say even trusted tellers must have their record checked first, would deny it.
+# keeps: whoever trusts a teller who says something false is misled. Trusting everyone they hear cannot be combined with never believing a falsehood, and it cannot be combined with treating all belief from being told as knowledge. This is the cost of trust as a basic term. It is the right cost, because it puts the risk of testimony in the hearer's choice of whom to trust.
+P3	-	some x: some z: some y: (hears(x,z) & trusts(x,z) & asserts(z,y) & saw(z,y) & !saw(x,y))
+# why P3: Someone has at some point trustingly heard an eyewitness report a thing the hearer never checked; only a solipsist about speech would deny it.
+P4	-	some x: some z: some y: (hears(x,z) & asserts(z,y) & !true(y))
+# why P4: Someone has heard a plain falsehood; only someone who thinks all sincere speech is true would deny it.
+P5	-	all x: all y: (believes(x,y) -> (saw(x,y) | some z: (hears(x,z) & trusts(x,z) & asserts(z,y))))
+# why P5: Belief in this domain comes only from checking a thing yourself or from taking someone at their word; those who allow beliefs from inference, memory or wishful thinking would deny it.
+# changed: added P5, that seeing and trusted telling are the only ways belief arises. The results showed how trust leads to false belief, but nothing ruled out false belief arising some other way. With P1, P5 lets it be proved that anyone misled trusted someone they heard who asserted the falsehood, and that this teller was not a good source for it. Every error is then traced to misplaced trust. With P2 and P5 together, trusted telling and believing on someone's word become the same thing for anyone who has not checked for themselves.
+--- hunt 1: {'proposed': 16, 'not proved': 8, 'padded': 0, 'trivial': 0, 'repeats': 4}, kept 4
+ T says what is proved [D1+D2+D3+P1+P2+P3]
+     Someone knows a thing (believes it, it is so, and they either observed it firsthand or heard it from someone who said it and who observed it or was told it by someone who said it and observed it) which they were only told by someone they listened to and never checked personally.
+     some x: some y: (knows(x,y) & hearsay(x,y))
+ I WORDS DO NOT MATCH [P2+P4]
+     It cannot be that everyone accepts without asking for proof what is said by anyone they listen to, and also that nobody ever believes anything that is not so.
+     !((all x: all z: (hears(x,z) -> trusts(x,z))) & (all x: all y: (believes(x,y) -> is_true(y))))
+ I WORDS DO NOT MATCH [D1+D3+P1+P2+P4]
+     It cannot be that everyone accepts without asking for proof what is said by anyone they listen to, and also that whatever anyone believes after being told it and not checking it personally is something they know, in the sense that it is so and they observed it or heard it from someone who observed it or relayed an observer.
+     !((all x: all z: (hears(x,z) -> trusts(x,z))) & (all x: all y: ((believes(x,y) & hearsay(x,y)) -> knows(x,y))))
+ T WORDS DO NOT MATCH [D2+P1]
+     Whatever is plainly said by someone who either observed it firsthand or heard it from a speaker who said it and observed it firsthand is so.
+     all z: all y: (good_source(z,y) -> is_true(y))
+--- hunt 2: {'proposed': 16, 'not proved': 11, 'padded': 0, 'trivial': 0, 'repeats': 2}, kept 3
+ T says what is proved [D1+P1+P4]
+     Someone has been told a thing, by a person they listened to, that they never checked personally, and that thing is not so.
+     some x: some y: (hearsay(x,y) & !is_true(y))
+ I says what is proved [P1+P4]
+     It cannot be that people only ever plainly state things they have observed firsthand.
+     !((all z: all y: (asserts(z,y) -> saw(z,y))))
+ I WORDS DO NOT MATCH [P4]
+     It cannot be that everyone believes whatever is plainly said to them by anyone they listen to, and also that nobody ever believes anything that is not so.
+     !((all x: all z: all y: ((hears(x,z) & asserts(z,y)) -> believes(x,y))) & (all x: all y: (believes(x,y) -> is_true(y))))
+END

@@ -1,0 +1,16 @@
+atom	binds	The person's earlier resolution gives them some reason, now, to do what they resolved, even though they no longer want to do it.
+atom	self_letdown	The person as they were when they made the resolution would be let down by their breaking it now.
+atom	other_letdown	Some person other than the resolver, living or dead, would be let down by the resolver's breaking the resolution.
+atom	pref_gone	No one, including any part of the resolver, still holds the preference that led to the resolution.
+atom	foresaw	When making the resolution, the resolver expected that they might later stop wanting what they resolved and meant the resolution to hold even then.
+atom	told	At least one person other than the resolver knew of the resolution.
+# name: the standing-will theory of self-addressed resolutions
+atom	standing_will	Some part of the resolver now still holds the preference the resolution was made from, so the earlier self's will still has a voice in the present person
+P1	-	standing_will <-> !pref_gone
+P2	-	self_letdown <-> standing_will
+P3	-	binds <-> standing_will
+# why P1: the earlier will has a voice now exactly when some part of the person still holds the wish behind it.
+# why P2: an earlier self can be let down only through a present part that still holds its wish; once nothing does, nothing remains to be disappointed.
+# why P3: a purely self-addressed resolution is a self-made claim, and it binds only while the self that made it still has a voice. Telling someone, foreseeing a loss of interest, or another's disappointment adds nothing on its own.
+# gives up: the puzzle's P1, that the resolution gives reason even when the wish is wholly gone. It seemed true because in the usual cases a faint part of the old wish survives, and that surviving part is what binds.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

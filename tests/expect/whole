@@ -1,0 +1,84 @@
+# what the account held says of question 2, which it has not seen
+# an account of 2 questions
+# name: debts of waiting
+/tmp/wd/account.2.theory.1: theory/law: P1: it does work in questions 1 2
+/tmp/wd/account.2.theory.1: theory/postulates 5
+/tmp/wd/account.2.theory.1: theory/laws 1
+/tmp/wd/account.2.theory.1: theory/right 12
+/tmp/wd/account.2.theory.1: theory/wrong 0
+/tmp/wd/account.2.theory.1: theory/silent 0
+# the law P1 of /tmp/wd/account.2.theory.1
+all x: (debt(x) <-> (kept(x) & !paid(x)))
+one who kept a host waiting owes for it until it is made up.
+# what the theories of puzzle 2 still part on
+# what the account held says of question 3, which it has not seen
+/tmp/wd/account.2.theory.1.carried: theory/right 6
+/tmp/wd/account.2.theory.1.carried: theory/wrong 0
+/tmp/wd/account.2.theory.1.carried: theory/excludes 0
+/tmp/wd/account.2.theory.1.carried: theory/silent 0
+/tmp/wd/account.2.theory.1.turned: theory/right 0
+/tmp/wd/account.2.theory.1.turned: theory/wrong 6
+/tmp/wd/account.2.theory.1.turned: theory/excludes 0
+/tmp/wd/account.2.theory.1.turned: theory/silent 0
+# an account of 3 questions
+# name: debts of waiting
+/tmp/wd/account.3.theory.1: theory/silent: c301: in the case late_3 & small_3 the ruling is owed_3
+/tmp/wd/account.3.theory.1: theory/silent: c302: in the case late_3 & !small_3 the ruling is owed_3
+/tmp/wd/account.3.theory.1: theory/silent: c303: in the case !late_3 & small_3 the ruling is !owed_3
+/tmp/wd/account.3.theory.1: theory/silent: c304: in the case late_3 & small_3 the ruling is owed_3
+/tmp/wd/account.3.theory.1: theory/silent: c305: in the case late_3 & !small_3 the ruling is owed_3
+/tmp/wd/account.3.theory.1: theory/silent: c306: in the case !late_3 & small_3 the ruling is !owed_3
+/tmp/wd/account.3.theory.1: theory/law: P1: it does work in questions 1 2
+/tmp/wd/account.3.theory.1: theory/postulates 5
+/tmp/wd/account.3.theory.1: theory/laws 1
+/tmp/wd/account.3.theory.1: theory/right 12
+/tmp/wd/account.3.theory.1: theory/wrong 0
+/tmp/wd/account.3.theory.1: theory/silent 6
+# the law P1 of /tmp/wd/account.3.theory.1
+all x: (debt(x) <-> (kept(x) & !paid(x)))
+one who kept a host waiting owes for it until it is made up.
+# what the theories of puzzle 3 still part on
+== the second of two merged
+c201	late_2 & small_2	owed_2
+c202	late_2 & !small_2	owed_2
+c203	!late_2 & small_2	!owed_2
+c204	late_2 & small_2	owed_2
+c205	late_2 & !small_2	owed_2
+c206	!late_2 & small_2	!owed_2
+== turned round
+P1	-	all x: ((!debt(x)) <-> (kept(x) & !paid(x)))
+P2	-	all x: (first(x) -> ((kept(x) <-> late_t) & !paid(x) & ((!owed_t) <-> (!debt(x)))))
+P3	-	all x: (!first(x) -> ((kept(x) <-> late_2) & !paid(x) & ((!owed_2) <-> (!debt(x)))))
+P4	-	some x: first(x)
+P5	-	some x: !first(x)
+== asked for the third
+The account held of all the questions so far:
+
+atom	late	the guest came late
+atom	small	the meal was small
+atom	owed	the guest owes thanks
+atom	late_2	the guest came late
+atom	small_2	the meal was small
+atom	owed_2	the guest owes thanks
+atom	kept(x)	the host waited for x
+atom	paid(x)	x has made up for it
+atom	debt(x)	x is in the host's debt
+atom	first(x)	x is the guest of the first question
+# name: debts of waiting
+P1	-	all x: (debt(x) <-> (kept(x) & !paid(x)))
+P2	-	all x: (first(x) -> ((kept(x) <-> late) & !paid(x) & (owed <-> debt(x))))
+P3	-	all x: (!first(x) -> ((kept(x) <-> late_2) & !paid(x) & (owed_2 <-> debt(x))))
+P4	-	some x: first(x)
+P5	-	some x: !first(x)
+# why P1: one who kept a host waiting owes for it until it is made up.
+
+What the prover says of the theories of the last question:
+
+rival/contrary: /tmp/wd/2.theory.other: the other allows, and it does not, the case where small true and late, owed false
+
+These puzzles have been put already:
+
+- Can I come to know something by deferring to a source that is better than me at a question, when its being better is exactly what stops me catching its mistakes?
+- Can I come to know something by deferring to a source that is better than me at a question, when its being better is exactly what stops me catching its mistakes?
+
+That a theory answers for its own question shows little. Do not look this time in what these leave unsettled. Find the next puzzle in another part of the subject: about other people, other acts and another relation between them than in the puzzles above, where these theories, if they are right, would have to say something, and might say it wrongly. Do not mention the theories in it.

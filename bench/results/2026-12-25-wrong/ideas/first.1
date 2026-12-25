@@ -1,0 +1,29 @@
+# one: B's claim was crossed. Against B's will, A's deed came upon what B keeps for B alone, misled B, or pressed B with a threat, and it did not merely take back what A had held. This idea marks what B may object to and be owed an apology for.
+# other: A was at fault toward B. A knew, or had plain signs, that B would say no, and nothing like law, saving someone from serious harm, or returning a taken thing excused it. This idea marks whom we may blame.
+# apart: a claim is crossed blamelessly or for good reason, as with Cal's heel, Aunt Rose's kiss, the honest waiter, the testimony, Dan with the keys and Sam returning the bike. They also come apart the other way, where A knowingly and without excuse goes against B's wish but crosses no claim.
+atom	laid_hold(x,y)	act x, by the doer's own movement, came upon what y keeps for y alone (body, holdings, what y screened from view) by touch, confinement, sound, sight or similar means
+atom	misled(x,y)	act x led y, or others about y, to rely on words of the doer's that turned out untrue
+# changed: the checker found misled too long, at 33 words with a list of two deeds. A false statement and a broken promise share one plain thing: someone relied on the doer's word, and it turned out untrue. The term now says only that, in 19 words with one "or". The airport promise, Priya's case and the waiter's estimate still count. The basic count stays at seven.
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would harm, expose or lie about someone
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	ended(x,y)	act x only took back from y a thing that the doer of x had held before
+atom	aware(x,y)	the doer of x knew, or had plain signs before acting, that y would say no to x
+atom	justified(x)	x was required by law, was needed to keep someone from serious bodily harm, or returned a taken thing to the one it was taken from
+atom	one(x,y)	act x crosses y's claim: against y's will it lays hold of y, misleads, or threatens, and is not a mere taking back
+atom	other(x,y)	the doer of x is at fault toward y: the doer knowingly went against y's will without excuse
+atom	wrongs(x,y)	act x wrongs y: it crosses y's claim and the doer is at fault for it
+D1	-	all x: all y: (one(x,y) <-> (refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (other(x,y) <-> (aware(x,y) & !justified(x)))
+D3	-	all x: all y: (wrongs(x,y) <-> (one(x,y) & other(x,y)))
+P1	-	some x: some y: (one(x,y) & !other(x,y))
+# why P1: a man can step on a stranger's foot unawares, or kiss a nephew who secretly hates it, so that a claim is crossed with no one at fault. Those who think there is no wrong without blame would deny that any claim was crossed.
+P2	-	some x: some y: (other(x,y) & !one(x,y))
+# why P2: a host who knowingly declines a guest's question goes against the guest's wish without excuse, yet crosses no claim. Those who think every wish is a claim would deny it.
+P3	-	all x: all y: ((threatened(x,y) & refused(y,x)) -> aware(x,y))
+# why P3: no one who presses a demand with a threat can fail to see that the one pressed would refuse it. Those who think a threatener may honestly believe his threat is welcome would deny it.
+P4	-	some x: some y: (one(x,y) & other(x,y) & !laid_hold(x,y))
+# why P4: Ann's broken airport promise and Dave's blackmail are knowing, unexcused crossings that touch nothing of the victim's. Those who think wronging needs bodily or proprietary intrusion would deny it.
+# T1: from P3, D1 and D2: an unexcused threat that crosses a claim always wrongs, so blackmail is never a blameless crossing.
+# keeps: why one word does both jobs. Usually a doer who crosses a claim knows it and has no excuse, so the blame and the victim's grievance go together. The word names the usual case.
+# keeps: known misfits. The lifeguard and Ana's lie to the knife-man come out as cases where the two ideas part, yet people agree on "no". The April prank comes out "yes", yet people agree on "no".
+# title: wronging as claim crossed plus fault

@@ -1,0 +1,31 @@
+# one: infringed(x,y), meaning x crosses something that is y's against y's will: y's body, what y holds or screened, y's trust, or y's freedom under a threat. It is for knowing when y has a standing complaint and is owed an apology, a remedy or at least an acknowledgement, whatever the doer's fault.
+# other: faulted(x,y), meaning x infringes y and the doer is to blame for it, because the act was willing or careless and no legal duty or graver harm called for it. It is for knowing when the doer acted badly toward y and deserves blame or resentment.
+# apart: an infringement the doer could not help, could not have known about, or was required or needed to commit. Examples are the blameless stamp on a foot, the unwanted kiss nobody knew was unwanted, testimony that breaks a promise, keys taken from a drunk, a stranger taking a stolen bike from the thief, and a promised time missed through a rush.
+# why one word: an infringement is usually willing and unwarranted, and both ideas give y a claim against the doer, so ordinary speech rarely needs to tell them apart.
+
+
+atom	laid_hold(x,y)	act x came upon what y keeps for y alone (y's body, the things y holds, what y screened from view) by touch, confinement, sound, sight or similar means
+atom	misled(x,y)	act x led y, or others about y, to rely on something false, or on a promise to y that the doer then did not keep
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hold of someone or mislead someone
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	answerable(x)	x was done willingly or carelessly by a person past early childhood and of sound mind who knew, or had plain signs, that it was unwanted
+atom	exempt(x,y)	act x only took back the doer's own thing from y, or only stopped harm about to fall at that moment on y's body or from y's attack on another
+atom	warranted(x)	the law required act x of the doer, or act x was needed to keep someone from serious harm, or act x returned stolen goods to their owner
+atom	infringed(x,y)	act x crosses something that is y's against y's will
+atom	faulted(x,y)	act x infringes y and the doer is to blame for it
+D1	-	all x: all y: (infringed(x,y) <-> (refused(y,x) & !exempt(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (faulted(x,y) <-> (infringed(x,y) & answerable(x) & !warranted(x)))
+P1	-	some x: some y: (infringed(x,y) & !answerable(x))
+# why P1: a man stepping back on a crowded bus can stand on a foot without knowing it, which crosses her against her will through no fault of his. Those who hold that only culpable acts can cross anyone would deny it.
+P2	-	some x: some y: (infringed(x,y) & answerable(x) & warranted(x))
+# why P2: a witness under oath knowingly breaks his promise of silence because the law requires it of him. Those who hold that a justified act infringes nothing would deny it.
+P3	-	some x: some y: faulted(x,y)
+# why P3: the man watching through drawn curtains infringes her knowingly, with nothing to call for it. Only someone who denies all blame would deny it.
+P4	-	all x: all y: ((threatened(x,y) & refused(y,x)) -> !warranted(x))
+# why P4: no law requires a threat to lay hold of someone or deceive someone, and such a threat is never needed to prevent harm, since a warning of a lawful step is not such a threat. Those who would defend extortion in some emergency would deny it.
+# T1: all x: all y: (faulted(x,y) -> infringed(x,y)), from D2: blame toward y presupposes a crossing of y.
+# T2: some x: some y: (infringed(x,y) & !faulted(x,y)), from P1 and D2: the two do not come to the same thing.
+# T3: all x: all y: ((threatened(x,y) & refused(y,x) & answerable(x) & !exempt(x,y)) -> faulted(x,y)), from P4, D1 and D2: answerable blackmail is always faulted.
+# keeps: taking back one's own thing, rescuing y from immediate bodily danger, and deceiving an attacker are not infringements at all. That is why everyone says no to these, while a third party returning stolen goods infringes the thief but is warranted.
+# keeps: mere harms without crossing, such as Lena's music, neglect and the rival shopkeeper, are left out. If people call these wrongs, they use a wider sense of the word.
+# title: infringing someone versus being to blame for it

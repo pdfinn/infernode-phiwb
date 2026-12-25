@@ -1,0 +1,35 @@
+# phil/wander over three puzzles, with no model: stand-ins as in cases/tried.  It
+# keeps an account of its questions: the one held is tried on each new question, as it is
+# and turned round, and then one is built of all, with the law that rulings of several hang on
+load std
+mkdir -p /tmp/stand /tmp/given
+cp data/tried/* /tmp/given
+fn stand {
+	does := $2
+	{
+		echo '#!/dis/sh.dis'
+		echo load std
+		echo $does
+		echo exit
+	} > /tmp/stand/^$1
+	chmod 755 /tmp/stand/^$1
+}
+d=/tmp/given
+out='a=$*; while {! ~ ${hd $a} -o} {a = ${tl $a}}; o=${hd ${tl $a}}; '
+stand read $out^'if {~ $o *links} {cp '^$d^'/links $o} {cp '^$d^'/puzzle.logic $o}'
+stand vary $out^'cp '^$d^'/question.logic $o'
+stand theorize 'x=$*; '^$out^'if {~ $o *account*} {cp '^$d^'/whole $o} {~ -a $x} {cp '^$d^'/two $o} {cp '^$d^'/one $o}'
+stand poll 'cat '^$d^'/verdicts'
+echo thanks > /tmp/subject
+{
+	pctl forkns
+	bind -b /tmp/stand /dis/phil
+	phil/wander -b -r 3 -n 1 -t 0 -o /tmp/wd /tmp/subject >[2] /dev/null | sed -n '/^# (what the account|an account)/,/^# (puzzle|what the th)/p'
+}
+echo '== the second of two merged'
+cat /tmp/wd/account.2.2.rulings
+echo '== turned round'
+grep '^P' /tmp/wd/account.2.theory.1.turned
+echo '== asked for the third'
+sed -n '/^The account held/,$p' /tmp/wd/3.asked
+rm -rf /tmp/wd /tmp/stand /tmp/given /tmp/subject

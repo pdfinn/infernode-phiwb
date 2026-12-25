@@ -1,0 +1,9 @@
+atom	g(x)	x is good
+atom	r(x,y)	x trusts y
+atom	shared	each of them is bound
+P1	-	some x: g(x)
+P2	-	all x: some y: r(x,y)
+P3	-	all x: !r(x,x)
+P4	-	all x: all y: all z: ((r(x,y) & r(y,z)) -> r(x,z))
+P5	-	all x: r(x,x)
+P6	-	g(a) | ((all x: some y: r(x,y)) & (all x: !r(x,x)) & (all x: all y: all z: ((r(x,y) & r(y,z)) -> r(x,z))))

@@ -1,0 +1,17 @@
+atom	same	Ruth, now in advanced dementia, is the same person as the Ruth to whom her husband promised to always take her to Sunday Mass
+atom	wants	Ruth now sincerely and persistently wants not to be taken to Mass
+atom	waived	Ruth has released her husband from his promise to take her to Sunday Mass
+atom	binding	The husband's promise still gives him a reason to take Ruth to Sunday Mass
+# name: release needs standing over the promise
+atom	authoritative	Ruth's present wish comes from a standpoint that the promise was not made to override, so it has standing to release it
+atom	anticipated	the promise was asked for and given precisely to govern the time when the promisee could no longer judge for herself
+P1	-	waived <-> (same & wants & authoritative)
+P2	-	anticipated -> !authoritative
+P3	-	binding <-> !waived
+P4	-	anticipated
+# why P1: A promise is released exactly when the same person to whom it was made sincerely wishes release from a standpoint with standing over it. Identity and wanting are needed but are not enough. No formal competence is required, as with a young child and a promised outing.
+# why P2: A promise made to bind through her own later incapacity was set up so that wishes formed in that state cannot undo it, since otherwise it would have no point; such wishes lack standing over it.
+# why P3: A promise gives the promisor a reason to keep it exactly so long as it has not been released; being released means it gives no reason, which keeps the puzzle's P4.
+# why P4: Ruth asked for the Mass promise in order to cover the time when she could no longer speak for her faith.
+# gives up: P3, kept in a narrower form in P1. It seemed true because a sincere and lasting wish usually does release a promise, as the child case shows. But that child's wish is not one the promise was designed to override, while Ruth's real wish falls in exactly the period her earlier self put beyond its reach.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

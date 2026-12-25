@@ -1,0 +1,34 @@
+# title: leave over one's body and goods, mended
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x touches person y's body, directly or by a thing or substance its doer set moving
+atom	uses(x,y)	act x physically employs or changes a thing that courts there would then order returned to person y if taken from y
+atom	agrees(x,y)	before act x was done, person y, who is not its doer, said in words or writing to its doer that y was willing for x to be done
+atom	injures(x,y)	act x breaks person y's skin, leaves a mark on y's body, or causes y pain or illness
+atom	damages(x,y)	act x breaks, spoils or visibly wears a thing that courts there would then order returned to person y if taken from y
+atom	harms(x,y)	act x sets person y back in body or in a thing the courts of the place would order given back to y
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or a thing the courts of the place would order given back to y
+atom	young(y)	person y is a child too young to fend for themself
+atom	keeps(z,y)	person z is the one who looks after person y in y's daily needs, as a parent or guardian does
+atom	usual(x,y)	act x is of a kind others may do to person y unasked, by the ordinary custom of y's place or by leave of its courts
+atom	saves(x,y)	act x averts grave and imminent harm to person y's body or to a thing the courts of the place would order given back to y
+atom	late(x,y)	before act x had to be done, there was no time to ask person y or whoever looks after y in y's daily needs
+atom	vowed(x,y)	before act x was done, x's doer gave person y their word not to do acts such as x without y's leave
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (harms(x,y) <-> ((injures(x,y) | damages(x,y)) & !does(x,y)))
+D2	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D3	-	all x: all z: (yours(x,z) <-> (!does(x,z) & ((within(x,z) & !young(z) & !usual(x,z) & !(saves(x,z) & late(x,z))) | (some y: (within(x,y) & keeps(z,y) & !usual(x,y) & !(saves(x,y) & late(x,y)))) | vowed(x,z))))
+D4	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D5	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y)) -> within(x,y))
+# why P1: another can injure you or spoil your things against your will only by touching your body or acting on your goods, so every unwanted harm is a trespass. This is denied by those who hold that one can injure by fright, by neglect or by withholding help, without any touch.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave. It would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur. It would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: A person's say over their own body and goods reaches only as far as their community has not already settled that others may act unasked, and the community settles this through its courts as well as through its customs. So usual now covers acts the local courts allow others to do to a person without asking, beside acts ordinary custom allows. This mends the officer handcuffing Tom on a valid warrant and the police towing B's car from the fire lane. It also mends what shares the same root, the emergencies where courts allow rescue without leave: Carla's operation on Ben, Cal pulling Bo from the lorry, Carl breaking Bea's window and Cy's thrusts on Bob. The cost is that an arrest or seizure the courts allow but which is unjust is no trespass against its victim, and say over one's body now partly follows the law of the place, just as say over goods already did. A vow still binds against both custom and court leave.
+# changed: The say over one's body and goods exists to protect them, so it lapses when an act averts grave and imminent harm to them and there was no time to ask the owner or the owner's carer; this is the same root as the line above, a lapse the community has settled, but stated in two plain terms, saves and late, it actually reaches the emergencies, which the court-leave route did not reach as long as usual is read from what is ordinary. It mends Carla's operation on the unconscious Ben, Cal pulling Bo from the lorry, Carl breaking Bea's window for her dog and Cy's thrusts on choking Bob. A vow still binds, because the lapse does not reach the vowed clause, and lawful force such as the handcuffing and the towing is left to usual, since it saves nothing of the person's. The cost is that a person who would have refused rescue, such as someone who refuses transfusions, loses their say whenever they cannot be asked in time, and whether the harm was grave and whether there was time is left to judgment.
+# changed: A carer's say over the domain of the one they look after comes from the caring, not from the dependant's youth, so young(y) is dropped from the carer's clause in D3 and kept only where it takes away the dependant's own say. This mends Rose's haircut, where Jan, who looks after her mother with dementia, now has a say, and Zoe's tattoo and the fifteen-year-old's motorbike, where the mother who keeps a teenager able to fend for herself has a say alongside the teenager's own. It still settles the toddler's vaccination by the mother's agreement, still gives the parent the say in the ear piercings, and still gives Ben's father, who does not do the daily caring, no say. The cost is that a teenager's choices about her own body now need her carer's leave as well as her own, and anyone who looks after a competent adult's daily needs gains a say over acts on that adult for as long as the looking-after lasts.
+# Not brought in: the idea that say over a thing follows present keeping. At bottom it is the same idea as the courts' test above: say over goods follows where a thing now stands, not where it came from. The two conflict on thieves and lenders. The courts' test explains more, because it mends the same cases without giving the thief a say over Ana's chair or taking it from the lender, so the keeping version is left out.
+# Not brought in: the courts' return test for goods, leave by custom through usual, and the say that comes from a vow. They are already in uses, damages, harms, within, usual and vowed, so they add nothing.

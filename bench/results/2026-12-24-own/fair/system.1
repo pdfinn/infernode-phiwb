@@ -1,0 +1,18 @@
+atom	person(x)	x is a human being
+atom	acts_on(x,y)	x does something that bears on y
+atom	listens(x,y)	x hears out what y says to x about the matter before x acts on it
+atom	alike(x,y)	x and y did the same things and stand in the same position on the matter at hand
+atom	better(x,y)	x comes away with more than y from what one and the same agent did
+atom	dismisses(x,y)	x acts on a person y without hearing y out
+atom	contemns(x,y)	x dismisses y while hearing out someone in y's very position
+atom	slighted(x,y)	x is a person whom y acts on while giving more to someone in x's position
+D1	-	all x: all y: (dismisses(x,y) <-> (person(y) & acts_on(x,y) & !listens(x,y)))
+D2	-	all x: all y: (contemns(x,y) <-> (dismisses(x,y) & some z: (alike(z,y) & acts_on(x,z) & listens(x,z))))
+D3	-	all x: all y: (slighted(x,y) <-> (person(x) & acts_on(y,x) & some z: (alike(z,x) & acts_on(y,z) & better(z,x))))
+P1	-	all x: all y: all z: ((alike(z,y) & acts_on(x,z) & listens(x,z) & acts_on(x,y) & !listens(x,y)) -> better(z,y))
+# why P1: being heard is itself something one is given, so hearing one of two like people and not the other gives that one more even if no goods move; someone who counts only material outcomes would deny it.
+P2	-	all x: all y: (better(x,y) -> !better(y,x))
+# why P2: coming away with more is a one-way comparison between two people; someone who thinks each can gain more than the other in a single act, by incommensurable goods, would deny it.
+P3	-	some x: some y: contemns(x,y)
+# why P3: people do hear out some and wave off others in the same position, which is the case of interest; only an optimist about conduct would deny it.
+# title: Contempt as unequal hearing

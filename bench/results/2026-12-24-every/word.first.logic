@@ -1,0 +1,19 @@
+# puzzle: Could everyone's justified beliefs come from being told by someone else, when telling seems only to pass justification on and never to create it?
+atom	some_just	at least one person has at least one justified belief about the world
+atom	inherit	a belief one is told is justified only if the teller was justified in believing it, so telling passes justification on but never creates it
+atom	finite	only finitely many people, and finitely many acts of telling, have ever existed
+atom	circle_ok	a belief can be justified by a chain of tellings that loops back to someone whose own justification for it came from further down that same chain
+atom	nontest	someone has a justified belief that they did not get from being told
+P1	-	some_just
+P2	-	inherit
+P3	-	(some_just & inherit) -> (nontest | !finite | circle_ok)
+P4	-	finite
+P5	-	!circle_ok
+P6	-	!nontest
+# why P1: To deny it is to say that nobody is justified in believing anything at all, which is wholesale skepticism.
+# why P2: If my teller had no good reason for what they told me, their saying it to me cannot give me a good reason, any more than a copy can be truer than its original.
+# why P3: If justification is only ever inherited, then tracing any justified belief back through its tellers must either reach someone who did not inherit it, go on without end, or come back around to where it started; there is no fourth way.
+# why P4: Human beings have existed for only a finite time, and there have been only finitely many of them.
+# why P5: A loop of tellers who each rest on the next holds nothing up, because no point in the loop supplies the justification that is passed around.
+# why P6: On reflection, almost everything we believe (history, geography, science, even our own birthdays) we hold on someone's say-so, and our own perception and reasoning seem to be shaped by what we were taught as well.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/puzzle prompthash=b769d8f78014 date=2026-12-24 confined=namespace net=none

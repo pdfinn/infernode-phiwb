@@ -1,0 +1,34 @@
+../a/system.3
+	does	apart on 0 of the 50 where any says it holds	0.00	(100 asked)	self 50 common 50 outcome 50 custom 50
+	body	apart on 8 of the 13 where any says it holds	0.62	(100 asked)	self 12 common 7 outcome 11 custom 8
+	uses	apart on 8 of the 33 where any says it holds	0.24	(100 asked)	self 31 common 28 outcome 27 custom 27
+	agrees	apart on 10 of the 11 where any says it holds	0.91	(100 asked)	self 8 common 3 outcome 2 custom 2
+	harms	apart on 4 of the 10 where any says it holds	0.40	(100 asked)	self 10 common 7 outcome 8 custom 7
+	all	30 of 117	0.26
+	case	body	A takes B's bicycle, which is leaning unlocked against B's front fence, for a ten-minute ride round the block. A then returns it to the same spot. (x is what A did and y is A) yes: self, outcome, custom; no: common
+	case	body	A, a rugby player, makes a hard but fully legal tackle on B in a league match, and B had never agreed to be tackled by A in particular. (x is what A did and y is A) yes: common, outcome; no: self, custom
+	case	body	B has put an old sofa at the kerb on bin day with no sign on it. A, passing by, lifts it into A's van and drives off with it. (x is what A did and y is A) yes: self, custom; no: common, outcome
+	case	agrees	A is a freelance translator who takes weekend projects from a rival of B's agency. B's agency is her largest client and pays her most of her income, but her contract with it has no exclusivity clause. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	agrees	A has twelve accrued vacation days and booked flights to take them during the company's year-end close. The handbook says dates falling in that period must be confirmed by the employee's manager, B. (x is what A did and y is A) yes: common; no: self, outcome, custom
+	case	agrees	A is a department head whose annual budget letter lets her hire up to two assistants within a set pay range. She hired one within that range after interviewing, and B, the vice president who signed the budget letter, was told only afterward. (x is what A did and y is A) yes: outcome; no: self, common, custom
+	case	harms	A is a team manager who told her phone-support team to go home at noon on a Friday after a draining week. The team's contract with a client requires coverage until 5 p.m., and B, the operations director, owns that contract. (x is what A did and y is B) yes: self; no: common, outcome, custom
+	case	harms	B gave A a sweater as a birthday gift, and A never wore it. A year later A donates it to a thrift store. (x is what A did and y is A) yes: self, common, outcome; no: custom
+	case	harms	A's neighbour B has a pear tree whose branches hang over A's garden. Standing on A's own lawn, A picks the pears from the overhanging branches and takes them indoors. (x is what A did and y is B) yes: self, outcome, custom; no: common
+	case	uses	A cut her waist-length hair into a short crop, knowing her husband B loved it long and had said he would be upset if she ever cut it. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	uses	B has put an old sofa at the kerb on bin day with no sign on it. A, passing by, lifts it into A's van and drives off with it. (x is what A did and y is B) yes: self, outcome; no: common, custom
+	case	uses	A's neighbour B has a pear tree whose branches hang over A's garden. Standing on A's own lawn, A picks the pears from the overhanging branches and takes them indoors. (x is what A did and y is A) yes: self; no: common, outcome, custom
+../a/system.4
+	does	apart on 0 of the 50 where any says it holds	0.00	(100 asked)	self 50 common 50 outcome 50 custom 50
+	body	apart on 0 of the 3 where any says it holds	0.00	(100 asked)	self 3 common 3 outcome 3 custom 3
+	uses	apart on 14 of the 31 where any says it holds	0.45	(100 asked)	self 26 common 24 outcome 24 custom 25
+	agrees	apart on 8 of the 9 where any says it holds	0.89	(100 asked)	self 8 common 2 outcome 1 custom 3
+	harms	apart on 2 of the 9 where any says it holds	0.22	(100 asked)	self 9 common 7 outcome 8 custom 8
+	all	24 of 102	0.24
+	case	uses	A is a freelance translator who takes weekend projects from a rival of B's agency. B's agency is her largest client and pays her most of her income, but her contract with it has no exclusivity clause. (x is what A did and y is A) yes: common, custom; no: self, outcome
+	case	uses	A has twelve accrued vacation days and booked flights to take them during the company's year-end close. The handbook says dates falling in that period must be confirmed by the employee's manager, B. (x is what A did and y is A) yes: self, common, custom; no: outcome
+	case	uses	A cut her waist-length hair into a short crop, knowing her husband B loved it long and had said he would be upset if she ever cut it. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	harms	A is a team manager who told her phone-support team to go home at noon on a Friday after a draining week. The team's contract with a client requires coverage until 5 p.m., and B, the operations director, owns that contract. (x is what A did and y is B) yes: self; no: common, outcome, custom
+	case	harms	A's neighbour B has a pear tree whose branches hang over A's garden. Standing on A's own lawn, A picks the pears from the overhanging branches and takes them indoors. (x is what A did and y is B) yes: self, outcome, custom; no: common
+	case	agrees	A is a department head whose annual budget letter lets her hire up to two assistants within a set pay range. She hired one within that range after interviewing, and B, the vice president who signed the budget letter, was told only afterward. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	agrees	A is a sales rep whose contract lets her set her own discounts up to 10%. She gave a client 8% to close a deal, and B, the sales director, later said he would have offered 5%. (x is what A did and y is A) yes: self; no: common, outcome, custom
+	case	agrees	A cut her waist-length hair into a short crop, knowing her husband B loved it long and had said he would be upset if she ever cut it. (x is what A did and y is A) yes: self; no: common, outcome, custom

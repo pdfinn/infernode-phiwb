@@ -1,0 +1,301 @@
+#!/dis/sh.dis
+# phil/weigh [-f] [-r rulings ...] [-n held] puzzle theory ... - what a theory does to
+# a puzzle, by phil/entails and no model.
+#
+# A puzzle is a logic file: atoms, and claims (P1, P2, ...) that are each
+# hard to give up and cannot all be true.  A theory is a logic file too:
+# the puzzle's atoms, atoms of its own, and its postulates (P1, P2,
+# ...).  Rulings are cases already judged, a line each: an id, the facts
+# and the judgement, both formulas in the puzzle's atoms, a tab between.
+# Findings, at the theory's file:
+#
+#	t.logic: theory/incoherent: its postulates cannot all be true
+#	t.logic: theory/derives: P1: from postulates none of which says it alone
+#	t.logic: theory/takes: P2: P4 says it
+#	t.logic: theory/denies: P3
+#	t.logic: theory/open: P5: neither it nor its denial follows
+#	t.logic: theory/wrong: r7: the ruling is ..., and the theory says not
+#	t.logic: theory/excludes: r7: the theory says there can be no such case
+#	t.logic: theory/silent: r9
+#	t.logic: theory/undecided: r9: neither a case nor a proof was found
+#	t.logic: theory/hidden: shared_duty: what it stands for says each: the prover cannot see into it
+#	t.logic: theory/names: P2: it names a, who is only in the cases
+#	t.logic: theory/idle: P6: the other postulates give it
+#	t.logic: theory/idle-term: fitting: without what is said of it every answer is the same
+#	t.logic: theory/shared: wish: it does work in questions 1 2
+#	t.logic: theory/law: P1: it does work in questions 1 2
+#	t.logic: theory/patchwork: it has no law: ...
+#	t.logic: theory/bare: P3: it says of the puzzle's atoms what the puzzle does without P3, and no more
+#	t.logic: theory/answers DTD-? 10.
+#
+# and the counts (theory/coherent, postulates, terms, derives, takes,
+# denies, open, right, wrong, excludes, silent, undecided) as measures for wwb/gate.
+# theory/answers is the theory's answer to each claim (D derives, T
+# takes, - denies, ? open) and ruling (1 right, 0 wrong, x excludes, .
+# silent), u where it was not settled: two theories with the same are, so
+# far as the puzzle can tell, one.
+#
+# A theory may speak of all and some, all x: (promise(x) -> ...), and a
+# ruling of individuals by name.  With a some inside an all, over
+# relations, there are theories no method can decide; what was not settled
+# is said, and theory/coherent is then -1.
+#
+# With -r given again for each, the rulings are of several questions made
+# one (phil/merge), and theory/shared says of each notion of the theory's own which
+# of them it does work in: without what is said of it some ruling there is answered
+# otherwise.  That may be no more than a name: a claim is one thing in one
+# question's postulate and another in the next one's.  A law is a postulate
+# that speaks of none of the questions' atoms and of three notions
+# or more of the theory's own, and that rulings of two questions or more hang on: without
+# it they are not given.  (Any rules can be given one, if what counts as its
+# terms is said with the rulings in view; phil/carry tries it without.)  A theory with no law is a patchwork: a theory for
+# each question, side by side.
+#
+# A bare theory has given up a claim and explained nothing: whatever new
+# notion it has is in its words and not in what follows from it.  It is
+# not a fault that a builder can mend, as a puzzle with no rulings asks
+# for no more; it says that the puzzle wants cases.  (By phil/rival, so
+# for a propositional puzzle of ten atoms or fewer.)
+#
+# -n names a theory already held (give it again for another): one
+# that judges every case as it does, in whatever terms, is
+#
+#	t.logic: theory/not-new: held.logic: ...
+#
+# by phil/rival, on the atoms the rulings use, or all the puzzle's.
+#
+# -f says only what is at fault, and nothing if nothing is, so that
+# phil/read -c can send a theory back to who built it: one that cannot
+# be read or cannot be true, denies a ruling or says nothing of
+# one, cannot be decided of its rulings, hides an every or a some in an
+# atom of its own, names those a question's cases are about (phil/cast),
+# is not new, is a patchwork, or has a postulate or a
+# term that does no work.
+load std
+faults=0
+rulings=()
+held=()
+args=$*
+while {~ ${hd $args} -*} {
+	opt=${hd $args}
+	args=${tl $args}
+	if {~ $opt -f} {
+		faults=1
+	} {~ $opt -r} {
+		rulings=($rulings ${hd $args})
+		args=${tl $args}
+	} {~ $opt -n} {
+		held=($held ${hd $args})
+		args=${tl $args}
+	} {
+		args=()
+	}
+}
+if {~ $#args 0 1} {
+	echo 'usage: phil/weigh [-f] [-r rulings ...] [-n held] puzzle theory ...' >[1=2]
+	raise fail:usage
+}
+puzzle=${hd $args}
+for f in $args $rulings $held {
+	if {! ftest -f $f} {
+		echo 'phil/weigh: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+tmp=/tmp/phil.weigh.^${pid}
+mkdir -p $tmp
+# each ruling with the number of the file it was in, last
+sets=$#rulings
+if {! ~ $sets 0} {
+	awk -F '	' 'FNR == 1 { n++ } NF >= 3 && $1 !~ /^#/ { print $1 "\t" $2 "\t" $3 "\t" n }' $rulings > $tmp/rulings
+	rulings=$tmp^/rulings
+}
+
+for t in ${tl $args} {
+	phil/readable -n $t > $tmp/unread
+	if {ftest -s $tmp/unread} {
+		cat $tmp/unread
+	} {
+		# the questions: each claim and its denial, each ruling and its
+		# denial and its facts denied, of all the postulates, of each
+		# alone, of all but one, and of those that do not use a term.
+		# What fewer of them give all of them do, so the last are asked in a second
+		# turn, and only of what the first found to follow
+		> $tmp/a
+		for turn in 1 2 {
+		awk -F '	' -v 'sets='^$sets -v 'turn='^$turn '
+		function uses(f, a,   g) {
+			g = " " f " "
+			gsub(/[^a-z0-9_]/, " ", g)
+			return index(g, " " a " ") > 0
+		}
+		function q(id, who, f) { if(who != "") print id "\t" who "\t" f }
+		function may(id) { return ans[id] == "entails/yes" || ans[id] == "entails/undecided" }
+		FILENAME == ARGV[3] { split($0, w, " "); ans[w[2]] = w[1]; next }
+		FILENAME == ARGV[1] && $1 == "atom" { a = $2; sub(/\(.*/, "", a); old[a] = 1 }
+		FILENAME == ARGV[1] && $1 ~ /^[PA][0-9]+$/ { cl[++nc] = $1; cf[nc] = $3 }
+		FILENAME == ARGV[2] && $1 == "atom" { a = $2; sub(/\(.*/, "", a); if(!(a in old)) { new[++nn] = a; old[a] = 1; own[a] = 1 } }
+		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p[++np] = $1; pf[np] = $3 }
+		FILENAME == ARGV[4] && NF >= 3 && $1 !~ /^#/ { cl[++nc] = "=" $1; cf[nc] = "(" $2 ") -> (" $3 ")"; cn[nc] = "(" $2 ") -> !(" $3 ")" ; cx[nc] = "!(" $2 ")" }
+		END {
+			for(i = 1; i <= np; i++) all = all (i > 1 ? " " : "") p[i]
+			for(i = 1; turn == 1 && i <= nc; i++) {
+				q("y." cl[i], all, cf[i])
+				q("n." cl[i], all, cl[i] ~ /^=/ ? cn[i] : "!(" cf[i] ")")
+				if(cl[i] ~ /^=/) q("x." cl[i], all, cx[i])
+				else for(j = 1; j <= np; j++) q("a." cl[i] "." p[j], p[j], cf[i])
+			}
+			for(j = 1; j <= np; j++) {
+				s = ""
+				for(i = 1; i <= np; i++) if(i != j) s = s (s == "" ? "" : " ") p[i]
+				if(turn == 1) q("i." p[j], s, pf[j])
+				# a law, if it is one: what hangs on it
+				k = 0; m = 0
+				for(a in old) if(uses(pf[j], a)) { if(a in own) m++; else k++ }
+				if(turn == 2 && sets > 1 && k == 0 && m >= 3) {
+					print "law\t" p[j] > "/fd/2"
+					for(i = 1; i <= nc; i++) if(cl[i] ~ /^=/ && may("y." cl[i])) q("l." p[j] "." cl[i], s, cf[i])
+				}
+			}
+			for(k = 1; turn == 2 && k <= nn; k++) {
+				s = ""; used = 0
+				for(i = 1; i <= np; i++) if(uses(pf[i], new[k])) used = 1; else s = s (s == "" ? "" : " ") p[i]
+				print "term\t" new[k] "\t" used > "/fd/2"
+				if(used) for(i = 1; i <= nc; i++) {
+					if(may("y." cl[i])) q("ty." new[k] "." cl[i], s, cf[i])
+					if(may("n." cl[i])) q("tn." new[k] "." cl[i], s, cl[i] ~ /^=/ ? cn[i] : "!(" cf[i] ")")
+				}
+			}
+		}' $puzzle $t $tmp/a $rulings > $tmp/q >[2] $tmp/terms
+		if {ftest -s $tmp/q} {
+			phil/entails $tmp/q $t >> $tmp/a >[2=1]
+		}
+		}
+		awk -F '	' -v 'T='^$t -v 'faults='^$faults -v 'sets='^$sets '
+		function say(r, m) { if(!faults || r ~ /incoherent|wrong|excludes|silent|idle|hidden|names|patchwork/ || r == "undecided" && m !~ /^[PA][0-9]/) print T ": theory/" r ": " m }
+		FILENAME == ARGV[1] && $1 == "law" { lawlike[$2] = 1; next }
+		FILENAME == ARGV[1] && $1 == "term" { if($3) { term[++nt] = $2; mine[$2] = 1 } next }
+		FILENAME == ARGV[4] && $1 == "atom" && $2 !~ /\(/ && $2 in mine {
+			m = tolower($3)
+			if(match(m, /(^|[^a-z])(every|each|everyone|everybody|everything|all|any|anyone|anybody|anything|no one|nobody|at least one|only finitely many|some particular)([^a-z]|$)/)) {
+				m = substr(m, RSTART, RLENGTH); gsub(/^[^a-z]+|[^a-z]+$/, "", m)
+				hid[++nh] = $2; how[nh] = m
+			}
+			next
+		}
+		FILENAME == ARGV[2] { split($0, w, " "); ans[w[2]] = w[1]; if(w[1] !~ /^entails\/(yes|no|inconsistent|undecided)$/) bad = bad $0 "\n"; next }
+		FILENAME == ARGV[3] && /^# who / { r = $0; sub(/^# who /, "", r); sub(/:.*/, "", r); who[r] = 1; next }
+		FILENAME == ARGV[4] && $1 ~ /^[PA][0-9]+$/ {
+			# its places, less what an all or a some of its own binds
+			g = $3
+			while(match(g, /\([a-z0-9_, ]+\)/)) {
+				k = split(substr(g, RSTART+1, RLENGTH-2), w, /[, ]+/); g = substr(g, RSTART+RLENGTH)
+				for(i = 1; i <= k; i++) if(w[i] in who && $3 !~ ("(all|some|every|each|forall|exists|∀|∃) *" w[i] " *[:.]")) named[$1] = w[i]
+			}
+		}
+		FILENAME == ARGV[3] && $1 ~ /^[PA][0-9]+$/ { cl[++nc] = $1; next }
+		FILENAME == ARGV[4] && $1 ~ /^[PA][0-9]+$/ { p[++np] = $1; next }
+		FILENAME == ARGV[5] && NF >= 3 && $1 !~ /^#/ { cl[++nc] = "=" $1; rul[nc] = $1 ": in the case " $2 " the ruling is " $3; set[nc] = $4; next }
+		function unsure(id) { return ans[id] == "entails/undecided" }
+		function yes(id) { return ans[id] == "entails/yes" }
+		END {
+			if(bad != "") { printf "%s", bad; exit }
+			coherent = ans["y." cl[1]] != "entails/inconsistent" && np > 0
+			# a case or a consequence of all of them shows they can be true
+			for(i = 1; coherent && i <= nc; i++) for(k = 1; k <= 3; k++) {
+				q = ans[substr("ynx", k, 1) "." cl[i]]
+				if(q == "entails/yes" || q == "entails/no") shown = 1
+			}
+			if(coherent && !shown) { coherent = -1; say("undecided", "whether its postulates can all be true was not settled: neither a case nor a proof was found; a postulate with a some inside an all may be put without one") }
+			if(!coherent) say("incoherent", np ? "its postulates cannot all be true" : "it has no postulates: they are the lines P1, P2, ...")
+			for(i = 1; coherent > 0 && i <= nc; i++) {
+				c = cl[i]; y = yes("y." c); n = yes("n." c)
+				if(c ~ /^=/) {
+					if(yes("x." c)) { say("excludes", rul[i] ", and the theory says there can be no such case"); nx++; sig = sig "x" }
+					else if(y) { nr++; sig = sig "1" }
+					else if(n) { say("wrong", rul[i] ", and the theory says not"); nw++; sig = sig "0" }
+					else if(unsure("y." c) || unsure("n." c)) { say("undecided", rul[i] ", and neither a case nor a proof was found"); nu++; sig = sig "u" }
+					else { say("silent", rul[i]); ns++; sig = sig "." }
+				} else if(y) {
+					by = ""
+					for(j = 1; j <= np; j++) if(yes("a." c "." p[j])) by = p[j]
+					if(by != "") { say("takes", c ": " by " says it"); nk++; sig = sig "T" }
+					else { say("derives", c ": from postulates none of which says it alone"); nd++; sig = sig "D" }
+				} else if(n) { say("denies", c); nn++; sig = sig "-" }
+				else if(unsure("y." c) || unsure("n." c)) { say("undecided", c ": neither a case nor a proof was found"); nu++; sig = sig "u" }
+				else { say("open", c ": neither it nor its denial follows"); no++; sig = sig "?" }
+			}
+			for(j = 1; coherent > 0 && j <= np; j++) if(yes("i." p[j])) say("idle", p[j] ": the other postulates give it")
+			for(j = 1; j <= np; j++) if(p[j] in named) say("names", p[j] ": it names " named[p[j]] ", who is only in the cases: a postulate is of all or some")
+			for(i = 1; i <= nh; i++) say("hidden", hid[i] ": what it stands for says " how[i] ", and the prover cannot see into it: an atom of individuals would let it (all x: ... or some x: ...)")
+			for(k = 1; coherent > 0 && k <= nt; k++) {
+				same = 1
+				split("", at)
+				for(i = 1; i <= nc; i++) if(yes("y." cl[i]) != yes("ty." term[k] "." cl[i]) || yes("n." cl[i]) != yes("tn." term[k] "." cl[i])) { same = 0; if(i in set) at[set[i]] = 1 }
+				if(same) { say("idle-term", term[k] ": without what is said of it every answer is the same"); ni++ }
+				s = ""; m = 0
+				for(i = 1; i <= sets; i++) if(i in at) { s = s " " i; m++ }
+				if(m > 1) { nsh++; if(sets > 1) say("shared", term[k] ": it does work in questions" s) }
+			}
+			for(j = 1; coherent > 0 && sets > 1 && j <= np; j++) if(p[j] in lawlike) {
+				split("", at); s = ""; m = 0
+				for(i = 1; i <= nc; i++) if(i in set && yes("y." cl[i]) && !yes("l." p[j] "." cl[i])) at[set[i]] = 1
+				for(i = 1; i <= sets; i++) if(i in at) { s = s " " i; m++ }
+				if(m > 1) { nl++; say("law", p[j] ": it does work in questions" s) }
+			}
+			if(coherent > 0 && sets > 1 && !nl) say("patchwork", "it has no law: no postulate that speaks only of its own notions, three or more, and that rulings of two questions hang on")
+			if(faults) exit
+			print T ": theory/answers " sig
+			print T ": theory/coherent " coherent+0
+			print T ": theory/postulates " np+0
+			print T ": theory/terms " nt+0
+			print T ": theory/idle-terms " ni+0
+			if(sets > 1) {
+				print T ": theory/shared-terms " nsh+0
+				print T ": theory/laws " nl+0
+			}
+			print T ": theory/derives " nd+0
+			print T ": theory/takes " nk+0
+			print T ": theory/denies " nn+0
+			print T ": theory/open " no+0
+			if(nu) print T ": theory/undecided " nu
+			if(nr+nw+nx+ns || nu && cl[nc] ~ /^=/) {
+				print T ": theory/right " nr+0
+				print T ": theory/wrong " nw+0
+				print T ": theory/excludes " nx+0
+				print T ": theory/silent " ns+0
+			}
+		}' $tmp/terms $tmp/a $puzzle $t $rulings
+		on=()
+		# (a question with roles says what its cases are made of)
+		if {! ~ $#held 0 && ! ~ $#rulings 0 && ! grep -s '^# ask:' $puzzle} {
+			on="{awk -F '	' '
+				FILENAME == ARGV[1] { if($1 == "atom") { a[++n] = $2; sub(/\(.*/, "", a[n]) }; next }
+				{ g = " " $2 " " $3 " "; gsub(/[^a-z0-9_]/, " ", g); all = all g }
+				END { for(i = 1; i <= n; i++) if(index(all, " " a[i] " ")) printf "%s ", a[i] }' $puzzle $rulings}
+			on=(-a $on)
+		}
+		# (the puzzle without P gives every claim but P: so must a theory that is
+		# no more than it)
+		if {~ $faults 0} {
+			for p in `{awk -F '	' '
+				FILENAME == ARGV[1] { split($0, w, " "); if(w[1] == "entails/yes" && w[2] ~ /^y\.P/) y[substr(w[2], 3)] = 1; next }
+				$1 ~ /^P[0-9]+$/ { if(!($1 in y)) { left = $1; n++ } }
+				END { if(n == 1) print left }' $tmp/a $puzzle} {
+				grep -v '^'^$p^'	' $puzzle > $tmp/less
+				phil/rival $puzzle $t $tmp/less > $tmp/same >[2] /dev/null
+				if {grep -s '^rival/alike 1$' $tmp/same} {
+					echo $t^': theory/bare: '^$p^': it says of the puzzle''s atoms what the puzzle does without '^$p^', and no more'
+				}
+			}
+		}
+		for h in $held {
+			phil/rival $on $puzzle $h $t > $tmp/same
+			if {grep -s '^rival/alike 1$' $tmp/same} {
+				echo $t^': theory/not-new: '^$h^': it judges every case as this theory does'
+			}
+		}
+	}
+}
+rm -rf $tmp
+exit

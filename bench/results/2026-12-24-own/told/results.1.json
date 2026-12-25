@@ -1,0 +1,114 @@
+[
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "D2",
+   "D3",
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "formula": "some x: some y: (hearsay(x,y) & knows(x,y))",
+  "says": "Someone believes a true thing that they never checked themselves but were told by a person they listened to, and they were told it by a person who said it plainly and had seen it firsthand.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "some x: some y: some z: (believes(x,y) & is_true(y) & !saw(x,y) & hears(x,z) & asserts(z,y) & saw(z,y))",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "D3",
+   "P1",
+   "P2"
+  ],
+  "formula": "all x: all z: all y: ((hears(x,z) & good_source(z,y)) -> knows(x,y))",
+  "says": "Whenever someone listens to a person who plainly says a thing and has seen it firsthand, the listener believes that thing, it is true, and they heard it from someone who saw it.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all z: all y: ((hears(x,z) & good_source(z,y)) -> (believes(x,y) & is_true(y) & hears(x,z) & saw(z,y)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D1",
+   "P2"
+  ],
+  "formula": "all x: all y: (hearsay(x,y) -> believes(x,y))",
+  "says": "Anyone who was plainly told something by a person they listened to, and has not checked it personally, believes it.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: ((some z: (hears(x,z) & asserts(z,y))) & !saw(x,y) -> believes(x,y))",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D3",
+   "P1"
+  ],
+  "formula": "all x: all y: ((saw(x,y) & believes(x,y)) -> knows(x,y))",
+  "says": "Anyone who saw a thing firsthand and believes it believes a true thing that they saw.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all y: ((saw(x,y) & believes(x,y)) -> (believes(x,y) & is_true(y) & saw(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "I",
+  "uses": [
+   "P2"
+  ],
+  "claims": [
+   "some x: some z: some y: (hears(x,z) & asserts(z,y) & !is_true(y))",
+   "all x: all z: all y: ((hears(x,z) & asserts(z,y) & !is_true(y)) -> !believes(x,y))"
+  ],
+  "says": "It cannot be both that someone has listened to a person plainly state something false, and that nobody believes a falsehood they listened to someone plainly state.",
+  "formula": "!((some x: some z: some y: (hears(x,z) & asserts(z,y) & !is_true(y))) & (all x: all z: all y: ((hears(x,z) & asserts(z,y) & !is_true(y)) -> !believes(x,y))))",
+  "definitions_alone": false,
+  "back": "!((some x: some z: some y: (hears(x,z) & asserts(z,y) & !is_true(y))) & !(some x: some z: some y: (hears(x,z) & asserts(z,y) & !is_true(y) & believes(x,y))))",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "D3"
+  ],
+  "formula": "all x: all y: (knows(x,y) -> some w: saw(w,y))",
+  "says": "Nobody knows anything unless somebody, somewhere, has observed it firsthand.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all y: (some x: knows(x,y)) -> some z: saw(z,y)",
+  "clear": false
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D3",
+   "P2"
+  ],
+  "formula": "all x: all z: all y: ((hears(x,z) & asserts(z,y) & !is_true(y)) -> (believes(x,y) & !knows(x,y)))",
+  "says": "Anyone who listens to a person plainly say something false believes it but does not know it, where knowing a thing requires, among other things, that it be true.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "all x: all z: all y: ((hears(x,z) & asserts(z,y) & !is_true(y)) -> (believes(x,y) & !knows(x,y)))",
+  "clear": true
+ },
+ {
+  "kind": "T",
+  "uses": [
+   "D2",
+   "P1"
+  ],
+  "formula": "all z: all y: (!is_true(y) -> !good_source(z,y))",
+  "says": "Nobody is ever a person who both plainly says a false thing and has seen that thing firsthand.",
+  "claims": [],
+  "definitions_alone": false,
+  "back": "!(some x: some y: (asserts(x,y) & !is_true(y) & saw(x,y)))",
+  "clear": true
+ }
+]

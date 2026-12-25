@@ -1,0 +1,17 @@
+b/1.theory.1: theory/excludes: c8: in the case wish_frustrated & subject_exists & promisee_dead & promisee_aware & !others_harmed the ruling is wronged, and the theory says there can be no such case
+b/1.theory.1: theory/silent: c15: in the case !wish_frustrated & subject_exists & !promisee_dead & !promisee_aware & !others_harmed the ruling is wronged
+b/1.theory.1: theory/right 2
+b/1.theory.1: theory/wrong 0
+b/1.theory.1: theory/excludes 1
+b/1.theory.1: theory/silent 1
+b/1.theory.2: theory/excludes: c8: in the case wish_frustrated & subject_exists & promisee_dead & promisee_aware & !others_harmed the ruling is wronged, and the theory says there can be no such case
+b/1.theory.2: theory/wrong: c15: in the case !wish_frustrated & subject_exists & !promisee_dead & !promisee_aware & !others_harmed the ruling is wronged, and the theory says not
+b/1.theory.2: theory/right 2
+b/1.theory.2: theory/wrong 1
+b/1.theory.2: theory/excludes 1
+b/1.theory.2: theory/silent 0
+b/1.theory.other: theory/excludes: c8: in the case wish_frustrated & subject_exists & promisee_dead & promisee_aware & !others_harmed the ruling is wronged, and the theory says there can be no such case
+b/1.theory.other: theory/right 3
+b/1.theory.other: theory/wrong 0
+b/1.theory.other: theory/excludes 1
+b/1.theory.other: theory/silent 0

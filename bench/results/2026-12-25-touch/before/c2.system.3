@@ -1,0 +1,21 @@
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x's doer means it to leave a wound, mark or other change in the body of person y that is still there once the act is over
+atom	uses(x,y)	act x's doer means it to employ or change a thing that person y made, or was willingly handed for keeps, and has not since willingly handed on for keeps
+atom	agrees(x,y)	before act x was done, person y told its doer that y was willing for x to be done
+atom	harms(x,y)	act x's doer means it to leave person y worse off in health, ability and things y made or was willingly handed for keeps, than y would otherwise have been
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what y came to have by making it or by a willing handing over for keeps
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D2	-	all x: all y: (yours(x,y) <-> (within(x,y) & !does(x,y)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D4	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y) & !does(x,y)) -> within(x,y))
+# why P1: another can set you back on purpose against your will only by changing your body or what came to you by your making or a willing handing over; this is denied by those who count lost custom or lost reputation as a harm that another does to you.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave; it would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur; it would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: what is yours to decide is what another means to do to your body or goods, not whatever follows from their act by accident or as a side effect. This mends the fault I rank fourth, that unintended effects of acts aimed elsewhere were made to need leave: the coughs that pass on colds (bus, school tag), the ladder that falls on Joy's car, the elbow bruise on the packed train, the bus driver's hard braking, the cracked ribs of CPR (Tom, the shopping centre), the bruises from dragging Omar and Tom to safety, and the grandmother's lipstick smudge. The cost is that reckless or careless damage, such as a drunk driver who runs someone down, is no longer a trespass on the victim. It would have to be condemned as negligence on some other ground. The maker's-title cases, the unmarked gropes, the surgery scar and the authority cases stay as wrong as before.
+# title: what another means to do to you

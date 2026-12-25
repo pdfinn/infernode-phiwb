@@ -1,0 +1,17 @@
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+# name: present voice revokes, otherwise the directive stands
+atom	standing_refusal(x,y)	x made an earlier competent refusal of y (refused_earlier) and x does not now say she wants y; a request now revokes the old refusal
+atom	bare_burden(x,y)	y would cause x considerable pain or distress, x does not now plainly enjoy her life, and x does not now ask for y; the treatment would bring suffering that nothing in her present life or wishes offsets
+P1	-	all x: all y: (standing_refusal(x,y) <-> (refused_earlier(x,y) & !asks_for(x,y)))
+P2	-	all x: all y: (bare_burden(x,y) <-> (distressing(y,x) & !enjoys(x) & !asks_for(x,y)))
+P3	-	all x: all y: (needs(x,y) -> (withheld(x,y) <-> (standing_refusal(x,y) | bare_burden(x,y))))
+# why P1: an earlier directive speaks for the person only while she does not speak for herself; a present request for the treatment is her own voice, and it takes back the old refusal.
+# why P2: when there is no directive, the decider looks at the person's present good; distressing treatment of someone who neither wants it nor has a life she enjoys is a burden without counterweight.
+# why P3: a needed treatment is to be withheld exactly when a standing refusal or a bare burden is present, and otherwise it is to be given.
+# gives up: P1 of the puzzle is narrowed so that it holds only when the person does not now ask for the treatment. It seemed true because in the usual case the directive is the only voice the person has, and honouring it is honouring her. P2 of the puzzle is kept, and in a stronger form: a present request alone is enough to block withholding, whether or not she enjoys her life. Enjoyment matters only when there is no directive and no request, where it outweighs the distress the treatment would cause.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,19 @@
+# reading 3 of euthydemus-learn.md by claude-opus-5-5
+atom	learners_know	the learners knew the things they were learning
+atom	learners_wise_k	the learners were wise (knowing), when learning
+atom	learners_unlearned_k	the learners were unlearned (ignorant), when learning
+atom	learners_wise_c	the wise (clever) boys are the ones who learned the dictation
+atom	learners_unlearned_c	the unlearned (dull) boys are the ones who learned the dictation
+atom	last_answer_wrong	Cleinias's last answer to Euthydemus was wrong
+# "wise"/"unlearned" shift sense: in S7-S13 wise = knowing the thing; in S15-S17 wise = clever, quick at learning.
+P1	S5	¬learners_know
+P2	S7	¬learners_know → ¬learners_wise_k
+P3	S9	¬learners_wise_k → learners_unlearned_k
+C1	S13	learners_unlearned_k ∧ ¬learners_wise_k	from P1 P2 P3
+P4	S16	learners_wise_c
+P5	S17	learners_wise_c → ¬learners_unlearned_c
+# The sophist treats the clever-sense answer as contradicting the knowing-sense conclusion; the text relies on this equivocation.
+A1	-	learners_wise_c → ¬learners_unlearned_k
+C	S17	last_answer_wrong	from C1 P4 A1
+A2	-	learners_unlearned_k ∧ ¬learners_unlearned_k → last_answer_wrong
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

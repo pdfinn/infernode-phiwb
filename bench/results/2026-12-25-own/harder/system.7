@@ -1,0 +1,57 @@
+# title: wronging as overriding a person's no, scorning them, or counting them less than their like
+
+The first system was about **veto**. It asked when an act overrides a person's no over what is theirs alone. The second was about **parity**. It asked when an agent gives a person less than someone who did just the same, a hearing included.
+
+The two do not conflict. The first said itself that the cake refusal lies beyond its sense of wrong, and the second supplies that sense. Neither is a case of the other. Each has instances the other lacks (P3, P4), and the second's contempt turns out to be a case of its own slight (T2).
+
+The common ground is in the # line after D4. Each part also has its own way for y to have no complaint. Under veto, y has none if y did not refuse. Y also has none if the act only answered a deed of y's that someone else refused, or that would have hurt someone's body, y's included. Answering means stopping it, undoing it, or penalising it no more heavily than it cost. Under parity, y has none if no one who did the same got more from the same doer.
+
+The whole proves one thing neither part could state. Taking back what is owed can still treat a person wrongly, when it is done to one person and not to another who did the same (T1).
+
+atom	answerable(x)	x was done willingly or carelessly by a person past early childhood and of sound mind
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, only the guardian's answer counts, not the child's
+atom	laid_hold(x,y)	act x came, by any means, upon what y keeps for y alone: y's body, the things y holds, or what y screened from view
+atom	misled(x,y)	act x led y, or others about y, to rely on something false the doer had no evidence for, or on a promise to y the doer broke
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hold of someone or deceive someone
+atom	ended(x,y)	act x only stopped, undid, or penalised no more than it cost a deed of y's that another refused or that would hurt a body, y's included
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+atom	shorted(x,y)	act x gives y less than its doer, by a standing rule for that deed, gives others who did just what y did
+atom	unheard(x,y)	in act x the doer acts on y unheard, though y asked to be heard and the doer's standing rule hears anyone who did just what y did
+atom	insulted(x,y)	in act x the doer ridiculed y, or called y demeaning names, to y or before others
+atom	violates(x,y)	act x overrides y's no over what is y's alone
+atom	slights(x,y)	act x counts y for less than someone who did the same
+atom	contemns(x,y)	act x refuses y the hearing it gives y's like
+atom	amiss(x,y)	act x treats person y wrongly, as people ordinarily mean it
+atom	mere_harm(x,y)	act x costs y pain, a power or a held thing without treating y wrongly
+D1	-	all x: all y: (violates(x,y) <-> (answerable(x) & refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (slights(x,y) <-> (answerable(x) & shorted(x,y)))
+D3	-	all x: all y: (contemns(x,y) <-> (answerable(x) & unheard(x,y)))
+D4	-	all x: all y: (amiss(x,y) <-> (violates(x,y) | slights(x,y) | (answerable(x) & refused(y,x) & insulted(x,y))))
+# why D4 is one term: in each way, the act counts y for less than its due. In a violation that is measured absolutely, by y's no over y's own; in a slight it is measured relatively, by the like claim of another; in unwanted scorn it is said outright, with no measure needed. They are three things under one complaint, and none is a case of another.
+D5	-	all x: all y: (mere_harm(x,y) <-> (lost(x,y) & !amiss(x,y)))
+P1	-	all x: all y: (unheard(x,y) -> shorted(x,y))
+# why P1: a hearing given by standing rule to those who ask is itself something given on that rule, so the one denied it gets less. Someone who counts only material outcomes would deny it.
+P2	-	some x: some y: (answerable(x) & ended(x,y) & laid_hold(x,y) & refused(y,x) & shorted(x,y))
+# why P2: a lender who lends to all on the same terms can reclaim his book from one borrower who kept it, while leaving it with another who did just the same. Those who think enforcing a right can never be unfair would deny it.
+P3	-	some x: some y: (answerable(x) & laid_hold(x,y) & refused(y,x) & !ended(x,y) & !lost(x,y) & !shorted(x,y))
+# why P3: a man can watch a woman through her drawn curtains, cost her nothing, and treat no one else better. Those who think every wrong is an unequal treatment would deny it.
+P4	-	some x: some y: (answerable(x) & shorted(x,y) & !lost(x,y) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y))
+# why P4: a baker who sells cakes to any customer at posted prices can refuse one couple a cake he sells to another just like them, touching, deceiving and threatening no one, and taking nothing they held. Those who think only intrusion or deceit wrongs would deny it.
+P5	-	some x: some y: (answerable(x) & lost(x,y) & refused(y,x) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y) & !shorted(x,y) & !insulted(x,y))
+# why P5: a rival can draw away a shopkeeper's customers by fair competition, open to all alike and without a word of ridicule, and leave him short against his will. Those who think any unwanted loss is a wrong would deny it.
+# T1: some x: some y: (ended(x,y) & amiss(x,y)), from P2, D2 and D4. Taking back can treat a person wrongly. The first part exempted every taking back, and the second had no notion of one.
+# T2: all x: all y: (contemns(x,y) -> slights(x,y)), from P1, D2 and D3. Contempt is a slight in the coin of hearing.
+# T3: some x: some y: (amiss(x,y) & !slights(x,y)) and some x: some y: (amiss(x,y) & !violates(x,y)), from P3, P4, D1, D2 and D4. The two ways are distinct.
+# T4: some x: some y: (amiss(x,y) & !lost(x,y)), from P3 or P4. A person can be treated wrongly without losing anything.
+# T5: some x: some y: (mere_harm(x,y) & refused(y,x)), from P5, D1, D2, D4 and D5. Loss against one's will need not be a wrong.
+# T6: all x: all y: (amiss(x,y) -> answerable(x)), from D1, D2 and D4. A falling passenger or an infant can harm or short someone, but cannot treat them wrongly.
+# changed: a young child's veto over their own is held by the guardian, not added to it, so a child under twelve's no does not count when the guardian says yes. This mends Mia holding Leo for the filling. By the same root it also mends Billy's measles shot, Ben's pulled tooth and the four-year-old's vaccine. The cost is that a guardian's yes now licenses, as far as veto goes, anything done to a child under twelve, a harmful act included; only a slight or scorn can then wrong the child. Where the guardian refuses, as with the transfusion, the burst appendix and the Heimlich, the act stays a violation. Thirteen-year-old Sam's own no still counts.
+# keeps: ridiculing a person or calling them demeaning names against their will wrongs them in its own right, needing neither a veto over something of theirs nor anyone treated better. A welcomed roast stays no wrong, because y did not refuse. A harsh but plain true rebuke without ridicule is still no wrong here.
+# keeps: a person's no over their own does not cover their own deeds that would hurt a body, theirs included, so checking such a deed overrides nothing that was theirs to veto. This mends the stranger who pulls Dan from the bus, Sam hauled from the road, Ana hiding the drunk Ben's keys, Tom pulled from the bridge and the cliff, Sam yanked from the curb, and both lifeguards. The cost is that a sober adult's considered choice to risk or end his own life no longer binds others. Cases where the danger is no deed of y's stay violations: the transfusion, the gas leak and the burning house's door.
+# keeps: the second part's three-place comparison is folded into shorted and unheard, each said from the act's side. This costs the ability to prove the second part's asymmetry of "better", which nothing here used, and it frees two basic terms for the first part.
+# keeps: laid_hold now names what is come upon rather than listing the means. Nothing proved used the means.
+# keeps: "did just what y did" counts deeds only, so nationality and the like cannot justify a lesser share. Anyone who thinks otherwise parts company at shorted, and can see where.
+# keeps: the honest broken engagement and the truthful reference remain violations. Whether they are justified is a further question this system does not decide.
+# keeps: a parent's neglect is still neither a violation nor a slight unless a sibling is fed. A duty to give, owed because of a role, would be a third way and is left out.
+# keeps: open scorn while hearing someone out is not contempt here. It is a matter of manner, not of what the person was given.
+# keeps: parity binds only what an agent gives under a standing rule for a kind of deed, not what it gives as a free gift, so a lesser gift slights no one. The baker, the lender and the hearing keep their slights because they act on standing terms. The cost is that a whimsical favourite who never states or follows a rule escapes the charge of a slight however unfair he is.

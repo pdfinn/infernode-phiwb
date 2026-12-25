@@ -1,0 +1,37 @@
+# reading 3 of aquinas-first-way.md by claude-opus-5-5
+atom	some_motion	in the world some things are in motion
+atom	motion_requires_potency	nothing can be in motion except it is in potentiality to that towards which it is in motion
+atom	moving_requires_act	a thing moves inasmuch as it is in act
+atom	motion_is_reduction	motion is nothing else than the reduction of something from potentiality to actuality
+atom	reduction_needs_act	nothing can be reduced from potentiality to actuality except by something in a state of actuality
+atom	not_act_and_potency	it is not possible that the same thing should be at once in actuality and potentiality in the same respect
+atom	no_self_mover	it is impossible that in the same respect a thing should be both mover and moved, i.e. move itself
+atom	moved_by_other	whatever is in motion is put in motion by another
+atom	infinite_regress	the series of movers moved by another goes on to infinity
+atom	first_mover	there is a first mover, put in motion by no other
+atom	other_movers	there are subsequent (other) movers
+atom	movers_depend_on_first	subsequent movers move only inasmuch as they are put in motion by the first mover
+atom	first_mover_is_god	the first mover is what everyone understands to be God
+# Modal words ("cannot", "impossible", "necessary") are folded into the given atoms; no modal logic used.
+P1	S2	some_motion	kind empirical
+P2	S3	motion_requires_potency
+P3	S3	moving_requires_act
+P4	S4	motion_is_reduction	kind conceptual
+P5	S5	reduction_needs_act
+P6	S7	not_act_and_potency
+C1	S9	motion_requires_potency ∧ moving_requires_act ∧ not_act_and_potency → no_self_mover	from P2 P3 P6 A1
+# C1 written as the inference S9 draws; the conditional link is the text's "therefore".
+A1	-	motion_requires_potency ∧ moving_requires_act ∧ not_act_and_potency → no_self_mover
+C2	S9	no_self_mover	from P2 P3 P6 A1
+A2	-	no_self_mover → moved_by_other
+C3	S10	moved_by_other	from C2 A2
+P7	S12	infinite_regress → ¬first_mover
+P8	S12	movers_depend_on_first
+P9	S12	movers_depend_on_first ∧ ¬first_mover → ¬other_movers
+A3	-	some_motion ∧ moved_by_other → other_movers
+C4	S12	¬infinite_regress	from P1 C3 P7 P8 P9 A3
+A4	-	moved_by_other ∧ ¬infinite_regress → first_mover
+P10	S13	first_mover → first_mover_is_god
+C	S13	first_mover ∧ first_mover_is_god	from C3 C4 A4 P10
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none
+# mended: C1 is drawn from A1 too, which this reading states and left out of its from

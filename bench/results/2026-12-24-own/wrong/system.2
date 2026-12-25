@@ -1,0 +1,29 @@
+atom	act(x)	x is something a person did
+atom	person(x)	x is a person
+atom	worse(x,y)	because of act x, person y is worse off than y was just before it
+atom	agreed(x,y)	person x said yes to act y before it was done
+atom	deceived(x,y)	in doing act x, the doer told person y something the doer knew to be false
+atom	touched(x,y)	act x physically reached person y's body or took or used a thing that was y's
+# changed: added touched as a basic term. Two findings made me do it. The first (T) says a wrong is any unagreed act that worsens or lies. That means every unagreed setback is a wrong. A rival who opens a better shop is unagreed and sets you back, so the old definition calls it a wrong. The definition did not capture "done against y and not merely bad for y". It measured badness and called it againstness. So I needed a plain mark of an act being aimed at the person themselves.
+atom	harms(x,y)	act x harms person y
+atom	wrongs(x,y)	act x wrongs person y, meaning it is done against y and not merely bad for y
+atom	mere_harm(x,y)	act x harms person y without wronging y
+D1	-	all x: all y: (harms(x,y) <-> (act(x) & person(y) & worse(x,y)))
+D2	-	all x: all y: (wrongs(x,y) <-> (act(x) & person(y) & ((touched(x,y) & !agreed(y,x)) | deceived(x,y))))
+# changed: worse is removed from wronging, and unagreed touching takes its place. The second impossibility shows that wronging and worsening already came apart. Keeping worse inside the definition made harm the main road to wrong. Now wronging has two parts: crossing into what is yours without your yes, or lying to you. Harm plays no part in it. Wrong and harm become two separate axes, and how they relate is left to the principles to settle.
+D3	-	all x: all y: (mere_harm(x,y) <-> (harms(x,y) & !wrongs(x,y)))
+P1	-	all x: all y: (deceived(x,y) -> !agreed(y,x))
+# why P1: a yes won by lies is not the person's own yes; those who count any spoken assent as consent, whatever produced it, would deny it.
+P2	-	some x: some y: (act(x) & person(y) & deceived(x,y) & !worse(x,y))
+# why P2: some lies leave the person no worse off, as when a liar is found out before anything follows; those who think a lie always costs the deceived something would deny it.
+P3	-	some x: some y: (act(x) & person(y) & worse(x,y) & !agreed(y,x) & !touched(x,y) & !deceived(x,y))
+# changed: P3 used to be agreed harm. It is now unagreed harm that neither touches nor lies, like fair competition or a jilting. The old T4 claimed that agreement is all that separates harm from wrong, and the first (T) result showed why that followed: harm without a yes was automatically a wrong. This principle denies that consequence outright.
+# why P3: people are set back by acts that never reach them and tell them nothing false, as when a rival wins the customers; those who think any unwelcome setback is an injury would deny it.
+P4	-	some x: some y: (act(x) & person(y) & touched(x,y) & !agreed(y,x) & !worse(x,y))
+# why P4: some trespasses cost nothing, as when someone borrows and returns your bicycle unnoticed; those who hold that only damage can be a violation would deny it.
+# T1: all x: all y: (wrongs(x,y) -> (touched(x,y) | deceived(x,y))), from D2: every wrong reaches the person or lies to them.
+# T2: some x: some y: (wrongs(x,y) & !harms(x,y)), from P2 or P4 with D1 and D2: wrongs without harm arise in two ways, by lies and by trespass.
+# T3: some x: some y: (mere_harm(x,y) & !agreed(y,x)), from P3, D1, D2 and D3: there are harms that are not wrongs even without consent.
+# T4: all x: all y: (mere_harm(x,y) -> (!deceived(x,y) & (agreed(y,x) | !touched(x,y)))), from D1 to D3: a harm escapes being a wrong only if it involves no lie and either has consent or never reaches the person.
+# keeps: the account still has no room for a wrong done at a distance without lying, such as a threat or a slander told to others. That is a real cost. I keep it because touched is plain and checkable, and it makes wrong and harm independent. A vaguer notion of "acting against" would reintroduce the term being defined.
+# title: wronging as unconsented trespass or deceit

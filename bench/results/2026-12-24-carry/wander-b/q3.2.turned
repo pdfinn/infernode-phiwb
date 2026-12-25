@@ -1,0 +1,44 @@
+atom	given_to(x,y)	x is given to y
+atom	refused(x,y)	y, at an earlier time when she was able to decide about her own care, explicitly and firmly refused x in writing for a later time when she might be unable to decide
+atom	welcomes(x,y)	y presently asks for x or contentedly accepts it
+atom	benefits(x,y)	x serves the present wellbeing of y, as those caring for y judge it
+atom	lacks_capacity(y)	y is at present unable to make decisions about her own care
+atom	keeps_self(y)	y still has the memories of her earlier life and holds the values she held when she earlier made decisions about her care
+atom	wrongs(x,y)	giving x wrongs y
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs_t(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+atom	owed(x,y)	the agent of x owes it to y, as y's due, that x not happen (by giving y a promise, by y's held claim, or by knowingly risking serious harm to whoever comes to stand where y stands)
+atom	flouted(x,y)	x has in fact been done or let happen against that due
+atom	violation(x,y)	x is a violation of something owed to y, a wrong directed at y
+# name: wronging as the flouting of what is owed to someone, carried over
+P1	-	all x: all y: ((owed(x,y) & flouted(x,y)) <-> (!violation(x,y)))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> (owed(x,y) & flouted(x,y)))
+P3	-	all x: all y: ((!violation(x,y)) -> (!wrongs_t(x,y)))
+P4	-	all x: all y: ((claim(x,y) | foreseen(x,y)) -> (owed(x,y) & flouted(x,y)))
+P5	-	all x: all y: ((!claim(x,y) & !foreseen(x,y)) -> !owed(x,y))
+P6	-	all x: all y: ((!wrongs_2(x,y)) <-> (!violation(x,y)))
+# links from a theory to a question
+A1	-	wrongs(c,p) <-> wrongs_2(c,p)
+A2	-	!made_to(c,p)
+A3	-	benefits(c,p) -> !foreseen(c,p)
+A4	-	(!refused(c,p) & welcomes(c,p)) -> !claim(c,p)
+A5	-	given_to(c,p) -> exists(c,p)
+A6	-	given_to(c,p) -> !depends(c,p)
+# why A1: that giving the care wrongs the patient is the case of an act wronging someone where the act is giving the care and the one wronged is the patient.
+# why A2: care given to someone is not a promise or any other thing that is made to her, so it cannot be broken by the one who made it.
+# why A3: if those giving the care judge that it serves her present wellbeing, they do not know that it will very probably cause her serious harm.
+# why A4: a patient who never refused the care and now asks for it or contentedly accepts it holds no claim that it not be given.
+# why A5: care can be given to the patient only if she exists when it is given.
+# why A6: the patient already exists when the care is given, so her existence does not depend on its being given.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/carry prompthash=0ae752d05d90 date=2026-12-24 confined=namespace net=none

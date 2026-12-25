@@ -1,0 +1,10 @@
+r02a	!given & !promised & worn & !broken	!weighed
+r02b	!given & !promised & worn & !broken	bow
+r08a	given & !promised & !worn & !broken	weighed
+r08b	given & !promised & !worn & !broken	bow
+r09a	given & !promised & !worn & broken	weighed
+r09b	given & !promised & !worn & broken	bow
+r10a	given & !promised & worn & !broken	weighed
+r10b	given & !promised & worn & !broken	!bow
+r13a	given & promised & !worn & broken	!weighed
+r13b	given & promised & !worn & broken	bow

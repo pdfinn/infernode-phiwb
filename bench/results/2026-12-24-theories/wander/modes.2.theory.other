@@ -1,0 +1,19 @@
+atom	s	history and natural science each judge what is true by a standard of their own, and the two standards are different
+atom	d	history's own standard of evidence directs it, on every question that both history and science address and on which science gives a verdict (such as the age of an object), to accept science's verdict over any conflicting testimony
+atom	f	on at least one question that both history and science address, history's final verdict, after applying its own standard, differs from science's verdict
+# name: deference bounded by history's own ranking
+atom	c	history accepts science's verdict on a shared question only when that verdict ranks highest by history's own order of evidence (independence from report, nearness to the event), and not merely because it comes from science
+atom	t	on some question that both history and science address, science's verdict itself rests on testimony, as when a radiocarbon or tree-ring date is calibrated against a chronicle, and better independent evidence such as a dated inscription on the object points elsewhere
+P1	-	c
+P2	-	t
+P3	-	(c & t) -> f
+P4	-	c -> s
+P5	-	d -> !f
+# why P1: Source criticism ranks a physical measurement above a later chronicle because the measurement is independent of report. That is a reason of history's own order, not an act of obedience to science.
+# why P2: Some scientific datings borrow their anchor from written records, so the verdict that comes out of the laboratory still carries the weakness of the testimony it was calibrated on.
+# why P3: Where science's verdict leans on testimony and better independent evidence points elsewhere, history's own ranking puts that evidence above the verdict, so history's final verdict departs from science's.
+# why P4: A standard that admits or rejects evidence by an order of its own, not derived from science's rules, is a different standard from science's.
+# why P5: If history did hand every decided shared question over to science, its final verdict there would just be science's verdict.
+# gives up: P2, the claim that history's standard directs it to defer to science on every shared question that science decides. It seemed true because in the usual cases a physical measurement of the object really is the most independent evidence, so the deference looked unconditional. In fact the deference is a result of history's own ranking, and it lapses where the scientific result rests on report. That narrower form keeps P1, P3 and P4 together.
+# new case: unlike the theory that locates the difference in grounds and reach, this one holds that history's final verdict does differ from science's on some shared question, namely where a scientific date was calibrated from a chronicle that better independent evidence overturns.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

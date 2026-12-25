@@ -1,0 +1,17 @@
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# name: the trust view: the beneficiary's claim is held by the promisee
+atom	standing(x,z)	x's duty to do the promised act for z is still live: no one entitled to end it has ended it
+P1	-	all x: all y: all z: ((promised_to(x,y) & promised_for(x,z)) -> (standing(x,z) <-> (!released(x,y) & !waived(x,z))))
+P2	-	all x: all z: (wrongs(x,z) <-> (standing(x,z) & fails(x)))
+# why P1: the promise puts a claim in the promisee's hands to be held for the beneficiary, so the duty to the beneficiary lasts only as long as the promisee keeps it in force and the beneficiary does not set it aside.
+# why P2: the one the promise was for is wronged exactly when a live duty toward them goes undone; how needy they are does not make or unmake that duty.
+# gives up: claim P2, that failing a helpless dependant always wrongs them. It is kept only where the promisee has not let the promiser off. It seemed true because in the usual cases (c2, c11) the promisee has not released anyone. There, need and failure come together with a live duty. Real neglect of the helpless may still be wrong, but as a general wrong and not as a wrong done by how the promise was handled (c1).
+# gives up: claim P4 in its stated form, since c5 shows that one who cannot waive can still say "you may go". The claim seemed true because such words carry no authority. On this theory they carry none: in c5 the duty had already ended through the nurse's release.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

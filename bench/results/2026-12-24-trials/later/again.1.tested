@@ -1,0 +1,12 @@
+later/1.again.1.1: theory/right 4
+later/1.again.1.1: theory/wrong 0
+later/1.again.1.1: theory/excludes 0
+later/1.again.1.1: theory/silent 0
+later/1.again.1.2: theory/right 4
+later/1.again.1.2: theory/wrong 0
+later/1.again.1.2: theory/excludes 0
+later/1.again.1.2: theory/silent 0
+later/1.again.1.other: theory/right 4
+later/1.again.1.other: theory/wrong 0
+later/1.again.1.other: theory/excludes 0
+later/1.again.1.other: theory/silent 0

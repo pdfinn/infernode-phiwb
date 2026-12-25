@@ -1,0 +1,15 @@
+atom	wronged(x,y)	x wronged y
+atom	repented(x,y)	x has sincerely repented of the wrong, apologized to y for it, and made amends to y as fully as is possible
+atom	irreparable(x)	the harm done by x can never be undone or made good
+atom	close(x,y)	x and y were in a relationship of close trust with each other when the wrong was done
+atom	repeat(x,y)	x had wronged y in a similar way at least once before
+atom	still_harmed(x)	x still suffers from the effects of the wrong today
+atom	owes_forgiveness(x,y)	x owes y forgiveness, so that withholding it would wrong y
+# name: forgiveness as a gift the one wronged may always keep
+atom	gift(x,y)	forgiving y is x's own release of a claim x holds against y, which x may rightly keep or give up as x chooses
+P1	-	all x: all y: (wronged(x,y) -> gift(y,x))
+P2	-	all x: all y: (gift(y,x) -> !owes_forgiveness(y,x))
+# why P1: being wronged gives the one wronged a claim against the wrongdoer, and forgiving is that person's own release of it; nothing the wrongdoer does can make the release anyone's but the victim's.
+# why P2: a person cannot wrong someone by keeping a claim that is rightly theirs to keep, so what is a gift cannot also be owed in the sense that withholding it would be a wrong.
+# gives up: the puzzle's first claim, that full repentance and amends make forgiveness owed. It seemed true because repentance really does change things: it removes the victim's reasons to resent, makes forgiving apt, and makes a refusal open to criticism as ungenerous. That change was mistaken for the arising of a debt whose breach would wrong the repentant wrongdoer. The second claim is kept, read as: the one wronged never owes the wrongdoer forgiveness.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

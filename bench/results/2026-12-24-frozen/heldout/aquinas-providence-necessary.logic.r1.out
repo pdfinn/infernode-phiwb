@@ -1,0 +1,18 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+aquinas-providence-necessary.logic.r1: agree/within pairs=2 agree=8 differ=0
+aquinas-providence-necessary.logic.r1: agree/across pairs=4 agree=8 differ=8
+aquinas-providence-necessary.md:1: argue/readings: S3 is read 2 ways: aquinas-providence-necessary.logic.r1 and aquinas-providence-necessary.logic.r1.3 have "eternal" and "eternal → preexists" and "¬frustrable" and "¬frustrable → flows"; aquinas-providence-necessary.logic.r1.2 and aquinas-providence-necessary.logic.r1.4 have "eternal" and "¬frustrable"; they differ when only "the providence of God is eternal" and "divine providence pre-exists the effect" are true, which the second allows
+aquinas-providence-necessary.md:1: argue/answered: S3: answered no, which keeps aquinas-providence-necessary.logic.r1 and aquinas-providence-necessary.logic.r1.3, to: Suppose "the providence of God is eternal" and "divine providence pre-exists the effect" are true and "the effect flows from divine providence of necessity" and "divine providence can be frustrated" are false. Is S3, "But the providence of God, since it is eternal, pre-exists; and the effect flows from it of necessity, for divine providence cannot be frustrated.", true then?
+aquinas-providence-necessary.logic.r1: argue/readings: what the text leaves unstated is read 2 ways: aquinas-providence-necessary.logic.r1 and aquinas-providence-necessary.logic.r1.3 have "preexists ∧ flows → percause"; aquinas-providence-necessary.logic.r1.2 and aquinas-providence-necessary.logic.r1.4 have "eternal → preexists" and "¬frustrable → flows" and "preexists ∧ flows → percause"; they differ when only "the effect has a per se cause, present or past (divine providence, pre-existing), which it necessarily follows", "the providence of God is eternal" and "divine providence pre-exists the effect" are true, which the first allows
+aquinas-providence-necessary.logic.r1: argue/readings-agree 2
+aquinas-providence-necessary.logic.r1: argue/readings-differ 2
+aquinas-providence-necessary.logic.r1: argue/verdicts-agree 1
+aquinas-providence-necessary.logic.r1: argue/mismatches 0
+aquinas-providence-necessary.logic.r1.2: argue/mismatches 0
+aquinas-providence-necessary.logic.r1.3: argue/mismatches 0
+aquinas-providence-necessary.logic.r1.4: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aquinas-providence-necessary.logic.r1
+# argument written to aquinas-providence-necessary.logic.r1
+aquinas-providence-necessary.md:1: argue/own-sentence: C1 (S3): follows from P3, P4, P5 and P6 alone, read from the conclusion's own sentence: unless S3 gives them as its reason, the reading has it assert what it concludes
+aquinas-providence-necessary.md:1: argue/assumed: C (S4): follows only by A1, which the text never states: state it, or argue for it
+aquinas-providence-necessary.logic.r1: argue/valid 1

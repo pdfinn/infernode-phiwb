@@ -1,0 +1,170 @@
+# run /lib/phil/llm - the phil tools' way to a language model: the
+# files of the one at /mnt/llm (llmsrv(4), or a model mounted from
+# another machine), with no command between.  A tool runs this file and
+# then works a session's files itself:
+#
+#	llmopen $m			# m is (), or (-m model)
+#	cat instructions > $session/system
+#	... > $session/ask
+#	cat $session/ask > answer
+#	echo close > $session/ctl
+#
+# or, for all but the first, llmask instructions question (- is the
+# standard input): the answer on the standard output, the session
+# closed.  A service can take a question and never answer; after
+# $phildeadline seconds (300) llmask cancels it and asks once more in a
+# new session, and if that is not answered either says so and gives
+# nothing.
+#
+# llmopen [-m model] opens a session, names it in $session, chooses
+# the model if one is given, and lets the answer be long (maxtokens
+# 8192); with nothing at /mnt/llm it says so and fails.  llmname prints
+# the session's model, or unknown for a server started with none;
+# llmsettings prints how it asks, as attr=value words, for a reading's
+# provenance:
+#
+#	temperature=0.70 maxtokens=8192 thinking=disabled
+#
+# A reader of a text need not be the model at /mnt/llm.  What is
+# mounted at /mnt/reader reads instead: one model service, or a
+# directory of them, each another family's, say, which readers take in
+# turn, the first the first, and round again.  A tool finds them once,
+# and gives each reader its own in a name space of its own:
+#
+#	llmreaders $m			# sets $readers and $rm
+#	@{pctl forkns; llmseat $i; ... llmopen $rm ...}
+#
+# llmreaders sets $readers to their directories, none if /mnt/reader
+# has nothing, and $rm to the model to ask them for: $m where they read
+# at /mnt/llm, and none where they do not, as -m names /mnt/llm's model
+# and a service at /mnt/reader has the one it was started with.
+# llmseat i binds the ith reader's service over /mnt/llm, and empties
+# /mnt/reader: what runs there has that model at /mnt/llm and no other
+# to read with.  llmwho i prints the ith reader's model.  With nothing
+# at /mnt/reader every reader is at /mnt/llm.
+#
+# Their own variables are local (:=), so that they change none of the
+# tool's; $session, $readers and $rm are the ones they set.
+
+fn llmopen {
+	a := $*
+	if {! ftest -f /mnt/llm/new} {
+		echo 'phil: no model at /mnt/llm: start llmsrv, or mount one' >[1=2]
+		raise 'fail:no model'
+	}
+	id := `{cat /mnt/llm/new}
+	session=/mnt/llm/$id
+	if {~ ${hd $a} -m} {
+		echo ${hd ${tl $a}} > $session/model
+	}
+	if {ftest -f $session/maxtokens} {
+		echo 8192 > $session/maxtokens
+	}
+}
+
+fn llmask {
+	prompt := $1
+	question := $2
+	seconds := 300
+	if {! ~ $#phildeadline 0} {
+		seconds = $phildeadline
+	}
+	said := /tmp/phil.said.^${pid}
+	if {~ $question -} {
+		question = $said^.q
+		cat > $question
+	}
+	done := 0
+	for try in 1 2 {
+		if {~ $done 0} {
+			llmopen $rm
+			cat $prompt > $session/system
+			cat $question > $session/ask
+			late := $said^.late
+			rm -f $late
+			# the timer looks every two seconds whether it is wanted:
+			# killed, it would be told of on the standard error
+			fin := $said^.fin
+			rm -f $fin
+			{
+				for t in `{seq 2 2 $seconds} {
+					if {! ftest -f $fin} {
+						sleep 2
+					}
+				}
+				if {! ftest -f $fin} {
+					> $late {}
+					echo cancel > $session/ctl
+				}
+			} &
+			cat $session/ask > $said
+			> $fin {}
+			echo close > $session/ctl
+			if {! ftest -f $late} {
+				done = 1
+			} {
+				rm -f $said $late
+			}
+		}
+	}
+	if {~ $done 1} {
+		cat $said
+	} {
+		echo 'phil: the model did not answer in '^$seconds^' seconds, twice' >[1=2]
+	}
+	rm -f $said $said^.q
+}
+
+fn llmname {
+	n := `{cat $session/model}
+	if {~ $#n 0} {
+		n=unknown
+	}
+	echo $"n
+}
+
+fn llmsettings {
+	t := `{cat $session/temperature}
+	k := `{cat $session/maxtokens}
+	h := `{cat $session/thinking}
+	echo 'temperature='^$"t 'maxtokens='^$"k 'thinking='^$"h
+}
+
+fn llmreaders {
+	rm=$*
+	readers=()
+	if {ftest -f /mnt/reader/new} {
+		readers=/mnt/reader
+	} {ftest -d /mnt/reader} {
+		for r in `{ls /mnt/reader} {
+			if {ftest -f $r/new} {
+				readers=($readers $r)
+			}
+		}
+	}
+	if {! ~ $#readers 0} {
+		rm=()
+	}
+}
+
+fn llmseat {
+	i := $1
+	if {! ~ $#readers 0} {
+		n := `{echo '('^$i^' - 1) % '^$#readers^' + 1' | calc}
+		bind ${index $n $readers} /mnt/llm
+		none := /tmp/phil.none
+		mkdir -p $none
+		bind $none /mnt/reader
+	}
+}
+
+fn llmwho {
+	i := $1
+	@{
+		pctl forkns
+		llmseat $i
+		llmopen $rm
+		llmname
+		echo close > $session/ctl
+	}
+}

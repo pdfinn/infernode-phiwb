@@ -1,0 +1,74 @@
+#!/dis/sh.dis
+# phil/texts [-b base] [-d dir] [work ...] - editions fetched for
+# phil/quote: of each work named (Republic, NE, tlg0059.tlg030; none is
+# all of them), those /lib/phil/texts lists, by phil/tei into
+# dir/work/edition.  dir is by default /lib/phil/editions; an edition
+# that is there already is left as it is.  The base is the table's, an
+# address asked through webfs(4) at /mnt/web, or -b's, which may be a
+# directory: a clone of the same collection.
+load std
+base=()
+dir=/lib/phil/editions
+usage='usage: phil/texts [-b base] [-d dir] [work ...]'
+load arg
+(arg
+	b+	{base=$arg}
+	d+	{dir=$arg}
+	'*'	{echo $usage >[1=2]; raise fail:usage}
+	- $args
+)
+works=()
+for w in $* {
+	id=`{awk -F '	' '$1 == w || $2 ~ (":" w "$") {n = split($2, a, ":"); print a[n]; exit}' 'w='^$"w /lib/phil/canon}
+	if {~ $#id 0 || ~ $id -} {
+		echo 'phil/texts: no edition of '^$"w^' is listed' >[1=2]
+		raise 'fail:no such work'
+	}
+	works=($works $id)
+}
+if {~ $#base 0} {
+	base=`{awk -F '	' '$1 == "base" {print $2}' /lib/phil/texts}
+}
+if {! ftest -d $dir} {
+	mkdir $dir
+}
+# a file of the collection, on standard output
+get=@{
+	if {~ $base http^*} {
+		c=`{cat /mnt/web/clone}
+		echo url $base^$1 > /mnt/web/$c/ctl
+		st=`{cat /mnt/web/$c/status}
+		if {~ ${hd $st} 200} {
+			cat /mnt/web/$c/body
+		} {
+			echo 'phil/texts: '^$1^': '^$"st >[1=2]
+			~ not fetched	# false: a raise here would end the script
+		}
+	} {
+		cat $base/$1
+	}
+}
+awk -F '	' '/^tlg/ {print $1, $2, $3}' /lib/phil/texts | getlines {
+	(w ed file)=${split ' ' $line}
+	if {~ $#works 0 || ~ $w $works} {
+		if {! ftest -d $dir/$w} {
+			mkdir $dir/$w
+		}
+		if {! ftest -f $dir/$w/$ed} {
+			new=$dir/$w/$ed^.new
+			if {$get $file > $new^.xml && phil/tei $new^.xml > $new} {
+				mv $new $dir/$w/$ed
+				echo $dir/$w/$ed
+			} {
+				rm -f $new
+				echo $file >> $dir/failed
+			}
+			rm -f $new^.xml
+		}
+	}
+}
+if {ftest -f $dir/failed} {
+	rm -f $dir/failed
+	raise 'fail:not all fetched'
+}
+exit

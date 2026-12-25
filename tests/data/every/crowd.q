@@ -1,0 +1,8 @@
+1	P1 P2 P3 P4 P5	all x: (harms_existing(x) -> wrong(x))
+2	P1 P2 P3 P4 P5	all x: all y: ((affected(x,y) & worse(x,y)) -> wrong(x))
+3	P1 P2 P3 P4 P5	all x: all y: ((affected(x,y) & owes_existence(y,x) & !good_life(y)) -> wrong(x))
+4	P1 P2 P3 P4 P5	all x: all y: ((affected(x,y) & worse(x,y) & !owes_existence(y,x)) -> wrong(x))
+5	P1 P2 P3 P4 P5	all x: all y: ((affected(x,y) & owes_existence(y,x) & !good_life(y)) -> wrong(x))
+6	P1 P2 P3 P4 P5	all x: (harms_existing(x) -> wrong(x))
+7	P1 P2 P3 P4 P5	all x: all y: ((affected(x,y) & wrong(x) & !harms_existing(x)) -> ((worse(x,y) & !owes_existence(y,x)) | (owes_existence(y,x) & !good_life(y))))
+8	P1 P2 P3 P4 P5	all x: all y: ((owes_existence(y,x) & good_life(y) & !harms_existing(x)) -> !worse(x,y))

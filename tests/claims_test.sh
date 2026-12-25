@@ -51,7 +51,9 @@ want 'P1	S1	¬abstract_brutes	kind empirical' 'it is kept in logic'"'"'s symbols
 want 'P2	S2	words_signs	kind conceptual' 'every claim is kept' out
 want '# read model=fake-model temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/claims prompthash=' 'who read it, asked how, by what prompt' out
 dontwant 'Here is the file' 'the model'"'"'s talk is dropped' out
-[ "$(sed -n '/^# files/,$p' "$tmp/out" | grep -c 'source.claims.')" = 0 ] || { echo 'FAIL: working files left'; fail=1; }
+want '# the claims of data/claims/source.md as fake-reader read them' 'a model at /mnt/reader reads the claims, and is named' out
+want '# read model=fake-reader' 'and in the provenance' out
+[ "$(sed -n '/^# files/,/^# by the model/p' "$tmp/out" | grep -c 'source.claims.')" = 0 ] || { echo 'FAIL: working files left'; fail=1; }
 if [ $fail = 0 ]; then
 	echo 'claims: ok'
 else

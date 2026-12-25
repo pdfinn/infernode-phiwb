@@ -1,0 +1,18 @@
+# phil/quote: an essay's quotations held to the edition: found, words
+# left out, put in and changed, turned about, not there
+load std
+phil/quote -e data/quote/edition.txt data/quote/essay.md
+echo '“the unexamined life is worth living”' | phil/quote -x -e data/quote/edition.txt
+echo status $status
+echo '“the unexamined life is not worth living”' | phil/quote -x -e data/quote/edition.txt
+echo status $status
+# with no -e, each to the passage it is cited to: there, elsewhere,
+# changed, sharing a citation, in Greek without its accents, another
+# translation, no edition, no citation; and -e for what is not cited
+phil/quote -d data/quote/editions data/quote/cited.md
+echo '“the unexamined life is not worth living” (Apology 39a)' | phil/quote -x -d data/quote/editions
+echo status $status
+echo '“every art and every inquiry”, he says' | phil/quote -x -d data/quote/editions
+echo status $status
+echo '“every art and every inquiry”, he says' | phil/quote -x -d data/quote/editions -e data/quote/edition.txt
+echo status $status

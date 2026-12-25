@@ -1,0 +1,10 @@
+more.verdicts: rulings/disputed: c23: wrongs(a,c): yes by claude-opus-5-5; no by sonnet, haiku
+more.verdicts: rulings/cases 10
+more.verdicts: rulings/rulings 9
+more.verdicts: rulings/person 0
+more.verdicts: rulings/disputed 1
+more.verdicts: rulings/unclear 0
+more.verdicts: rulings/torn 0
+more.verdicts: rulings/combinations 5
+more.verdicts: rulings/yes 2
+more.verdicts: rulings/no 7

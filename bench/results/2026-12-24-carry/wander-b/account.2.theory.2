@@ -1,0 +1,32 @@
+atom	made_to(x,y)	x was made to y
+atom	broken(x)	x has been broken by the one who made it
+atom	wrongs(x,y)	the breaking of x wrongs y
+atom	setback(x,y)	the breaking of x sets back some interest of y
+atom	alive(y)	y is alive at the time of the breaking
+atom	felt(x,y)	the breaking of x makes some difference to what y experiences
+atom	concerned(x,y)	x was about y's own body, remains, belongings or good name
+atom	wrongs_2(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+# name: wronging as the flouting of what is owed to someone
+atom	owed(x,y)	the agent of x owes it to y, as y's due, that x not happen (by giving y a promise, by y's held claim, or by knowingly risking serious harm to whoever comes to stand where y stands)
+atom	flouted(x,y)	x has in fact been done or let happen against that due
+atom	violation(x,y)	x is a violation of something owed to y, a wrong directed at y
+P1	-	all x: all y: ((owed(x,y) & flouted(x,y)) <-> violation(x,y))
+P2	-	all x: all y: ((made_to(x,y) & broken(x)) -> (owed(x,y) & flouted(x,y)))
+P3	-	all x: all y: (violation(x,y) -> wrongs(x,y))
+P4	-	all x: all y: ((claim(x,y) | foreseen(x,y)) -> (owed(x,y) & flouted(x,y)))
+P5	-	all x: all y: ((!claim(x,y) & !foreseen(x,y)) -> !owed(x,y))
+P6	-	all x: all y: (wrongs_2(x,y) <-> violation(x,y))
+# why P1: to wrong someone is just to go against something owed to that very person; harm, experience and existence at the time enter only by way of what makes a thing owed.
+# why P2: a promise puts its performance into the promisee's keeping, so it is owed to them whatever later becomes of them, and breaking it goes against that due.
+# why P3: in the promise question, a violation of what was owed to the promisee is what wronging them comes to.
+# why P4: something is owed to y if y held a claim at the time, or if the agent knowingly risked serious harm to whoever would stand where y stands; an act so done goes against it.
+# why P5: with neither a held claim nor foreseen serious harm, the agent owed y nothing, so an innocent act that happens to sicken y does not wrong y.
+# why P6: in the second question, an act wrongs a person exactly when it violates something owed to that person.
+# gives up: P2 (wronging requires setting back an interest); it seemed true because most broken promises do harm, and harm is the usual sign that a due has been flouted. But the wrong lies in the flouting, so promises to the dead, the comatose and the unaware wrong them. P3 and P4 can then stand idle.
+# gives up: P6, narrowed (a wrong needs a claim held at the time); it seemed true because a held claim is the commonest ground of a due. Knowingly risking serious harm to whoever will stand in a position is a second ground, and it needs no one to exist yet, so P7 is untouched and the non-identity cases are wronged.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

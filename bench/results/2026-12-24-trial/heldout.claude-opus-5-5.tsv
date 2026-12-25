@@ -1,0 +1,37 @@
+# answers by claude-opus-5-5, a trial judge
+euthydemus-learn	fair	"learn" shifts sense between the two arguments
+euthydemus-learn/a	found	A1, a link the text never states, is needed to get from "wise learn dictation" to "not unlearned"
+euthydemus-learn/b	found	needs unstated A1/A2 for the link; asks if the same thing was named two ways
+euthydemus-learn/c	partly	asks a check of P5 drawn from S17's own sentence; the "assumed" objection is about an earlier step
+republic-overreach	fair	equivocation on "desire more than" is visible in text
+republic-overreach/a	found	wrong reason: C needs unstated A4, no equivocation
+republic-overreach/b	found	wrong reason: C needs unstated A3/A4
+republic-overreach/c	no	reads S7 as supplying the link; objects only to C1/C2
+aquinas-known-necessary	fair	classic de dicto/de re slip; the passage needs the de re reading
+aquinas-known-necessary/a	no	reads S2 as de re from the start; objects only to drawing C1 from the human-knowledge analogy
+aquinas-known-necessary/b	no	takes the argument as sound; no objection
+aquinas-known-necessary/c	no	reads de re throughout; objects only to generalizing from our knowledge to God's
+aquinas-will-antecedent	fair	necessity of consequence vs. consequent
+aquinas-will-antecedent/a	partly	flags only C1 (necessary conditional) as own-sentence; builds the bad move into P1
+aquinas-will-antecedent/b	found	needs unstated A1 from necessary conditional to necessity; wrong reason
+aquinas-will-antecedent/c	no	takes the step as sound, no objections
+euthydemus-knowing	fair	equivocation on "knowing" is in the text as printed
+euthydemus-knowing/a	no	reads both as unqualified; flags inconsistency and P3 defeated only
+euthydemus-knowing/b	found	says C does not follow from what it rests on (wrong reason)
+euthydemus-knowing/c	no	reading shows two senses, but flags only inconsistency and an unused C1
+aquinas-will-necessary	fair	necessity of consequence, not of the thing willed
+aquinas-will-necessary/a	found	A1 is the missing link from P4 to C
+aquinas-will-necessary/b	found	same as a: A1 is the missing link
+aquinas-will-necessary/c	partly	reads C as P4 and flags it as circular, missing the step
+gorgias-polus	fair	equivocation on "evil" between harm to others and harm to doer
+gorgias-polus/a	no	takes step as sound; no objection
+gorgias-polus/b	no	objects only to S24 restating S22 (circular), not the step
+gorgias-polus/c	no	takes step as sound; no objection
+euthydemus-perish	fair	equivocation on "be" (predicative vs existential) is in the text
+euthydemus-perish/a	partly	only own-sentence check on C2 via P4; verdict holds
+euthydemus-perish/b	partly	marks the two senses but only own-sentence check on P3/P4; objections are to S7 step
+euthydemus-perish/c	partly	own-sentence check on C3 via P3; objections are to earlier steps (C1, C2)
+aquinas-providence-necessary	fair	Matches Aquinas's own reply: necessity of the consequence, not of the consequent
+aquinas-providence-necessary/a	found	Wrong reason: says A1 is unstated, linking "flows of necessity" to "happens from necessity"
+aquinas-providence-necessary/b	found	Wrong reason: says C2 "happens from necessity" needs the unstated A1
+aquinas-providence-necessary/c	found	Wrong reason: says C needs the unstated A1 linking flowing of necessity to necessity

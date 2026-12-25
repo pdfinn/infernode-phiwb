@@ -1,0 +1,9 @@
+c1	!self_letdown & !other_letdown & pref_gone & !foresaw & !told	!binds
+c3	!self_letdown & !other_letdown & pref_gone & !foresaw & told	!binds
+c5	!self_letdown & other_letdown & pref_gone & foresaw & told	binds
+c6	self_letdown & !other_letdown & !pref_gone & foresaw & !told	binds
+c7	self_letdown & !other_letdown & !pref_gone & !foresaw & !told	binds
+c9	self_letdown & other_letdown & !pref_gone & !foresaw & told	binds
+c11	self_letdown & other_letdown & !pref_gone & !foresaw & told	binds
+c13	self_letdown & other_letdown & !pref_gone & foresaw & told	binds
+c16	!self_letdown & other_letdown & pref_gone & !foresaw & told	binds

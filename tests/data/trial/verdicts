@@ -1,0 +1,4 @@
+c9	x	!released(p,a) released(p,b) clear(a) binds(p)	
+c10	x	released(p,a) !released(p,b) !clear(a) binds(p)	
+c10	y	released(p,a) !released(p,b) !clear(a) !binds(p)	
+c11	x	!released(p,a) released(p,b) clear(a) binds(p)	

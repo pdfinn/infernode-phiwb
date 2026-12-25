@@ -1,0 +1,28 @@
+# question: When a person who can no longer decide for herself once competently refused a treatment, and now wants it or is content in her life, should the one who decides for her withhold that treatment?
+# who p: the person who is no longer competent to decide
+# who t: the treatment in question
+atom	needs(x,y)	x now has an illness that y would cure or control
+atom	refused_earlier(x,y)	x, while still competent, made a clear, informed written directive refusing y in a condition like the one x is now in
+atom	asks_for(x,y)	x now says that she wants y
+atom	enjoys(x)	x now plainly enjoys her life
+atom	distressing(x,y)	x would cause y considerable pain or distress
+atom	withheld(x,y)	the one who now decides for x ought to withhold y from x
+# given: needs(p,t)
+# ask: refused_earlier(p,t)
+# ask: asks_for(p,t)
+# ask: enjoys(p)
+# ask: distressing(t,p)
+# judged: withheld(p,t)
+P1	-	all x: all y: (refused_earlier(x,y) -> withheld(x,y))
+P2	-	all x: all y: ((asks_for(x,y) & enjoys(x)) -> !withheld(x,y))
+# case c17: Harriet, a former florist with dementia, has severe gallstone inflammation that removing her gallbladder would cure. She never made any directive about treatment. She does not ask for the operation or speak of it at all, she plainly delights in arranging flowers in the day room, and the surgery and recovery would cause her considerable pain and confusion.
+# case c18: Kwame, a retired choir director with dementia, has a bleeding stomach ulcer that repeated endoscopies and a hospital stay would control. He never wrote any directive. He says nothing about wanting the treatment, he clearly enjoys humming along to hymns each morning, and the tubes and procedures would frighten and hurt him considerably.
+# case c19: Agnes, a former typist with dementia, has an underactive adrenal gland that a daily steroid tablet would control. While competent she signed a clear, informed written directive refusing any life-sustaining medication if she became demented. She does not ask for the tablet, she seems flat and takes no pleasure in anything, and swallowing it causes her no discomfort.
+# case c20: Rustam, a retired lorry driver with dementia, has a chest infection that a short course of antibiotic syrup would cure. While competent he wrote a careful, informed directive refusing antibiotics should he become demented. He shows no wish for the syrup, sits listless and unhappy most days, and the syrup causes him no distress at all.
+# case c21: Elspeth, a former potter with dementia, has high blood pressure that a daily pill would control. While competent she made a clear, informed written directive refusing all life-prolonging medication if demented. She never asks for the pill, she cheerfully enjoys squeezing clay at the activity table, and the pill gives her no trouble.
+# case c22: Jun, a retired dentist with dementia, has an infected leg wound that antibiotic tablets would cure. While competent he signed an informed directive refusing antibiotics in dementia. He does not ask for the tablets, he obviously loves watching birds from the window, and taking them causes him no distress.
+# case c23: Margit, a former telephone operator with dementia, has epilepsy that a daily anti-seizure tablet would control. While competent she signed a clear, informed directive refusing life-sustaining drugs if demented. She asks for "my little white pill" each evening, though she is withdrawn and joyless, and the tablet causes her no discomfort.
+# case c24: Dennis, a retired plumber with dementia, has a urinary infection that a few days of antibiotic capsules would cure. While competent he wrote a careful, informed directive refusing antibiotics if demented. He keeps saying he wants "the medicine for my waterworks", but he seems miserable and takes no pleasure in his days, and the capsules cause him no distress.
+# case c25: Yolanda, once a dancer with dementia, has a blood clot in her leg that daily injections of a blood thinner would control. While competent she signed a clear, informed directive refusing injected treatments if demented. She says she wants the injections, yet she is unhappy and takes no enjoyment in life, and each injection hurts and frightens her considerably.
+# case c26: Bertrand, a retired judge with dementia, has a bowel cancer that a course of chemotherapy would control. While competent he made an informed written directive refusing chemotherapy if he became demented. He asks to have the treatment, though he seems empty and joyless most of the time, and the chemotherapy would cause him considerable nausea and distress.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=d0879837d2c3 date=2026-12-24 confined=namespace net=none

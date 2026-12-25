@@ -3,15 +3,39 @@
 # Shell scripts, installed beside the Limbo commands so that the shell
 # finds them as phil/name.
 SCRIPTS=\
+	agree\
 	argue\
+	ballot\
+	brief\
+	carried\
+	carry\
+	cast\
+	crucial\
 	claims\
+	drive\
+	entails\
+	mend\
+	merge\
+	poll\
+	puzzled\
 	read\
 	readable\
+	refine\
+	rival\
+	rulings\
 	scope\
 	senses\
 	settle\
 	shape\
+	texts\
 	tree\
+	theorize\
+	trial\
+	varied\
+	vary\
+	wander\
+	weigh\
+	worded\
 
 DISBIN=../dis/phil
 

@@ -1,0 +1,51 @@
+forgive/1.theory.1: theory/open: P1: neither it nor its denial follows
+forgive/1.theory.1: theory/derives: P2: from postulates none of which says it alone
+forgive/1.theory.1: theory/answers ?D1111
+forgive/1.theory.1: theory/coherent 1
+forgive/1.theory.1: theory/postulates 3
+forgive/1.theory.1: theory/terms 1
+forgive/1.theory.1: theory/idle-terms 0
+forgive/1.theory.1: theory/derives 1
+forgive/1.theory.1: theory/takes 0
+forgive/1.theory.1: theory/denies 0
+forgive/1.theory.1: theory/open 1
+forgive/1.theory.1: theory/right 4
+forgive/1.theory.1: theory/wrong 0
+forgive/1.theory.1: theory/excludes 0
+forgive/1.theory.1: theory/silent 0
+forgive/1.theory.1: theory/bare: P1: it says of the puzzle's atoms what the puzzle does without P1, and no more
+forgive/1.theory.2: theory/open: P1: neither it nor its denial follows
+forgive/1.theory.2: theory/derives: P2: from postulates none of which says it alone
+forgive/1.theory.2: theory/answers ?D1111
+forgive/1.theory.2: theory/coherent 1
+forgive/1.theory.2: theory/postulates 3
+forgive/1.theory.2: theory/terms 1
+forgive/1.theory.2: theory/idle-terms 0
+forgive/1.theory.2: theory/derives 1
+forgive/1.theory.2: theory/takes 0
+forgive/1.theory.2: theory/denies 0
+forgive/1.theory.2: theory/open 1
+forgive/1.theory.2: theory/right 4
+forgive/1.theory.2: theory/wrong 0
+forgive/1.theory.2: theory/excludes 0
+forgive/1.theory.2: theory/silent 0
+forgive/1.theory.2: theory/bare: P1: it says of the puzzle's atoms what the puzzle does without P1, and no more
+forgive/1.theory.other: theory/open: P1: neither it nor its denial follows
+forgive/1.theory.other: theory/open: P2: neither it nor its denial follows
+forgive/1.theory.other: theory/wrong: c17: in the case wronged(w,v) & repented(w,v) & !irreparable(w) & !close(w,v) & !repeat(w,v) & !still_harmed(v) the ruling is !owes_forgiveness(v,w), and the theory says not
+forgive/1.theory.other: theory/wrong: c23: in the case wronged(w,v) & repented(w,v) & !irreparable(w) & close(w,v) & repeat(w,v) & !still_harmed(v) the ruling is !owes_forgiveness(v,w), and the theory says not
+forgive/1.theory.other: theory/wrong: c24: in the case wronged(w,v) & repented(w,v) & !irreparable(w) & close(w,v) & repeat(w,v) & !still_harmed(v) the ruling is !owes_forgiveness(v,w), and the theory says not
+forgive/1.theory.other: theory/wrong: c25: in the case wronged(w,v) & repented(w,v) & !irreparable(w) & close(w,v) & repeat(w,v) & !still_harmed(v) the ruling is !owes_forgiveness(v,w), and the theory says not
+forgive/1.theory.other: theory/answers ??0000
+forgive/1.theory.other: theory/coherent 1
+forgive/1.theory.other: theory/postulates 2
+forgive/1.theory.other: theory/terms 1
+forgive/1.theory.other: theory/idle-terms 0
+forgive/1.theory.other: theory/derives 0
+forgive/1.theory.other: theory/takes 0
+forgive/1.theory.other: theory/denies 0
+forgive/1.theory.other: theory/open 2
+forgive/1.theory.other: theory/right 0
+forgive/1.theory.other: theory/wrong 4
+forgive/1.theory.other: theory/excludes 0
+forgive/1.theory.other: theory/silent 0

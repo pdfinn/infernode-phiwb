@@ -1,0 +1,30 @@
+# reading 4 of republic-overreach.md by gpt-6.3-astra
+atom	just_pattern	the just does not desire more than his like but more than his unlike
+atom	unjust_pattern	the unjust desires more than both his like and his unlike
+atom	unjust_wise	the unjust is good and wise, and the just is neither
+atom	knower_pattern	the man who has knowledge would not wish to do more than another who has knowledge, but more than the ignorant
+atom	ignorant_pattern	the ignorant desires to have more than both the knowing and the ignorant
+atom	knowing_wise	the knowing is wise
+atom	wise_good	the wise is good
+atom	wise_pattern	the wise and good will not desire to gain more than his like, but more than his unlike
+atom	bad_pattern	the bad and ignorant will desire to gain more than both
+atom	just_like_wise	the just is like the wise and good
+atom	unjust_like_bad	the unjust is like the evil and ignorant
+A3	-	knower_pattern ∧ knowing_wise ∧ wise_good → wise_pattern
+A4	-	ignorant_pattern ∧ knowing_wise ∧ wise_good → bad_pattern
+P1	S1	just_pattern
+P2	S1	unjust_pattern
+P3	S3	unjust_wise	says thrasymachus
+P4	S26	knower_pattern
+P5	S29	ignorant_pattern
+P6	S31	knowing_wise	kind conceptual
+P7	S33	wise_good	kind conceptual
+C1	S35	wise_pattern	from P4 P6 P7 A3
+C2	S37	bad_pattern	from P5
+P8	S39	unjust_pattern	says thrasymachus
+P9	S42	just_pattern	says thrasymachus
+A1	-	just_pattern ∧ wise_pattern → just_like_wise
+A2	-	unjust_pattern ∧ bad_pattern → unjust_like_bad
+C	S44	just_like_wise ∧ unjust_like_bad	from P1 P2 C1 C2 A1 A2 A3 A4
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none
+# mended: C1 is drawn from A3 too, which this reading states and left out of its from

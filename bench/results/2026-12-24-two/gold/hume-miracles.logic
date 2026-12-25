@@ -1,0 +1,18 @@
+# reading 3 of hume-miracles.md by claude-opus-5-5
+logic	classical
+atom	miracle(x)	x is a miracle
+atom	violates_laws(x)	x is a violation of the laws of nature
+atom	uniform_against(x)	there is a firm, uniform experience against x
+atom	observed(x)	x has been observed to happen in the common course of nature
+atom	proof_against(x)	there is a direct and full proof, from the nature of the fact, against x
+atom	superior_opposite(x)	there is an opposite proof for x which is superior
+atom	credible(x)	x is rendered credible
+P1	S1	∀x (miracle(x) → violates_laws(x))	kind conceptual
+P2	S1	∀x (violates_laws(x) → uniform_against(x))	kind empirical
+P3	S3	∀x (observed(x) → ¬miracle(x))	kind conceptual
+A1	-	∀x (¬observed(x) → uniform_against(x))
+C1	S6	∀x (miracle(x) → uniform_against(x))	from P1 P2 P3
+P4	S7	∀x (uniform_against(x) → proof_against(x))
+P5	S7	∀x (proof_against(x) → (credible(x) → superior_opposite(x)))
+C	S7	∀x (miracle(x) → proof_against(x) ∧ (credible(x) → superior_opposite(x)))	from C1 P4 P5
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

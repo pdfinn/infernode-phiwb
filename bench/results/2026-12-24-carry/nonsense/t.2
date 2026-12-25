@@ -1,0 +1,41 @@
+atom	burnt	the thing has been in a fire
+atom	made	the thing was made by hand
+atom	won	the thing was won in a game
+atom	crossed	the thing has crossed water
+atom	night	the thing was finished at night
+atom	honoured	the Oskelu honour the thing
+atom	worn	the thing has been worn at a burial
+atom	burnt_2	the thing has been in a fire
+atom	won_2	the thing was won in a game
+atom	night_2	the thing was finished at night
+atom	promised	the thing was promised twice
+atom	honoured_2	the Oskelu honour the thing
+atom	burnt_3	the thing has been in a fire
+atom	borrowed	the thing was borrowed
+atom	night_3	the thing was finished at night
+atom	won_3	the thing was won in a game
+atom	promised_3	the thing was promised twice
+atom	honoured_3	the Oskelu honour the thing
+# name: standing, bar and override
+atom	ground(x)	in the rule-set x, the thing has some standing that could earn it honour
+atom	bar(x)	in the rule-set x, the thing carries a mark that disqualifies it
+atom	override(x)	in the rule-set x, the thing has a mark strong enough to cancel a disqualifying mark
+atom	grants(x)	the rule-set x yields honour for the thing
+P1	-	all x: (grants(x) <-> (ground(x) & (!bar(x) | override(x))))
+P2	-	(ground(q1) <-> (burnt | won)) & (bar(q1) <-> (made | night)) & (override(q1) <-> (burnt & won))
+P3	-	honoured <-> grants(q1)
+P4	-	(ground(q2) <-> (won_2 | night_2)) & (bar(q2) <-> burnt_2) & (override(q2) <-> (worn & night_2))
+P5	-	honoured_2 <-> grants(q2)
+P6	-	(ground(q3) <-> (!burnt_3 | borrowed)) & (bar(q3) <-> won_3) & (override(q3) <-> !burnt_3)
+P7	-	honoured_3 <-> grants(q3)
+# why P1: in every question the Oskelu honour a thing that has standing, unless a disqualifying mark is present and nothing cancels it.
+# why P2: in Question 1, fire or a win gives standing; handwork or night-finishing disqualifies; a burnt thing that was won cancels the disqualification.
+# why P3: in Question 1, the Oskelu honour the thing exactly when the rule-set grants honour.
+# why P4: in Question 2, a win or night-finishing gives standing; fire disqualifies; night-finishing on a thing worn at a burial cancels the disqualification.
+# why P5: in Question 2, the Oskelu honour the thing exactly when the rule-set grants honour.
+# why P6: in Question 3, the unburnt or a borrowed thing has standing; a win disqualifies; being unburnt cancels the disqualification.
+# why P7: in Question 3, the Oskelu honour the thing exactly when the rule-set grants honour.
+# gives up: In Question 1 the theory keeps P1 and P3 and gives up P2. Fire gives standing, so a burnt thing is honoured unless it is barred and nothing overrides the bar. The claim that an honoured thing was never burnt seemed true because unburnt things that were won and are unbarred are honoured as well.
+# gives up: In Question 2 it gives up P4. Being worn at a burial grants no standing at all. It only cancels the bar of fire when the thing was finished at night. P4 seemed true because the honoured worn things all had standing from some other source.
+# gives up: In Question 3 it gives up P7. A burnt thing is honoured only when it was borrowed and not won. P7 seemed true because burnt and borrowed things that were not won are honoured.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=7b73474f75ce date=2026-12-24 confined=namespace net=none

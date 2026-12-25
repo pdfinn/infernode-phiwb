@@ -1,0 +1,38 @@
+# 3 readings by claude-opus-5-5, compared
+euthydemus-perish.md:11: argue/readings: S6 is read 2 ways: euthydemus-perish.logic.r2 and euthydemus-perish.logic.r2.3 have nothing from it; euthydemus-perish.logic.r2.2 has "wish_not_be_ignorant_pred"; they differ when nothing is true, which the first allows
+euthydemus-perish.md:11: argue/answered: S6: answered no, which keeps euthydemus-perish.logic.r2.2, to: Suppose "you wish him no longer to be ignorant (to cease being what he is, predicative sense)" is false. Is S6, "That we do.", true then?
+euthydemus-perish.logic.r2: argue/readings: what the text leaves unstated is read 2 ways: euthydemus-perish.logic.r2 and euthydemus-perish.logic.r2.2 have nothing from it; euthydemus-perish.logic.r2.3 has "wish_wise ∧ ¬is_wise → wish_not_be_ignorant_pred" and "wish_not_be_ignorant_pred → wish_not_be_what_is"; they differ when only "you wish Cleinias to become wise", "Cleinias is wise as yet" and "you wish him no longer to be ignorant (to cease being what he is, predicative sense)" are true, which the first allows
+euthydemus-perish.logic.r2: argue/readings: U1: euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.3 take for granted "if (you wish Cleinias to become wise and it is not so that Cleinias is wise as yet), then you wish him no longer to be ignorant (to cease being what he is, predicative sense)"; euthydemus-perish.logic.r2 does not
+euthydemus-perish.logic.r2: argue/answered: U1: answered yes, which keeps euthydemus-perish.logic.r2.2 and euthydemus-perish.logic.r2.3, to: Does the text's argument take this for granted, whether or not it says so: "if (you wish Cleinias to become wise and it is not so that Cleinias is wise as yet), then you wish him no longer to be ignorant (to cease being what he is, predicative sense)"? Answer yes if the author would accept it as part of the argument.
+euthydemus-perish.logic.r2: argue/readings: U2: euthydemus-perish.logic.r2.3 takes for granted "if you wish him no longer to be ignorant (to cease being what he is, predicative sense), then you wish him no longer to be what he is"; euthydemus-perish.logic.r2 and euthydemus-perish.logic.r2.2 do not
+euthydemus-perish.logic.r2: argue/answered: U2: answered yes, which keeps euthydemus-perish.logic.r2.3, to: Does the text's argument take this for granted, whether or not it says so: "if you wish him no longer to be ignorant (to cease being what he is, predicative sense), then you wish him no longer to be what he is"? Answer yes if the author would accept it as part of the argument.
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r2 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r2 P2 (S4): the sentence has no word of "Cleinias is wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r2.2 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r2.2 P2 (S4): the sentence has no word of "Cleinias is wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r2.2 P3 (S6): the sentence has no word of "you wish him no longer to be ignorant (to cease being what he is, predicative sense)": is it the sentence P3 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r2.3 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r2.3 P2 (S4): the sentence has no word of "Cleinias is wise as yet": is it the sentence P2 came from?
+euthydemus-perish.logic.r2: argue/verdicts: valid as euthydemus-perish.logic.r2.3 reads it, not as the others do: which reading is right decides the verdict
+euthydemus-perish.logic.r2: argue/readings-agree 5
+euthydemus-perish.logic.r2: argue/readings-differ 2
+euthydemus-perish.logic.r2: argue/verdicts-agree 0
+euthydemus-perish.logic.r2: argue/answers-split: no reading agrees with all 3 answers (euthydemus-perish.logic.r2 0, euthydemus-perish.logic.r2.2 2, euthydemus-perish.logic.r2.3 2 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+euthydemus-perish.logic.r2: argue/mismatches 2
+euthydemus-perish.logic.r2.2: argue/mismatches 3
+euthydemus-perish.logic.r2.3: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: euthydemus-perish.logic.r2.3
+# argument written to euthydemus-perish.logic.r2 by claude-opus-5-5 (a language model, not a rule)
+euthydemus-perish.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: P2 (S4): the sentence has no word of "Cleinias is wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:11: argue/unfaithful: C1 (S6): the sentence has no word of "you wish him no longer to be ignorant (to cease being what he is, predicative sense)": is it the sentence C1 came from?
+euthydemus-perish.md:11: argue/invalid: C1 (S6): does not follow: when "you wish Cleinias to become wise" is true, "you wish him no longer to be ignorant (to cease being what he is, predicative sense)" is false, and nothing else is true, every premise holds and the conclusion fails
+euthydemus-perish.md:11: argue/countermodel: C1 (S6): is_wise = F, wish_not_be_ignorant_pred = F, wish_wise = T
+euthydemus-perish.md:11: argue/missing: C1 (S6): it would follow given "wish_wise → wish_not_be_ignorant_pred", or "¬is_wise → wish_not_be_ignorant_pred"
+euthydemus-perish.md:11: argue/missing: C1 (S6): C1 would follow if it were drawn from A1 too: add it to its from
+euthydemus-perish.md:3: argue/unlinked: P1 (S2): P1 is the only statement about "you wish Cleinias to become wise": as written it cannot bear on the conclusion; was the same thing named two ways?
+euthydemus-perish.md:7: argue/unlinked: P2 (S4): P2 is the only statement about "Cleinias is wise as yet": as written it cannot bear on the conclusion; was the same thing named two ways?
+euthydemus-perish.md:13: argue/assumed: C2 (S7): follows only by A2, which the text never states: state it, or argue for it
+euthydemus-perish.md:17: argue/own-sentence: C3 (S9): needs P3, read from the conclusion's own sentence: check that S9 gives it as its reason and does not conclude it
+euthydemus-perish.md:17: argue/own-sentence: C (S10): needs P4, read from the conclusion's own sentence: check that S10 gives it as its reason and does not conclude it
+euthydemus-perish.logic.r2: argue/valid 0

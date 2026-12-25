@@ -1,0 +1,13 @@
+# reading 3 of hume-necessary-being.md by claude-opus-5-5
+atom	demonstrable(x)	the existence of being x is demonstrable
+atom	contra(x)	the non-existence of being x (the contrary of its existence) implies a contradiction
+atom	conc_nonex(x)	the non-existence of x is distinctly conceivable
+atom	conc_ex(x)	we conceive x as existent
+P1	S1	∀x (¬contra(x) → ¬demonstrable(x))	kind conceptual
+P2	S2	∀x (conc_nonex(x) → ¬contra(x))	kind conceptual
+P3	S3	∀x (conc_ex(x) → conc_nonex(x))
+# S3 says whatever we conceive as existent; the step to S4 needs every being to be so conceivable, which the text relies on but does not state.
+A1	-	∀x conc_ex(x)
+C1	S4	∀x ¬contra(x)	from P2 P3 A1
+C	S5	∀x ¬demonstrable(x)	from P1 C1
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,13 @@
+atom	source_reliable	the source the person's belief comes from is in fact reliably more accurate on this kind of question than the person's own unaided judgement
+atom	source_right	what the source says on this occasion is true
+atom	evidence_against	the person's only evidence about the source's accuracy says it is no better than guessing, and she has nothing that outweighs that evidence
+atom	own_agrees	the person's own unaided judgement, formed independently of the source, points to the same answer the source gives
+atom	knows	the person's belief, formed by following the source, is knowledge
+# name: undefeated reliable testimony
+atom	entitled	the person has no undefeated evidence that the source is no better than guessing, so she may rely on it by her own lights
+P1	-	entitled <-> !evidence_against
+P2	-	knows <-> (source_reliable & source_right & entitled)
+# why P1: Being entitled to trust a source is a matter of the person's own evidence about it, and evidence she cannot outweigh that the source is mere guessing removes that entitlement.
+# why P2: Knowledge from a source needs three things together: the source must be reliable, it must be right this time, and the person must be entitled to rely on it. Her own agreeing or disagreeing judgement adds nothing and takes nothing away.
+# gives up: P4 is narrowed. It holds only when the person is entitled to trust the source. It seemed true because in ordinary cases a reliable source that is right this time comes with no evidence against it, as with the radiographer in c5, so reliability and truth looked sufficient. The narrowing also explains why c1 is not knowledge: her own judgement happens to agree, but the belief was formed by following a source she had undefeated reason to distrust.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/theorize prompthash=037e9b7844fd date=2026-12-24 confined=namespace net=none

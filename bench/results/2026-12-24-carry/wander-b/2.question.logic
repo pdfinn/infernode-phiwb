@@ -1,0 +1,36 @@
+# question: Can an act wrong a person who did not exist, and so held no claim against its agent, at the time the act was done?
+# who d: the act
+# who c: the person
+atom	wrongs(x,y)	x wrongs y
+atom	claim(x,y)	at the time x is done, y holds a claim against its agent that x not be done
+atom	exists(x,y)	y exists at the time x is done
+atom	sickens(x,y)	x causes y to suffer a serious illness
+atom	foreseen(x,y)	when x is done, its agent knows that it will very probably cause serious harm to someone in the position y comes to be in
+atom	depends(x,y)	y would never have existed if x had not been done
+# given:
+# ask: sickens(d,c)
+# ask: exists(d,c)
+# ask: claim(d,c)
+# ask: foreseen(d,c)
+# ask: depends(d,c)
+# judged: wrongs(d,c)
+P1	-	all x: all y: ((sickens(x,y) & foreseen(x,y)) -> wrongs(x,y))
+P2	-	all x: all y: (wrongs(x,y) -> claim(x,y))
+P3	-	all x: all y: (claim(x,y) -> exists(x,y))
+# case c1: A mining firm seals arsenic tailings in a pit, knowing the liner will fail in about eighty years. A girl conceived seventy years later drinks well water from the area and develops a serious kidney disease from it. She had not been born or conceived when the pit was sealed, held no claim against the firm then, and would have been born whether or not the pit was dug.
+# case c2: A dairy owner knowingly sells contaminated milk to a regular customer, a grown man with whom he has a written supply contract promising safe milk. The man falls seriously ill from it. He was alive and bound to the dairy by the contract at the time of the sale, and his existence has nothing to do with the sale.
+# case c3: A fertility clinic uses a donor sample it knows carries a high risk of a severe inherited illness, without telling the couple. The child conceived from it develops the illness; no other child from that couple would have been this child. At the time the sample was chosen the child did not exist and held no claim against the clinic.
+# case c4: A contractor builds a school roof cheaply, knowing it will very probably collapse within thirty years. It collapses on a pupil born twenty years later, causing a broken spine but no illness. The pupil did not exist when the roof was built, held no claim against the contractor then, and would have been born regardless.
+# case c5: A farmer sprays a field with a pesticide that, by the science then available, was believed harmless, and he had no reason to suspect otherwise. Forty years later a boy living on the land, born long after the spraying and whose birth had nothing to do with it, develops a serious blood disorder caused by residue. He held no claim against the farmer at the time.
+# case c6: A city council, choosing between two water-supply plans, picks the cheaper one, knowing it will very probably sicken some residents decades on. The choice shifts which families move to the city, so a woman born forty years later exists only because of it; she then falls seriously ill from the water. When the plan was chosen she did not exist and held no claim against the council.
+# case c7: A grandfather sets up a legal trust giving any future great-grandchild an enforceable entitlement that the family land never be sold to polluters; his son later sells it to a chemical plant, knowing contamination would very probably follow. A great-grandchild born thirty years after the sale, whose birth had nothing to do with it, is made seriously ill by the plant's runoff. At the time of the sale the great-grandchild did not exist, but the trust document named such a person as holding the entitlement.
+# case c8: A software company knowingly ships a medical-device update with a flaw that will very probably cause harmful dosing errors. A woman already using the device, who has a service agreement entitling her to safe updates, suffers no illness because her doctor catches the error in time. She existed then and her existence does not depend on the update.
+# case c9: A shipping line dumps old batteries at sea, knowing they will very probably poison fish eaten by coastal people generations later. No one has yet fallen ill, and the people who will eat that fish are not yet born and hold no claim against the line. Their births would happen whether or not the dumping occurred.
+# case c10: A couple decides to conceive now rather than wait for a treatment that would prevent a known high risk of serious illness in their child. The child born is seriously ill as a result, and a child conceived later would have been a different person. At the time of the decision the child did not exist and held no claim against the parents.
+# case c11: A landlord, with no knowledge or reason to know of it, lets an old house whose walls contain mould that seriously sickens the tenant's infant, who was already born when the lease was signed. The infant held no contract or other claim against the landlord, and the infant's existence has nothing to do with the letting.
+# case c12: A nuclear plant stores spent fuel in casks it knows will very probably leak in two centuries. A man born two hundred years later is seriously sickened by the leak. Because the plant's construction drew workers who settled and married there, he would never have existed without the plant's operation, of which the storage was part; he held no claim against the operators at the time.
+# case c13: A factory owner knowingly vents a solvent that sickens a neighbour's teenage daughter, alive at the time. The neighbour had signed a settlement waiving, on behalf of her family, any claim against the factory, so the daughter held no claim against the owner. Her existence does not depend on the venting.
+# case c14: A painter unknowingly uses a lead-based paint on a mural in a nursery; it was sold as lead-free. A child born ten years later is seriously sickened by flakes. The child did not exist when the mural was painted, held no claim against the painter, and would have been born regardless.
+# case c15: An engineer deliberately builds a bridge to standards he knows will very probably fail in fifty years. It fails, and a woman born before the building but too young to hold any contract or complaint is crushed and injured but not made ill. She existed at the time, held no claim recognized against him, and her existence has nothing to do with the bridge.
+# case c16: A genetic research team edits a line of embryos, knowing the edit will very probably cause serious illness in descendants three generations on. A great-grandchild of one embryo falls seriously ill from it and would never have existed without the editing. At the time of the editing this person did not exist and held no claim against the team.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=772954330cd7 date=2026-12-24 confined=namespace net=none

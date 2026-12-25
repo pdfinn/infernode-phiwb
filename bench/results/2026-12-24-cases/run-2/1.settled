@@ -1,0 +1,16 @@
+a/1.verdicts: rulings/disputed: c2: binds: yes by haiku; no by sonnet, claude-opus-5-5
+a/1.verdicts: rulings/disputed: c4: binds: yes by sonnet, haiku; no by claude-opus-5-5
+a/1.verdicts: rulings/disputed: c8: binds: yes by sonnet, haiku; no by claude-opus-5-5
+a/1.verdicts: rulings/unclear: c10: pref_gone: no more than half say it is so, or that it is not
+a/1.verdicts: rulings/disputed: c12: binds: yes by sonnet, claude-opus-5-5; no by haiku
+a/1.verdicts: rulings/disputed: c14: binds: yes by haiku, claude-opus-5-5; no by sonnet
+a/1.verdicts: rulings/disputed: c15: binds: yes by haiku, claude-opus-5-5; no by sonnet
+a/1.verdicts: rulings/cases 16
+a/1.verdicts: rulings/rulings 9
+a/1.verdicts: rulings/person 0
+a/1.verdicts: rulings/disputed 6
+a/1.verdicts: rulings/unclear 1
+a/1.verdicts: rulings/torn 0
+a/1.verdicts: rulings/combinations 8
+a/1.verdicts: rulings/yes 7
+a/1.verdicts: rulings/no 2

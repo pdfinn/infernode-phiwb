@@ -1,0 +1,22 @@
+atom	says(x,p)	act x is an utterance whose literal content is the proposition p
+atom	addressed(x,y)	act x is directed at person y, who is meant to take it in
+atom	disbelieved(x,p)	the one who performs act x believes, at the time of acting, that p is false
+atom	pretend(x)	act x is done as part of a play, joke or story that its hearers are meant to recognize as such
+atom	induces(x,p)	act x causes someone it is addressed to to come to believe p
+atom	true(p)	proposition p is true
+atom	asserts(x,p)	act x puts forward p in earnest as being so
+atom	lies(x,y)	act x is a lie to person y
+atom	misleads(x,y)	act x leads person y into a false belief
+D1	-	all x: all p: (asserts(x,p) <-> (says(x,p) & !pretend(x)))
+D2	-	all x: all y: (lies(x,y) <-> (addressed(x,y) & some p: (asserts(x,p) & disbelieved(x,p))))
+D3	-	all x: all y: (misleads(x,y) <-> (addressed(x,y) & some p: (induces(x,p) & !true(p))))
+P1	-	all x: all p: ((says(x,p) & induces(x,p)) -> !pretend(x))
+# why P1: a pretense that is recognized as one cannot make its hearer believe its literal content, so when the hearer does believe it, the act was not a pretense; someone who thinks a convincing performance in a play makes the audience believe its lines would deny it.
+P2	-	some x: some y: some p: (addressed(x,y) & says(x,p) & disbelieved(x,p) & true(p) & induces(x,p) & all q: (induces(x,q) -> true(q)))
+# why P2: speakers are sometimes wrong about the very thing they lie about, so a hearer who believes them ends up believing only truths; those who hold that a lie must convey a falsehood would deny it.
+P3	-	some x: some y: (misleads(x,y) & all p: (says(x,p) -> !disbelieved(x,p)))
+# why P3: a sincere speaker who is mistaken, or whose true words carry a false implication, can lead a hearer into a false belief; those who count every misleading act as a lie would deny it.
+# T1: from P1 and D1, any act that makes its hearer believe its own literal content asserts that content; adding D2, a speaker who disbelieves what he says and is believed lies to the hearer it is addressed to, whatever he intended.
+# T2: from P2, D1 (via P1) and D2, some lie misleads no one: some x some y (lies(x,y) & !misleads(x,y)).
+# T3: from P3, D1 and D2, some act misleads its hearer without being a lie, so lies and misleads do not coincide in either direction.
+# title: Lying as earnest assertion against one's own belief

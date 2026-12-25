@@ -1,0 +1,12 @@
+# the argument of aquinas-evil-objection.md as claude-opus-5-5 read it: check that it says what the text says
+atom	god_exists	God exists
+atom	god_infinite_good	God is infinite goodness
+atom	evil_exists	there is evil in the world (evil is discoverable)
+P1	S1	god_infinite_good → ¬evil_exists
+P2	S2	god_exists → god_infinite_good	kind conceptual
+P3	S3	god_exists → ¬evil_exists
+P4	S3	evil_exists	kind empirical
+C	S4	¬god_exists
+# S1's general principle (an infinite contrary destroys the other) is rendered as its instance for goodness and evil.
+# S3's conditional is drawn by the text from S1 and S2 ("therefore"); also given as a premise as stated.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

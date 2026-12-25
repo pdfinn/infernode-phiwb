@@ -1,0 +1,32 @@
+data/quote/essay.md:1: quote/found: "the unexamined life is not worth living": data/quote/edition.txt:8
+data/quote/essay.md:2: quote/found: "there is great reason to hope that ...": data/quote/edition.txt:1
+data/quote/essay.md:4: quote/differs: "the unexamined life is worth living": data/quote/edition.txt:8: leaves out "not"
+data/quote/essay.md:7: quote/differs: "Let us reflect in another way and ...": data/quote/edition.txt:1: has "good" for "great"
+data/quote/essay.md:10: quote/found: "every art and every inquiry ...": data/quote/edition.txt:11
+data/quote/essay.md:11: quote/found: "[r]ightly been declared to be that at ...": data/quote/edition.txt:12
+data/quote/essay.md:12: quote/found: "thought[2] to aim [as they say] at some good ...": data/quote/edition.txt:12
+data/quote/essay.md:15: quote/out-of-order: "for this reason the good has rightly ...": data/quote/edition.txt:12: "every art and every inquiry" (line 11) comes before what is quoted before it (line 12)
+data/quote/essay.md:16: quote/not-found: "I do not know that I know ...": nothing near it in data/quote/edition.txt
+data/quote/essay.md:17: quote/differs: "every inquiry and similarly every action and ...": data/quote/edition.txt:11: adds "every"; has "seek" for "aim at"
+-:1: quote/differs: "the unexamined life is worth living": data/quote/edition.txt:8: leaves out "not"
+status |findings
+-:1: quote/found: "the unexamined life is not worth living": data/quote/edition.txt:8
+status 
+data/quote/cited.md:1: quote/found: "the unexamined life is not worth living": Apology 38a: tlg0059.tlg002/eng 38a
+data/quote/cited.md:2: quote/found: "the difficulty my friends is not to ...": Apology 39a: tlg0059.tlg002/eng 39a
+data/quote/cited.md:4: quote/misplaced: "I am old and move slowly and ...": Apology 38a: tlg0059.tlg002/eng has it at 39b
+data/quote/cited.md:5: quote/differs: "the unexamined life is worth living": Apology 38a: tlg0059.tlg002/eng 38a: leaves out "not"
+data/quote/cited.md:8: quote/found: "the unexamined life is not worth living": Ap. 38b: tlg0059.tlg002/eng 38a
+data/quote/cited.md:8: quote/found: "Yet I say what is true although ...": Ap. 38b: tlg0059.tlg002/eng 38b
+data/quote/cited.md:11: quote/found: "ὁ δε ανεξεταστος βιος ου βιωτος": Ap. 38a-38b: tlg0059.tlg002/grc 38a
+data/quote/cited.md:13: quote/found: "The difficulty my friends is not to ...": Apology 39a: tlg0059.tlg002/eng 39a
+data/quote/cited.md:18: quote/found: "And if I say again that daily ...": Apology 38a: tlg0059.tlg002/eng 38a
+data/quote/cited.md:21: quote/not-found: "Life without this sort of examination is ...": Apology 38a: nothing near it in tlg0059.tlg002/eng, tlg0059.tlg002/grc
+data/quote/cited.md:23: quote/no-edition: "Picture men dwelling in a sort of ...": Republic 514a: no edition of it in data/quote/editions
+data/quote/cited.md:25: quote/uncited: "Every art and every inquiry aims at ...": no citation near it
+-:1: quote/misplaced: "the unexamined life is not worth living": Apology 39a: tlg0059.tlg002/eng has it at 38a
+status |findings
+-:1: quote/uncited: "every art and every inquiry": no citation near it
+status 
+-:1: quote/found: "every art and every inquiry": data/quote/edition.txt:11
+status 

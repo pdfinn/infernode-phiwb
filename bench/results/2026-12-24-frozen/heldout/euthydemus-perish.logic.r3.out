@@ -1,0 +1,46 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+euthydemus-perish.logic.r3: agree/within pairs=2 agree=6 differ=6
+euthydemus-perish.logic.r3: agree/across pairs=4 agree=10 differ=18
+euthydemus-perish.md:7: argue/readings: S4 is read 2 ways: euthydemus-perish.logic.r3 and euthydemus-perish.logic.r3.3 have "¬is_wise"; euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.4 have nothing from it; they differ when only "Cleinias is wise as yet" is true, which the second allows
+euthydemus-perish.md:7: argue/answered: S4: answered yes, which keeps euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.4, to: Suppose "Cleinias is wise as yet" is true. Is S4, "At least his modesty will not allow him to say that he is.", true then?
+euthydemus-perish.md:11: argue/readings: S6 is read 2 ways: euthydemus-perish.logic.r3 and euthydemus-perish.logic.r3.3 have nothing from it; euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.4 have "wish_wise"; they differ when nothing is true, which the first allows
+euthydemus-perish.md:11: argue/answered: S6: answered no, which keeps euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.4, to: Suppose "you wish Cleinias to become wise" is false. Is S6, "That we do.", true then?
+euthydemus-perish.md:17: argue/readings: S9 is read 2 ways: euthydemus-perish.logic.r3 and euthydemus-perish.logic.r3.4 have "wish_not_exist → wish_perish"; euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.3 have "wish_not_be_what_is → wish_perish"; they differ when only "you wish him no longer to be what he is" is true, which the first allows
+euthydemus-perish.md:17: argue/answered: S9: answered no, which keeps euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.3, to: Suppose "you wish him no longer to be what he is" is true and "you wish him to perish" and "you wish him no longer to be (to exist)" are false. Is S9, "Taking advantage of my consternation he added: You wish him no longer to be what he is, which can only mean that you wish him to perish.", true then?
+euthydemus-perish.md:17: argue/readings: S10 is read 4 ways: euthydemus-perish.logic.r3 has "wish_perish → ¬good_lovers"; euthydemus-perish.logic.r3.2 has nothing from it; they differ when only "you wish him to perish" and "you are good lovers and friends of him" are true, which the second allows; euthydemus-perish.logic.r3.3 has "wish_not_exist → ¬good_lovers"; euthydemus-perish.logic.r3.4 has "wish_not_exist ∨ wish_perish → ¬good_lovers"
+euthydemus-perish.md:17: argue/answered: S10: answered no, which keeps euthydemus-perish.logic.r3 and euthydemus-perish.logic.r3.4, to: Suppose "you wish him to perish" and "you are good lovers and friends of him" are true and "you wish him no longer to be (to exist)" is false. Is S10, "Pretty lovers and friends they must be who want their favourite not to be, or to perish!", true then?
+euthydemus-perish.logic.r3: argue/readings: what the text leaves unstated is read 4 ways: euthydemus-perish.logic.r3 has "wish_wise ∧ ¬is_wise → wish_not_be_what_is"; euthydemus-perish.logic.r3.2 has "¬is_wise" and "wish_not_exist ∨ wish_perish → ¬good_lovers"; they differ when only "you wish Cleinias to become wise" and "Cleinias is wise as yet" are true, which the first allows; euthydemus-perish.logic.r3.3 has "wish_perish → wish_not_exist"; euthydemus-perish.logic.r3.4 has "¬is_wise"
+euthydemus-perish.logic.r3: argue/readings: U1: euthydemus-perish.logic.r3 takes for granted "if (you wish Cleinias to become wise and it is not so that Cleinias is wise as yet), then you wish him no longer to be what he is"; euthydemus-perish.logic.r3.2, euthydemus-perish.logic.r3.3 and euthydemus-perish.logic.r3.4 do not
+euthydemus-perish.logic.r3: argue/answered: U1: answered yes, which keeps euthydemus-perish.logic.r3, to: Does the text's argument take this for granted, whether or not it says so: "if (you wish Cleinias to become wise and it is not so that Cleinias is wise as yet), then you wish him no longer to be what he is"? Answer yes if the author would accept it as part of the argument.
+euthydemus-perish.logic.r3: argue/readings: U2: euthydemus-perish.logic.r3.3 takes for granted "if you wish him to perish, then you wish him no longer to be (to exist)"; euthydemus-perish.logic.r3, euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.4 do not
+euthydemus-perish.logic.r3: argue/answered: U2: answered no, which keeps euthydemus-perish.logic.r3, euthydemus-perish.logic.r3.2 and euthydemus-perish.logic.r3.4, to: Does the text's argument take this for granted, whether or not it says so: "if you wish him to perish, then you wish him no longer to be (to exist)"? Answer yes if the author would accept it as part of the argument.
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r3 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r3 P2 (S4): the sentence has no word of "Cleinias is wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r3.2 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r3.2 P2 (S6): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P2 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r3.3 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:7: argue/unfaithful: euthydemus-perish.logic.r3.3 P2 (S4): the sentence has no word of "Cleinias is wise as yet": is it the sentence P2 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r3.3 P4 (S10): the sentence has no word of "you wish him no longer to be (to exist)": is it the sentence P4 came from?
+euthydemus-perish.md:3: argue/unfaithful: euthydemus-perish.logic.r3.4 P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:11: argue/unfaithful: euthydemus-perish.logic.r3.4 P2 (S6): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P2 came from?
+euthydemus-perish.md:17: argue/unfaithful: euthydemus-perish.logic.r3.4 P4 (S10): the sentence has no word of "you wish him no longer to be (to exist)": is it the sentence P4 came from?
+euthydemus-perish.logic.r3: argue/readings-agree 2
+euthydemus-perish.logic.r3: argue/readings-differ 5
+euthydemus-perish.logic.r3: argue/verdicts-agree 1
+euthydemus-perish.logic.r3: argue/answers-split: no reading agrees with all 6 answers (euthydemus-perish.logic.r3 3, euthydemus-perish.logic.r3.2 4, euthydemus-perish.logic.r3.3 1, euthydemus-perish.logic.r3.4 4 of them): each is right somewhere, and the reading the answers want takes statements from more than one
+euthydemus-perish.logic.r3: argue/mismatches 2
+euthydemus-perish.logic.r3.2: argue/mismatches 2
+euthydemus-perish.logic.r3.3: argue/mismatches 3
+euthydemus-perish.logic.r3.4: argue/mismatches 3
+# kept the reading that best fits the words and the other readings: euthydemus-perish.logic.r3.2
+# added to euthydemus-perish.logic.r3, as the answers say the text takes it for granted: wish_wise ∧ ¬is_wise → wish_not_be_what_is
+# mended: C1 is drawn from A3 too, which this reading states and left out of its from
+# argument written to euthydemus-perish.logic.r3
+euthydemus-perish.md:3: argue/unfaithful: P1 (S2): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P1 came from?
+euthydemus-perish.md:11: argue/unfaithful: P2 (S6): the sentence has no word of "you wish Cleinias to become wise": is it the sentence P2 came from?
+euthydemus-perish.md:3: argue/unused: P1 (S2): P1 is not needed: the conclusion follows from A1, P2 and A3 without it
+euthydemus-perish.md:13: argue/assumed: C1 (S7): follows only by A1 and A3, which the text never states: state it, or argue for it
+euthydemus-perish.md:17: argue/own-sentence: C2 (S9): needs P3, read from the conclusion's own sentence: check that S9 gives it as its reason and does not conclude it
+euthydemus-perish.logic.r3:8: argue/unused: A3: A3 is not needed: the conclusion follows from C2 and A2 without it
+euthydemus-perish.md:17: argue/assumed: C (S10): follows only by A2, which the text never states: state it, or argue for it
+euthydemus-perish.logic.r3: argue/valid 1

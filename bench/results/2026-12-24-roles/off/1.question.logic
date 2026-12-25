@@ -1,0 +1,41 @@
+# question: When someone promises one person to do something for the good of another, and the one promised lets the promiser off, does the promiser wrong the one the promise was for by then not doing it?
+# who a: the one who made the promise
+# who b: the one the promise was made to
+# who c: the one the promised act was for
+atom	promised_to(x,y)	x made a promise to y
+atom	promised_for(x,y)	what x promised to do was to be done for the good of y
+atom	released(x,y)	y has told x that x is let off the promise
+atom	fails(x)	x does not do what was promised, at the time it was promised for
+atom	helpless(x)	x cannot look after x's own safety or needs in the matter and depends on the promised act
+atom	can_waive(x)	x is able to understand what giving up a claim to the promised act would mean and to give it up
+atom	waived(x,y)	y has told x that x need not do the promised act for y
+atom	wrongs(x,y)	x wrongs y by how x acts in the matter of the promise
+# given: promised_to(a,b)
+# given: promised_for(a,c)
+# ask: released(a,b)
+# ask: fails(a)
+# ask: helpless(c)
+# ask: can_waive(c)
+# ask: waived(a,c)
+# judged: wrongs(a,c)
+P1	-	all x: all y: all z: ((promised_to(x,y) & released(x,y) & promised_for(x,z)) -> !wrongs(x,z))
+P2	-	all x: all z: ((promised_for(x,z) & fails(x) & helpless(z)) -> wrongs(x,z))
+P3	-	all x: all z: (wrongs(x,z) -> !waived(x,z))
+P4	-	all x: all z: (!can_waive(z) -> !waived(x,z))
+# case c1: Tomas promised his sister Ilse that he would feed her bedridden, mute father-in-law, Mr Brandt, at noon while she was at work. Ilse rang at eleven and told Tomas he was let off. Tomas did not go, and Mr Brandt, who could not feed himself and cannot understand or speak about such arrangements, went without food until evening; he never said anything to Tomas about it.
+# case c2: A neighbour, Rosa, promised the parents of a ten-month-old that she would watch the baby for the afternoon. The parents did not let her off. Rosa left the baby alone in its cot for three hours; the baby can understand nothing of promises and of course said nothing to her.
+# case c3: Dev promised a charity organiser, Mei, that he would drive an elderly but fully lucid man, Mr Okafor, to a routine eye check. Mei did not let Dev off, but Mr Okafor phoned Dev himself and said he need not come, as he would take the bus. Dev did not drive him; Mr Okafor could manage perfectly well on his own.
+# case c4: A lawyer, Hana, promised a dying client that she would file papers to protect his adult son's inheritance. The client, before he died, told Hana she was let off. The son, a capable adult who could have filed them himself had he known, never spoke to Hana about it, and Hana did not file them.
+# case c5: Piet promised a ward nurse that he would sit with a confused, frail patient through the night so she would not wander onto the stairwell. The nurse let him off at midnight. The patient, who cannot grasp what she would be giving up, kept murmuring to Piet that he could go, and he left; she could not keep herself safe.
+# case c6: A teenager, Jun, promised his aunt he would walk her dog every day while she travelled. The aunt did not let him off. Jun walked the dog every day as promised; the dog depended on him, cannot understand anything of the kind, and of course gave nothing up.
+# case c7: Clara promised her friend Odile that she would help Odile's capable grown brother move flats on Saturday. Odile let Clara off on Friday, and the brother also told Clara she needn't come. Clara stayed home; the brother could easily move without her.
+# case c8: A babysitter, Kofi, promised a mother he would mind her four-year-old until nine. The mother let him off early by text. Kofi nonetheless stayed until nine and looked after the child, who depended on him, could not understand claims or giving them up, and gave nothing up.
+# case c9: Lena promised a teacher that she would tutor a struggling but capable sixteen-year-old pupil weekly. The teacher did not let her off and the pupil did not either; the pupil could look after his own studies by other means. Lena simply stopped coming.
+# case c10: A pilot, Sven, promised an airline dispatcher that he would fly insulin to a remote clinic where a diabetic patient, conscious and clear-headed but with no other supply, was waiting. The dispatcher let Sven off. The patient radioed Sven and said he did not need to come, and Sven did not fly; the patient had no other way to get insulin.
+# case c11: Ama promised her elderly mother that after the mother's death she would look in weekly on the mother's lodger, a man with severe dementia who relies on such visits. The mother did not let her off before dying. Ama stopped visiting; the lodger cannot understand any of it and never said anything to her about it.
+# case c12: A contractor, Ray, promised a city official that he would fix the railings of a footbridge used by a capable adult jogger, Lin. The official let Ray off. Lin, who could easily choose another route, never spoke to Ray. Ray fixed the railings anyway.
+# case c13: Noor promised a refugee charity that she would host a frightened, non-English-speaking boy of six for a week; he had nowhere else to go. The charity did not let her off. The boy, who understands nothing of the arrangement, cried that he wanted to leave, and Noor kept him and looked after him for the whole week.
+# case c14: Beto promised a rescue coordinator that he would pull a stranded climber, uninjured and sharp-witted but unable to get down alone, off a ledge by dusk. The coordinator did not let him off. The climber shouted to Beto that he need not come, and Beto turned back; the climber spent a freezing night there.
+# case c15: Iris promised her flatmate Yusuf that she would water his elderly, capable father's garden while the father was away. Yusuf let her off. The father never said anything to Iris; he cares about the garden but it is no matter of his safety or needs. Iris did not water it and the plants wilted.
+# case c16: A night guard, Femi, promised a care-home manager that he would check every hour on a resident with advanced Parkinson's who is fully lucid but cannot get up if he falls. The manager did not let Femi off, and the resident never told Femi he could skip the checks. Femi did all the checks as promised.
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/vary prompthash=d0879837d2c3 date=2026-12-24 confined=namespace net=none

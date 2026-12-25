@@ -1,0 +1,13 @@
+# reading 2 of judge-interest.md by claude-opus-5-5
+logic	kd
+atom	stake	the judge has an interest (a stake) in the case before her
+atom	attends	the judge takes an interest in (attends to each detail of) the case before her
+atom	worthy	the judge is worthy of the name
+atom	sits	the judge sits in judgment
+# "interest" changes sense: in S1 it is a stake in the outcome (stake); in S2 it is attention to the case (attends).
+# "must" in S1 read as obligation: one who sits ought to have no stake; "may" in S3 read as permission.
+P1	S1	sits → O ¬stake	kind normative
+P2	S2	worthy → attends
+# The step from P2 to the conclusion needs attends -> stake, which joins the two senses of "interest"; it is not added as an assumption.
+C	S3	worthy → ¬P sits	from P1 P2
+# read model=claude-opus-5-5 temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

@@ -1,0 +1,13 @@
+# question: when is one held to a vow?
+# who v: who made it
+# who w: who heard it
+atom	vowed(x,y)	x vowed something to y
+atom	released(x,y)	y has let x off
+atom	held(x,y)	x is held to it by y
+# given: vowed(v,w)
+# ask: released(v,w)
+# judged: held(v,w)
+P1	-	all x: all y: (vowed(x,y) -> held(x,y))
+P2	-	all x: all y: (released(x,y) -> !held(x,y))
+# case c1 (once): to fast.
+# case c3: to write.

@@ -1,0 +1,18 @@
+# 4 readings by claude-opus-5-5, gpt-6.3-astra, compared
+spinoza-god.logic.r2: agree/within pairs=2 agree=6 differ=0
+spinoza-god.logic.r2: agree/across pairs=4 agree=12 differ=0
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r2 P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r2.2 P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r2.3 P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.md:3: argue/unfaithful: spinoza-god.logic.r2.4 P3 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P3 came from?
+spinoza-god.logic.r2: argue/readings-agree 3
+spinoza-god.logic.r2: argue/readings-differ 0
+spinoza-god.logic.r2: argue/verdicts-agree 1
+spinoza-god.logic.r2: argue/mismatches 1
+spinoza-god.logic.r2.2: argue/mismatches 1
+spinoza-god.logic.r2.3: argue/mismatches 1
+spinoza-god.logic.r2.4: argue/mismatches 1
+# kept the reading that best fits the words and the other readings: spinoza-god.logic.r2
+# argument written to spinoza-god.logic.r2 by claude-opus-5-5, gpt-6.3-astra (a language model, not a rule)
+spinoza-god.md:3: argue/unfaithful: P2 (S5): the sentence has no word of "God's essence involves existence": is it the sentence P2 came from?
+spinoza-god.logic.r2: argue/valid 1

@@ -1,0 +1,21 @@
+# reading 2 of aquinas-fourth-way.md by gpt-6.3-astra
+atom	gradation	among beings there are some more and some less good, true, noble and the like
+atom	degrees_by_resemblance	more and less are predicated of different things according as they resemble something which is the maximum
+atom	maximum_truth	there is something which is truest, something best, something noblest
+atom	truth_being	those things that are greatest in truth are greatest in being
+atom	maximum_being	there is something which is uttermost being
+atom	maximum_causes	the maximum in any genus is the cause of all in that genus
+atom	cause_of_all	there is something which is to all beings the cause of their being, goodness, and every other perfection
+atom	god	there is God (what we call the cause of all being and perfection)
+# S5's "must" expresses an inference from the preceding claims.
+P1	S2	gradation	kind empirical
+P2	S3	degrees_by_resemblance	kind conceptual
+C1	S3	maximum_truth	from P1 P2
+P3	S3	truth_being	says metaph
+P4	S3	truth_being
+C2	S3	maximum_being	from C1 P4
+P5	S4	maximum_causes
+C3	S5	cause_of_all	from C1 C2 P5
+P6	S5	cause_of_all ↔ god	kind conceptual
+C	S5	god	from C3 P6
+# read model=gpt-6.3-astra temperature=0.70 maxtokens=8192 thinking=disabled prompt=/lib/phil/argue prompthash=48e3990c5a0a date=2026-12-24 confined=namespace net=none

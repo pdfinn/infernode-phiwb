@@ -1,0 +1,10 @@
+d/2.theory.1: rival/alike: d/2.theory.2: they allow the same cases: the puzzle cannot tell them apart
+d/2.theory.1: rival/differs: d/2.theory.other: it allows, and the other does not, the case where source_reliable, source_right, knows true and evidence_against, own_agrees false; the other allows, and it does not, the case where source_reliable, source_right true and evidence_against, own_agrees, knows false
+d/2.theory.2: rival/differs: d/2.theory.other: it allows, and the other does not, the case where source_reliable, source_right, knows true and evidence_against, own_agrees false; the other allows, and it does not, the case where source_reliable, source_right true and evidence_against, own_agrees, knows false
+rival/theories 3
+rival/kinds 2
+rival/alike 1
+rival/stronger 0
+rival/weaker 0
+rival/contrary 0
+rival/differs 2

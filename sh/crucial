@@ -1,0 +1,92 @@
+#!/dis/sh.dis
+# phil/crucial [-r rulings] question theory theory ... - the cases that would
+# decide between theories of a question: each combination of its facts of
+# which they do not all say the same, a line:
+#
+#	facts	yes: a.logic b.logic; no: c.logic; silent: d.logic
+#
+# What a theory says is what follows from its postulates and those facts (phil/entails):
+# that what is judged is so (yes), that it is not (no), neither (silent), or that there
+# is no such case (excludes).  Those where one says yes and
+# another no come first, then those that one excludes.  With -r a
+# combination that has a ruling already (phil/rulings) is left out: it has been
+# decided.  Nothing printed means that no case can part them that this
+# question has the words for.
+#
+# phil/vary -x writes cases of them, and is not told what they are for.
+load std
+rulings=()
+args=$*
+if {~ ${hd $args} -r} {
+	rulings=${hd ${tl $args}}
+	args=${tl ${tl $args}}
+}
+if {~ $#args 0 1 2} {
+	echo 'usage: phil/crucial [-r rulings] question theory theory ...' >[1=2]
+	raise fail:usage
+}
+for f in $args $rulings {
+	if {! ftest -f $f} {
+		echo 'phil/crucial: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+tmp=/tmp/phil.crucial.^${pid}
+mkdir -p $tmp
+phil/cast ${hd $args} > $tmp/cast
+> $tmp/ruled
+if {! ~ $#rulings 0} {
+	cp $rulings $tmp/ruled
+}
+says=()
+n=0
+for t in ${tl $args} {
+	n=`{echo $n^' + 1' | calc}
+	awk -F '	' '
+		FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j); next }
+		FILENAME == ARGV[1] && /^# given: / { g = $0; sub(/^# given: */, "", g); sub(/ *$/, "", g); if(g != "") given = given g " & "; next }
+		FILENAME == ARGV[1] && $1 == "atom" { a[++na] = $2; next }
+		FILENAME == ARGV[2] && $1 ~ /^[PA][0-9]+$/ { p = p (p == "" ? "" : " ") $1 }
+		END {
+			for(i = 1; i <= na; i++) if(a[i] != j) f[++m] = a[i]
+			if(m > 8) { print "phil/crucial: more than eight facts to a case" > "/fd/2"; exit 1 }
+			for(k = 0; k < 2^m; k++) {
+				x = k; s = ""
+				for(i = m; i >= 1; i--) { s = (x % 2 ? "" : "!") f[i] (s == "" ? "" : " & ") s; x = int(x / 2) }
+				print "y" k "\t" p "\t(" given s ") -> " j
+				print "n" k "\t" p "\t(" given s ") -> !" j
+				print k "\t" given s > "/fd/2"
+			}
+		}' $tmp/cast $t > $tmp/q >[2] $tmp/cases
+	phil/entails $tmp/q $t > $tmp/$n >[2=1]
+	says=($says $tmp/$n)
+}
+echo ${tl $args} | tr ' ' '
+' > $tmp/names
+awk -F '	' '
+	FILENAME == ARGV[1] { name[++nt] = $0; next }
+	FILENAME == ARGV[2] { if(NF >= 2) ruled[$2] = 1; next }
+	FILENAME == ARGV[3] { facts[nk++] = $2; next }
+	FILENAME != last { last = FILENAME; t++ }
+	{ split($0, w, " ") }
+	w[1] == "entails/yes" { yes[t, w[2]] = 1 }
+	END {
+		split("yes no excludes silent", kind, " ")
+		for(k = 0; k < nk; k++) {
+			if(facts[k] in ruled) continue
+			for(i = 1; i <= 4; i++) who[i] = ""
+			for(t = 1; t <= nt; t++) {
+				y = (t, "y" k) in yes; n = (t, "n" k) in yes
+				i = y && n ? 3 : y ? 1 : n ? 2 : 4
+				who[i] = who[i] " " name[t]
+			}
+			s = ""; d = 0
+			for(i = 1; i <= 4; i++) if(who[i] != "") { d++; s = s (s == "" ? "" : "; ") kind[i] ":" who[i] }
+			if(d < 2) continue
+			i = who[1] != "" && who[2] != "" ? 1 : who[3] != "" ? 2 : 3
+			line[i, ++nl[i]] = facts[k] "\t" s
+		}
+		for(i = 1; i <= 3; i++) for(j = 1; j <= nl[i]; j++) print line[i, j]
+	}' $tmp/names $tmp/ruled $tmp/cases $says
+rm -rf $tmp
+exit

@@ -1,0 +1,8 @@
+# puzzle: does every promise bind?
+atom	promise(x)	x is a promise
+atom	released(x)	the one promised has let the promiser off x
+atom	gone(x)	the one x was made to has died
+atom	binds(x)	x gives its maker a reason to keep it
+P1	-	all x: (promise(x) -> binds(x))
+P2	-	all x: (released(x) -> !binds(x))
+P3	-	some x: (promise(x) & released(x))

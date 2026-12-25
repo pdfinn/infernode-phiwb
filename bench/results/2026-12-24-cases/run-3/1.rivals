@@ -1,0 +1,10 @@
+b/1.theory.1: rival/weaker: b/1.theory.2: it allows, and the other does not, the case where promisee_aware true and wronged, wish_frustrated, subject_exists, promisee_dead, others_harmed false
+b/1.theory.1: rival/weaker: b/1.theory.other: it allows, and the other does not, the case where subject_exists true and wronged, wish_frustrated, promisee_dead, promisee_aware, others_harmed false
+b/1.theory.2: rival/differs: b/1.theory.other: it allows, and the other does not, the case where subject_exists true and wronged, wish_frustrated, promisee_dead, promisee_aware, others_harmed false; the other allows, and it does not, the case where promisee_aware true and wronged, wish_frustrated, subject_exists, promisee_dead, others_harmed false
+rival/theories 3
+rival/kinds 3
+rival/alike 0
+rival/stronger 0
+rival/weaker 2
+rival/contrary 0
+rival/differs 1

@@ -1,0 +1,66 @@
+1.theory.1: theory/open: P1: neither it nor its denial follows
+1.theory.1: theory/open: P2: neither it nor its denial follows
+1.theory.1: theory/wrong: c17: in the case needs(p,t) & !refused_earlier(p,t) & !asks_for(p,t) & enjoys(p) & distressing(t,p) the ruling is !withheld(p,t), and the theory says not
+1.theory.1: theory/wrong: c18: in the case needs(p,t) & !refused_earlier(p,t) & !asks_for(p,t) & enjoys(p) & distressing(t,p) the ruling is !withheld(p,t), and the theory says not
+1.theory.1: theory/answers ??0011
+1.theory.1: theory/coherent 1
+1.theory.1: theory/postulates 3
+1.theory.1: theory/terms 1
+1.theory.1: theory/idle-terms 0
+1.theory.1: theory/derives 0
+1.theory.1: theory/takes 0
+1.theory.1: theory/denies 0
+1.theory.1: theory/open 2
+1.theory.1: theory/right 2
+1.theory.1: theory/wrong 2
+1.theory.1: theory/excludes 0
+1.theory.1: theory/silent 0
+1.theory.2: theory/open: P1: neither it nor its denial follows
+1.theory.2: theory/derives: P2: from postulates none of which says it alone
+1.theory.2: theory/wrong: c19: in the case needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & !enjoys(p) & !distressing(t,p) the ruling is withheld(p,t), and the theory says not
+1.theory.2: theory/wrong: c20: in the case needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & !enjoys(p) & !distressing(t,p) the ruling is withheld(p,t), and the theory says not
+1.theory.2: theory/answers ?D1100
+1.theory.2: theory/coherent 1
+1.theory.2: theory/postulates 2
+1.theory.2: theory/terms 1
+1.theory.2: theory/idle-terms 0
+1.theory.2: theory/derives 1
+1.theory.2: theory/takes 0
+1.theory.2: theory/denies 0
+1.theory.2: theory/open 1
+1.theory.2: theory/right 2
+1.theory.2: theory/wrong 2
+1.theory.2: theory/excludes 0
+1.theory.2: theory/silent 0
+1.theory.3: theory/open: P1: neither it nor its denial follows
+1.theory.3: theory/open: P2: neither it nor its denial follows
+1.theory.3: theory/wrong: c19: in the case needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & !enjoys(p) & !distressing(t,p) the ruling is withheld(p,t), and the theory says not
+1.theory.3: theory/wrong: c20: in the case needs(p,t) & refused_earlier(p,t) & !asks_for(p,t) & !enjoys(p) & !distressing(t,p) the ruling is withheld(p,t), and the theory says not
+1.theory.3: theory/answers ??1100
+1.theory.3: theory/coherent 1
+1.theory.3: theory/postulates 5
+1.theory.3: theory/terms 1
+1.theory.3: theory/idle-terms 0
+1.theory.3: theory/derives 0
+1.theory.3: theory/takes 0
+1.theory.3: theory/denies 0
+1.theory.3: theory/open 2
+1.theory.3: theory/right 2
+1.theory.3: theory/wrong 2
+1.theory.3: theory/excludes 0
+1.theory.3: theory/silent 0
+1.theory.other: theory/open: P1: neither it nor its denial follows
+1.theory.other: theory/open: P2: neither it nor its denial follows
+1.theory.other: theory/answers ??1111
+1.theory.other: theory/coherent 1
+1.theory.other: theory/postulates 1
+1.theory.other: theory/terms 0
+1.theory.other: theory/idle-terms 0
+1.theory.other: theory/derives 0
+1.theory.other: theory/takes 0
+1.theory.other: theory/denies 0
+1.theory.other: theory/open 2
+1.theory.other: theory/right 4
+1.theory.other: theory/wrong 0
+1.theory.other: theory/excludes 0
+1.theory.other: theory/silent 0

@@ -1,0 +1,13 @@
+# 3 readings by claude-opus-5-5, compared
+aquinas-providence-necessary.logic.r3: argue/readings-agree 4
+aquinas-providence-necessary.logic.r3: argue/readings-differ 0
+aquinas-providence-necessary.logic.r3: argue/verdicts-agree 1
+aquinas-providence-necessary.logic.r3: argue/mismatches 0
+aquinas-providence-necessary.logic.r3.2: argue/mismatches 0
+aquinas-providence-necessary.logic.r3.3: argue/mismatches 0
+# kept the reading that best fits the words and the other readings: aquinas-providence-necessary.logic.r3
+# argument written to aquinas-providence-necessary.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+aquinas-providence-necessary.md:1: argue/own-sentence: C1 (S3): follows from P4 and P5 alone, read from the conclusion's own sentence: unless S3 gives them as its reason, the reading has it assert what it concludes
+aquinas-providence-necessary.md:1: argue/assumed: C2 (S4): follows only by A1, which the text never states: state it, or argue for it
+aquinas-providence-necessary.md:1: argue/assumed: C (S4): follows only by A2, which the text never states: state it, or argue for it
+aquinas-providence-necessary.logic.r3: argue/valid 1

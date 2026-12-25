@@ -1,0 +1,60 @@
+#!/dis/sh.dis
+# phil/ballot question - a sheet for people to judge a question's cases
+# on: tab-separated, a line a case, to open in a spreadsheet: the case,
+# the situation, the question, and two columns to fill in (answer: yes,
+# no or open; why).  It says nothing of what the models said, of the facts
+# the question turns on or of any theory.
+#
+# phil/ballot -j name question sheet - the sheet read back, as lines for
+# phil/rulings, the judge person:name.  Where any person has judged a
+# case, what models said of it no longer counts.  A line with no answer
+# is left out; one that is not yes, no or open is said and left out.
+#
+#	phil/ballot x.logic > ana.tsv
+#	phil/ballot -j ana x.logic ana.tsv >> x.verdicts
+load std
+name=()
+args=$*
+if {~ ${hd $args} -j} {
+	name=${hd ${tl $args}}
+	args=${tl ${tl $args}}
+}
+if {! ~ $#name 0 && ! ~ $#args 2 || ~ $#name 0 && ! ~ $#args 1} {
+	echo 'usage: phil/ballot question' >[1=2]
+	echo '	phil/ballot -j name question sheet' >[1=2]
+	raise fail:usage
+}
+for f in $args {
+	if {! ftest -f $f} {
+		echo 'phil/ballot: no file '^$f >[1=2]
+		raise 'fail:no file'
+	}
+}
+cast=/tmp/phil.ballot.^${pid}
+phil/cast ${hd $args} > $cast
+if {~ $#name 0} {
+	awk -F '	' '
+		/^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j) }
+		$1 == "atom" { what[$2] = $3 }
+		/^# case / { split($0, w, " "); id = w[3]; sub(/:$/, "", id); s = $0; sub(/^# case [^:]*: */, "", s); c[++n] = id; text[id] = s }
+		END {
+			print "case\tsituation\tquestion\tanswer (yes, no or open)\twhy, in a sentence"
+			for(i = 1; i <= n; i++) print c[i] "\t" text[c[i]] "\tIs it so that " what[j] "?\t\t"
+		}' $cast
+	rm -f $cast
+} {
+	awk -F '	' -v 'name='^$name '
+		FILENAME == ARGV[1] && /^# judged: / { j = $0; sub(/^# judged: */, "", j); sub(/ *$/, "", j) }
+		FILENAME == ARGV[1] && /^# case / { split($0, w, " "); id = w[3]; sub(/:$/, "", id); known[id] = 1 }
+		FILENAME == ARGV[2] {
+			sub(/\r$/, "")
+			for(i = 1; i <= NF; i++) if($i ~ /^".*"$/) { $i = substr($i, 2, length($i)-2); gsub(/""/, "\"", $i) }
+			a = tolower($4); gsub(/[ .]/, "", a)
+			if(!($1 in known)) { if($1 != "case" && $1 != "") print "# " $1 ": not a case of the question"; next }
+			if(a == "") next
+			if(a !~ /^(yes|no|open)$/) { print "# " $1 ": an answer is yes, no or open, not " $4; next }
+			print $1 "\tperson:" name "\t" (a == "yes" ? j : a == "no" ? "!" j : "-") "\t" $5
+		}' $cast ${tl $args}
+	rm -f $cast
+}
+exit

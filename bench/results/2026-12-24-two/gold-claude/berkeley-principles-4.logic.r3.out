@@ -1,0 +1,28 @@
+# 4 readings by claude-opus-5-5, compared
+berkeley-principles-4.logic.r3: argue/readings: what the text leaves unstated is read 2 ways: berkeley-principles-4.logic.r3, berkeley-principles-4.logic.r3.2 and berkeley-principles-4.logic.r3.4 have "sensible_perceived ∧ perceived_ideas → sensible_ideas" and "sensible_ideas ∧ objects_unperceived → ideas_unperceived"; berkeley-principles-4.logic.r3.3 has "sensible_ideas ∧ objects_unperceived → ideas_unperceived"; they differ when only "sensible objects are things we perceive by sense" and "what we perceive by sense is only our own ideas or sensations" are true, which the second allows
+berkeley-principles-4.logic.r3: argue/readings: U1: berkeley-principles-4.logic.r3, berkeley-principles-4.logic.r3.2 and berkeley-principles-4.logic.r3.4 take for granted "if (sensible objects are things we perceive by sense and what we perceive by sense is only our own ideas or sensations), then sensible objects are ideas or sensations"; berkeley-principles-4.logic.r3.3 does not
+berkeley-principles-4.logic.r3: argue/answered: U1: answered yes, which keeps berkeley-principles-4.logic.r3, berkeley-principles-4.logic.r3.2 and berkeley-principles-4.logic.r3.4, to: Does the text's argument take this for granted, whether or not it says so: "if (sensible objects are things we perceive by sense and what we perceive by sense is only our own ideas or sensations), then sensible objects are ideas or sensations"? Answer yes if the author would accept it as part of the argument.
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3 P2 (S3): the sentence says "unperceived", but P2 denies nothing it speaks of: it reads "sensible objects are things we perceive by sense"
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3 P3 (S3): the sentence says "unperceived", but P3 denies nothing it speaks of: it reads "what we perceive by sense is only our own ideas or sensations"
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3.2 P2 (S3): the sentence says "unperceived", but P2 denies nothing it speaks of: it reads "sensible objects are things we perceive by sense"
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3.2 P3 (S3): the sentence says "unperceived", but P3 denies nothing it speaks of: it reads "what we perceive by sense is only our own ideas or sensations"
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3.3 P2 (S3): the sentence says "unperceived", but P2 denies nothing it speaks of: it reads "sensible objects are things we perceive by sense"
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3.3 P3 (S3): the sentence says "unperceived", but P3 denies nothing it speaks of: it reads "what we perceive by sense is only our own ideas or sensations"
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3.4 P2 (S3): the sentence says "unperceived", but P2 denies nothing it speaks of: it reads "sensible objects are things we perceive by sense"
+berkeley-principles-4.md:1: argue/negation: berkeley-principles-4.logic.r3.4 P3 (S3): the sentence says "unperceived", but P3 denies nothing it speaks of: it reads "what we perceive by sense is only our own ideas or sensations"
+berkeley-principles-4.logic.r3: argue/verdicts: valid as berkeley-principles-4.logic.r3, berkeley-principles-4.logic.r3.2, berkeley-principles-4.logic.r3.4 read it, not as the others do: which reading is right decides the verdict
+berkeley-principles-4.logic.r3: argue/readings-agree 3
+berkeley-principles-4.logic.r3: argue/readings-differ 1
+berkeley-principles-4.logic.r3: argue/verdicts-agree 0
+berkeley-principles-4.logic.r3: argue/mismatches 2
+berkeley-principles-4.logic.r3.2: argue/mismatches 2
+berkeley-principles-4.logic.r3.3: argue/mismatches 2
+berkeley-principles-4.logic.r3.4: argue/mismatches 2
+# kept the reading that best fits the words and the other readings: berkeley-principles-4.logic.r3
+# argument written to berkeley-principles-4.logic.r3 by claude-opus-5-5 (a language model, not a rule)
+berkeley-principles-4.md:1: argue/negation: P2 (S3): the sentence says "unperceived", but P2 denies nothing it speaks of: it reads "sensible objects are things we perceive by sense"
+berkeley-principles-4.md:1: argue/negation: P3 (S3): the sentence says "unperceived", but P3 denies nothing it speaks of: it reads "what we perceive by sense is only our own ideas or sensations"
+berkeley-principles-4.md:1: argue/assumed: C1 (S3): follows only by A1, which the text never states: state it, or argue for it
+berkeley-principles-4.md:1: argue/own-sentence: C1 (S3): needs P2 and P3, read from the conclusion's own sentence: check that S3 gives them as its reason and does not conclude them
+berkeley-principles-4.md:1: argue/assumed: C (S2): follows only by A2, which the text never states: state it, or argue for it
+berkeley-principles-4.logic.r3: argue/valid 1
