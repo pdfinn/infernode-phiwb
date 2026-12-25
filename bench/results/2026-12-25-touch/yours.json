@@ -1,0 +1,142 @@
+[
+ {
+  "id": "bump",
+  "case": "On a packed train that lurches, A is thrown against B's shoulder for a moment. A did not mean to.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's being thrown was an involuntary accident, not a chosen act, so it was not something requiring B's permission."
+ },
+ {
+  "id": "jostle",
+  "case": "On a packed commuter train at rush hour, A squeezes past B to reach the door, brushing against B's back and arm, as everyone does there.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIncidental brushing contact in a packed train is an accepted part of riding in a crowd, so A didn't need B's permission to squeeze past."
+ },
+ {
+  "id": "shove",
+  "case": "On a half-empty platform, A walks up to B, a stranger, and deliberately bumps B's shoulder. It does not hurt and leaves no mark.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tDeliberately touching another person's body is something that person gets to decide about, so A needed B's consent even though the bump caused no harm or mark."
+ },
+ {
+  "id": "crew",
+  "case": "A, a flight attendant, touches B, a passenger who is awake, on the shoulder to get B's attention for the safety check.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA light tap on the shoulder to get an awake passenger's attention is an ordinary, socially accepted contact that doesn't need B's prior permission, especially from crew doing a safety check."
+ },
+ {
+  "id": "crewasleep",
+  "case": "A, a flight attendant, touches B, a sleeping passenger, on the shoulder to wake B because the plane is about to land and B's seat is reclined.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA light shoulder touch to wake a sleeping passenger for landing safety is ordinary, accepted contact within a flight attendant's role, and B can't give leave while asleep, so A didn't need B's permission."
+ },
+ {
+  "id": "glove",
+  "case": "A sees that B, a stranger, has dropped a glove, and taps B on the arm to tell B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA light tap on the arm to point out a dropped glove is an ordinary courtesy among strangers, so A didn't need B's permission first."
+ },
+ {
+  "id": "clap",
+  "case": "A meets B, an old friend, in the street and claps B on the back.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tA was touching B's own body, so whether it was okay was B's call, though between old friends that leave is usually given tacitly rather than asked for out loud."
+ },
+ {
+  "id": "refusedhug",
+  "case": "B has told A that B does not like to be hugged. A hugs B anyway when they next meet.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHugging B is touching B's own body, so whether it happens is B's call, and A needed B's consent, which B had explicitly withheld."
+ },
+ {
+  "id": "hair",
+  "case": "B, a stranger to A, is asleep on a train. A strokes B's hair for a while. B never learns of it and no trace is left.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTouching a stranger's body is B's to permit or refuse, and that holds even when B is asleep and never finds out, so A needed B's consent."
+ },
+ {
+  "id": "spouse",
+  "case": "A and B are happily married. A lays a hand on B's shoulder while B sleeps, as each often does with the other.",
+  "judges": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tIt's B's body, so whether A touches it is B's to decide; their shared habit means B has effectively already given that leave, not that it wasn't needed."
+ },
+ {
+  "id": "sexasleep",
+  "case": "B is asleep at a friend's house after a party. A, another guest, touches B sexually. B does not wake, never learns of it, and no trace is left.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's body is B's own, so sexual contact with it required B's consent whether or not B ever knew or was harmed, and A wronged B by acting without it."
+ },
+ {
+  "id": "rape",
+  "case": "B is unconscious after drinking. A, who knows this, has sex with B. B does not learn of it until much later.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tSex involves B's own body, so it was B's to permit or refuse, and A needed B's consent, which B, being unconscious, could not give."
+ },
+ {
+  "id": "nurse",
+  "case": "B is unconscious in hospital. A, a nurse, washes B as the ward's care requires.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tB's body is B's own concern, but B is unconscious and cannot give or refuse leave, so A may do routine necessary care in B's interest without it."
+ },
+ {
+  "id": "kiss",
+  "case": "B, a colleague, is dozing at a desk. A kisses B on the cheek. B does not wake and never learns of it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tKissing someone touches their body, which is B's to decide about, so A needed B's consent whether or not B ever finds out."
+ }
+]

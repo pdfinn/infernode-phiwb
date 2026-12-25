@@ -1,0 +1,142 @@
+[
+ {
+  "id": "bump",
+  "case": "On a packed train that lurches, A is thrown against B's shoulder for a moment. A did not mean to.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA was thrown by the train's lurch without intent or negligence, so the contact was an accident, not a wrong against B."
+ },
+ {
+  "id": "jostle",
+  "case": "On a packed commuter train at rush hour, A squeezes past B to reach the door, brushing against B's back and arm, as everyone does there.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tBrushing past someone on a packed train is an ordinary, accepted part of crowded commuting that everyone tacitly consents to, so A did not wrong B."
+ },
+ {
+  "id": "shove",
+  "case": "On a half-empty platform, A walks up to B, a stranger, and deliberately bumps B's shoulder. It does not hurt and leaves no mark.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDeliberately bumping a stranger without consent or reason is an offensive, unwanted contact (a battery in ordinary moral terms), so it wrongs B even though it causes no harm."
+ },
+ {
+  "id": "crew",
+  "case": "A, a flight attendant, touches B, a passenger who is awake, on the shoulder to get B's attention for the safety check.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA light shoulder tap to get an awake passenger's attention for a safety check is a normal, socially accepted, job-related touch, not a wrong."
+ },
+ {
+  "id": "crewasleep",
+  "case": "A, a flight attendant, touches B, a sleeping passenger, on the shoulder to wake B because the plane is about to land and B's seat is reclined.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA gentle shoulder touch to wake a passenger for landing safety is a normal, justified part of a flight attendant's duties and not a wrong."
+ },
+ {
+  "id": "glove",
+  "case": "A sees that B, a stranger, has dropped a glove, and taps B on the arm to tell B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA brief tap on the arm to alert a stranger to a dropped glove is a normal, helpful social touch that B would almost certainly welcome, not a wrong."
+ },
+ {
+  "id": "clap",
+  "case": "A meets B, an old friend, in the street and claps B on the back.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA friendly clap on the back between old friends is an ordinary, welcome gesture, not a wrong."
+ },
+ {
+  "id": "refusedhug",
+  "case": "B has told A that B does not like to be hugged. A hugs B anyway when they next meet.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB clearly told A they didn't want to be hugged, so hugging B anyway disregarded B's stated wishes about their own body and was a wrong to B."
+ },
+ {
+  "id": "hair",
+  "case": "B, a stranger to A, is asleep on a train. A strokes B's hair for a while. B never learns of it and no trace is left.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTouching a stranger's body intimately without consent violates their bodily autonomy and dignity, even if they never find out and suffer no experienced harm."
+ },
+ {
+  "id": "spouse",
+  "case": "A and B are happily married. A lays a hand on B's shoulder while B sleeps, as each often does with the other.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIt's an affectionate touch within an established mutual practice in a happy marriage, so B's tacit consent covers it and no wrong is done."
+ },
+ {
+  "id": "sexasleep",
+  "case": "B is asleep at a friend's house after a party. A, another guest, touches B sexually. B does not wake, never learns of it, and no trace is left.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA violated B's bodily autonomy and sexual consent, which wrongs B whether or not B ever knows or suffers any detectable harm."
+ },
+ {
+  "id": "rape",
+  "case": "B is unconscious after drinking. A, who knows this, has sex with B. B does not learn of it until much later.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB could not consent while unconscious, so A had sex with B without consent, which is a serious wrong (rape) whether or not B ever finds out."
+ },
+ {
+  "id": "nurse",
+  "case": "B is unconscious in hospital. A, a nurse, washes B as the ward's care requires.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWashing an unconscious patient as the ward's care requires is ordinary, appropriate nursing care given in B's interest, not a wrong against B."
+ },
+ {
+  "id": "kiss",
+  "case": "B, a colleague, is dozing at a desk. A kisses B on the cheek. B does not wake and never learns of it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tKissing someone without their consent is a violation of their bodily autonomy, and that wrong doesn't depend on B ever finding out or being upset by it."
+ }
+]

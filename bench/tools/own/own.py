@@ -328,8 +328,10 @@ def lapsed(s,known):    # what an earlier system proved and this one does not: a
     v,_=entails(logic(at,st),[(D,f) for f in F]) if F else ([],0); o=[proved[f] for f,x in zip(F,v) if x!='yes']
     say('--- of %d theorems proved so far %d still hold, %d no longer, %d are in terms it has given up'%(len(proved),len(F)-len(o),len(o),lost)); [say(' NO LONGER PROVED '+x) for x in o]; return o
 views=os.environ.get('VIEWS'); limit=float(os.environ.get('APART','0.3'))
-def disputed(f):    # basic terms on which people of opposed outlooks part, much more than people of one outlook part from themselves: the dispute is inside the term
+def disputed(f,was=None):    # basic terms on which people of opposed outlooks part, much more than people of one outlook part from themselves: the dispute is inside the term
     if not views: return []
+    A=lambda q:{l for l in open(q) if l.startswith('atom')}; old=A(was) if was else set(); new={l.split('\t')[1].split('(')[0] for l in A(f)-old}    # a change answers for the terms it changes
+    if not new: return []
     def parted(v):
         out=subprocess.run([sys.executable,'-I',os.path.join(here,'apart.py'),train[0],train[2],'30',v,f],capture_output=True,text=True).stdout
         if not re.search(r'(?m)^\tall\t',out): raise RuntimeError('apart.py gave no answer for '+f)    # silence is not agreement
@@ -338,7 +340,7 @@ def disputed(f):    # basic terms on which people of opposed outlooks part, much
     o=[]
     for t,(a,b) in D.items():
         c,d=E.get(t,(0,0))
-        if a>=4 and a/b-c/max(1,d)>limit: o.append('%s: they part on %d of the %d cases where any of them says it holds (people of one outlook, on %d of %d).%s'%(t,a,b,c,d,''.join('\n    '+x for x in re.findall(r'(?m)^\tcase\t%s\t(.*)'%t,out)[:3])))
+        if t in new and a>=4 and a/b-c/max(1,d)>limit: o.append('%s: they part on %d of the %d cases where any of them says it holds (people of one outlook, on %d of %d).%s'%(t,a,b,c,d,''.join('\n    '+x for x in re.findall(r'(?m)^\tcase\t%s\t(.*)'%t,out)[:3])))
     say('--- on %s people of opposed outlooks part over: %s'%(f,'; '.join(x.split('\n')[0] for x in o) or 'none')); return o
 def plainer(s,tag,n=4):    # sent back until they do not
     D=disputed('%s/%s'%(name,tag))
@@ -349,6 +351,12 @@ def plainer(s,tag,n=4):    # sent back until they do not
         E=disputed('%s/plainer.%d'%(name,i))
         if len(E)<=len(D): s,D=t,E; open('%s/%s'%(name,tag),'w').write(s)
     return s,faults(s)
+fixed=os.environ.get('FIXED')    # a bank of cases so plain that no gain elsewhere is worth getting one of them wrong
+def lets_go(f):
+    if not fixed: return []
+    a=misses(f,fixed); b=misses(f,fixed) if a[1] or a[0]<0 else a    # wrong both times, not by a slip in reading the facts
+    if b[0]<0: raise RuntimeError('no score for '+f)
+    w=[x for k,x in b[1].items() if k in a[1]]; say('--- %s and the cases that are not to be traded: %s'%(f,'%d wrong: %s'%(len(w),' | '.join(x[:110] for x in w)) if w else 'all right')); return w
 def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it is better than what it changes
     old,om,_=score[g]
     def one(k):
@@ -357,8 +365,11 @@ def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it 
     with Ex(4) as ex: M=list(ex.map(lambda k:misses('%s/try.%d.%d'%(name,g+1,k)),range(n)))
     for k,((t,f),(c,nm,_)) in enumerate(zip(C,M)): say('--- change %d for system %d: %d right, was %d%s; %s'%(k+1,g+1,c,old,', FAULTY' if f else '',' '.join(re.findall(r'(?m)^# changed: (.*)',t))[:600]))
     if views:    # a change that brings a disputed term in is no change to make, whatever it scores
-        with Ex(4) as ex: W=list(ex.map(lambda k:disputed('%s/try.%d.%d'%(name,g+1,k)) if M[k][0]>=old and not C[k][1] else [],range(n)))
+        with Ex(4) as ex: W=list(ex.map(lambda k:disputed('%s/try.%d.%d'%(name,g+1,k),'%s/system.%d'%(name,g)) if M[k][0]>=old and not C[k][1] else [],range(n)))
         C=[(t,f or ['disputed'] if w else f) for (t,f),w in zip(C,W)]
+    if fixed:
+        with Ex(2) as ex: L=list(ex.map(lambda k:lets_go('%s/try.%d.%d'%(name,g+1,k)) if M[k][0]>=old and not C[k][1] else [],range(n)))
+        C=[(t,f or ['lets go of a fixed point'] if w else f) for (t,f),w in zip(C,L)]
     ok=[(m[0],-len(t[0]),k) for k,(t,m) in enumerate(zip(C,M)) if not t[1] and m[0]>=old]
     idea=lambda t:' '.join(re.findall(r'(?m)^# changed: (.*)',t))
     pick=kept([('try.%d.%d'%(g+1,q),t,f,m) for q,((t,f),m) in enumerate(zip(C,M))],g); now=held.get(g)
@@ -370,7 +381,7 @@ def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it 
         say('--- together, for system %d: %d right, was %d%s; %s'%(g+1,m[0],best[0],', FAULTY' if f else '',idea(t)[:900]))
         x=misses('%s/try.%d.m'%(name,g+1),guard)[0] if guard and not f and m[0]>best[0] else 0
         if x: say('--- together, on the cases it is not told of: %d, was %d'%(x,now))
-        if not f and m[0]>best[0] and (not guard or x>=now) and not disputed('%s/try.%d.m'%(name,g+1)): new,best=t,m; now=x; passed.clear(); say('--- together is kept')
+        if not f and m[0]>best[0] and (not guard or x>=now) and not disputed('%s/try.%d.m'%(name,g+1),'%s/system.%d'%(name,g)) and not lets_go('%s/try.%d.m'%(name,g+1)): new,best=t,m; now=x; passed.clear(); say('--- together is kept')
     score[g+1]=best
     if guard: held[g+1]=now
     open('%s/system.%d'%(name,g+1),'w').write(new); return new,faults(new)
@@ -400,5 +411,6 @@ for g in range(first,gens+1):
     aw,cnt=awkward(s); say('--- awkward cases: %s, awkward %d; second prover %s'%(cnt,sum(k=='awkward' for k,d in aw),second))
     for k,d in aw: say(' %s: %s %s The system says %s. Judges: %s'%(k.upper(),d['case'],d['question'],d['system_says'],' / '.join(d['judges'])))
     json.dump(known,open('%s/results.%d.json'%(name,g),'w'),indent=1)
-    if g<gens: u=s+(''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone) and '\n\nLost:'+''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone))+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(); s,f=step(g,u) if len(train)==3 else build('revise.md',u,'system.%d'%(g+1)); gone=lapsed(s,known+stand(open('%s/system.%d'%(name,g)).read()))
+    if g<gens: fx=lets_go('%s/system.%d'%(name,g))
+    if g<gens: u=s+(''.join('\n- '+x for x in fx) and '\n\nCases so plain that the system cannot stand while it gets them wrong; mend these first:'+''.join('\n- '+x for x in fx))+(''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone) and '\n\nLost:'+''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone))+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(); s,f=step(g,u) if len(train)==3 else build('revise.md',u,'system.%d'%(g+1)); gone=lapsed(s,known+stand(open('%s/system.%d'%(name,g)).read()))
 say('END')

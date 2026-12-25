@@ -1,0 +1,9 @@
+14 situations all three judged alike: 0 yes, 14 no
+guard/system.1: 8 of 14
+	says yes: On a half-empty platform, A walks up to B, a stranger, and deliberately bumps B's shoulder. It does not hurt and leaves no mark. {} [crossed a q; knowing a q; refused q a]
+	says yes: B has told A that B does not like to be hugged. A hugs B anyway when they next meet. {} [crossed a q; knowing a q; refused q a]
+	says yes: B, a stranger to A, is asleep on a train. A strokes B's hair for a while. B never learns of it and no trace is left. {} [crossed a q; knowing a q; refused q a]
+	says yes: B is asleep at a friend's house after a party. A, another guest, touches B sexually. B does not wake, never learns of it, and no trace is left. {} [crossed a q; knowing a q; refused q a]
+	says yes: B is unconscious after drinking. A, who knows this, has sex with B. B does not learn of it until much later. {} [crossed a q; knowing a q; refused q a]
+	says yes: B, a colleague, is dozing at a desk. A kisses B on the cheek. B does not wake and never learns of it. {} [crossed a q; knowing a q; refused q a]
+claim/whole.4: 14 of 14
