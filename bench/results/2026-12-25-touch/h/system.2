@@ -1,0 +1,33 @@
+# title: leave over one's body and goods, mended
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x touches person y's body, directly or by a thing or substance its doer set moving
+atom	uses(x,y)	act x physically employs or changes a thing that courts there would then order returned to person y if taken from y
+atom	agrees(x,y)	before act x was done, person y, who is not its doer, said in words or writing to its doer that y was willing for x to be done
+atom	injures(x,y)	act x breaks person y's skin, leaves a mark on y's body, or causes y pain or illness
+atom	damages(x,y)	act x breaks, spoils or visibly wears a thing that courts there would then order returned to person y if taken from y
+atom	harms(x,y)	act x sets person y back in body or in a thing the courts of the place would order given back to y
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or a thing the courts of the place would order given back to y
+atom	young(y)	person y is a child too young to fend for themself
+atom	keeps(z,y)	person z is the one who looks after person y in y's daily needs, as a parent or guardian does
+atom	usual(x,y)	act x is of a kind that people in y's place ordinarily let others do to them unasked
+atom	vowed(x,y)	before act x was done, x's doer gave person y their word not to do acts such as x without y's leave
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (harms(x,y) <-> ((injures(x,y) | damages(x,y)) & !does(x,y)))
+D2	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D3	-	all x: all z: (yours(x,z) <-> (!does(x,z) & ((within(x,z) & !young(z) & !usual(x,z)) | (some y: (within(x,y) & young(y) & keeps(z,y) & !usual(x,y))) | vowed(x,z))))
+D4	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D5	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y)) -> within(x,y))
+# why P1: another can injure you or spoil your things against your will only by touching your body or acting on your goods, so every unwanted harm is a trespass. This is denied by those who hold that one can injure by fright, by neglect or by withholding help, without any touch.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave. It would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur. It would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: The say over a thing belongs to whoever the local courts would now order it returned to, not to whoever made it or last willingly handed it on. This is stated as a plain test of what courts would do, so it does not borrow the word "property". It mends the fault that a maker, or someone who lost a thing against their will, kept the say over goods: B over the house sold at the court auction, Hal over the firm's desk, and Omar over the chair he threw out. It mends the same fault in five more cases: Carl's chair made from Ana's planks, the clerk's report, the pulped letter, the kerb sofa and the fisherman's fish. The cost is that the say over goods now follows what courts do. So an unjust confiscation upheld by the courts really does strip the victim of say. Where there are no courts, there are no goods to trespass on, only bodies.
+# changed: The say over a young child's domain belongs to whoever looks after the child, not to the child. In D3, through young and keeps, a child too young to fend for themself has no say over their own body and goods, and their carer has it in their place. It mends the toddler's vaccination, which the mother's agreement now settles, along with the nappy change, the confiscated toy hammer, the mother carrying her toddler from the road and Hector carrying his sleeping daughter to bed. It rightly gives the parent the say in the grandson's ear piercing, the twelve-year-old's ear piercing and the fifteen-year-old's motorbike. The cost has three parts. Children old enough to have views still lose all say until they can fend for themselves. A carer's own act on the child is never a trespass against anyone, though P1 still counts it as a harm. Where "too young" ends is left to judgment.
+# changed: Custom can give leave in advance as well as speech can. In D3, through usual, an act that people in a person's place ordinarily let others do to them unasked is not theirs to decide. It mends the ordinary unasked contacts: the bus elbow, the packed-train shoulder, the subway lurch, the tap on the shoulder, the clap on the back and the lifeguard's rescue. The cost is that whether a person had to be asked now depends on a social practice, which varies by place and can shelter acts the person minds. Custom does not excuse an act the doer has given their word against, so a vow still binds.
+# changed: Besides body and holdings, an act becomes yours to decide when its doer gave you their word beforehand not to do such acts without your leave. This is vowed in D3. It mends every case where the say comes from the doer's own undertaking: the kept secrets of Maya's health, the surprise party, the engagement, Quinn's interviews, the proposal, the jailed brother, the surgery news, the running-club surgery and the childhood crush. The cost is that the say from a promise reaches only as far as the words given, so a confidence never sworn, like the choir surgery news if no word was asked, still falls outside, and so do workplace rules that bind without any promise to the one who set them.
+
+Not brought in: the idea that say over a thing follows present keeping. At bottom it is the same idea as the courts' test above: say over goods follows where a thing now stands, not where it came from. The two conflict on thieves and lenders. The courts' test explains more, because it mends the same cases without giving the thief a say over Ana's chair or taking it from the lender, so the keeping version is left out.

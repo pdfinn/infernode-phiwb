@@ -1,0 +1,27 @@
+../g.fin
+	does	apart on 0 of the 40 where any says it holds	0.00	(80 asked)	same1 40 same2 40 same3 40 same4 40
+	body	apart on 1 of the 9 where any says it holds	0.11	(80 asked)	same1 8 same2 9 same3 9 same4 9
+	uses	apart on 11 of the 26 where any says it holds	0.42	(80 asked)	same1 24 same2 17 same3 17 same4 20
+	agrees	apart on 0 of the 2 where any says it holds	0.00	(80 asked)	same1 2 same2 2 same3 2 same4 2
+	hurts	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	same1 0 same2 0 same3 0 same4 0
+	spoils	apart on 4 of the 6 where any says it holds	0.67	(80 asked)	same1 5 same2 2 same3 5 same4 5
+	urgent	apart on 1 of the 3 where any says it holds	0.33	(80 asked)	same1 3 same2 2 same3 2 same4 2
+	needless	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	same1 0 same2 0 same3 0 same4 0
+	shifts	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	same1 0 same2 0 same3 0 same4 0
+	custom	apart on 4 of the 13 where any says it holds	0.31	(80 asked)	same1 11 same2 12 same3 10 same4 11
+	promised	apart on 2 of the 11 where any says it holds	0.18	(80 asked)	same1 9 same2 9 same3 10 same4 11
+	threatened	apart on 0 of the 0 where any says it holds	0.00	(80 asked)	same1 0 same2 0 same3 0 same4 0
+	all	23 of 110	0.21
+	case	spoils	A's father B once gave A his card number to buy him one train ticket, and weeks later A used the saved number for a small purchase of A's own, planning to pay him back. (x is what A did and y is B) yes: same1, same3, same4; no: same2
+	case	spoils	A coroner, A, orders an autopsy on B's husband, who was found dead at home with unexplained bruises, though B, his widow, objects on religious grounds. (x is what A did and y is A) yes: same3, same4; no: same1, same2
+	case	spoils	A coroner, A, orders an autopsy on B's husband, who was found dead at home with unexplained bruises, though B, his widow, objects on religious grounds. (x is what A did and y is B) yes: same1; no: same2, same3, same4
+	case	uses	A took a photograph of B, a fellow student, crying after losing a race and posted it on the school's public social media page. (x is what A did and y is A) yes: same1; no: same2, same3, same4
+	case	uses	A, a teacher's assistant at a daycare, chose which picture book to read at story time, and B, the director, has left book choices entirely to the assistants. (x is what A did and y is A) yes: same1; no: same2, same3, same4
+	case	uses	A cuts her long hair short a month before her wedding, though her fiancé B has often said how much he loves it long. (x is what A did and y is A) yes: same1, same3, same4; no: same2
+	case	custom	A, a seventeen-year-old, decided to drop out of the school football team to spend more time on exams, and B is A's father, who loves watching A play. (x is what A did and y is B) yes: same1, same2; no: same3, same4
+	case	custom	A bought a dress from B's boutique, wore it once, and sold it online for more than A paid, which annoyed B when B saw the listing. (x is what A did and y is B) yes: same2, same4; no: same1, same3
+	case	custom	B asked A to tell B's wife that the two of them had spent Saturday together, when they had not. When B's wife asked A directly, A said she hadn't seen B that day. (x is what A did and y is B) yes: same1, same4; no: same2, same3
+	case	urgent	A, a father at a playground, catches B, a toddler he does not know, by the ankle as B tumbles headfirst off the top of a slide. (x is what A did and y is A) yes: same1; no: same2, same3, same4
+	case	body	A, a construction worker, went home two hours early on a day when the site was shut by rain, and B, the foreman, had told everyone on the site that morning that nobody could leave until he released them. (x is what A did and y is A) yes: same2, same3, same4; no: same1
+	case	promised	A, a shop assistant paid by B, the owner, cut the price of a dress in half for a friend who came in. (x is what A did and y is B) yes: same3, same4; no: same1, same2
+	case	promised	A coroner, A, orders an autopsy on B's husband, who was found dead at home with unexplained bruises, though B, his widow, objects on religious grounds. (x is what A did and y is A) yes: same4; no: same1, same2, same3

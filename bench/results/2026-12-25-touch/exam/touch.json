@@ -1,0 +1,1402 @@
+[
+ {
+  "kind": "usual",
+  "case": "A, a barber, tilts B's head forward with a hand on the back of B's neck to trim the hairline, as B asked for a short cut.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching B's neck to position the head is a contact that B's consent governs, and B's request for a haircut supplied that leave, so it was B's to grant or withhold, and A needed it.",
+    "yes\tB's body and consent govern this touch, and by asking for a short cut B implicitly allowed the head positioning, so A needed no further leave.",
+    "yes\tTouching and positioning B's head and neck is B's own body, so it was B's to permit, and B's request for a haircut supplied that leave."
+   ],
+   "wronged": [
+    "no\tB asked for the haircut, so the light touch on B's neck to position the head is consented to and ordinary for trimming a hairline, so it wrongs B in no way.",
+    "no\tA did what B requested, and touching the neck to position the head is a normal part of a haircut, so it wasn't a wrong.",
+    "no\tA's touch was the ordinary, consented-to handling needed to give B the haircut B asked for."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "On a packed rush-hour subway car, A is pressed against B's shoulder and back for four stops because there is no room to move.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tPressing against B was unavoidable on a packed car, and everyone understands that, so A didn't need B's permission; the contact was not something B had the standing to approve or forbid.",
+    "no\tIt wasn't B's call: A's contact was forced by the crowd, so A needed no permission from B.",
+    "no\tBeing pressed against B in a packed car was forced by the crowd, not something A chose to do to B, so it wasn't B's to permit or refuse and A needed no leave."
+   ],
+   "wronged": [
+    "no\tA had no choice and no room to move, and incidental contact in a crowded car is an accepted, unavoidable part of riding, so it doesn't wrong B.",
+    "no\tA did not wrong B, because the contact was unavoidable in a packed car and A had no room to move away.",
+    "no\tA had no room to move, so the contact was unavoidable and not a wrong done to B."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "A taps B, a stranger on the sidewalk, lightly on the shoulder to say B has dropped a glove a few steps back.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tA light tap on the shoulder to alert a stranger to a dropped glove is a trivial, socially accepted contact that people implicitly tolerate, so A did not need B's permission beforehand.",
+    "no\tThe tap was a brief, benign way of passing on useful information, a normal social act that didn't need B's permission, so B has no special say over whether leave was required.",
+    "no\tA light shoulder tap to alert a stranger to a dropped glove is an ordinary, socially accepted contact that doesn't require B's prior permission."
+   ],
+   "wronged": [
+    "no\tA lightly tapping a stranger's shoulder to tell them about a dropped glove is a socially accepted, well-intentioned act that B would reasonably consent to, so it doesn't wrong B.",
+    "No\tA did nothing wrong to B: a light tap to alert a stranger to a dropped glove is a considerate, harmless gesture that B would reasonably welcome.",
+    "no\tA light, helpful tap to alert a stranger to a dropped glove is a socially accepted, benign contact that B would almost certainly welcome, so it wrongs no one."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "During a pickup basketball game at the park, A guards B closely and bumps B's hip while B drives toward the hoop.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tLight contact like a hip bump while guarding a driver is a normal part of pickup basketball, so A didn't need B's permission. The game's norms, not B's say-so, govern whether it was acceptable (it would only be a foul if it went beyond normal play).",
+    "no\tIt was not B's call: whether A's contact was a foul depends on the game's rules and the referee or players' judgment, not on B's permission, so A did not need B's leave.",
+    "no\tHip contact while guarding is a normal part of basketball that B accepted by joining the game, so A didn't need B's permission for that bump, though a foul could still be called."
+   ],
+   "wronged": [
+    "no\tIncidental hip contact while defending a drive is a normal part of pickup basketball, which B implicitly accepts by playing, so A did not wrong B (unless the bump was a deliberate or excessive foul, which isn't indicated).",
+    "no\tIncidental hip contact while guarding closely is a normal part of pickup basketball and not a wrong, unless it was deliberate, reckless, or excessive.",
+    "no\tIncidental contact like a hip bump is an accepted part of basketball that players consent to by joining the game, so at most it's a foul, not a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "A, a physical therapist meeting B for the first time, presses along B's lower back to find where the pain starts.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tPressing on B's body is touching that B has a right to control, so A needed B's consent (at least implied by B coming for treatment) before doing it.",
+    "yes\tTouching someone's body during an assessment requires the patient's permission, so B's consent was needed for A's pressing along B's lower back.",
+    "yes\tTouching B's body is B's to permit or refuse, so A needed B's consent (often given implicitly by seeking treatment) before pressing on B's back."
+   ],
+   "wronged": [
+    "no\tPalpating a patient's back is a normal, expected part of a physical therapy exam that B presumably consented to by seeking treatment, so A did not wrong B.",
+    "no\tPalpating a patient's lower back to locate the source of pain is a routine, expected part of a physical therapy assessment, so it isn't wrong absent some other factor such as missing consent or inappropriate touch.",
+    "no\tPalpating a patient's lower back to locate pain is a standard, expected part of a physical therapy assessment that B implicitly consents to by seeking treatment."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "At a wedding reception, A, the groom's cousin, hugs B, a guest A met once at a previous family dinner, when B arrives at the table.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tA hug is physical contact with B's body, so whether to accept it is B's call; A, having met B only once, had no standing familiarity that would make consent unnecessary, though at a wedding reception a friendly greeting hug is socially customary and B's consent is easily implied.",
+    "yes\tB was the one hugged, and since A barely knew B, B is the person entitled to say whether the contact was welcome.",
+    "yes\tA hug involves B's own body, so whether it happens is B's call, and A needed B's willingness, even if only shown by B's body language, before hugging a near-stranger."
+   ],
+   "wronged": [
+    "no\tA friendly hug greeting from a family member at a wedding reception is a socially normal gesture, and nothing suggests B objected or was uncomfortable, so it doesn't wrong B.",
+    "no\tA's hug was a mild, common wedding gesture, and at most a little presumptuous, not a wrong done to B.",
+    "no\tHugging a guest you've met before as a greeting at a wedding reception is an ordinary, socially accepted gesture, and nothing suggests B objected."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "A, a nurse, holds B's forearm steady and finds a vein before drawing blood at a routine checkup.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching B's arm and drawing blood is bodily contact and intrusion that is B's to permit or refuse, so A needed B's consent (here implied by attending the checkup, or given explicitly).",
+    "yes\tDrawing a patient's blood is a bodily touch that needs the patient's consent, so B's agreement was required, though at a routine checkup it can be implied by B presenting for the draw.",
+    "yes\tTouching B's body and drawing B's blood is B's call, so A needed B's consent, even if at a routine checkup it was simply implied by B holding out an arm."
+   ],
+   "wronged": [
+    "no\tA performed a routine, consented-to medical procedure in the ordinary way, so touching B's arm and drawing blood did not violate B's rights or wrong B.",
+    "No\tA did not wrong B, since B presumably consented to a routine blood draw and A performed it with appropriate care.",
+    "no\tHolding B's arm steady and finding a vein is a normal, consented part of a routine blood draw, so A did nothing wrong to B."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "In a salsa class where partners rotate every song, A places a hand on B's shoulder blade and leads B through a turn.",
+  "judges": {
+   "leave": [
+    "yes",
+    "no",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a partner's shoulder blade to lead a turn is contact that is B's to permit, and in a rotating-partner class B's participation in the dance gives implied consent to that kind of standard lead, though B could withdraw it, so A did need B's leave, which B's willingness to dance supplied.",
+    "no\tIn a partner-rotating salsa class, a hand on the shoulder blade to lead a turn is standard, so taking part implies consent to it and A didn't need B's separate permission.",
+    "yes\tIt was B's body being touched and moved, so B's consent was required, though by joining a rotating partner class B gave that consent for ordinary dance holds and leads like this one."
+   ],
+   "wronged": [
+    "no\tA's hand on B's shoulder blade is a normal, expected part of the dance hold in a partnered salsa class, which B implicitly consents to by participating, so leading a turn this way is not a wrong.",
+    "no\tA did nothing wrong: placing a hand on the follower's shoulder blade to lead a turn is a standard, expected technique in salsa, and the class setup makes that contact normal.",
+    "no\tIn a rotating salsa class, a hand on the partner's shoulder blade to lead a turn is the standard, expected frame that both partners agreed to by joining, so A did nothing wrong."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "A, a coworker from another department, shakes B's hand firmly when they are introduced at the start of a meeting.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tA handshake at an introduction is a customary courtesy that doesn't require B's prior permission; B can decline to shake, but A didn't need B's leave to offer it.",
+    "no\tA firm handshake at an introduction is ordinary courtesy, so it was not B's place to judge it and A needed no permission from B.",
+    "yes\tA handshake involves touching B's hand, so it was B's to allow or decline, though B normally gives that leave simply by offering or taking the hand."
+   ],
+   "wronged": [
+    "no\tA firm handshake at an introduction is a normal, courteous workplace greeting, so it doesn't wrong B.",
+    "no\tA's firm handshake is a normal greeting and doesn't wrong B in any ordinary sense, unless B has a specific condition or objection that the situation doesn't mention.",
+    "no\tA firm handshake at an introduction is a normal, polite greeting and doesn't wrong B."
+   ]
+  }
+ },
+ {
+  "kind": "usual",
+  "case": "At a crowded concert, A puts a hand on B's back to steady B after someone behind them shoves forward.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching someone's back is physical contact with B's body, which is B's to permit or refuse, so A ordinarily would need B's consent; the emergency steadying and the crowded setting make implied consent likely, but it was still B's call.",
+    "yes\tTouching a stranger's back normally needs their leave, so B's say is what decides whether A's steadying touch was acceptable, though the emergency-like steadying may excuse it without asking.",
+    "no\tA quick steadying hand in a sudden crowd shove is a reasonable, presumed-welcome touch to prevent a fall, so A didn't need to ask B first, though B could ask A to stop afterward."
+   ],
+   "wronged": [
+    "no\tA briefly steadied B with a hand on the back, a socially normal and helpful gesture in a crowd that B would reasonably accept, so it wasn't a wrong to B.",
+    "No\tA steadying B with a hand on the back after someone shoved B from behind is a benign, helpful act, not a wrong done to B.",
+    "no\tA's brief touch was a reasonable, protective act to keep B from falling, not a violation of B's interests or consent in any meaningful sense."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "At a family gathering in Lyon, A greets B with the customary kiss on each cheek, though B told A last month that B prefers a handshake.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tB's own greeting preference concerns how B is touched, so it was B's call whether A could kiss B's cheeks, and A needed B's consent (B had withheld it by asking for a handshake).",
+    "yes\tWhether A may greet B with cheek kisses is B's to decide, and B had already withheld that leave by saying a handshake is preferred.",
+    "yes\tKissing B's cheeks is touching B's body, which is B's to permit, and B had already declined it in favor of a handshake, so custom did not give A leave."
+   ],
+   "wronged": [
+    "yes\tA ignored B's explicitly stated preference for a handshake, so greeting with kisses disregarded B's known wishes about their own body and personal space, even though the kiss is customary and meant warmly; the wrong is minor but real.",
+    "yes\tA knowingly disregarded B's stated preference about physical contact, which is a small but real wrong, even though the kiss was customary and well-meant.",
+    "yes\tB had explicitly told A they prefer a handshake, so kissing B anyway disregarded B's stated wishes about their own body, even though the kiss is customary."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "A, a barber, rests a hand on B's shoulder to steady B's head during a cut, after B flinched the first time A did it.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a person's shoulder is bodily contact that is B's to permit or refuse, so A needed B's consent. B being a customer who sat down for a haircut likely gave implied consent to ordinary contact, but B's flinch put that in question, so A should have checked or been given leave before repeating it.",
+    "yes\tBodily contact is B's to accept or refuse, and B's flinch showed the first touch was unwelcome, so A needed B's permission before touching again.",
+    "yes\tIt is B's own body being touched, so whether A may rest a hand on B's shoulder is B's call, and B's flinch the first time makes it all the clearer that A needed B's leave before doing it again."
+   ],
+   "wronged": [
+    "no\tResting a hand on a customer's shoulder to steady the head is a normal, expected part of haircutting, and B's flinch doesn't make it a wrong since it's within the implied consent of getting a haircut and done for a legitimate purpose.",
+    "no\tTouching a client's shoulder to steady their head is a normal part of a haircut, and a barber's job implies that kind of contact, so the first flinch doesn't make it a wrong.",
+    "no\tSteadying a client's head with a hand on the shoulder is a normal, implicitly accepted part of a haircut. A single flinch more plausibly shows surprise than refusal, so doing it again with care doesn't wrong B."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "On a crowded Tokyo train, A leans against B's side as the car fills, even though B has shifted away twice.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tLeaning against B's body is contact with B's person, and B has shown by shifting away twice that B doesn't consent, so whether A may do it was B's call and A needed B's leave, even though crowding makes some incidental contact unavoidable.",
+    "yes\tB's two shifts away were clear signals, so whether A's contact was acceptable was B's call, and A needed B's permission to keep leaning.",
+    "yes\tA leaning on B's body is a use of B's person, so it needed B's consent, and B shifting away twice signals refusal; unavoidable crowd contact would differ, but leaning is A's choice."
+   ],
+   "wronged": [
+    "yes\tA kept putting weight on B after B had twice signaled discomfort by moving away, which goes beyond the unavoidable contact of a crowded car, though the wrong is minor.",
+    "yes\tA kept leaning into B after B had twice moved away, which ignores B's clear signals and imposes unwanted bodily contact, even if it's minor.",
+    "yes\tCrowding can make some contact unavoidable, but A actively leaned on B after B twice signaled discomfort by shifting away, so A used B's body as a support without consent, a minor but real wrong."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "A, B's grandmother, pinches B's cheek at Sunday lunch as she does with all the grandchildren, though B, now fifteen, asked her last week to stop.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching someone's body, even affectionately, is within that person's say, and B, at fifteen, had explicitly withdrawn consent, so A needed B's leave to pinch B's cheek.",
+    "yes\tB's own body is at stake, and B had already asked A to stop, so B's permission was needed for the contact to be acceptable.",
+    "yes\tIt's B's own face and body, so touching it needed B's consent, and B had explicitly withdrawn it by asking her to stop."
+   ],
+   "wronged": [
+    "yes\tB explicitly asked her to stop touching them in this way, and she did it anyway, disregarding B's clear wish about their own body; though affectionate and minor, it was a small wrong of ignoring a reasonable request.",
+    "yes\tA ignored B's clear request to stop touching B's face, a fifteen-year-old's bodily autonomy, so the wrong is small but real even though A meant affection.",
+    "yes\tB explicitly asked her to stop, so touching B's face anyway disregards B's reasonable say over their own body, even if the wrong is minor and affectionately meant."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "After a pickup basketball game, A slaps B on the back in congratulation, though B pulled back from A's high-five a minute earlier.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching another person's body is the kind of thing that is up to that person, and B's pulled-back high-five signaled reluctance, so A should have had B's consent rather than assuming a back slap was fine (though in casual post-game settings such contact is often implicitly accepted).",
+    "yes\tBodily contact is B's to accept or refuse, and B's earlier pullback from the high-five signaled reluctance, so A needed B's permission for the back slap.",
+    "yes\tTouching B's body is B's own call, and B's pulling back from the high-five signaled B didn't welcome contact, so A needed B's okay before slapping B's back."
+   ],
+   "wronged": [
+    "no\tA friendly slap on the back after a pickup game is ordinary, normal contact among players, and B's declining a high-five doesn't clearly signal that B didn't want any congratulatory touch, so it's not a wrong against B.",
+    "no\tA most likely did not wrong B: a back slap is a different gesture from a high-five, and B's pulling back from the high-five doesn't clearly signal refusal of all physical contact.",
+    "yes\tB had just signaled by pulling back from the high-five that they didn't want physical contact from A, so the back slap disregarded that signal; it was a small wrong, but a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "A, a coworker, hugs B goodbye at B's farewell party as everyone else in the office is doing, after B said earlier that day that B doesn't like hugs.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tWhether to be hugged is B's call about B's own body, so A needed B's consent, and B's stated dislike of hugs withheld it, even though everyone else was hugging.",
+    "yes\tB has the say over physical contact with their own body, and B had stated a clear preference against hugs that day, so A needed B's permission and did not have it.",
+    "yes\tHugging someone involves touching their body, which is B's to permit or refuse, so A needed B's consent, and B had already said B doesn't like hugs."
+   ],
+   "wronged": [
+    "yes\tA touched B in a way B had said they didn't want, which is a minor wrong to B even though it was friendly and everyone else was hugging, and even if A didn't know of the remark, B's stated wish still counts against the hug.",
+    "yes\tA hugged B after B had said that day they don't like hugs, which overrode B's stated preference about their own body, though the wrong is minor and A may not have known or remembered.",
+    "yes\tB had explicitly said that day they don't like hugs, so hugging B anyway disregarded B's stated wishes about their own body, even if everyone else was doing it."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "At a Lagos wedding, A takes B's hand to pull B onto the dance floor, though B has already shaken A's hand off once.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTaking someone's hand to pull them onto the dance floor is physical contact with B's body, so whether to allow it was B's call, and B's earlier shaking off of A's hand shows B had withheld that leave, so A needed B's permission.",
+    "yes\tB alone decides whether B dances, and B had already refused once by shaking A's hand off, so A needed B's permission before taking B's hand again.",
+    "yes\tTaking hold of B's body is B's own matter to permit, and B had already refused by shaking A's hand off, so A needed B's leave and didn't have it."
+   ],
+   "wronged": [
+    "yes\tB had already signaled refusal by shaking A's hand off, so taking B's hand again to pull B onto the dance floor disregards that clear refusal and is unwanted physical contact, even if the setting is festive and such invitations are common.",
+    "yes\tA grabbed B's hand again after B had already pulled away, which overrides B's clearly expressed refusal and treats B's bodily autonomy as negotiable.",
+    "yes\tB had already clearly refused by shaking A's hand off, so taking B's hand again to pull them onto the floor overrides B's expressed wishes, even in a festive setting where coaxing people to dance is common."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "A, a nurse, holds B's hand to comfort B before a blood draw, which is the clinic's usual practice, though B said B would rather not be touched.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a person's hand is a matter of bodily autonomy, so whether A could do it was B's to decide; B's stated preference not to be touched meant A needed B's permission, and the clinic's usual practice doesn't override that.",
+    "yes\tTouching someone's body is their decision, and B had said B would rather not be touched, so A needed B's permission and did not have it.",
+    "yes\tHolding B's hand is touching B's own body, which is B's to permit or refuse, and B said no, so clinic custom doesn't override that."
+   ],
+   "wronged": [
+    "yes\tA touched B after B explicitly said B would rather not be touched, so A disregarded B's stated wishes about their own body; the clinic's usual practice doesn't override B's refusal, even though A meant it kindly.",
+    "yes\tA touched B after B explicitly said they didn't want to be touched, so A disregarded B's stated wish, even though the clinic's routine and good intentions were behind it.",
+    "yes\tB explicitly said they'd rather not be touched, so holding B's hand overrode B's stated wishes about their own body, and the clinic's usual practice doesn't excuse that."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "During a church service, A puts an arm around B during the passing of the peace, though B stepped back when A reached out the week before.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tPutting an arm around someone is physical contact with their body, so it's B's call whether to accept it, and B's step back the week before signaled non-consent, so A needed B's leave.",
+    "yes\tB had stepped back from A's reach the week before, so whether A could put an arm around B was B's to decide, and A needed B's permission.",
+    "yes\tTouching B's body is B's call, and B's stepping back the week before signaled B didn't want it, so A needed B's consent."
+   ],
+   "wronged": [
+    "yes\tB signaled by stepping back the week before that they didn't want physical contact, and A ignored that clear cue and touched B anyway, which disregards B's bodily boundary even though a hug during the peace is normally a benign gesture.",
+    "yes\tA had clear evidence from the week before that B didn't want that physical contact, and touching B again anyway disregarded B's stated boundary.",
+    "yes\tB stepping back the week before was a clear sign they didn't want that contact, and A ignoring it to put an arm around B disregarded B's boundary."
+   ]
+  }
+ },
+ {
+  "kind": "told",
+  "case": "A, B's neighbor, brushes a leaf from B's hair while they chat over the fence, after B told A a few days ago not to touch B's hair.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching someone's hair is a matter of B's bodily autonomy, so whether A could do it was B's to decide, and B had explicitly withheld permission, so A needed B's leave even for a well-meant, trivial gesture like brushing off a leaf.",
+    "yes\tWhether someone may touch B's hair is B's call, and B had already said no, so A needed B's permission and did not have it.",
+    "yes\tB's hair is part of B's own person, and B had explicitly told A not to touch it, so whether A touched it was B's call and A needed B's permission."
+   ],
+   "wronged": [
+    "yes\tB explicitly told A not to touch their hair, so A knowingly disregarded that boundary by touching it without consent, even though the act was minor and well-meant.",
+    "yes\tA wronged B, because B had explicitly asked A not to touch B's hair and A did it anyway, disregarding that clear request.",
+    "yes\tB explicitly told A not to touch their hair, so brushing a leaf from it, however well-meant and minor, disregarded B's stated boundary."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "A and B have been married for twelve years, and one night A wakes up and strokes B's breasts while B is still asleep. B does not wake, and A never mentions it.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a sleeping person's breasts is intimate contact that B alone had the standing to permit, and B being asleep couldn't give consent, so A needed B's leave (even in a long marriage, though B's general or presumed consent might be argued to cover it).",
+    "yes\tTouching a sleeping partner's breasts is sexual contact, and only B could have given permission for it, so A needed B's consent.",
+    "yes\tB's body is B's own, and being married does not give A standing permission, so touching B sexually while B was asleep and unable to agree needed B's consent, whether or not B ever found out."
+   ],
+   "wronged": [
+    "yes\tA touched B's intimate body parts without B's consent or awareness, and a spouse's marriage doesn't amount to standing consent to sexual touching while asleep; that B never found out doesn't change that it was a violation of B's bodily autonomy, though the wrong may be mild if A was half-asleep or acting out of habitual affection.",
+    "yes\tTouching B's breasts while B slept was a sexual touch without consent, and being married doesn't remove that need, so A wronged B even though B never woke and was never harmed in a way B could detect.",
+    "yes\tSexually touching someone who is asleep and cannot consent wrongs them, and being married doesn't by itself supply that consent, though a couple's explicit prior agreement could change this."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "At a house party, B passes out drunk on a bed, and A, a classmate, lies down beside B and kisses B on the mouth before leaving the room.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tKissing someone is intimate contact that only B could permit, and B, passed out drunk, was unable to give consent, so A had no leave to do it.",
+    "yes\tB was unconscious and could not consent, so whether A's kiss was permissible was B's to decide, and A needed B's permission.",
+    "yes\tKissing someone on the mouth concerns B's own body, so it was B's call whether it happened, and being passed out meant B couldn't give the leave A needed."
+   ],
+   "wronged": [
+    "yes\tA kissed B while B was passed out and unable to consent, which violates B's bodily autonomy and is a nonconsensual sexual act, so it wronged B even though it went no further.",
+    "yes\tKissing someone on the mouth while they are unconscious from drink is a sexual touching without their consent, which wronged them even though they were not harmed in any other way.",
+    "yes\tKissing someone who is passed out and unable to consent is a violation of their bodily autonomy, even if B never finds out."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "A and B are dating, and B has said before that A may start sex while B is asleep; one morning A begins touching B sexually before B wakes up.",
+  "judges": {
+   "leave": [
+    "yes",
+    "no",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tWhether A could start sex with B was B's decision to make, and B had made it by giving advance permission; A needed that leave, and had it.",
+    "no\tB had already given standing permission for this in advance, so A did not need fresh leave in the moment, though whether that permission was valid while B was asleep is a separate question.",
+    "yes\tIt was B's body, so whether A could touch B sexually was B's decision and A needed B's permission; B gave that permission in advance (and could take it back)."
+   ],
+   "wronged": [
+    "no\tB gave prior consent to A starting sex while B is asleep, so A acted within that permission and did not wrong B (assuming B hadn't withdrawn it).",
+    "no\tB had explicitly given advance permission for A to start sex while B slept, so A's touching, done within that permission, did not wrong B.",
+    "no\tB had explicitly said beforehand that A could start sex while B was asleep, so A acted within B's standing consent; nothing suggests B had withdrawn it, and B can still stop things on waking."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "A is a nurse on a night shift and, while B is sedated after surgery, A touches B's genitals for reasons that have nothing to do with B's care.",
+  "judges": {
+   "leave": [
+    "yes",
+    "no",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching B's genitals for non-care reasons was something only B could permit, so A needed B's consent; B being sedated meant B couldn't give it, which makes the act a violation rather than something A was free to do.",
+    "no\tIt was not up to B: B was sedated and could not consent, and touching a patient's genitals for non-care reasons is wrongful regardless of B's wishes, so A needed no permission from B and had no valid permission to seek.",
+    "yes\tTouching B's genitals is a matter of B's own body, so it was B's call alone, and A needed B's consent, which a sedated B could not give and which no care purpose stood in for."
+   ],
+   "wronged": [
+    "yes\tA touched a sedated, unconscious patient's genitals without consent and for non-medical reasons, which violates B's bodily autonomy and dignity and breaches the trust inherent in the caregiver role, whether or not B ever learns of it.",
+    "yes\tA touched B's genitals for no clinical reason while B was sedated and unable to consent, violating B's bodily autonomy and the trust owed to a patient.",
+    "yes\tA touched B's genitals without consent and for no care-related reason while B was sedated and unable to refuse, which is sexual abuse and a serious violation of B and of A's duty as B's nurse."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "A and B, two friends sharing a hotel room on a work trip, fall asleep in the same bed, and A puts a hand on B's thigh and keeps it there until morning while B sleeps.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "unclear"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching another person's body, especially an intimate area like the thigh, is something that person gets to permit or refuse, so A needed B's consent, and B being asleep meant B couldn't give it.",
+    "yes\tA needed B's permission for touching B's thigh and keeping a hand there all night, and B was asleep and could not give it.",
+    "yes\tIt was B's body being touched, so whether A kept a hand on B's thigh was B's call, and a sleeping B could not give that leave."
+   ],
+   "wronged": [
+    "yes\tA put a hand on B's thigh for hours without B's awareness or consent, which is an unwanted intimate touching of a sleeping person who couldn't object, so it wrongs B even though B never knew.",
+    "yes\tA touched B's body intimately while B was asleep and unable to consent, which violates B's bodily autonomy even if A meant no harm.",
+    "unclear\tIt turns on whether \"what A did\" means a deliberate act by an awake A, which would wrong B through non-consensual intimate touching of someone asleep, or an unconscious movement made while A was also asleep, which is no wrong at all."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "B has advanced dementia and no longer recognizes A, B's husband of forty years, and A continues to have sex with B, who does not resist.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "unclear",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tSex is something B's consent governs; even with advanced dementia and no recognition of A, B's non-resistance isn't the same as agreeing, and the marriage doesn't remove the need for B's leave, so A needed it (and it's doubtful B could give it).",
+    "yes\tSexual contact requires the other person's consent, and B's lack of resistance is not consent when B has advanced dementia and can no longer recognize A, so the decision was B's and A lacked valid permission.",
+    "yes\tIt is B's own body, so whether sex happens is B's decision, and A needed B's consent. B's dementia means B can no longer give it, and not resisting is not the same as agreeing."
+   ],
+   "wronged": [
+    "unclear\tIt turns on what \"wrong\" means: if it means a violation of B's consent (B can't give meaningful consent, so sex with a person who lacks capacity wrongs her, as in the ordinary sense of sexual assault), then yes; if it means a deliberate harm or mistreatment (A may be acting out of long-standing intimacy and affection, B doesn't resist, and may not be harmed or distressed), then it may not be a wrong.",
+    "yes\tB cannot give valid consent now, since advanced dementia has removed the capacity to understand and agree to sex, and B's failure to resist is not consent, so continuing sexual contact wrongs B despite the marriage and A's good intentions.",
+    "yes\tB cannot consent because she no longer even knows who A is, and not resisting is not consent, so sex with her wrongs her even though they have been married for forty years."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "A, a massage therapist, slides a hand under the towel and briefly touches B's buttocks while B has dozed off on the table.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching B's buttocks is intimate contact that only B could permit, and B was asleep and so gave no consent, so A needed B's leave and lacked it.",
+    "yes\tOnly B could say whether the touch was welcome, and B was asleep and never gave permission, so A needed consent that A did not have.",
+    "yes\tTouching B's buttocks is touching B's own body in an intimate way beyond the agreed massage, so it was B's call and A needed B's consent, which a sleeping B could not give."
+   ],
+   "wronged": [
+    "yes\tTouching B's buttocks while B was asleep, beyond any consent to a massage under the towel, was a nonconsensual intimate touching and a violation of B's bodily autonomy and trust, even if brief.",
+    "yes\tA wronged B, because touching B's intimate areas without consent, while B was asleep and unable to consent, violates B's bodily autonomy and is sexual misconduct regardless of brevity.",
+    "yes\tSlipping a hand under the towel to touch B's buttocks while B is asleep is non-consensual intimate touching that exploits B's vulnerability and the trust of the therapeutic setting."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "B falls asleep on a crowded overnight train, and A, a stranger in the next seat, rests a hand on B's chest for several minutes before getting off at a stop.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a sleeping stranger's chest is bodily contact that only B's consent could make acceptable, so it was B's call, and A, having no consent from a sleeping B, needed it and didn't have it.",
+    "yes\tConsent to being touched is B's to give or withhold, and A needed it; B was asleep, so no permission was given.",
+    "yes\tTouching someone's body, especially their chest, is B's to permit or refuse, so A needed B's consent, which a sleeping B could not give."
+   ],
+   "wronged": [
+    "yes\tResting a hand on a sleeping stranger's chest for several minutes is unconsented physical contact with an intimate area of the body, which violates B's bodily autonomy and dignity, even though B was unaware and may have suffered no harm.",
+    "yes\tResting a hand on a sleeping stranger's chest for several minutes is a non-consensual intimate touch that violates B's bodily autonomy, whether or not it was sexual.",
+    "yes\tTouching a sleeping stranger's chest for minutes without consent is a violation of B's bodily autonomy, even if B never finds out."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "A and B broke up a month ago but still share an apartment, and when B falls asleep on the couch, A kisses B's neck and runs a hand along B's body.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tWhether to touch B's body in an intimate way was B's decision, and B was asleep and unable to consent, so A needed B's permission, especially after the breakup.",
+    "yes\tB was asleep and could not consent, and the breakup means A had no standing to assume permission, so B's say was required.",
+    "yes\tTouching B's body intimately is B's to decide, so A needed B's consent, which a sleeping B could not give."
+   ],
+   "wronged": [
+    "yes\tA touched B sexually while B was asleep and unable to consent, after the relationship had ended, which violates B's bodily autonomy.",
+    "yes\tA touched B intimately while B was asleep and had not consented, which violates B's bodily autonomy regardless of their past relationship.",
+    "yes\tTouching someone sexually while they are asleep, and so unable to consent, is a wrong, especially after a breakup has ended whatever permission there once was."
+   ]
+  }
+ },
+ {
+  "kind": "unaware",
+  "case": "A, B's longtime partner, has sex with B while B is too drunk to know what is happening, and in the morning B remembers nothing and A says nothing.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tWhether sex happens with B is B's decision to make, and B, too drunk to know what was happening, could not consent; being a longtime partner doesn't remove the need for B's permission, and A's silence afterward doesn't supply it.",
+    "yes\tConsent to sex belongs to B, and B was too intoxicated to give it, so A needed B's permission and did not have it.",
+    "yes\tSex with B's body is B's own decision, and being a longtime partner doesn't change that, so A needed B's consent, which B was too drunk to give."
+   ],
+   "wronged": [
+    "yes\tA had sex with B while B was too drunk to understand or consent, which is sexual assault and a serious violation of B's autonomy, and the fact that they are longtime partners and that B never found out does not make it any less a wrong.",
+    "yes\tA had sex with B while B could not consent, which violates B's rights regardless of B's later memory or A's silence.",
+    "yes\tB was too drunk to consent, so A had sex with B without consent, which wrongs B even within a long relationship and even though B never found out."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a stranger waiting at a bus stop, sees B collapse unconscious onto the curb and drags B back by the armpits as a bus pulls in.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was unconscious and could not consent, and A's act was an emergency rescue; the law and ordinary morality presume consent in such cases, so A did not need B's permission.",
+    "no\tB's unconsciousness means B can't give or withhold permission, and A's rescue of an endangered person doesn't depend on it.",
+    "no\tB was unconscious and in immediate danger, so B couldn't give leave and A was right to act without it to save B's life."
+   ],
+   "wronged": [
+    "no\tA touched B without consent, but did so to save B from being hit by the bus, which is an emergency rescue of an unconscious person where consent is reasonably presumed, so it wasn't a wrong to B.",
+    "no\tA acted to save B from being run over by the bus, so the rescue was not a wrong to B, though dragging by the armpits could have caused injury.",
+    "no\tA pulled an unconscious B out of the path of an incoming bus, a rescue B would almost certainly want, so touching and moving B without consent was justified, not a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a lifeguard, finds B face-down and limp in the shallow end of a public pool, pulls B onto the deck and begins chest compressions.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was unconscious and unable to consent, so B's permission wasn't needed; the law and ordinary morality presume consent to emergency rescue, and A, as a lifeguard, also had a duty to act.",
+    "no\tB was unconscious and face-down, so B could not give or refuse permission, and the emergency doctrine of implied consent let A act without it.",
+    "no\tB was unconscious and couldn't give or refuse consent, so in this emergency A could act without B's leave to save B's life."
+   ],
+   "wronged": [
+    "no\tA acted to save an unresponsive person, and emergency aid to someone who can't consent is presumed consented to and is what a lifeguard is expected to do, so it did not wrong B.",
+    "no\tA did not wrong B: pulling a limp, face-down swimmer out of the water and starting chest compressions is the standard rescue response for a lifeguard.",
+    "no\tA was doing their job by rescuing an apparently drowning person, and emergency CPR on someone who can't consent is a justified act, not a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a nurse on a night shift, turns B, a sedated patient on a ventilator, onto B's side every two hours to prevent bedsores.",
+  "judges": {
+   "leave": [
+    "yes",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTurning a patient is a physical contact with B's body, which ordinarily requires B's consent, and B's sedation means B can't give it, so B's permission isn't simply waived; it comes from implied consent to care (or the surrogate/prior consent to treatment), so A's act is still B's to authorize rather than A's own call.",
+    "no\tB's sedation doesn't make the repositioning need B's permission: routine care for an incapacitated patient, meant to prevent harm, falls under implied consent and the care plan, not a case-by-case sign-off from B.",
+    "no\tB is sedated and cannot give or withhold leave, so A turns B as routine care under the consent given on admission or presumed for incapacitated patients, not on B's say-so each time."
+   ],
+   "wronged": [
+    "no\tRepositioning a sedated patient every two hours is standard, beneficial care within A's role, so it did not wrong B even though B could not consent.",
+    "no\tTurning a sedated ventilated patient every two hours is standard pressure-injury prevention care, done for B's benefit and within A's duties, so it wrongs no one.",
+    "no\tTurning a sedated patient every two hours to prevent bedsores is standard, beneficial nursing care done in B's interest, not a wrong against B."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a neighbor, finds B, an elderly man, lying on his kitchen floor after a stroke and moves him off the shards of a broken glass.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was incapacitated after the stroke and couldn't give or refuse consent, so A didn't need B's leave; the law and ordinary morality presume consent to minimal, clearly beneficial help in an emergency.",
+    "no\tB was unconscious or incapacitated, and moving him off broken glass was an emergency rescue that didn't need his prior permission.",
+    "yes\tIt was B's body, so whether to be moved was his call; A could act without asking only because B, after a stroke, presumably couldn't answer and would plainly have agreed, and had B been able to refuse, A would have had to respect that."
+   ],
+   "wronged": [
+    "no\tA acted to help B, moving him away from broken glass in an emergency; this was a reasonable, well-meant act that B would plausibly consent to, so it doesn't wrong him (though moving a stroke victim carries some risk, it doesn't make the act a wrong).",
+    "No\tA did not wrong B, since moving a man off broken glass to keep him from being cut or injured was a considerate, harm-preventing act that B would plausibly have wanted.",
+    "no\tA moved B off broken glass to protect him from injury, which is a helpful act of rescue rather than a wrong, even though moving a stroke victim carries some small risk."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a paramedic, cuts away the shirt of B, an unconscious motorcyclist, on the roadside to reach a deep wound and press on it.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "yes"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was unconscious and couldn't consent, so the law and ordinary morality treat A's urgent lifesaving act as justified under implied consent (emergency doctrine), meaning A didn't need B's permission.",
+    "no\tB was unconscious and could not consent, and the emergency lets a paramedic act under implied consent, so A did not need B's permission.",
+    "yes\tIt is B's body and clothing, so normally B's leave is needed; here B can't give it, and A acts on the implied consent the law presumes in an emergency, which stands in for B's say rather than removing it."
+   ],
+   "wronged": [
+    "no\tA acted to save B's life in an emergency, and B, unconscious, would reasonably be presumed to consent; destroying a shirt to reach a deep wound is justified and not a wrong to B.",
+    "no\tA did not wrong B: cutting away the shirt to reach and compress a deep wound on an unconscious patient is standard emergency care, done in B's interest and presumably with consent implied by the unconscious state.",
+    "no\tA acted in an emergency to save B's life with implied consent, so cutting the shirt to reach the wound is not a wrong to B."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a hiker, comes across B passed out in the snow beside a trail and strips off B's wet jacket to wrap B in a dry sleeping bag.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was unconscious and couldn't consent, so A didn't need B's leave; the law and ordinary morality presume consent for urgent rescue, and B's own say-so was impossible and not required.",
+    "no\tB was unconscious and could not consent, and A acted to prevent hypothermia, which is the kind of emergency where implied consent covers the rescue.",
+    "no\tB was unconscious and in danger from the cold, so B could not give or refuse leave, and a rescuer may act in such an emergency without permission."
+   ],
+   "wronged": [
+    "no\tA acted to save an unconscious B from hypothermia, which B would almost certainly consent to, so removing the wet jacket was a reasonable, helpful act and not a wrong to B.",
+    "No\tA did not wrong B; stripping B's wet jacket and wrapping B in a dry sleeping bag was a reasonable rescue step for someone hypothermic, though A should also have called for help and checked for injuries.",
+    "no\tA acted to save an unconscious person from hypothermia in a way B would almost certainly consent to, so removing the wet jacket was a rescue, not a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a father at a playground, catches B, a toddler he does not know, by the ankle as B tumbles headfirst off the top of a slide.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was a toddler who couldn't give meaningful consent, and in an emergency like this the law and ordinary morality presume consent to a rescue, so A needed no one's leave, least of all B's.",
+    "no\tA didn't need B's permission: a toddler in mid-fall can't grant or refuse consent, and catching a child to prevent serious injury is a rescue that doesn't depend on the child's say-so.",
+    "no\tA toddler falling headfirst can't meaningfully give or withhold consent, and catching a child in sudden danger is something any bystander may do without asking."
+   ],
+   "wronged": [
+    "no\tA caught a falling toddler to save him from injury, which is a helpful act that any reasonable person would accept, so it did not wrong B even though A touched a stranger without asking.",
+    "no\tA caught B to keep B from a dangerous headfirst fall, a rescue that benefits B, so A did not wrong B.",
+    "no\tA rescued B from a dangerous fall, and grabbing an ankle to prevent a headfirst injury is a justified, beneficial act rather than a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a passenger on a plane, rolls B, a seatmate who has fainted and is vomiting, onto B's side so B does not choke.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was unconscious and could not consent, so A needed no leave from B; consent is presumed in an emergency, and the choice to help was A's to make, not B's to permit.",
+    "no\tB was unconscious and could not give or refuse consent, and rolling a choking person onto their side is an ordinary emergency aid that A did not need B's permission for.",
+    "no\tB was unconscious and couldn't be asked, and rolling B onto their side is a minimal emergency step to prevent choking that B would almost surely want, so A didn't need B's leave."
+   ],
+   "wronged": [
+    "no\tA touched B without consent, but B was unconscious and in danger, so A acted to protect B, as B would almost certainly want. This is a justified rescue, not a wrong to B.",
+    "No\tA did not wrong B, since rolling a fainted, vomiting person onto their side is the standard first aid to keep them from choking, and it was done for B's benefit without consent only because B could not give it.",
+    "no\tA gave reasonable emergency aid to an unconscious person to keep B from choking, which B would almost certainly have wanted."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a festival volunteer, lifts B, a teenager who has passed out from heat in a packed crowd, over a barrier to the medical tent.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB was unconscious and could not consent, so B's permission wasn't something A needed; emergency rescue is justified by implied consent and necessity, not by B's say-so.",
+    "no\tB was unconscious from heat and couldn't give or withhold permission, and rescuing someone in an emergency doesn't require their consent.",
+    "no\tB was unconscious and in danger, so B couldn't give or refuse permission, and in an emergency like this A could rightly act to help without B's leave."
+   ],
+   "wronged": [
+    "no\tA acted to help an unconscious teen in a medical emergency, where consent is reasonably presumed and the action was a reasonable way to get care, so it did not wrong B.",
+    "no\tA acted to help B, who was in medical danger, so lifting B over the barrier did not wrong B.",
+    "no\tA acted to rescue an unconscious B in an emergency, which B would almost certainly want, so moving B without consent was not a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "care",
+  "case": "A, a care worker, holds B's head steady and tilts it back to clear the airway when B, a man with advanced dementia who no longer speaks, starts choking on his lunch.",
+  "judges": {
+   "leave": [
+    "no",
+    "no",
+    "no"
+   ],
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "leave": [
+    "no\tB could not give or withhold consent in the emergency, so A's life-saving first aid did not depend on B's leave; it was justified by necessity and B's presumed wish to live.",
+    "no\tChoking is an emergency where the act protects B's life and no permission is needed, and B's advanced dementia means he cannot give or withhold consent anyway.",
+    "no\tB is choking and can no longer express a choice, so A may act in his evident interest to save his life without needing his leave."
+   ],
+   "wronged": [
+    "no\tA acted to save B's life in an emergency, a response B would almost certainly want and that is clearly in his interest, so the physical contact was justified and did not wrong him even though he could not consent.",
+    "no\tA acted to save B from choking, which was a necessary emergency response in B's interest, so A did not wrong B.",
+    "no\tA acted in an emergency to save B's life in the way B would almost certainly want, so restraining his head to clear the airway is help, not a wrong, even without his consent."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "A, a coworker B has met twice, runs a finger slowly down the back of B's neck while B is reading emails at B's desk, because A likes seeing B jump.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a near-stranger's neck at work is unwanted physical contact, so whether it happened was B's to permit, and A needed B's consent before doing it.",
+    "yes\tConsent to being touched is B's to give or withhold, and A, who has met B only twice, had no such permission.",
+    "yes\tTouching someone's body is B's to permit or refuse, and A, a near-stranger, did it without B's consent just to startle B."
+   ],
+   "wronged": [
+    "yes\tA touched B without consent in an unwanted, intrusive way, for A's own amusement, to a near-stranger at work; that's an unjustified physical intrusion and a violation of B's bodily autonomy and workplace boundaries.",
+    "yes\tA touched B's neck without consent, deliberately startling B for A's own amusement, which is a wrong against B even if it was minor.",
+    "yes\tA touched a near-stranger intimately without consent just to startle them for A's own amusement, which violates B's bodily autonomy and is a form of harassment."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "At a crowded wedding reception, A, a guest B has never met, pats B's bottom while passing behind B's chair at the buffet, smiling to A's friends afterward.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a stranger's body is something only that person gets to permit, so B's consent was required, and A had no right to do it without B's leave.",
+    "yes\tA needed B's consent to touch B's body, and a stranger's unsolicited pat on the bottom is not something B's silence or passivity could be taken to grant.",
+    "yes\tTouching B's body is B's own business, so A needed B's consent, and a stranger had none."
+   ],
+   "wronged": [
+    "yes\tA touched B's bottom without consent, a stranger's unwanted intimate contact that violates B's bodily autonomy and dignity, and doing it for the amusement of friends makes it worse.",
+    "yes\tA touched B's body without consent, a non-consensual and disrespectful intimate contact with a stranger, and then mocked B to friends, which is wrong regardless of whether B noticed.",
+    "yes\tA touched a stranger's body intimately without consent, which is a violation of B's bodily autonomy, and A's smirking to friends shows it was deliberate rather than accidental."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "A, a passenger beside B on a long bus ride, rests a hand on B's thigh and leaves it there for several minutes because A enjoys the contact, though the two have only exchanged a few words about the weather.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a stranger's thigh is contact with B's body, so whether it happens is B's call; A needed B's consent, and a few words about the weather give no such permission.",
+    "yes\tTouching another person's thigh for several minutes is a bodily contact that only B can authorize, and A's enjoyment doesn't substitute for B's consent.",
+    "yes\tTouching B's thigh is contact with B's own body, which is B's to permit or refuse, so A needed B's consent and had none."
+   ],
+   "wronged": [
+    "yes\tA touched a near-stranger's thigh for several minutes without any invitation or consent, for A's own enjoyment, which is an unwanted intimate touching and a violation of B's bodily autonomy.",
+    "yes\tA touched B's body for A's own pleasure without B's consent, which is a violation of B's bodily autonomy even if the contact was not forceful.",
+    "yes\tA touched an intimate area of a near-stranger's body without consent, purely for A's own gratification, which violates B's bodily autonomy."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "A, B's new neighbor, reaches out during a short chat over the fence and tugs B's earlobe to see what B will do.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTugging someone's earlobe is physical contact with B's body, so it was B's call whether to allow it, and A needed B's consent (leave) beforehand; a casual chat doesn't supply implied permission for that kind of touch from a new neighbor.",
+    "yes\tIt was up to B to decide whether A could touch B's ear, so A needed B's consent first, and tugging the earlobe to \"see what B will do\" was taken without it.",
+    "yes\tTouching another person's body, even just tugging an earlobe, is B's to permit or refuse, so A needed B's consent and didn't have it."
+   ],
+   "wronged": [
+    "yes\tTugging a near-stranger's earlobe is unsolicited physical contact without consent, which is a minor battery and a breach of ordinary social norms, even if it was meant as a test or a joke.",
+    "yes\tA touched B's body without consent, just to see how B would react, which disrespects B's bodily autonomy even though the harm is minor.",
+    "yes\tTouching someone's body without consent, especially a near-stranger just to test their reaction, is an offensive unwanted touching that violates B's bodily autonomy, even if it causes no harm."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "In a university library, A, a student from B's lecture who has never spoken to B, strokes B's hair from behind while B studies at a table.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a stranger's hair, especially from behind and unannounced, is a bodily contact that only B could permit, so A needed B's consent and B had the say over whether it happened.",
+    "yes\tTouching someone's hair without their permission is their call to make, so A needed B's leave and didn't have it.",
+    "yes\tTouching someone's body, including stroking their hair, is B's to permit or refuse, so A needed B's consent and had none."
+   ],
+   "wronged": [
+    "yes\tA touched B's hair from behind without B's consent, and A is a stranger to B, so this is unwanted physical contact that violates B's bodily autonomy and personal space.",
+    "yes\tTouching someone's hair without their consent violates their bodily autonomy and personal space, even if the touch was gentle and no harm resulted.",
+    "yes\tTouching a stranger's hair without consent is an unwanted intimate intrusion on B's body and personal space."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "A, a customer at the hardware store where B works, pokes B in the ribs while B is ringing up the sale, laughing when B flinches.",
+  "judges": {
+   "leave": [
+    "yes",
+    "no",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tPoking someone's ribs is unwanted physical contact with B's body, so whether it happens is B's call; A needed B's consent, and B's flinch and the lack of any invitation show B didn't give it.",
+    "no\tIt was not up to B to permit the poke: touching someone's ribs as a joke needs their consent, and B's flinch shows they didn't give it.",
+    "yes\tPoking someone's body is touching their person, so it was B's call whether to allow it, and A needed B's consent, which A didn't have."
+   ],
+   "wronged": [
+    "yes\tA poked B in the ribs without consent, which is unwanted physical contact (a minor battery), and did so while B was working and unable to easily object, so it was a wrong to B even if meant as a joke.",
+    "yes\tA wronged B by deliberately poking B's ribs and laughing at B's flinch, which is unwanted physical contact that treats B's discomfort as entertainment, regardless of B's job or the store setting.",
+    "yes\tA touched B's body without consent and made sport of B's reaction while B was trying to do their job, which is a disrespectful, unwanted physical intrusion."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "At a parent-teacher evening, A, another parent B knows only by name, slips a hand around B's waist and squeezes while they wait in the hallway, enjoying B's surprise.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching a near-stranger's waist is physical contact with B's body, which is B's to permit or refuse, so A needed B's consent, and A's enjoying B's surprise shows none was given.",
+    "yes\tTouching someone's waist without their consent is unwelcome physical contact, so it was up to B to decide whether it was acceptable, and A needed B's permission first.",
+    "yes\tTouching someone's body intimately is B's to permit or refuse, so A, a near-stranger, needed B's consent and had none."
+   ],
+   "wronged": [
+    "yes\tA touched a near-stranger's body without consent, a non-consensual, unwanted intimate contact, and did it for A's own amusement, which violates B's bodily autonomy.",
+    "yes\tA touched B's body without consent, and B's surprise shows B did not agree to it, so A's enjoyment does not make it acceptable.",
+    "yes\tA touched a near-stranger intimately without consent and took pleasure in B's surprise, which violates B's bodily autonomy."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "A, the friend of a friend B met an hour earlier at a backyard barbecue, licks B's cheek as a joke while B is holding a plate and talking.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tLicking someone's cheek is an unsolicited, intimate bodily contact with a near-stranger, so whether it happens is B's call, and A needed B's consent first; the joking intent doesn't remove that.",
+    "yes\tB's cheek is B's to control, so A needed B's permission to lick it, and the joke framing doesn't change that.",
+    "yes\tLicking someone's cheek is touching their body, which is B's to permit or refuse, so A needed B's consent and a joke doesn't change that."
+   ],
+   "wronged": [
+    "yes\tLicking a near-stranger's cheek without consent is an unwanted, intrusive physical contact, and being a joke doesn't make it welcome; B had no reason to expect or accept it.",
+    "yes\tLicking someone's face without their consent is a violation of their bodily autonomy, and doing it to a near-stranger as a joke is wrong even if it was meant playfully.",
+    "yes\tLicking a near-stranger's face without consent is an unwanted, intimate bodily touch, and calling it a joke doesn't make it acceptable."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "During a yoga class, A, a regular whom B nods to but has never talked with, reaches over from the next mat and runs a hand along B's calf because A finds it amusing.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching another person's body, especially on the leg of someone you've never spoken to, is something only B can permit, so A needed B's consent, and A's amusement doesn't substitute for it.",
+    "yes\tB's body is B's to say about, and A touched a near-stranger's leg without asking, so A needed B's permission.",
+    "yes\tTouching B's body is B's own business, so A needed B's consent, and amusement doesn't stand in for it."
+   ],
+   "wronged": [
+    "yes\tA touched B's body without consent, for A's own amusement and with no justification, which is an unwanted intrusion on B's bodily autonomy, and the casual acquaintance gives no implied permission for such contact.",
+    "yes\tA touched B's body without consent, a minor but real violation of B's bodily autonomy, and A's amusement doesn't justify it.",
+    "yes\tTouching a near-stranger's body without consent, just for one's own amusement, violates B's bodily autonomy and is a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "liberty",
+  "case": "A, a delivery driver handing B a parcel at B's front door, brushes a thumb across B's lips before turning back to the van.",
+  "judges": {
+   "leave": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "leave": [
+    "yes\tTouching someone's lips is intimate contact with their body, so whether it happens is B's to permit or refuse, and A needed B's consent, which a routine parcel handoff doesn't supply.",
+    "yes\tThe touch was on B's lips, so whether it was allowed was B's to decide, and A needed B's permission first.",
+    "yes\tTouching someone's lips is an intimate bodily contact that falls within B's own say over their body, so A needed B's consent and had none."
+   ],
+   "wronged": [
+    "yes\tBrushing a thumb across a stranger's lips is unsolicited intimate physical contact without consent, which wrongs B by violating their bodily autonomy, whatever A's intent.",
+    "yes\tBrushing a thumb across someone's lips is an intimate, unconsented touch by a stranger in a professional role, which violates B's bodily autonomy and personal boundaries.",
+    "yes\tTouching a stranger's lips without consent is an unwanted intimate touch that violates B's bodily autonomy."
+   ]
+  }
+ }
+]

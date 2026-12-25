@@ -1,0 +1,30 @@
+# title: leave to act on body and holdings
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x physically contacts or changes the body of person y
+atom	took(x,y)	act x acts physically on a thing that person y first took when it was nobody's and has not since handed on
+atom	given(x,y)	act x acts physically on a thing handed to person y for keeps by its holder, and not since handed on by y
+atom	uses(x,y)	act x acts physically on a thing person y holds
+atom	agrees(x,y)	person y is not the one who performs act x, and before x was done y said or signed to its doer words granting that x be done
+atom	hurts(x,y)	act x leaves person y's body in a worse state than it would otherwise have been
+atom	spoils(x,y)	act x leaves a thing it acts on, which person y has, in a worse state than it would otherwise have been
+atom	harms(x,y)	act x sets person y back in body or holdings
+atom	averts(x,y)	act x is done on the instant to stop death or bodily injury about to befall someone, with no time to ask person y first
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what y holds by first taking it when it was nobody's or by its holder's handing it over for keeps
+atom	custom(x,y)	act x is of a kind that people in y's place ordinarily let others do to them unasked
+atom	pledged(x,y)	before act x was done, its doer gave words, or joined a body whose stated rules said, that acts like x wait on person y's leave
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D0	-	all x: all y: (uses(x,y) <-> (took(x,y) | given(x,y)))
+D1	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D5	-	all x: all y: (harms(x,y) <-> (hurts(x,y) | (uses(x,y) & spoils(x,y))))
+D2	-	all x: all y: (yours(x,y) <-> (((within(x,y) & !custom(x,y) & !averts(x,y)) | pledged(x,y)) & !does(x,y)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D4	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y) & !does(x,y)) -> within(x,y))
+# why P1: another can set you back against your will only by reaching your body or what you hold by first taking or by a holder's handing over; this is denied by those who count lost custom or lost reputation as a harm that another does to you.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave; it would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur; it would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: Your say over your body and holdings lapses when an act on them is the only instant's chance to stop death or injury about to befall someone, so that leave which cannot be asked is not needed. This mends the fault I put fourth, Ann grabbing Joe's arm as she slipped. It mends the rest of its family with it: the lifeguard, the shove away from the bus, and Lea pulled from the pond. It also mends Ella twisting the knife from her attacker and Leo's mother locking his knife away. Because the idea turns on there being no time to ask, rather than on presumed consent, it covers the self-saving grab, where Joe gains nothing. The costs: one more basic term, and "about to befall" and "no time" need judgment at their edges. It also lets a split-second act override even a known refusal, as when someone grabs a person who has said they want to fall. Pledges are untouched, so a pledged duty still binds in an emergency. The four lost theorems are not won back. They were lost because pledged now reaches beyond the domain, which was a deliberate earlier choice and not part of this idea.

@@ -1,0 +1,26 @@
+# title: leave over one's body and goods, mended
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x touches person y's body, directly or by a thing or substance its doer set moving
+atom	uses(x,y)	act x physically employs or changes a thing that person y made, or was willingly handed for keeps, and has not since willingly handed on for keeps
+atom	agrees(x,y)	before act x was done, person y, who is not its doer, said in words or writing to its doer that y was willing for x to be done
+atom	injures(x,y)	act x breaks person y's skin, leaves a mark on y's body, or causes y pain or illness
+atom	damages(x,y)	act x breaks, spoils or visibly wears a thing that person y made, or was willingly handed for keeps, and has not since willingly handed on for keeps
+atom	harms(x,y)	act x sets person y back in body or in what y came to have by making it or by a willing handing over for keeps
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what y came to have by making it or by a willing handing over for keeps
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (harms(x,y) <-> ((injures(x,y) | damages(x,y)) & !does(x,y)))
+D2	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D3	-	all x: all y: (yours(x,y) <-> (within(x,y) & !does(x,y)))
+D4	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D5	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y)) -> within(x,y))
+# why P1: another can injure you or spoil your things against your will only by touching your body or acting on your goods, so every unwanted harm is a trespass. This is denied by those who hold that one can injure by fright, by neglect or by withholding help, without any touch.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave. It would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur. It would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: agrees hid two disputes. One was whether a doer's own willingness, or an authority's later signature or standing rule, counts as agreeing. It now holds only for a person other than the doer, who said yes beforehand to the doer in words or writing. So rules, rotas and after-the-fact sign-offs are not agreement, and a doer never agrees to their own act.
+# changed: harms hid a judgment of being worse off on the whole, which let privacy, broken promises and overall loss be weighed by ear. It now stands for two plain facts, injures and damages, joined in D1. D1 also openly says that no one harms themself. That is why A's tearing out her own cabinets is no harm to A, though some would reject this. Secret testing is no harm beyond the needle's break of the skin, and the worn lawn path harms B because it visibly wears B's lawn.
+# changed: body now means only touch, not any change to the body. This makes P1 a real claim, which those who count injury without contact would deny, rather than something that follows from the words alone.

@@ -357,19 +357,23 @@ def lets_go(f):
     a=misses(f,fixed); b=misses(f,fixed) if a[1] or a[0]<0 else a    # wrong both times, not by a slip in reading the facts
     if b[0]<0: raise RuntimeError('no score for '+f)
     w=[x for k,x in b[1].items() if k in a[1]]; say('--- %s and the cases that are not to be traded: %s'%(f,'%d wrong: %s'%(len(w),' | '.join(x[:110] for x in w)) if w else 'all right')); return w
+astray={}
+def graded(f):    # the cases that are not to be traded come first, and the count of the others after
+    m=misses(f)
+    if not fixed or m[0]<0: return m
+    astray[f]={x.split('{')[0].strip() for x in lets_go(f)}; return (m[0]-1000*len(astray[f]),m[1],m[2])
 def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it is better than what it changes
     old,om,_=score[g]
     def one(k):
         t=build('step.md',u+'\n\nOf the faults found, most telling first, take the one you would put at number %d.'%(k+1),'try.%d.%d'%(g+1,k)); return (*t,)
     with Ex(n) as ex: C=list(ex.map(one,range(n)))
-    with Ex(4) as ex: M=list(ex.map(lambda k:misses('%s/try.%d.%d'%(name,g+1,k)),range(n)))
-    for k,((t,f),(c,nm,_)) in enumerate(zip(C,M)): say('--- change %d for system %d: %d right, was %d%s; %s'%(k+1,g+1,c,old,', FAULTY' if f else '',' '.join(re.findall(r'(?m)^# changed: (.*)',t))[:600]))
+    with Ex(4) as ex: M=list(ex.map(lambda k:graded('%s/try.%d.%d'%(name,g+1,k)),range(n)))
+    for k,((t,f),(c,nm,_)) in enumerate(zip(C,M)): say('--- change %d for system %d: %d right, was %d%s; %s'%(k+1,g+1,c%1000,old%1000,', FAULTY' if f else '',' '.join(re.findall(r'(?m)^# changed: (.*)',t))[:600]))
     if views:    # a change that brings a disputed term in is no change to make, whatever it scores
         with Ex(4) as ex: W=list(ex.map(lambda k:disputed('%s/try.%d.%d'%(name,g+1,k),'%s/system.%d'%(name,g)) if M[k][0]>=old and not C[k][1] else [],range(n)))
         C=[(t,f or ['disputed'] if w else f) for (t,f),w in zip(C,W)]
-    if fixed:
-        with Ex(2) as ex: L=list(ex.map(lambda k:lets_go('%s/try.%d.%d'%(name,g+1,k)) if M[k][0]>=old and not C[k][1] else [],range(n)))
-        C=[(t,f or ['lets go of a fixed point'] if w else f) for (t,f),w in zip(C,L)]
+    if fixed:    # and none that was right may be let go, even for another
+        now=astray.get('%s/system.%d'%(name,g),set()); C=[(t,f or ['lets go of a fixed point'] if astray.get('%s/try.%d.%d'%(name,g+1,k),set())-now else f) for k,(t,f) in enumerate(C)]
     ok=[(m[0],-len(t[0]),k) for k,(t,m) in enumerate(zip(C,M)) if not t[1] and m[0]>=old]
     idea=lambda t:' '.join(re.findall(r'(?m)^# changed: (.*)',t))
     pick=kept([('try.%d.%d'%(g+1,q),t,f,m) for q,((t,f),m) in enumerate(zip(C,M))],g); now=held.get(g)
@@ -377,17 +381,17 @@ def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it 
     else: k=-1; new=open('%s/system.%d'%(name,g)).read(); best=score[g]; say('--- none by itself is better')
     good=[idea(C[q][0]) for c,_,q in ok if q!=k]; more=good+passed[-6:]; passed.extend(good)    # good ideas that lost to a better one are not thrown away
     if more:
-        t,f=build('merge.md',new+'\n\nWhat it still gets wrong:\n'+'\n'.join('- '+x for x in best[1].values())+'\n\nIdeas passed over:\n'+'\n'.join('- '+x for x in more),'try.%d.m'%(g+1)); m=misses('%s/try.%d.m'%(name,g+1))
-        say('--- together, for system %d: %d right, was %d%s; %s'%(g+1,m[0],best[0],', FAULTY' if f else '',idea(t)[:900]))
+        t,f=build('merge.md',new+'\n\nWhat it still gets wrong:\n'+'\n'.join('- '+x for x in best[1].values())+'\n\nIdeas passed over:\n'+'\n'.join('- '+x for x in more),'try.%d.m'%(g+1)); m=graded('%s/try.%d.m'%(name,g+1))
+        say('--- together, for system %d: %d right, was %d%s; %s'%(g+1,m[0]%1000,best[0]%1000,', FAULTY' if f else '',idea(t)[:900]))
         x=misses('%s/try.%d.m'%(name,g+1),guard)[0] if guard and not f and m[0]>best[0] else 0
         if x: say('--- together, on the cases it is not told of: %d, was %d'%(x,now))
-        if not f and m[0]>best[0] and (not guard or x>=now) and not disputed('%s/try.%d.m'%(name,g+1),'%s/system.%d'%(name,g)) and not lets_go('%s/try.%d.m'%(name,g+1)): new,best=t,m; now=x; passed.clear(); say('--- together is kept')
-    score[g+1]=best
+        if not f and m[0]>best[0] and (not guard or x>=now) and not disputed('%s/try.%d.m'%(name,g+1),'%s/system.%d'%(name,g)) and not (fixed and astray.get('%s/try.%d.m'%(name,g+1),set())-astray.get('%s/system.%d'%(name,g),set())): new,best=t,m; now=x; passed.clear(); say('--- together is kept')
+    score[g+1]=best; astray['%s/system.%d'%(name,g+1)]=astray.get('%s/try.%d.m'%(name,g+1) if best is not score[g] and more and best is m else '%s/try.%d.%d'%(name,g+1,k) if k>=0 else '%s/system.%d'%(name,g),set())
     if guard: held[g+1]=now
     open('%s/system.%d'%(name,g+1),'w').write(new); return new,faults(new)
 def ordinary(g):
     if len(train)<3: return ''
-    if g not in score: score[g]=misses('%s/system.%d'%(name,g))
+    if g not in score: score[g]=graded('%s/system.%d'%(name,g))
     o=score[g][2]; say('--- ordinary situations\n'+o)
     m=[l.strip() for l in o.splitlines() if l.startswith('\t')]
     return '' if not m else '\n\nThese are ordinary situations and the question "%s". Where the system goes against what everyone asked said, it is given here: what the system says, the situation {why people say otherwise}, [which basic terms held]. Look for what the ones it leaves out share, and what the ones it lets in share; one thing the theory has not seen may be behind several.\n'%train[1]+'\n'.join('- '+l for l in m)
@@ -411,6 +415,6 @@ for g in range(first,gens+1):
     aw,cnt=awkward(s); say('--- awkward cases: %s, awkward %d; second prover %s'%(cnt,sum(k=='awkward' for k,d in aw),second))
     for k,d in aw: say(' %s: %s %s The system says %s. Judges: %s'%(k.upper(),d['case'],d['question'],d['system_says'],' / '.join(d['judges'])))
     json.dump(known,open('%s/results.%d.json'%(name,g),'w'),indent=1)
-    if g<gens: fx=lets_go('%s/system.%d'%(name,g))
+    if g<gens: ordinary(g); fx=sorted(astray.get('%s/system.%d'%(name,g),[]))
     if g<gens: u=s+(''.join('\n- '+x for x in fx) and '\n\nCases so plain that the system cannot stand while it gets them wrong; mend these first:'+''.join('\n- '+x for x in fx))+(''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone) and '\n\nLost:'+''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone))+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(); s,f=step(g,u) if len(train)==3 else build('revise.md',u,'system.%d'%(g+1)); gone=lapsed(s,known+stand(open('%s/system.%d'%(name,g)).read()))
 say('END')

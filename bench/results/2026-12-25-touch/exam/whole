@@ -1,0 +1,41 @@
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x physically contacts or changes the body of person y
+atom	uses(x,y)	act x acts physically on a thing that the standing rules where it lies put in person y's keeping, and that y has not handed on or given up
+atom	urgent(x,y)	act x is done on the instant to stop death or bodily injury about to befall someone, with no time to ask person y first
+atom	needless(x,y)	some act less damaging than x was at hand to x's doer and would have stopped that death or injury as well, whether or not it reached person y's domain
+atom	shifts(x,y)	act x stops death or injury by turning it onto person y, who was not its source
+atom	averts(x,y)	act x is a rescue that lifts person y's say for want of time
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what the standing rules put in y's keeping
+atom	custom(x,y)	act x is of a kind that people in y's place ordinarily let others do to them unasked
+atom	promised(x,y)	before act x was done, its doer gave words, or joined a body whose stated rules said, that acts like x wait on person y's leave
+atom	pressed(x,y)	when x's doer gave those words or joined that body, person y was threatening x's doer with harm
+atom	pledged(x,y)	x's doer is bound by a word to wait on person y's leave for acts like x
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	crossed(x,y)	act x was y's to decide
+atom	misled(x,y)	act x led y, or third parties about y, to rely on something false, or on a word given to y that the doer did not keep
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand y did not owe, the doer would do something y did not want done
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts instead
+atom	knowing(x,y)	the doer of x, of sound mind and past early childhood, willingly did what brought x about, believing or easily able to see it might well go against y's will
+atom	warranted(x)	the doer of x had good reason to think x would prevent or undo a greater loss to someone than it cost, or the law required x
+atom	charged(x,y)	the doer of x held a charge over y by law, office or parenthood and did x for that charge's purpose
+atom	ended(x,y)	act x only took back for its doer a thing y held that the doer once held and had never willingly given up
+atom	infringes(x,y)	x infringes y: against y's will it crosses, misleads or threatens y, and is not the doer taking back what is the doer's
+atom	wrongs(x,y)	x culpably infringes y: the doer knowingly crosses, misleads or threatens y with no weightier call for it, and not under a charge over y
+# changed: culpability attaches to the risk a doer willingly takes, not only to the outcome he wills, so "knowing" now holds when the doer willingly did what brought x about while he believed, or could easily see, that it might well go against y's will. This mends the fault I rank fourth, the drunk driver who breaks a woman's legs on a crossing: he did not will the striking, but he willingly drove drunk and fast through a crowd, where anyone could see he might well hit someone against their will, so he now wrongs her. The contractor with the council map still infringes B without wronging B, since nothing let him easily see the hedge was B's. Tom, who forgot the pickup, still does not wrong Una, since forgetting is no willing choice of a risk. Ivan and the man at the curtain are untouched. The cost is that "might well" brings in a threshold of risk that people dispute, so a careful but tired driver who hits someone may be argued either side.
+D11	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D12	-	all x: all y: (pledged(x,y) <-> (promised(x,y) & !pressed(x,y)))
+D13	-	all x: all y: (averts(x,y) <-> (urgent(x,y) & !needless(x,y) & !shifts(x,y)))
+D14	-	all x: all y: (yours(x,y) <-> (((within(x,y) & !custom(x,y)) | pledged(x,y)) & !averts(x,y) & !does(x,y)))
+D15	-	all x: all y: (crossed(x,y) <-> yours(x,y))
+D1	-	all x: all y: (infringes(x,y) <-> (refused(y,x) & !ended(x,y) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (wrongs(x,y) <-> (knowing(x,y) & !warranted(x) & !charged(x,y) & (crossed(x,y) | misled(x,y) | threatened(x,y))))
+P1	-	some x: some y: (wrongs(x,y) & !refused(y,x))
+# why P1: Ivan reads Jo's diary believing she would be furious, and he is to blame even though she would not have minded. Those who make blame wait on the victim's actual will would deny it.
+P2	-	all x: all y: (ended(x,y) -> warranted(x))
+# why P2: one who takes back what was taken from him has good reason to think this undoes a loss larger than the holder's loss of what he had no claim to. Those who hold that a holder's loss always weighs as much as the owner's would deny it.
+P3	-	some x: some y: (infringes(x,y) & !wrongs(x,y))
+# why P3: Cal's heel and Dan taking the keys cross people against their will without fault. Those who think there is no wrong without fault would deny that these are infringements at all.
+P4	-	some x: some y: (wrongs(x,y) & crossed(x,y))
+# why P4: the man at the curtain knowingly crosses the woman for no reason. Only someone who denies that anyone is ever blameworthy would deny it.
+# T1: some x: some y: (wrongs(x,y) & !infringes(x,y)), from P1 and D1: culpability and infringement come apart in both directions, because culpability follows the doer's view and infringement follows the facts.
+# title: infringing and culpably infringing
