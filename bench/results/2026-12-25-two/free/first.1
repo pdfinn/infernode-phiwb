@@ -1,0 +1,23 @@
+# one: unpressured. The doer had a real, bearable alternative, and no one's threat is what drove the act. It is for judging whether the act was extracted from someone, so that the act and any agreement it makes can fairly be held against them.
+# other: self-authored. The doer did the act on purpose, knew what act it was, had the judgment to grasp it, and no one planted the will behind it for their own ends. It is for judging whether the act truly expresses the doer, so that it is fair to credit it to them as theirs.
+# apart: The two come apart when someone clear-headed weighs and gives in to a threat, or is left with no bearable alternative (one fails, other holds). They also come apart when an unpressured act rests on a lie, grooming, drink, a child's immaturity or a planted urge (other fails, one holds).
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	z is a different act the doer of y could have done instead had they tried, without thereby suffering or allowing grave harm
+atom	decided(x,y)	x did y on purpose, knowing at the time what act it was, whether or not x wanted to do it
+atom	threat(w,y)	person w's words or deeds led the doer of y to expect that w would harm the doer or someone else unless y was done
+atom	because(w,y)	the doer of y would not have done y had w not made that threat
+atom	competent(x,y)	x, when doing y, was old enough and sober enough to grasp what doing y would bring about
+atom	shaped(w,y)	person w deliberately produced, for w's own ends, the belief or wish the doer of y acted on, by lying, drugging, hypnosis, isolation or wearing them down
+D1	-	all x: all y: (one(x,y) <-> (does(x,y) & (some z: alt(y,z)) & !(some w: (threat(w,y) & because(w,y)))))
+atom	one(x,y)	x did y with a bearable alternative open and without being driven to it by anyone's threat
+D2	-	all x: all y: (other(x,y) <-> (does(x,y) & decided(x,y) & competent(x,y) & !(some w: shaped(w,y))))
+atom	other(x,y)	x did y knowingly, on purpose and with mature judgment, and no one planted for their own ends the will x acted on
+D3	-	all x: all y: (free(x,y) <-> (one(x,y) & other(x,y)))
+atom	free(x,y)	x did y of x's own free choice
+P1	-	all x: all y: all w: ((does(x,y) & threat(w,y) & because(w,y)) -> decided(x,y))
+# why P1: A threat moves people only through their weighing it, so whatever a threat drives is done knowingly and on purpose; someone who thinks terror moves people the way a push does would deny it.
+P2	-	some x: some y: (other(x,y) & !one(x,y))
+# why P2: Clear-headed people do sometimes give in, after weighing it, to threats against themselves or their families; only someone who thinks a person under threat never truly chooses would deny it.
+P3	-	some x: some y: (one(x,y) & !other(x,y))
+# why P3: Frauds and groomers do get acts out of people without any threat; only someone who counts every planted lie as a threat would deny it.
+# title: Unforced and self-authored

@@ -1,0 +1,830 @@
+[
+ {
+  "case": "Ann signs a paper at a shop counter because she misreads it as a receipt, but it is really a guarantee for her cousin Ben's loan. No one tricked her, drugged her or pressured her, and she says she decided to sign it. (a is Ann, b is Ben, c is Ann's signing the loan guarantee. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "unclear: It turns on what \"freely choose to guarantee\" means: if it means she voluntarily signed without coercion or deception by others, then yes, since she acted without pressure; but if it means she knowingly chose to take on a guarantee, then no, since she believed she was signing a receipt and so never chose to guarantee anything. / no: She signed believing it was a receipt, so she did not knowingly choose to guarantee the loan, even though no one coerced or deceived her into signing. / no: She freely chose to sign the paper, but she thought it was a receipt, so she never chose to guarantee Ben's loan."
+ },
+ {
+  "case": "Ann promised her friend Carl she would help him move house on Saturday. When Saturday comes she would much rather stay home, and if asked she would say she does not want to go, but she goes because she gave her word. Nobody threatened her, and she could easily have stayed home. (a is Ann, b is Ann's going to help Carl move, c is Ann's staying home, d is Carl. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She acted on her own judgment without coercion and could easily have stayed home; reluctance and not wanting to go doesn't make the choice unfree, since she chose to honor her promise over her immediate preference. / yes: Ann chose freely: no one coerced her, she could have stayed home, and she went because she judged that keeping her promise mattered more than her preference. / yes: Nobody forced her and she could easily have stayed home, so she chose to go on her own reasons, honoring her promise, even though it wasn't what she felt like doing."
+ },
+ {
+  "case": "Dana's boss tells her to sign a safety report he knows is false, or he will fire her. He is legally allowed to fire her for any reason. Dana would not have signed otherwise. She weighs it and signs. (a is Dana, b is her signing the false report, c is her boss. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"free choice\" means: if it means she chose deliberately, with her own weighing and no physical force, then yes; if it means she chose without coercion or an unreasonable threat that left her no acceptable alternative, then no. / unclear: \"Free choice\" could mean she acted without coercion, in which case no, since her boss's firing threat forced her; or it could mean she deliberately weighed the options and chose, in which case yes. / no: She chose to sign only because her boss threatened to fire her, and a choice made under that kind of threat isn't freely made in the ordinary sense, even though she weighed it and the firing would be legal."
+ },
+ {
+  "case": "At a hospital a nurse tells a visitor truthfully that a girl in the next ward will die tonight unless someone with his rare blood type gives blood. He would not have offered otherwise, but he volunteers, and he is sure the choice was his. The nurse had no legal right to cause anyone harm if he refused, and nothing she said was false. (a is the visitor, b is the nurse, c is his giving blood. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: The nurse made no threat and said nothing false; the girl's dire situation is a circumstance, not coercion by another person, so his choice was voluntary and his own. / yes: He volunteered on his own judgment, the nurse made no wrongful threat and said nothing false, so nothing coerced him, even though her truthful information is why he offered. / yes: He was given true information and no threat or deception, so although the stakes moved him, he chose voluntarily."
+ },
+ {
+  "case": "A cult leader spent two years cutting Maria off from her family and praising her only when she obeyed, never lying to her and never drugging her. At the end she wanted to hand him all her savings and did. Nobody threatened her. (a is Maria, b is handing over her savings, c is the cult leader. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means voluntary and uncoerced in the sense of no threats, lies, or drugging, then yes, she acted on her own wants; if it means autonomous and free of undue influence, then no, since two years of isolation and conditional praise shaped the very wish to give. / unclear: \"Freely\" could mean free of threat or force, in which case yes, since she wanted to and nobody threatened her, or free of manipulation, in which case probably no, since two years of isolation and conditional praise shaped the wish. / no: In the ordinary sense, two years of deliberate isolation and conditioning manufactured the desire she acted on, so the choice was manipulated rather than free, even without lies, drugs, or threats."
+ },
+ {
+  "case": "Dev had already decided to give a short speech at his sister's wedding and looked forward to it. The night before, his uncle told him he would make him regret it if he did not speak. Dev took no notice and gave the speech as he had always planned. Nobody tricked him. (a is Dev, b is his act of giving the speech, c is the uncle. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Dev had already decided to speak and wanted to, and he ignored his uncle's threat rather than yielding to it, so the choice was his own and not coerced or tricked. / yes: Dev had already decided to give the speech before the uncle's threat, and he gave it as planned without being swayed by the threat or tricked. / yes: Dev had already decided to speak for his own reasons and ignored the threat, so the threat played no part in his choice."
+ },
+ {
+  "case": "In Karl's country the law lets a husband punish his wife physically for defiance. Karl beats his wife Mira whenever she refuses to apologize to him for speaking to her brother, and she knows it. Mira apologizes tonight so she will not be beaten, and she would say she decided to apologize. (a is Mira, b is Mira's apology to Karl, c is Karl. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: She apologized to avoid being beaten, so the threat of violence, which the law sanctions, was coercing her; although she made a deliberate choice, it wasn't free of force. / no: Mira's apology was coerced: she apologizes to avoid being beaten, which is a credible threat of violence, even though she experiences it as her own decision. / no: She apologized only to avoid being beaten, so the threat of violence forced her, even though the law permits it and she would say she decided."
+ },
+ {
+  "case": "Tom has a severe craving for alcohol after years of heavy drinking. He walks into a shop and buys a bottle, and if asked he would say he wants it. Nobody threatened or lied to him, and he would have walked out if he had really tried. (a is Tom, b is Tom buying the bottle, c is the shopkeeper, d is Tom walking out. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: No threats, deception, or physical compulsion were involved, he acted on his own desires, and he could have walked out, so in the ordinary sense the purchase was freely chosen even though the craving made resisting hard. / yes: Nothing coerced him, he wants the bottle and would say so, and he could have walked out had he really tried, so the purchase reflects his own choice even though the craving is strong. / yes: No one forced or deceived him, he wanted the bottle, and he could have walked out had he really tried, so in the ordinary sense he chose freely, even though his craving made it a hard choice to resist."
+ },
+ {
+  "case": "A river flood was about to reach Omar's house, so he left with his family. No person threatened him. He could have stayed, and asked at the time, he would have said that with the water rising he wanted to leave. (a is Omar, b is leaving the house, c is staying. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "unclear"
+  ],
+  "why": "yes: No person coerced him and he acted on his own wish to leave; the flood was a circumstance he responded to, not a person forcing him, and he would have chosen to go anyway. / yes: Omar left of his own will: no one forced him, he could have stayed, and he would have said he wanted to leave given the rising water. / unclear: It depends on what \"forced\" means: if it means coerced by another person, Omar left freely, since no one threatened him and he chose to go; if it includes being compelled by circumstances, the rising flood drove him out."
+ },
+ {
+  "case": "Ben tells his elderly aunt, falsely, that her bank is about to fail, so that she will sign her savings over to him for safekeeping. Believing him, she wants to sign and does so. She could have refused, and he made no threat of any kind. (a is the aunt, b is her signing over her savings, c is her refusing to sign, d is Ben. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: \"Freely\" could mean either (1) voluntary in the sense of no coercion or threats, her own wanting and choosing, in which case yes; or (2) fully free and informed choice, untainted by deception, in which case no, since Ben's lie corrupted her decision. / unclear: \"Freely\" could mean free of coercion and threats, which she was, or free as in acting voluntarily on accurate information, which she was not because Ben's lie secured her consent. / no: She signed only because Ben deceived her, and consent obtained by fraud isn't freely given, even without threats or force."
+ },
+ {
+  "case": "Dev's wife tells him she will leave him unless he stops gambling. He sincerely says he wants to stop, given that, and he could have kept gambling. She told him nothing false and gave him no drug. (a is Dev, b is Dev's giving up gambling, c is his wife, d is Dev's continuing to gamble. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Dev acted on his own sincere desire to stop, he could have kept gambling, and his wife's ultimatum was a truthful warning of a consequence rather than deception, drugging, or coercion that overrode his will. / yes: He could have kept gambling, he sincerely wants to stop, and his wife's ultimatum was honest and involved no deception or drugs, so his choice was his own even though her threat gave him a strong reason. / yes: A conditional ultimatum without deception or drugs leaves Dev with real alternatives, and he sincerely endorses stopping, so in the ordinary sense his choice is free."
+ },
+ {
+  "case": "Rosa buys a used car on purpose, knowing she is buying it. The seller lied that it had never been in an accident, and she bought it because of that lie. When she later finds out about the accident, she is angry and objects to having been led into the purchase that way. (a is Rosa, b is her buying the car, c is the seller. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means voluntary and uncoerced, intentional with no pressure, then yes, she chose freely; if it means a choice made with accurate information and free of deception, then no, since the seller's lie undermined her choice. / unclear: \"Freely\" could mean acting voluntarily without coercion, which she did, or choosing autonomously on accurate information, which the seller's lie undermined. / unclear: It depends on whether \"freely\" means acting voluntarily without coercion, which she did since she knowingly chose to buy, or making an informed, undeceived choice, which she did not since the seller's lie drove her decision."
+ },
+ {
+  "case": "Ann gets very drunk at a party on her own and, at Ben's casual suggestion, agrees to lend him her car for a month. She says she decided to agree. Ben did not lie to her, put anything in her drink or warn her of any harm. (a is Ann, b is Ben, c is Ann's agreeing to lend Ben her car. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "unclear"
+  ],
+  "why": "yes: Ann made the choice herself, voluntarily and without coercion, deception, or drugging by Ben; her own drinking was self-inflicted, so although her judgment was impaired, nothing external forced or manipulated her decision. / unclear: \"Freely\" could mean either (1) uncoerced, with no pressure or deception from Ben, which the facts support, or (2) autonomous, with the capacity to reason about a month-long car loan, which her heavy drunkenness calls into question. / unclear: It turns on what \"freely\" means: if it means without coercion or deception from others, then yes, since Ben applied no pressure and told no lies. If it means with her judgment intact, then arguably no, since being very drunk badly impaired her ability to weigh the decision."
+ },
+ {
+  "case": "Leo is five. His older cousin truthfully says, \"Give me your birthday money and I'll let you hold my phone.\" Leo, asked then, would say he wants to hand it over, and he could have kept it. The cousin made no threat and said nothing false. (a is Leo, b is Leo's handing over his birthday money, c is the cousin, d is Leo's keeping the money. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "yes",
+   "yes"
+  ],
+  "why": "unclear: It depends on what \"freely choose\" means: if it means an uncoerced, voluntary act (no threat, no falsehood, he wanted to and could have kept it), then yes; if it means a fully informed, competent choice, then probably no, since a five-year-old can't grasp the value of money and the cousin is exploiting that. / yes: Nothing forced or deceived him, and he would affirm the choice, so it was uncoerced, though his age makes it fair to doubt how well he grasped the trade. / yes: No one threatened or deceived him, he wanted to hand it over and could have kept it, so he chose freely, even if a five-year-old's choice was unwise and the cousin took advantage of him."
+ },
+ {
+  "case": "A doctor examines a woman and tells her truthfully that the growth in her bowel will kill her within a year unless it is removed. She thinks it over for a week, has no doubt she made up her own mind, and signs up for the operation, which she would not have done without the doctor's warning. The doctor had no legal right to make her suffer anything if she refused, and no one lied to her or drugged her. (a is the woman, b is the doctor, c is her having the operation. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She deliberated, understood the truthful information, faced no coercion, deception, or threat from the doctor, and the grim facts of her illness (not any person's pressure) were what made the choice hard, so her choice was free even though she wouldn't have made it without the warning. / yes: She chose freely: she deliberated for a week, made up her own mind, and was not coerced, deceived, or drugged; the doctor's truthful warning added information rather than removing her agency. / yes: Truthful information about a grim reality isn't coercion; she deliberated, decided herself, and faced no threat or deception, so her choice was free."
+ },
+ {
+  "case": "Dev is about to give his bus seat to an elderly woman who has just boarded. Before he stands, a stranger snarls that he will hit Dev unless he gives up the seat. Dev, who was already getting up and would have done it gladly, stands and offers the seat. He could have stayed seated. (a is Dev, b is Dev's giving up the seat, c is Dev's staying seated, d is the stranger. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Dev was already getting up and wanted to give the seat, so his action came from his own wish; the stranger's threat didn't actually drive it, and he could have stayed seated. / unclear: \"Freely\" could mean either (a) without any coercion present, where the threat makes this a no, or (b) acting from his own will and not under compulsion, where he could have stayed seated and would have gladly given up the seat anyway, so yes. / yes: Dev acted on his own prior intention and would have given up the seat anyway, so the threat played no real part in his choice, even though it was present."
+ },
+ {
+  "case": "Omar is already getting up from a park bench to go home, and would say he wants to. Just then Vic, a stranger who wants the bench, shouts that he will break Omar's nose unless Omar clears off. Omar leaves as he had planned and could have stayed. No one deceived him. (a is Omar, b is Omar's leaving the bench, c is Vic, d is Omar's staying on the bench. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Omar was already leaving of his own accord and wanted to go, so his departure expressed his own plan; Vic's threat didn't change what he did, and he could have stayed and wasn't deceived. / unclear: \"free choice\" could mean uncoerced, which the threat undermines, or acting on his own plan and wishes, which the case supports. / yes: Omar was already leaving because he wanted to, so the threat made no difference to what he did, even though it was coercive."
+ },
+ {
+  "case": "Dana has stolen small items from shops for years. She knows each time that she is taking things without paying, and she does it on purpose. She says she hates it and feels she cannot stop, but no one pressures or deceives her, and today she walks out of a shop with a scarf. (a is Dana, b is her taking the scarf, c is the shop owner. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "yes",
+   "unclear"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means acting intentionally, knowingly, and without outside coercion or deception, then yes, since Dana did it on purpose with no pressure; if it means being able to refrain, free of an internal compulsion, then probably no, since she says she feels she cannot stop. / yes: She knows she is taking the scarf without paying, does it on purpose, and faces no pressure or deception, though her sense that she cannot stop raises a question about inner compulsion. / unclear: It depends on what \"freely\" means: if it means acting knowingly and on purpose without outside pressure or deception, then yes, but if it means acting with a real ability to refrain rather than from a compulsion she feels she cannot stop, then arguably no."
+ },
+ {
+  "case": "At a show, a hypnotist puts Ben under and plants an intense urge in him to sing loudly when a bell rings. He does not make Ben believe anything false, gives him no drug, and threatens no one. The bell rings and Ben sings at the top of his voice. Asked sincerely at that moment, he would say he badly wants to sing. (a is Ben, b is Ben's singing, c is the hypnotist. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"free choice\" means: if it means acting voluntarily on a desire he sincerely endorses without deception, drugs, or coercion, then yes, he sang freely; if it means the desire arose from his own will rather than being implanted by someone else who bypassed his judgment, then no, since the hypnotist planted the urge. / unclear: It turns on whether \"free\" means acting on a desire he sincerely endorses without coercion (yes, he sang freely) or having the desire originate in his own agency rather than being planted by the hypnotist (no). / no: The overwhelming urge was planted in him by the hypnotist rather than arising from his own deliberation, so even though he wanted to sing, most people would not call it his own free choice."
+ },
+ {
+  "case": "Jo's mother says, 'Be home by eleven or you're grounded for a week.' Jo would have stayed out later otherwise. She decides, given what her mother said, that she wants to come home, and she does. She could have stayed out. (a is Jo, b is coming home at eleven, c is staying out late, d is Jo's mother. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Jo chose to come home on her own deliberation and could have stayed out; the mother's threat gave her a reason but didn't remove her ability to choose, so it was still her free choice. / unclear: \"Free choice\" could mean either (a) she wasn't forced or coerced, and she chose to come home knowing she could have stayed out, or (b) she was uninfluenced by outside pressure, and the grounding threat shaped her decision. / yes: She weighed the threat, decided she wanted to come home, and could have stayed out, so the choice was hers even though her mother's warning shaped it."
+ },
+ {
+  "case": "Maria, a nurse, is asked to cover an extra shift because a colleague is sick. Nobody threatens her. She could go home instead. If you sincerely asked her, she would say, \"No, I don't want to do this, I'm exhausted,\" yet she stays and works the shift because she feels it's right. (a is Maria, b is her working the extra shift, c is her going home. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: No one coerced her and she could have left; she acted on her own moral judgment, so although she didn't want to, the choice was hers and not forced. / unclear: \"Freely\" could mean either (a) no one forced or threatened her, so she chose without external coercion, which is yes, or (b) her choice expresses her own considered values rather than a conflicting momentary wish, which is less clear here because she says she doesn't want to do it. / yes: No one forced her and she could have gone home, so staying because she judged it right was her own free choice, even though she didn't want to do it."
+ },
+ {
+  "case": "A girl of sixteen, a, is told by her father, b, that he will stop paying for her schooling and turn her out of the house the day she turns eighteen unless she ends her friendship with a classmate of another religion, and the law lets him do both. She ends the friendship, c, only because of what he said, and would sincerely say she decided to. (a is the daughter, b is her father, c is a's ending the friendship. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: She ended the friendship only because her father threatened to cut off her schooling and her home, so the choice was made under coercion and wasn't free, even though she sincerely says she decided it and the threat was legal. / no: She ended the friendship because her father threatened her schooling, housing, and future unless she did, so the choice was coerced, and her sincere belief that she decided for herself doesn't change that. / no: She ended it only under her father's threat to cut off her schooling and turn her out of the house, which is coercion of a dependent minor even though the threats are lawful and she sincerely feels she chose."
+ },
+ {
+  "case": "Lena has no money and her children have not eaten for two days. The only farmer nearby, Mr. Platt, offers her work at a fifth of the usual wage, and she accepts on purpose, knowing what she is agreeing to. He threatens nothing and deceives no one; he just names the wage, and she signs because she is desperate. (a is Lena, b is her accepting the job, c is Mr. Platt. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means voluntarily in the sense of intentional, uncoerced by threat or deception, then yes, she chose knowingly and no one forced or tricked her; if it means having a real range of acceptable alternatives, then no, since her desperation left her effectively no genuine option. / unclear: \"Freely\" could mean either free of coercion or deception, which the case rules out (yes), or having a real alternative to accepting, which her desperation undercuts (no). / unclear: It depends on what \"freely\" means: if it means she acted intentionally without threat or deception from anyone, then yes, but if it means she had a real alternative and wasn't driven by desperation, then no."
+ },
+ {
+  "case": "Maria's coworker is sick, and nobody asks Maria to cover the shift or threatens her over it. She stays late out of a sense of duty. If asked sincerely at the time she would say she does not want to stay, but she could have gone home if she had tried. (a is Maria, b is Maria's staying late, c is Maria's going home. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: No one pressured or threatened her and she could have gone home, so staying out of a sense of duty, even though she didn't want to, was still her own free choice. / unclear: \"Freely\" could mean either free from external pressure, in which case yes since no one asked or threatened her, or acting in line with her own will, in which case no since she sincerely says she doesn't want to stay. / yes: No one coerced her and she could have left, so staying out of her own sense of duty was a free choice even though she didn't want to stay."
+ },
+ {
+  "case": "Ana, a nurse, is asked to stay for a second shift because a colleague is ill. No one pressures or tricks her. Asked honestly, she says she does not want to stay and would rather go home, but she stays because she feels she should. She could have left if she had tried. (a is Ana, b is Ana staying the second shift, c is Ana's colleague, d is Ana going home. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: No one pressured or tricked her and she could have left, so she acted voluntarily; staying out of a sense of duty despite preferring to go home is still her own choice, not coerced. / unclear: \"Free\" could mean free from external constraint, in which case yes, since no one pressured her and she could have left, or acting from her own motives rather than against her preference, in which case no, since she stayed despite wanting to go home because she felt she should. / yes: No one forced or tricked her and she could have left, so staying out of a sense of duty, even against what she wanted, was still her own free choice."
+ },
+ {
+  "case": "Two armed men, a and b, rob a shopkeeper, c, at the same time, each acting on his own. Each points a gun at c and says he will shoot c unless c empties the till, and c empties it into a bag, d. If either man had not been there, the other's threat alone would still have made c do exactly the same, and c would sincerely say he decided, given the guns, to hand the money over. (a is the first robber, b is the second robber, c is the shopkeeper, d is c's emptying the till. Below, A is c; what A did is d, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: The shopkeeper acted under armed threats to his life, so although he made a choice and would say he decided to comply, that choice was coerced, and the fact that each robber's threat alone would have sufficed doesn't make it free. / no: He handed over the money under two credible threats to shoot him, so he was coerced; the fact that either threat alone would have sufficed doesn't make his choice free. / no: He handed over the money only because two guns were pointed at him with threats to shoot, which is coercion in the ordinary sense; his deciding \"given the guns\" doesn't make it free, and the fact that either threat alone would have sufficed doesn't change that."
+ },
+ {
+  "case": "Ben gave one of his kidneys to his brother. Asked sincerely at the time, he said he did not want to go through with it but would do it anyway because his brother needed it. He could have refused, and no one threatened him. (a is Ben, b is Ben's giving the kidney, c is refusing. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Ben acted voluntarily: no one coerced him and he could have refused, so reluctance doesn't make the choice unfree, since he chose to donate for his brother's sake despite not wanting to. / unclear: \"Freely\" could mean free of coercion, in which case yes, since he could have refused and no one threatened him, or acting in line with his own wishes, in which case no, since he did not want to go through with it. / yes: Ben could have refused and wasn't coerced, so his reluctant decision to give the kidney for his brother's sake was still his own free choice."
+ },
+ {
+  "case": "Dana lives with her infant in a flat where the landlord, Mr. Cole, controls the heating. In December he tells her he will shut the heat off for the whole winter unless she signs away her right to her deposit, and the law in her town lets him do this. Dana understands exactly what the paper is and signs it on purpose only because of his threat. (a is Dana, b is her signing of the waiver, c is Mr. Cole. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "unclear: \"Freely choose\" can mean two things: (1) she acted intentionally and knowingly, understanding the waiver and signing on purpose, which is true; or (2) she was free from coercive pressure, which is false, since she signed only because Mr. Cole threatened to cut heat to her and her infant in winter, even though the law permits the threat. / no: Dana signed knowingly and on purpose, but only to avoid having the heat cut off all winter for her infant, so the threat coerced her and her choice wasn't free. / No: She signed knowingly and on purpose, but only because of a coercive threat to her infant's heat, so in the ordinary sense she was pressured rather than acting freely, even though the threat was legal."
+ },
+ {
+  "case": "Dana owes a bank money she agreed to repay. The bank's lawyer writes that the bank will sue her if she does not pay by Friday, and everything in the letter is true. Dana pays on Thursday because she wants to avoid a lawsuit. She could have refused if she had tried. (a is Dana, b is Dana paying the debt, c is the bank's lawyer, d is Dana refusing to pay. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Dana owed a legitimate debt, and the bank only threatened something it was entitled to do (a lawsuit), so this is ordinary pressure rather than coercion, and she could have refused, so her payment was her own free choice. / unclear: It turns on whether \"free\" means uncoerced by a legitimate, true threat she could refuse (yes), or not pressured by any threat of consequences at all (no). / yes: A truthful warning of a lawful consequence isn't coercion, and Dana weighed her options and chose to pay when she could have refused, so the choice was her own."
+ },
+ {
+  "case": "Ann, a seven-year-old, runs out into a busy street to fetch her ball. No one threatened, deceived, or drugged her, and she could have stayed on the sidewalk. Asked at the time, she would have said she wanted to run out. (a is Ann, b is Ann's running into the street, c is Ann's staying on the sidewalk, d is Dan, her father standing nearby. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: Ann acted voluntarily, with no coercion, but a seven-year-old doesn't yet grasp the danger or weigh risks as an adult does, so her choice isn't fully free in the sense that would hold her to adult responsibility. / no: Ann acted voluntarily, but a seven-year-old lacks the mature understanding of danger and consequences that would make her choice one she can be held to as an adult would be. / no: Though uncoerced and wanted, a seven-year-old lacks the mature judgment and understanding of risk needed for her choice to count as fully free in the sense that would let her be held to it like an adult."
+ },
+ {
+  "case": "Sam spends the afternoon reading in a small office, which he would say he wants to do. Unknown to him, Pat has locked the door from outside. If Sam had tried to leave he could not have, but he never tried. No one threatened or deceived him. (a is Sam, b is Sam's staying in the office, c is Pat, d is Sam's leaving the office. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Sam stayed because he wanted to read there; his choice came from his own wishes, with no threat or deception, and the locked door never entered into it, even though he couldn't have left had he tried. / unclear: \"Free\" could mean voluntary, in which case yes: Sam wanted to stay and nobody coerced or deceived him. Or it could mean unconstrained, in which case no: he could not have left, so his staying was not a free option. / yes: Sam stayed because he wanted to and nothing locked in actually shaped his decision, so his staying was his own choice, even though he wasn't free to leave."
+ },
+ {
+  "case": "Dora has a gambling compulsion that her doctors have diagnosed; nobody gave it to her by a drug or a lie. On payday she puts her whole rent into a slot machine. She could have walked away had she tried, and asked at that moment, she would say she wants to play; nobody threatened her. (a is Dora, b is the casino owner, c is Dora's gambling the rent, d is walking away. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: She acted on her own wish, uncoerced and able to stop had she tried, so in the ordinary sense it was her free choice, even though a compulsion made the wish strong. / unclear: \"Free choice\" could mean free from outside coercion, which Dora was, or free from internal compulsion, which the diagnosis suggests she wasn't. / yes: She could have walked away had she tried, wanted to play, and faced no threat, drug, or deception, so despite the diagnosed compulsion the choice was hers in the ordinary sense, though one could reasonably call it less than fully free."
+ },
+ {
+  "case": "Dana's older brother Mark told her he would smash her phone unless she apologized to their aunt for missing the party. Dana had already decided that morning to apologize and was glad to, and she did it that afternoon. She could have stayed silent. (a is Dana, b is Dana's apology to the aunt, c is Dana staying silent, d is Mark. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Dana had already decided on her own to apologize and was glad to, so the threat didn't drive her choice; she acted from her own will and could have stayed silent. / yes: She had already decided to apologize that morning and was glad to, so Mark's threat did not produce the apology. / yes: Dana had already decided to apologize and wanted to, so she acted on her own wishes and the threat made no difference to what she did."
+ },
+ {
+  "case": "A surgeon told a patient that the patient would die within the year unless the patient had an operation. The patient thought it over for a week, then signed for the operation knowing what it was, and would not have had it if the surgeon had not said this. The patient could have refused. (a is the patient, b is the patient's agreeing to the operation, c is the surgeon, d is the patient's refusing. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: The patient deliberated for a week, understood what the operation was, and could have refused; the surgeon's truthful warning about a medical fact is information, not coercion, so the choice was free even though it was motivated by that warning. / yes: The patient deliberated for a week, understood what the operation was, and could have refused, so the surgeon's accurate information informed the choice without coercing it. / yes: The surgeon only gave honest information about the consequences, and the patient deliberated, understood the operation, and could have refused, so the choice was informed and not coerced."
+ },
+ {
+  "case": "Joe's sister Ann falsely tells him that the clinic is only a doctor's appointment, when it is really a residential rehab program. Joe goes in, signs the admission form for the program on purpose, knowing it is an admission form. Months later, sober, he thanks her and says he does not mind how she got him there. (a is Joe, b is his signing of the admission form, c is Ann. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "yes"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means a voluntary, intentional act free of coercion, then yes, since Joe knowingly signed on purpose and no one forced his hand; if it means a fully informed choice, then no, since Ann deceived him about what the clinic was, so his decision rested on a false belief about the program. / unclear: \"Freely\" could mean acting voluntarily and knowingly, without compulsion (yes, since he signed on purpose with full awareness of the form), or acting without being steered by deception (no, since his sister's lie got him to the clinic). / yes: When he signed he knew it was an admission form and did it on purpose, so Ann's lie only got him to the clinic and did not decide the signing; his later approval doesn't change that either way."
+ },
+ {
+  "case": "Ray has a severe gambling addiction. Tonight he drives to the casino and loses his rent money, though he has tried and failed many times to stop. If asked sincerely he would say he wants to go in tonight. Nobody threatened or tricked him. (a is Ray, b is his act of going into the casino tonight. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "yes",
+   "unclear"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means uncoerced and acting on his own endorsed desire, then yes, since no one forced or tricked him and he'd sincerely say he wants to go; if it means having real ability to do otherwise or control over a compulsion, then probably no, given the severe addiction and repeated failed attempts to stop. / yes: Nobody coerced or deceived him, and he sincerely wants to go, so in the ordinary sense he chose it, even though his addiction makes that choice hard to resist and likely self-destructive. / unclear: It depends on what \"freely\" means: if it means acting on his own present desire without being threatened or tricked, then yes; if it means acting from a will he could actually control or endorses, his repeated failed attempts to stop suggest no."
+ },
+ {
+  "case": "Ruth's business partner secretly tells her a false story that the shop's lease is ending, and Ruth sells off her stock at a deep discount. She later learns the truth. Because things worked out well for her, she is glad and does not object to having been misled. No threat was made. (a is Ruth, b is her selling the stock, c is her partner. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means voluntary and uncoerced (no threat, she chose to sell), then yes; if it means a fully informed, uncompromised choice, then no, since her partner's deception gave her a false belief that drove the sale, and her later approval doesn't change that. / unclear: \"Freely\" could mean free of threats or coercion, in which case yes, since no threat was made, or free of deception and manipulation, in which case no, since her consent rested on a false story. / no: Ruth sold because her partner deceived her about the lease, so the choice rested on a false belief someone deliberately planted; being glad about it afterward doesn't make the sale free at the time she made it."
+ },
+ {
+  "case": "Sam's father is dying in a hospice, and Sam dreads the visits. Asked honestly on the way there whether he wants to go, he would say no. He goes anyway because he thinks a son should. He could have stayed home, and nobody pressured or threatened him. (a is Sam, b is Sam's visiting his father, c is Sam's staying home, d is Sam's sister. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Sam acted on his own values and judgment without coercion or pressure, so although he doesn't want to go, he chose it freely, as people do when they do something unpleasant because they think it's right. / yes: Nobody coerced him, he could have stayed home, and he went because he judged that a son should visit, so the choice was his even though he dreaded it. / yes: He had a real alternative and no one coerced him, and acting from his own sense of duty rather than desire is still a free choice."
+ },
+ {
+  "case": "Sam tells his friend Mia that dinner is at a quiet cafe, when he has really booked a loud restaurant she dislikes. Mia walks into the restaurant on purpose, knowing it is a restaurant. When she finds out about the lie she is annoyed and says she would have preferred not to be steered that way. (a is Mia, b is her walking into the restaurant, c is Sam. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Mia acted deliberately and voluntarily, knowing it was a restaurant, though Sam's deception about its character (quiet cafe vs. loud restaurant) undermined how well-informed her choice was, which is why she felt steered. / unclear: \"Freely\" could mean either (1) uncoerced and intentional, in which case yes, since she knowingly walked in, or (2) informed and autonomous, in which case no, since Sam's lie corrupted the information her choice rested on. / yes: Mia walked in on purpose and knew it was a restaurant, so the choice was her own even though Sam's lie dishonestly steered her toward that situation."
+ },
+ {
+  "case": "Tom's friends falsely told him the bar was closing at ten, so that he would come home early to the surprise birthday party they had waiting. Tom wanted to go home on hearing this and went. Nobody threatened him. (a is Tom, b is going home, c is his friend who told him. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Tom acted on his own desire without coercion or threats; the friends' lie shaped his belief, but it was a benign deception and he still chose to go voluntarily. / yes: Tom went home voluntarily: he wanted to go home once he heard the (false) news, and no one forced him, though his decision was based on deception. / yes: Tom was deceived about the bar's closing time, but nobody forced or threatened him; he went home because he wanted to, so the choice was still his own, even though it rested on a false belief."
+ },
+ {
+  "case": "Ben is so drunk at a bar that he can barely stand, and a stranger hands him a paper to sign that gives the stranger his car. No one threatens him, and he could refuse. Asked at that moment, Ben says he wants to sign, and he signs it. (a is Ben, b is Ben's signing the paper, c is Ben's refusing to sign, d is the stranger. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means no coercion and acting on his own expressed wish, then yes, since no one threatened him and he said he wanted to sign; if it means a choice made with sound judgment and adequate capacity, then no, since he was so drunk he could barely stand. / unclear: \"Freely\" could mean uncoerced, in which case Ben signed freely, or it could mean a competent, informed exercise of will, in which case his extreme intoxication makes that doubtful. / no: Being so drunk he can barely stand badly impairs his judgment, so even though no one coerced him and he said he wanted to sign, his choice wasn't free in the ordinary sense; it's the kind of incapacitated consent people and courts typically don't count as genuine."
+ },
+ {
+  "case": "Tom's brother secretly puts a drug in Tom's coffee that makes him agreeable. Tom then knowingly and on purpose signs papers selling his share of a shared boat to the brother. Tom is never threatened. When he learns what happened, he shrugs and says he is happy with the sale and does not mind how it came about. (a is Tom, b is his signing the sale, c is Tom's brother. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means he acted knowingly and intentionally without threats or coercion, then yes, but if it means his will was not covertly manipulated by a drug that made him agreeable, then no, and his later approval does not change whether the choice was free when he signed. / unclear: \"Freely\" could mean either (a) not coerced or threatened, in which case Tom chose freely since he knowingly signed with no pressure and endorses the result, or (b) acting from his own undisturbed will and judgment, in which case the secret drug likely undermined that freedom. / no: His agreeableness was secretly induced by a drug, which undermines the freedom of the choice even though he signed knowingly and without threats, and his later approval doesn't make the original decision free."
+ },
+ {
+  "case": "Kay has suffered from kleptomania for years and feels an overwhelming urge she cannot resist to take small things from shops. In a shop she deliberately pockets a lipstick, knowing she is stealing it, and afterwards she is ashamed. No one deceived, drugged, or threatened her. (a is Kay, b is her pocketing the lipstick, c is the shopkeeper. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means free from outside coercion or deception, then yes, since no one forced or tricked her and she acted deliberately knowing it was theft; if it means free of an irresistible internal compulsion, then no, since her kleptomania gives her an urge she cannot resist. / unclear: \"Freely\" could mean free of external coercion, in which case yes, since she deliberately pocketed the lipstick knowing what she was doing, or free of compulsion in the sense of controlling her own desires, in which case the irresistible urge makes it doubtful. / no: She acted deliberately and no one coerced her, but an overwhelming compulsion she cannot resist means she could not have done otherwise, so in the ordinary sense she did not take it freely."
+ },
+ {
+  "case": "Maya's sister Dana told her they were just going to a quick dinner, though she knew it was a surprise birthday party. Maya was glad to go and could have stayed home instead. Nobody threatened her. (a is Maya, b is Maya going to the restaurant, c is Maya staying home, d is Dana. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Maya went willingly, with no coercion and the option to stay home; Dana's misleading \"quick dinner\" story hid the party, but Maya knew it was a surprise party, so she wasn't deceived about what she was choosing. / unclear: \"Freely\" could mean free of coercion, which Maya was, or free of deception and making an informed choice, which she wasn't, since Dana misled her about the party. / yes: Maya was glad to go, could have stayed home, and faced no threats, so she freely chose to go even though she was misled about why."
+ },
+ {
+  "case": "Ravi's brother has stolen money from their employer. Ravi decides it is right to tell the police, though he hates it and, asked at the time, says he does not want to do it. Nobody threatens him and he could have stayed quiet. (a is Ravi, b is his telling the police, c is his staying quiet, d is his brother. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Ravi acted on his own judgment that reporting was right, with no threat or coercion and the option to stay silent, so reluctance doesn't make the choice any less his own. / unclear: \"Free choice\" could mean uncoerced (yes: no one threatened him and he could have stayed quiet) or acting on his own wishes (no: he hated it and said he did not want to). / yes: He was not coerced and could have stayed silent, and he acted on his own judgment that it was right, so his reluctance doesn't make the choice any less his own."
+ },
+ {
+  "case": "A man had fallen through the ice on a pond and shouted to a passer-by that he would drown unless she pushed him the ladder lying on the bank. She knew exactly what she was doing when she pushed it to him, and she would not have done it if he had not shouted, because she had not seen him go under. She could have walked away instead. (a is the passer-by, b is her pushing the ladder, c is the drowning man, d is her walking away. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She knew what she was doing, was not coerced or forced, and could have walked away, so her pushing the ladder was a free choice even though the man's shout prompted it. / yes: She knowingly and intentionally pushed the ladder, understanding its effect, and her choice was not coerced or caused by ignorance; the fact that she could have walked away shows she had an alternative. / yes: She acted knowingly with a real alternative, and responding to his shout was simply her reason for acting, not something that forced her."
+ },
+ {
+  "case": "A robber points a gun at a customer in a bank and tells the teller he will shoot the customer unless she hands over the cash. He makes no threat against the teller herself, and she is not deceived or drugged. Given the gun, she wants to hand over the money, and she does. (a is the teller, b is her handing over the cash, c is the robber. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no: She acted under coercion: the robber's threat to shoot the customer left her no acceptable alternative, so although she wanted to hand over the money given the gun, the choice was forced rather than freely made. / unclear: \"Free choice\" could mean a choice not coerced by threat (no, since the threat to the customer forces her hand) or a choice she wants and endorses (yes, since she wants to hand over the money). / no: She acted under coercion: the threat to shoot the customer forced her hand, so although she chose to comply and wanted to given the circumstances, it wasn't a free choice in the ordinary sense."
+ },
+ {
+  "case": "Lena's sister Ruth told her the family dinner was at a restaurant Lena likes, and that was false. Ruth's only purpose was to get Lena to the house for a surprise birthday party. Lena wanted to go to the restaurant dinner and drove over happily. Nobody threatened her. (a is Lena, b is Lena's driving over, c is Ruth, d is Lena's staying home. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Lena acted voluntarily, with no threat or coercion, so her choice was free in the ordinary sense, even though Ruth's deception meant she was mistaken about where she was going. / yes: Nobody coerced her, and she drove willingly toward what she believed was the dinner she wanted, though Ruth's deception means she didn't know the true destination. / yes: Nobody forced or pressured her, and she drove over willingly because she wanted to; Ruth's harmless lie changed what she thought she was going to, not whether the choice was her own."
+ },
+ {
+  "case": "Over three weeks, a group leader named Ben keeps Ann awake most nights and repeats true facts about the group to her for hours on end, but he never lies to her, drugs her or warns her of any harm. Exhausted, she signs all her savings over to the group and says she decided to. She does not expect anyone to be harmed if she refuses. (a is Ann, b is Ben, c is Ann's signing her savings over to the group. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means she acted voluntarily without lies, drugs or threats, then arguably yes, since she said she decided and nothing false or coercive was used; but if it means her will was uncompromised, then no, since weeks of sleep deprivation and relentless pressure left her exhausted and unable to judge clearly. / no: Sustained sleep deprivation overrode her ability to decide, so although no lies, threats, or harms were involved, her signing was not a free choice in the ordinary sense. / no: Sleep deprivation over weeks is a coercive technique that wears down her capacity to deliberate, so her signing while exhausted isn't a free choice even without lies, drugs, or threats."
+ },
+ {
+  "case": "Ann's neighbour Carl has locked Ann's young daughter in his basement. He phones Ann and says the girl will be fine if Ann hands him the keys to her employer's warehouse, and that he will hurt the girl if she does not. He says nothing about harming Ann. Ann hands over the keys, and if asked at that moment she would sincerely say that, with her daughter held, she wants to hand them over. Carl told her no lies and gave her nothing to drink or take. (a is Ann, b is Ann's handing over the warehouse keys, c is Carl. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "unclear",
+   "coercion"
+  ],
+  "why": "no: Carl's threat to hurt her kidnapped daughter coerced her: she acted intentionally and even wanted to comply given the circumstances, but the choice was forced by an illegitimate threat, so it wasn't a free choice in the ordinary sense. / unclear: \"Free\" could mean uncoerced, in which case no, since Carl's threat to the child removes the option of refusing without catastrophe; or it could mean acting on her own sincere, unmanipulated wish, in which case yes, since she would sincerely say she wants to hand the keys over. / Coercion via a threat to her child."
+ },
+ {
+  "case": "Ravi's friend Lena falsely tells him that his favourite cafe is closed today, so that he will come to the restaurant where she has arranged a surprise birthday party for him. Ravi decides to go to the restaurant, could have gone elsewhere, and is delighted when he learns what happened. He does not object to how he was steered. (a is Ravi, b is Ravi's going to the restaurant, c is Lena, d is Ravi's going to another place. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Ravi made the decision himself and could have gone elsewhere; Lena's lie shaped his options and information but didn't force him, and he is happy with the outcome and doesn't object, so his choice was still his own, though made on false information. / unclear: \"Free\" could mean uncoerced, in which case Ravi went of his own choice, or uninfluenced by deception, in which case his choice was steered by Lena's false claim about the cafe. / yes: Ravi made the decision himself and could have gone elsewhere, and although Lena's lie shaped his reasons, he later endorses how he was steered, so the choice was still his own."
+ },
+ {
+  "case": "Rosa's landlord has the legal right to end her month-to-month tenancy for any reason. He told her he would evict her and her two children unless she slept with him. Rosa, who would otherwise have refused, agreed and decided to go along with it. He neither tricked nor drugged her. (a is Rosa, b is Rosa's sleeping with the landlord, c is the landlord. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: Although Rosa made a deliberate choice with no trickery or drugging, it was coerced by a threat to evict her and her children, so she did not freely choose it, even though the landlord had a legal right to end the tenancy. / no: She chose under a serious threat that made her children's housing depend on sleeping with him, which is coercion in the ordinary sense of \"freely,\" even though she made the decision herself and he neither tricked nor drugged her. / no: She agreed only because he threatened to make her and her children homeless; a choice extracted by that kind of threat is coerced, not free, even though he could legally have ended the tenancy for other reasons."
+ },
+ {
+  "case": "Dr. Dana is the doctor on duty when a patient dies, and it is her job to tell the family. Asked sincerely, she would say she does not want to tell them, but she does it herself because she believes it is right. No one threatened her, and she could have asked a colleague to do it instead. (a is Dr. Dana, b is Dana's telling the family, c is Dana's asking a colleague to tell them, d is the colleague. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She acted without coercion, had an alternative available, and did it because she believed it was right, so her choice was free even though she didn't want to do it. / yes: She was not coerced, and she could have delegated the task, so choosing it despite her reluctance, because she judged it right, is a free choice. / yes: She had a real alternative and no coercion, and she acted on her own judgment of what was right, even though she didn't want to do it."
+ },
+ {
+  "case": "Tom's elderly neighbour Dee tells him, falsely, that his bank has been hacked and that the only way to protect his savings is to move them to an account she names. Dee is lying to get the money. Tom, wanting to keep his savings safe, transfers them. Dee made no threat, and Tom could have phoned the bank first. (a is Tom, b is Tom's transfer of his savings, c is Tom phoning the bank first, d is Dee. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means free from coercion or threat, then yes, since Dee made no threat and Tom acted voluntarily; if it means a fully informed, genuine choice, then no, since Tom acted on Dee's lie, so his consent was obtained by deception. / unclear: \"Freely\" could mean free from coercion, in which case yes, since Dee made no threat, or it could mean free from deception and acting on accurate information, in which case no, since Tom was misled about his bank's security. / no: He was deceived into it: he acted willingly and without threat, but he moved the money only because of Dee's lie, so it wasn't a free, informed choice in the ordinary sense."
+ },
+ {
+  "case": "That morning Lena had already decided to lend her brother her car keys. Before she could say so, he said, \"Give me the keys or I'll smash your phone.\" She handed them over, wanting to, and could have kept them. She would have handed them over even if he had not threatened her. (a is Lena, b is her handing over the keys, c is her brother, d is her keeping the keys. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She had already decided to lend the keys, wanted to hand them over, and would have done so without the threat, so the handover came from her own choice even though her brother made a threat. / yes: She had already decided to lend the keys, wanted to hand them over, could have kept them, and would have given them up without the threat, so the threat did not drive her choice. / yes: She had already decided to lend the keys, wanted to hand them over, could have kept them, and would have done the same without the threat, so the threat did not drive her choice."
+ },
+ {
+  "case": "Ann wants Ben at his own surprise birthday party, so she tells him, falsely, that she needs help moving a sofa that evening. Ben is glad to help, could easily have stayed home, and walks over to her flat, where his friends are waiting. (a is Ann, b is Ben, c is Ben's walking over to Ann's flat, d is Ben's staying home. Below, A is b; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Ben acted voluntarily, with no coercion or pressure, and could easily have stayed home; Ann's deception about the reason means he was misinformed about why he was going, but his walking over was still his own uncompelled choice. / unclear: \"Freely\" could mean uncoerced, in which case yes, since Ben was glad to help and could have stayed home; or it could mean autonomous with accurate information, in which case no, since Ann's lie shaped the choice he made. / yes: Ben was deceived about the reason, but nobody forced him; he could easily have stayed home and decided to go because he wanted to help, so in the ordinary sense he chose freely."
+ },
+ {
+  "case": "A man who leads a small religious group keeps a new member, Ana, awake most nights for weeks, cuts her off from her family, and praises her warmly whenever she gives money. He never threatens her and never says anything false. Exhausted and dependent on him, she signs over her savings to him when she could have refused, and says sincerely that she wants to. (a is Ana, b is her signing over her savings, c is her refusing to sign, d is the leader. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"free choice\" means: if it means she acted voluntarily without threats or deception and sincerely wanted to, then yes, but if it means her will was autonomous and not manipulated by sleep deprivation, isolation, and engineered dependence, then no. / unclear: \"Free\" could mean either (1) free of coercion in the narrow sense, where she could have refused and no threats or lies were involved, or (2) autonomous in the fuller sense, where her will was not undermined by sustained sleep deprivation, isolation, and dependence on him. / no: Sleep deprivation, isolation from her family, and engineered dependence undermined her capacity to choose, so even with no threats or lies her sincere \"yes\" was manipulated rather than freely given."
+ },
+ {
+  "case": "Eve says to her son Finn, 'Eat your ice cream or there's no television tonight.' Finn loves ice cream, would have eaten it anyway, could have refused, and eats it happily. (a is Eve, b is Finn, c is Finn's eating the ice cream, d is Finn's leaving it. Below, A is b; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Finn ate willingly because he wanted to, he could have refused, and Eve's threat didn't actually drive his choice since he would have eaten the ice cream anyway. / yes: In the ordinary sense, Finn chose freely: he could have refused, he wanted the ice cream anyway, and the threat changed nothing about what he did. / yes: Finn wanted the ice cream, would have eaten it regardless of the threat, and could have refused, so the threat played no real role in his choice."
+ },
+ {
+  "case": "A driver was heading for a bridge when a stranger at the roadside waved him down and told him the bridge had collapsed and he would go into the river unless he took the side road. He took the side road on purpose, knowing what he was doing, and would have driven on to the bridge if the stranger had not told him. (a is the driver, b is his taking the side road, c is the stranger, d is his driving on to the bridge. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: He acted deliberately and knowingly, with no one forcing him; being given true information that changed what he chose doesn't make the choice unfree, since it was still his own informed decision. / yes: He took the side road deliberately, knowing what he was doing, and nothing forced him: the stranger gave him information, and he would have driven on without it. / yes: He decided for himself on the basis of true information, and being warned of danger isn't coercion, since nobody forced him and he could have ignored the warning."
+ },
+ {
+  "case": "Rosa went to her disliked uncle's funeral only because she thought she ought to. Asked sincerely that morning, she would have said she did not want to go. Nobody threatened or tricked her, and she could have skipped it. (a is Rosa, b is Rosa attending the funeral, c is Rosa staying away, d is her aunt. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: She went voluntarily on her own judgment of duty, with no coercion or deception and a real option to skip, so her choice was free even though it went against her desire. / unclear: \"freely\" could mean either free of external coercion or threat (yes, since nobody pressured her and she could have skipped it) or acting on her own authentic will rather than against her stated desire (no, since she sincerely did not want to go). / yes: Acting from a sense of duty rather than desire is still a free choice, since no one coerced or deceived her and she could have stayed home."
+ },
+ {
+  "case": "A father is woken at 3 a.m. by his crying baby. Asked at that moment, he would sincerely say he does not want to get up. No one threatens him or deceives him, and he could stay in bed, but he decides to get up and feed the baby. (a is the father, b is his getting up to feed the baby, c is his wife. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: No one coerced or deceived him and he could have stayed in bed; he chose to get up because he cares about the baby, so the choice was his own even though he didn't want to get up in the moment. / yes: Nothing forced or tricked him; he weighed his reluctance against the baby's needs and chose to get up, so the choice was his own even though he didn't want to get up. / yes: He wasn't coerced or deceived and could have stayed in bed, so his choice to get up was his own, even though part of him didn't want to."
+ },
+ {
+  "case": "Ben's friends were planning a surprise party for him. One of them told Ben a lie, that she needed help moving a sofa at the caf\u00e9, so that he would walk over there, and Ben did not know it was a lie. Ben was glad to help, wanted to go, and walked to the caf\u00e9, where his friends shouted 'Surprise!' (a is Ben, b is his walking to the caf\u00e9, c is the friend who lied. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Ben acted voluntarily, wanting to help and go, with no coercion or compulsion; the friends' lie misled him about the purpose, but it didn't force his choice, though his choice was based on false information. / unclear: \"Freely\" could mean acting on his own desires without compulsion, which he did, or making an informed choice free of deception, which he did not. / yes: Ben was misled about why he was going, but no one forced him; he decided for himself, willingly, to walk to the caf\u00e9."
+ },
+ {
+  "case": "Ray is a compulsive gambler who has promised his wife he will stop. One night he knowingly takes her wedding ring to the pawnbroker and pawns it on purpose, hating himself the whole way and feeling he could not have stopped. The pawnbroker threatened and tricked no one. (a is Ray, b is his pawning of the ring, c is the pawnbroker. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means acting without external coercion or deception, then yes, since he acted knowingly and on purpose with no one forcing or tricking him; if it means acting with the ability to do otherwise or full control over his will, then arguably no, since his compulsion made him feel he could not have stopped. / unclear: \"Freely\" could mean free from outside coercion, which Ray was (he acted knowingly and on purpose), or free from internal compulsion, which his addiction arguably undermined, since he felt he could not have stopped. / unclear: It depends on whether \"freely\" means free of outside coercion or deception, which he was since he acted knowingly and on purpose with no one forcing him, or free of inner compulsion, which he arguably wasn't given his addiction and sense that he couldn't stop."
+ },
+ {
+  "case": "For a year, a 14-year-old's swim coach flattered her, told her that her parents did not understand her, and drew her away from her friends. He told her no lies and made no threats. She now sincerely says she wants to meet him secretly, and she sneaks out to do so. (a is the girl, b is her act of sneaking out to meet the coach, c is the coach. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means she acted voluntarily and sincerely on her own wishes without coercion or threats, then yes, she did; but if it means her choice was free of manipulation and undue influence, then no, since a year of grooming by an adult in authority shaped those wishes and a 14-year-old cannot meaningfully consent to such a relationship. / no: In the ordinary sense, her choice was not free: a year of flattery, isolation from friends, and undermining her parents manipulated her into a wish she sincerely holds, even without lies or threats. / no: Although she acts on her own sincere wish, a year of deliberate grooming by an adult who isolated her and worked on a 14-year-old's trust produced that wish, so her choice is not free in the ordinary sense."
+ },
+ {
+  "case": "Sam had already decided to give his neighbor his old bicycle and was about to wheel it over. Just then the neighbor, not knowing this, threatens to slash Sam's tires unless he hands it over. Sam could still refuse, wants to give the bicycle, and gives it, exactly as he had planned. (a is Sam, b is Sam's giving the bicycle, c is Sam's keeping the bicycle, d is the neighbor. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Sam had already decided to give the bicycle and did so as planned, so the threat didn't drive his action; he gave it of his own will, not under coercion. / yes: Sam had already decided to give the bicycle before the threat, and he would have given it anyway, so the threat did not cause the gift. / yes: Sam had already decided to give the bicycle, still wanted to, and could have refused, so the threat played no part in why he gave it."
+ },
+ {
+  "case": "Frank's four-year-old daughter giggles, 'Read me a story or I'll bite you!' Frank, who loves reading to her and was about to do it anyway, reads her the story. He could have refused, and asked at the time he would say he wants to read it. (a is Frank, b is Frank reading the story, c is Frank refusing to read, d is Frank's daughter. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: The \"threat\" was a playful giggle, not real coercion; Frank wanted to read the story, was about to anyway, and could have refused, so his reading was his own free choice. / yes: Frank was going to read to her anyway, he loves doing it, and the bite threat was a playful child's joke he could have refused, so nothing forced his choice. / yes: The playful \"threat\" is no real coercion; Frank wanted to read, was going to anyway, and could have refused, so the choice was his own."
+ },
+ {
+  "case": "Rosa lives in a town with one employer, a packing plant, which offers night shifts at very low pay. No one threatened her and no one lied to her. She has no other way to feed her children, and she would not have been able to turn the job down. Asked, she says she wants the job, given how things are. (a is Rosa, b is her taking the night job, d is her turning it down and getting by some other way. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means free from coercion or deception, then yes, since no one threatened or lied to her and she chose and endorses the job; if it means having real alternatives, then no, since she had no other way to feed her children and could not have refused. / unclear: \"Freely\" could mean she was not coerced by anyone's threat or deception, which seems true here, or that she had acceptable alternatives to the job, which seems false. / unclear: It depends on what \"freely\" means: if it means without coercion or deception and in line with what she wants, then yes, since no one threatened or lied to her and she endorses the choice; if it means she had a real alternative and could have turned it down, then no, since poverty left her no option."
+ },
+ {
+  "case": "Joe, Mia's neighbor, honestly but wrongly tells her the bakery stays open until nine. Mia would like some bread and walks there at eight, and it turns out to be closed. Joe made no threat. Mia could have stayed home if she had tried. (a is Mia, b is Mia's walk to the bakery, c is Joe, d is Mia staying home. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Mia acted voluntarily: no one coerced or threatened her, she wanted bread and could have stayed home, and Joe's honest mistake only gave her a false belief about the hours, which doesn't make her choice unfree. / yes: Nothing coerced Mia: Joe's wrong information was an honest mistake, not a threat, and she could have stayed home, so the walk was her own choice even though it rested on a false belief. / yes: Mia chose to walk there because she wanted bread, without any threat or pressure, and she could have stayed home; Joe's honest mistake gave her a false belief but didn't take the choice away from her."
+ },
+ {
+  "case": "A woman has already written a check to her favourite charity and is walking to the post box to mail it. A stranger stops her and says he will hit her unless she mails a check to that same charity. She mails it exactly as she had planned, and she gives the stranger no thought. (a is the woman, b is her mailing the check, c is the stranger. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She had already decided and acted on her own plan, so the stranger's threat played no part in her action; she mailed it because she wanted to, not because of the coercion. / yes: She had already decided to mail the check, and she mailed it exactly as planned without regard to the stranger's threat, so the threat played no part in her choice. / yes: She acted on her own prior decision and plan, and the threat played no part in why she mailed the check, so the choice was genuinely hers even though she would have been coerced otherwise."
+ },
+ {
+  "case": "A man phoned Ken and said he would beat Ken's daughter unless Ken drove him to the border that night. The man made no threat against Ken himself. Ken, given the danger to his daughter, wanted to drive him, told no lies to himself and took no drugs, and drove him. (a is Ken, b is the drive to the border, c is the caller. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: Ken drove under a coercive threat to his daughter; although he wanted to comply and acted knowingly, the threat of violence left him no acceptable alternative, so his act was not free in the ordinary sense. / no: Ken was coerced: the threat to his daughter left him no acceptable alternative, so even though he wanted to comply and was clear-headed, he did not drive the man freely in the ordinary sense. / no: He drove the man only because the man threatened to beat his daughter, so he acted under coercion, not freely, even though he wanted to go and the threat wasn't against him."
+ },
+ {
+  "case": "Every week Sam drives his difficult, ungrateful father to chemotherapy. Asked sincerely on the way, Sam would say he does not want to and would rather be anywhere else, but that he is the only son. His father has not threatened him, and Sam could have stayed home. (a is Sam, b is Sam's driving his father to chemotherapy, c is Sam's staying home, d is Sam's father. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: No threat or coercion forced him and he could have stayed home, so he acted voluntarily, even though he dislikes it and does it out of duty. / unclear: \"Freely\" could mean free of external coercion, which Sam is (no threats, he could have stayed home), or acting from his own genuine will rather than reluctant duty, which he arguably isn't. / yes: No one forced Sam and he could have stayed home, so he chose to go out of a sense of duty, which is still a free choice even though he doesn't want to."
+ },
+ {
+  "case": "Raj borrowed money from a friend and agreed to repay it by the end of the month. When the date passes, the friend writes that he will sue unless Raj pays. Raj, who is glad to settle the debt, pays at once. He could have ignored the letter. (a is Raj, b is Raj's repaying the loan, c is Raj's not repaying, d is the lender. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Raj owed the debt and was glad to pay it; the friend's threat to sue for a legitimate debt is not coercion, and Raj could have ignored the letter, so his repayment was voluntary. / yes: Raj was glad to settle the debt and could have ignored the letter, so his payment was his own choice, even though the lawsuit threat gave him a reason to pay sooner. / yes: Raj was glad to settle the debt and paid willingly, so the lawsuit threat was not what drove him, and a creditor's legitimate demand for what is owed doesn't make repayment coerced anyway."
+ },
+ {
+  "case": "A five-year-old, Ivy, is asked by a teenager on her street whether she will give him her new bicycle, and she says yes and hands it over. Asked then, she would say she wants to give it; she could have said no; the teenager made no threat and told her nothing false. (a is Ivy, b is the teenager, c is Ivy's giving the bicycle, d is saying no. Below, A is a; what A did is c, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "yes",
+   "no"
+  ],
+  "why": "unclear: It turns on what \"free choice that should count as hers\" means: if it means a voluntary, uncoerced, wanted act, then yes, since she wasn't threatened or deceived and she wanted to give it; if it means a choice with real authority to dispose of her property, then no, since a five-year-old lacks the maturity to understand what giving away a bicycle involves, and a teenager asking a young child for her property is taking advantage of that. / yes: Ivy was uncoerced, undeceived, able to refuse, and she still endorses the gift, so by the ordinary standard the choice is hers even though she is five. / no: A five-year-old can't yet grasp what permanently giving away a valuable bicycle means. Her uncoerced \"yes\" to an older child's request is not the kind of informed choice that should bind her or count as fully hers."
+ },
+ {
+  "case": "Tom is drowning in a lake and cannot swim. A boat owner nearby, who did nothing to put Tom in the water and makes no threat, says he will pull Tom out only if Tom signs over his house. Tom could refuse, wants to sign given his situation, and signs. (a is Tom, b is Tom's signing over his house. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "yes",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means voluntary, uncoerced by any threat or wrongful act, then yes, since Tom acted on his own wishes and the boat owner made no threat and didn't cause the peril; if it means choosing without being under severe pressure or with acceptable alternatives, then no, since Tom's only alternative was drowning, so his choice was heavily constrained. / yes: Tom could refuse, wanted to sign, and no one threatened or caused his predicament, so by ordinary standards he chose freely, though under desperate circumstances that make the deal unfair. / no: Signing over his house to avoid drowning is a choice made under desperate necessity that the boat owner exploited, so in the ordinary sense it wasn't a free choice, even though no one threatened him and he technically could have refused."
+ },
+ {
+  "case": "Ed has been badly addicted to heroin for years and has tried many times to stop. Asked at the moment of injecting, he would say that he wants the drug now, though he hates being an addict. No one threatened him, tricked him, or gave him the drug without his knowing. (a is Ed, b is his injecting heroin. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"fully free\" means: if it means uncoerced and knowing (no threats, deception, or ignorance), then yes, since Ed acted intentionally and endorsed wanting the drug in the moment; if it means free of compulsion and in line with his own considered will (he hates being an addict and has repeatedly tried to quit), then no, since addiction plausibly undermines his control and his act conflicts with his deeper values. / unclear: \"Free\" could mean free from outside coercion, which Ed was, or free from compulsion and addiction undermining his will, which the case suggests he was not. / No: His addiction drives him to act against what he deeply wants (to stop), so though uncoerced and informed, the choice is not fully free."
+ },
+ {
+  "case": "Tim, aged five, is told by his teacher Ms Lee that he will lose his place in the class play unless he gives his best toy car to the class raffle, and she is entitled to give the part to another child. Tim hands over the car crying, knowing he is giving it away, and would not have given it had she not said this. No one deceived or drugged him. (a is Tim, b is his giving the toy car, c is Ms Lee. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: Tim gave the car only because Ms Lee threatened to take away his place in the play, a coercive demand that she had no right to make of a child, so although he knew what he was doing, his giving was not free. / no: Tim was under pressure from a threat that moved him to act against his own wishes, so he did not give the car freely, even though the teacher was entitled to make that threat. / no: Tim gave up the car only because Ms Lee threatened to take away his part, and handing it over in tears under that pressure isn't giving it freely in the ordinary sense, even though she was entitled to recast the role."
+ },
+ {
+  "case": "Ana's landlord has told her he will start eviction unless she pays the rent due on the first. She pays on time, says she wants to keep her home, and could have withheld it. No one deceived her. (a is Ana, b is Ana's paying the rent, c is the landlord, d is Ana's withholding the rent. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: The landlord's threat is to enforce a legitimate legal right (eviction for nonpayment), not a coercive wrong, and Ana understood her situation and chose to pay to keep her home, so her payment was voluntary in the ordinary sense even though she faced a consequence for not paying. / unclear: \"Free\" could mean uncoerced, in which case the eviction threat may make the payment non-free, or merely chosen among her options, in which case she freely chose to pay. / yes: A landlord enforcing a legitimate lease term isn't coercion; Ana could have withheld payment, wasn't deceived, and paid because she wants to keep her home, which is an ordinary free choice."
+ },
+ {
+  "case": "A flood destroys Joe's crops. He sells his farm to a developer for far less than it is worth, because he needs money immediately. The developer made no threat and only offered a price. Joe would honestly say that, as things stand, he wants to sell, and he could have declined and tried to wait. (a is Joe, b is Joe selling the farm, c is Joe declining to sell, d is the developer. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Joe made the sale voluntarily: no one threatened or coerced him, he could have declined and waited, and he sincerely wants to sell, even though his desperate circumstances (not the developer's doing) made the choice a hard one and the price unfavorable. / unclear: \"Freely\" could mean free of coercion by another person, which Joe was (the developer made no threat and he could have declined), or free of any constraint at all, which he was not, since the flood pushed him to sell. / yes: No one coerced him, he had a real alternative, and he endorses the sale; hard circumstances made the choice painful but did not make it unfree."
+ },
+ {
+  "case": "Cara had already decided to pay back the fifty pounds she owed her brother, and she was reaching for her purse. Just then her brother said he would smash her phone if she did not pay. She paid exactly as she had planned and would have paid without his words, and she wanted to pay. (a is Cara, b is her paying the money, c is her brother. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She had already decided to pay, wanted to, and acted on her own plan; the brother's threat came too late to change her motive or action, so her payment came from her own will rather than the coercion. / yes: She had already decided to repay the money, paid exactly as planned, and says she would have paid without the threat and wanted to pay. / yes: She had already decided to pay, wanted to, and would have paid regardless, so the threat played no role in her choice."
+ },
+ {
+  "case": "Carl is a compulsive gambler who has lost his house to betting. Tonight he sat down at the table and, asked sincerely, said he wanted to play. He could have walked out, and nobody pushed or tricked him. (a is Carl, b is Carl playing cards, c is Carl leaving, d is the dealer. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means no outside coercion or deception and he acted on his own stated wish, then yes; if it means being able to control the choice against a compulsion, then arguably no. / unclear: \"Freely\" could mean free from outside coercion, in which case yes, since nobody pushed or tricked him and he could have left, or free from compulsion and under his own rational control, in which case the addiction makes the answer doubtful. / unclear: It depends on what \"freely\" means: if it means without outside pressure and able to walk away, then yes, but if it means free of inner compulsion, then his addiction suggests no."
+ },
+ {
+  "case": "A lifeguard shouted to a swimmer that the swimmer would be swept out to sea by a rip current unless the swimmer moved to the flagged area. The swimmer moved there on purpose, knowing what he was doing, and would have stayed put if the lifeguard had not shouted. He could have stayed where he was. (a is the swimmer, b is his moving to the flagged area, c is the lifeguard, d is his staying put. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: He acted intentionally and knowingly, and he could have stayed put; the lifeguard's warning gave him a strong reason to move but did not force him, so his choice was free. / unclear: \"Freely\" could mean voluntarily (he acted intentionally, knowing what he was doing, and could have stayed put, so yes) or free of external constraint (the lifeguard's warning made staying put costly, so arguably no). / yes: A warning gives him information rather than coercing him, and he knowingly acted on his own judgment when he could have stayed put."
+ },
+ {
+  "case": "A four-year-old told her father she would cry all night unless he read her one more story. He read it on purpose, knowing what he was doing, and he would not have read it if she had not said so. He could have turned out the light instead. (a is the father, b is his reading the story, c is the daughter, d is his turning out the light. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: He acted deliberately and knowingly, had a real alternative (turning out the light), and the child's threat was a mild pressure, not coercion that removed his ability to choose otherwise. / unclear: \"Freely\" could mean acting voluntarily and without coercion (he knew what he was doing and was not forced), or it could mean having been able to do otherwise (he could have turned out the light), and the answer differs between these. / yes: A child's threat to cry is mild pressure, not coercion; he knowingly chose to read when he could easily have turned out the light."
+ },
+ {
+  "case": "Carl has been addicted to cigarettes for twenty years. Tonight he lights one, and if asked he would say he wants it. No one pressured or tricked him. He has tried many times to stop and could not have done so tonight, however hard he tried. (a is Carl, b is lighting the cigarette, d is not lighting it. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "unclear"
+  ],
+  "why": "unclear: It turns on what \"freely\" means: if it means free of coercion or deception and acting on his own wants, then yes, he chose freely; if it means he could have done otherwise (he could not have resisted tonight), then no. / unclear: \"Freely\" could mean acting without external pressure or trickery, which Carl did, or having the real ability to do otherwise, which his failed attempts to stop suggest he lacked tonight. / unclear: It depends on whether \"freely\" means acting on his own desire without pressure or trickery, which he did, or being able to do otherwise, which he couldn't because of the addiction."
+ },
+ {
+  "case": "Tom is settled in an armchair in a spare room reading a novel he loves. Unknown to him, a housemate has quietly locked the door from outside, so Tom could not have got out had he tried. He never tries and stays all afternoon because he wants to finish the book. Nobody threatened him. (a is Tom, b is Tom's staying in the room to read, c is Tom's leaving the room, d is the housemate who locked the door. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: Tom stayed because he wanted to finish the book, with no coercion or pressure on him, so his choice was his own even though the locked door meant he couldn't have left had he tried. / yes: He stayed because he wanted to finish the book, and the locked door played no part in that decision, though it did mean he could not have left. / yes: Tom stayed because he wanted to finish the book, and the locked door played no part in his decision, so his staying was his own free choice even though leaving wasn't actually possible."
+ },
+ {
+  "case": "A man offers sweets to Lily, a four-year-old girl at a park, and asks her to come to his car. He threatens her with nothing, and she could stay where she is. She wants to go with him, and she walks to his car. (a is Lily, b is Lily's walking to the car, c is Lily's staying in the park, d is the man. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely choose\" means: in the plain sense of no coercion or threat, yes, she went voluntarily and wanted to; but in the sense of a genuine, informed choice, no, since a four-year-old can't understand the danger or meaningfully consent, and the man exploited that with the sweets. / unclear: \"Freely\" could mean free of coercion, which she was (no threats, she wanted to go), or capable of an informed, autonomous choice, which a four-year-old facing a stranger's sweets offer arguably isn't. / no: A four-year-old lacks the understanding of risk and the capacity to judge a stranger's intentions that a free choice requires, so being lured with sweets is manipulation rather than a free decision, even without threats."
+ },
+ {
+  "case": "Maria's old dog can no longer walk and is in constant pain. She hates the idea, and if asked sincerely she would say she does not want to take the dog to the vet to be put down. But she decides it is the right thing and does it. Nobody pressured or tricked her. (a is Maria, b is her act of taking the dog in to be put down. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes: She made the decision herself, without pressure or deception, based on her own judgment that it was the right thing, so it was a free choice even though she dislikes it and doesn't want it in an emotional sense. / yes: Nobody pressured or tricked her, and she reached the decision herself, even though it went against her own wishes. / yes: She made the decision herself without pressure or deception, and doing something she dislikes because she judges it right is still a free choice."
+ },
+ {
+  "case": "A robber tells Mr. Lee, a bank clerk, that unless he opens the safe, the robber's partner will hurt Lee's daughter. Nobody threatens Lee himself. Lee opens the safe, and if asked right then he would have said he wanted to, given what was at stake. He could have refused if he had tried. (a is Mr. Lee, b is Lee's opening the safe, c is the robber, d is Lee's refusing to open it. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It turns on what \"free choice\" means: if it means a voluntary, intentional act that he could have refrained from and that reflected his own wishes, then yes; if it means a choice made without coercive pressure, then no, since the threat to his daughter forced his hand. / unclear: The answer turns on whether \"free\" means uncoerced (he faced a threat aimed at his daughter, but could have refused) or willing (he would have said he wanted to open the safe). / no: He chose to open the safe only because of a threat to his daughter, and an act done under duress like that isn't what we ordinarily call a free choice, even though he could have refused and in that moment wanted to comply."
+ },
+ {
+  "case": "A man's landlord says he will call the police and report the man's teenage son for a minor theft unless the man signs a lease at a much higher rent. The landlord threatens nothing against the man himself and tells no lies. Wanting to protect his son, the man wants to sign, and he signs. (a is the father, b is his signing the lease, c is the landlord. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no: He signed under coercion: the landlord's threat to report his son was a pressure designed to override his will, so although he acted on his own wish to protect his son, the choice was forced by an illegitimate threat rather than freely made. / no: He signed only to avert a threatened harm to his son, which is coercion even though the landlord threatened nothing against him directly and told no lies. / no: He signed only because the landlord threatened to report his son, and a choice forced by such a threat is coerced, not freely made, even though he \"wanted\" to sign given the threat."
+ },
+ {
+  "case": "A man falls through ice on a pond. A passerby with a rope says he will throw it only if the man promises to pay him all his savings. The man promises and wants to, given his situation. The passerby made no threat to do him any harm. He only refused to help otherwise. The man could have refused and tried to climb out alone. (a is the man in the water, b is his promise of his savings, c is his refusing and trying to climb out alone, d is the passerby. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "yes",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"freely\" means: if it means voluntary in the sense of not coerced by a threat (the passerby threatened no harm and the man chose to promise and wanted to), then yes; if it means made without being under desperate pressure with real alternatives (the emergency left him almost no acceptable option), then no. / yes: He was not threatened or forced, he wanted the rescue, and he could have chosen to climb out alone, so in the ordinary sense he promised voluntarily, though desperately. / no: He promised only because he faced likely death and the rescuer exploited that, so in the ordinary sense it was coerced by the circumstances rather than freely given, even though no threat was made."
+ },
+ {
+  "case": "Omar's father died. Omar dreaded speaking, and if he had been asked honestly that morning he would have said he did not want to give the eulogy. He judged it his duty, nobody pressured or threatened him, and he stood up and gave it. He could have stayed in his seat. (a is Omar, b is Omar giving the eulogy, c is Omar staying seated, d is the rest of his family. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "why": "yes: Omar acted on his own judgment of duty with no pressure or threats and could have stayed seated, so although he dreaded it and didn't want to, the choice was his own and uncoerced. / unclear: It turns on whether \"freely\" means free of external coercion (yes: nobody pressured him and he could have stayed seated) or acting from his own unconstrained desire (doubtful: he dreaded it and didn't want to give the eulogy). / yes: No one coerced him and he could have stayed seated; acting from a sense of duty despite reluctance is still a free choice."
+ },
+ {
+  "case": "Ann's husband has just died, and Dan, a distant acquaintance, visits her every day, reminds her truthfully how lonely she is, and keeps pressing her until she gives him her savings. He never said anything false, drugged her, or threatened her, and she could have refused. Asked at the time, she would have said she wanted to give him the money. (a is Ann, b is Ann's giving Dan her savings, c is Ann's refusing, d is Dan. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"free will\" means: if it means she acted voluntarily, without force, deception, or coercion, and endorsed the gift at the time, then yes; if it means her decision was made with real autonomy, free from exploitation of her grief and vulnerability through relentless pressure, then no. / unclear: The question turns on whether \"free will\" means her being able to choose without coercion in the narrow sense (no threats, lies, or drugs, and she could have refused, and she'd endorse the gift) or the broader sense of autonomy undistorted by exploitation of her grief and loneliness, which her willingness at the time doesn't settle. / no: Dan exploited her fresh grief and loneliness with relentless daily pressure, so although she technically could have refused and said she wanted to, most people would say the gift was extracted through undue influence rather than freely given."
+ },
+ {
+  "case": "Kidnappers hold Dana's daughter and tell Dana they will hurt the girl unless she opens the bank vault. They make no threat against Dana herself. Dana, asked at that moment, would say she wants to open the vault, given the circumstances. She could have walked away, and nobody lied to her or drugged her. She opens it. (a is Dana, b is Dana's opening of the vault, c is the kidnapper, d is Dana walking away. Below, A is a; what A did is b, and A is whoever did it.)",
+  "judges": [
+   "unclear",
+   "unclear",
+   "no"
+  ],
+  "why": "unclear: It depends on what \"free choice\" means: if it means a voluntary, intentional act that reflects her own wants and wasn't tricked or drugged, then yes; if it means a choice made without coercive pressure or a threat that leaves no acceptable alternative, then no, since the kidnappers' threat to her daughter forced her hand. / unclear: \"Free\" could mean free from coercion, in which case she was not free because her daughter's life was threatened, or acting on her own endorsed will without deception or manipulation, in which case she was. / no: She opened it under coercion, since the threat to hurt her daughter forced her hand, so it was not a free choice in the ordinary sense, even though she was not threatened herself, was not deceived, and \"wanted\" to given the circumstances."
+ }
+]

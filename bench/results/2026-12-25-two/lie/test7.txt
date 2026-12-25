@@ -1,0 +1,3 @@
+64 situations all three judged alike: 31 yes, 33 no
+../go4/system.7: 63 of 64
+	says no: A, selling B a house, says the roof is five years old. A means the roof over the garage, which is five years old, and knows B will take it to mean the main roof, which is thirty years old and leaks. {yes	In a house sale "the roof" ordinarily means the main roof, so A's claim was false as B would reasonably understand it, and A made it knowing it would plant that false belief; a private reading of "the roof" as the garage roof doesn't turn it into an honest statement.} [addressed a q; induces a i; induces a s; is_true s; leans a s; says a s; vouches a s]

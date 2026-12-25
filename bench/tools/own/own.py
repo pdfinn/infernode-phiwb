@@ -342,6 +342,7 @@ elif os.environ.get('JOIN'):    # two systems it built, to be made one
     s,f=build('join.md','Subject: '+subject+''.join('\n\nA system on %s:\n%s'%tuple(x.split('=',1)[:1]+[''.join(l for l in open(x.split('=',1)[1]) if not l.startswith('# changed'))]) for x in os.environ['JOIN'].split(';')),'system.1')
 else: s,f=build('define.md','Subject: '+subject,'system.1')
 known=[]
+if os.environ.get('PAST'): gone=lapsed(s,[d for f in os.environ['PAST'].split() for d in stand(open(f).read())])    # what earlier systems of its line proved of how their terms stand
 for g in range(first,gens+1):
     say('=== system %d of %s'%(g,name),('STILL FAULTY '+str(f)) if f else 'sound'); say(s)
     known=[]; sm=smuggled(s)

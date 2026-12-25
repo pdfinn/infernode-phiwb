@@ -15,9 +15,11 @@ if not os.path.exists(bank):
         a=[ask('judge.md',c+'\n\n'+question,m).strip().splitlines()[0] for m in('sonnet','haiku','claude-opus-5-5')]
         return {'case':c,'judges':[re.sub(r'\W.*','',x.lower()) for x in a],'why':a[2]}
     with Ex(10) as ex: json.dump(list(ex.map(j,C)),open(bank,'w'),indent=1)
-B=json.load(open(bank)); B=[b for b in B if max(b['judges'].count(x) for x in('yes','no'))==3]
-print('%d situations all three judged alike: %d yes, %d no'%(len(B),sum(b['judges'][0]=='yes' for b in B),sum(b['judges'][0]=='no' for b in B)))
-goal=pred.replace('ACT','a').replace('A','p').replace('B','q')    # wrongs(ACT,B), free(A,ACT)
+B=json.load(open(bank)); two='+' in pred    # one(A,ACT)+other(A,ACT): two ideas under one word, and people part where one holds without the other
+B=[b for b in B if (len(b['judges'])==3 if two else max(b['judges'].count(x) for x in('yes','no'))==3)]
+for b in B: b['said']=b['judges'][0] if len(set(b['judges']))==1 and b['judges'][0] in('yes','no') else 'split'
+print('%d situations: %d yes, %d no, %d on which the judges part'%(len(B),*(sum(b['said']==x for b in B) for x in('yes','no','split'))) if two else '%d situations all three judged alike: %d yes, %d no'%(len(B),sum(b['said']=='yes' for b in B),sum(b['said']=='no' for b in B)))
+goals=[x.replace('ACT','a').replace('A','p').replace('B','q') for x in pred.split('+')]    # wrongs(ACT,B), free(A,ACT)
 who={'a':'what A did','p':'A','q':'B','r':'some other person','o':'something else A could have done instead',
     's':'what A said, taken word for word','i':'what A gave B to believe, by words or otherwise'}; dom='pqrao'
 for f in systems:
@@ -31,7 +33,7 @@ for f in systems:
                 if len(set(c))==len(c) and fits(k,vs,g,c): T.append(('%s(%s)'%(k,','.join(c)),'%s, where %s'%(g,' and '.join('%s is %s'%(v,who[x]) for v,x in zip(vs,c)))))
         a=dict((int(i),w) for i,w in re.findall(r'^\s*(\d+)\W+(yes|no)',ask('facts.md',b['case']+'\n\n'+'\n'.join('%d %s'%(i+1,t[1]) for i,t in enumerate(T)),'claude-opus-5-5').lower(),re.M))
         F={tuple(re.findall(r'\w+',x[0])) for i,x in enumerate(T) if a.get(i+1)=='yes'}
-        return F,holds(sx('(%s)'%' '.join(re.findall(r'\w+',goal))),{},F,defs,dom)
+        v=[holds(sx('(%s)'%' '.join(re.findall(r'\w+',g))),{},F,defs,dom) for g in goals]; return F,'yes' if all(v) else 'split' if any(v) else 'no'
     kinds={}    # what a letter stands for: by its own term's words, or by the other terms' where they agree
     KW=r'\b(person|act|proposition|claim|statement|sentence)\s+%s\b'
     for k,vs,g in basic:
@@ -47,7 +49,7 @@ for f in systems:
     with Ex(10) as ex: R=list(ex.map(one,B))
     right=0; miss=[]
     for b,(F,v) in zip(B,R):
-        if ('yes' if v else 'no')==b['judges'][0]: right+=1
-        else: miss.append(('yes' if v else 'no',b['case']+(' {%s}'%b['why'] if 'why' in b else ''),sorted(' '.join(x) for x in F)))
+        if v==b['said']: right+=1
+        else: miss.append((v+(' (people: %s)'%b['said'] if two else ''),b['case']+(' {%s}'%b['why'] if 'why' in b else ''),sorted(' '.join(x) for x in F)))
     print('%s: %d of %d'%(f,right,len(B)),flush=True)
     for w,c,F in miss: print('\tsays %s: %s [%s]'%(w,c,'; '.join(F)))

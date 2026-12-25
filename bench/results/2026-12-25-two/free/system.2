@@ -1,0 +1,25 @@
+# one: uncoerced, meaning the doer did the act knowingly and no one forced it by threatening harm to back a demand they had no right to make. It is what we need before holding a person to an act or to their consent.
+# other: self-governed, meaning the act came from the doer's own sound judgment: a competent, undeceived, wholehearted choice among real options, one they would sincerely say they wanted to make as things stood. It is what we care about when we ask whether a choice truly expresses the person.
+# apart: one holds without the other when someone acts with no wrongful threat but was lied to or manipulated, was a child or drunk, could not have done otherwise, or did what they did not want to do out of duty. Other holds without one when someone wholeheartedly gave in to a wrongful threat.
+atom	threat(w,y)	person w's words or deeds led the doer of act y to expect that w would cause someone harm unless y was done
+atom	entitled(w,y)	person w had a right, which the doer owed them, to demand that act y be done
+atom	because(w,y)	the doer of act y would not have done y had w not done what w did to bring it about
+atom	aware(x,y)	person x did act y on purpose, knowing at the time what act it was
+atom	alt(y,z)	when act y was done, its doer would have done a different act z instead had they tried
+atom	misled(w,y)	person w deliberately brought the doer to act y by a false belief, a hidden drug, or long engineered isolation or exhaustion
+atom	capable(x,y)	when doing y, x was old enough and clear-headed enough to understand what y would cost them
+atom	pressed(x,y)	x did y because someone threatened harm unless x did it, whether or not that person had a right to demand it
+atom	wants(x,y)	asked sincerely at the time, x would have said that, as things stood, x wanted to do y
+D1	-	all x: all y: (pressed(x,y) <-> (aware(x,y) & some w: (threat(w,y) & because(w,y))))
+atom	one(x,y)	x did y knowingly and was not forced by a threat backing a demand the threatener had no right to make
+D2	-	all x: all y: (one(x,y) <-> (aware(x,y) & !(some w: (threat(w,y) & because(w,y) & !entitled(w,y)))))
+atom	other(x,y)	x did y from x's own sound judgment: competent, wholehearted, not misled, and with a real alternative
+D3	-	all x: all y: (other(x,y) <-> (aware(x,y) & capable(x,y) & wants(x,y) & !(some w: misled(w,y)) & some z: alt(y,z)))
+P1	-	some x: some y: (one(x,y) & !other(x,y))
+# why P1: people are often deceived, exploited while young or drunk, or held by compulsion with no one coercing them, so the two ideas really do come apart. Someone who thinks only coercion ever undermines a choice would deny it.
+P2	-	all w: all y: ((threat(w,y) & because(w,y)) -> some z: alt(y,z))
+# why P2: a threat works only by making refusal costly, so refusal must remain possible. Someone who thinks a threat removes every alternative would deny it.
+P3	-	some x: some y: other(x,y)
+# why P3: people sometimes choose competently, informed and wholeheartedly, among real options. A hard determinist or a sceptic about autonomy would deny it.
+# changed: self-governance is a matter of the doer's own endorsement, whether they would sincerely say they want the act as things stand, and not of whether outside pressure was absent, so pressure counts against freedom only through one(...). This mends fault no. 2: the threat-to-a-loved-one cases (the teller, Ann's keys, Mr. Lee, Dana's vault), where the doer wants to comply given the threat and people split but the system said no. The same root also mends the duty-against-desire cases (Maria twice, Ana, Ravi, Rosa, Sam, Omar's eulogy, Ben's kidney), the lifeguard case and Lena's wage, which now come out split, as people said. The cost is a new basic term, wants. A wholehearted capitulation to a wrongful threat now counts as self-governed. Dev's wife's ultimatum moves from no to split, which is still not the yes people gave. Cases where a coerced person signs without saying they want to (Dana and her boss, Dana and her landlord) still say no.
+# title: Uncoerced versus self-governed choice

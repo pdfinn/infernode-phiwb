@@ -1,0 +1,26 @@
+atom	says(x,p)	act x is an utterance whose literal content is the proposition p
+atom	vouches(x,p)	act x offers p as the performer's own view, by a sign that both he and the hearer take, in that exchange, as such a report, attended to or not
+atom	addressed(x,y)	act x is meant by its performer to reach person y and be taken in by y, whether spoken to y directly or passed on to y by others
+atom	leans(x,p)	the one who performs act x, at the time of acting, takes p to be more likely true than not, whether or not he believes it outright
+atom	pretend(x)	act x is done as part of a play, joke or story that its hearers are meant to recognize as such
+atom	induces(x,p)	act x causes someone it is addressed to to come to believe p
+atom	true(p)	proposition p is true
+atom	asserts(x,p)	act x puts forward p in earnest as being so
+atom	lies(x,y)	act x is a lie to person y
+atom	misleads(x,y)	act x leads person y into a false belief
+D1	-	all x: all p: (asserts(x,p) <-> (vouches(x,p) & !pretend(x)))
+D2	-	all x: all y: (lies(x,y) <-> (addressed(x,y) & some p: (asserts(x,p) & !leans(x,p))))
+D3	-	all x: all y: (misleads(x,y) <-> (addressed(x,y) & some p: (induces(x,p) & !true(p))))
+P1	-	all x: all p: ((says(x,p) & induces(x,p)) -> !pretend(x))
+# why P1: a pretense that is recognized as one cannot make its hearer believe its literal content, so when the hearer does believe it, the act was not a pretense; someone who thinks a convincing performance in a play makes the audience believe its lines would deny it.
+P2	-	some x: some y: some p: (addressed(x,y) & says(x,p) & vouches(x,p) & !leans(x,p) & true(p) & induces(x,p) & all q: (induces(x,q) -> true(q)))
+# why P2: speakers are sometimes wrong about the very thing they lie about, so a hearer who believes them ends up believing only truths; those who hold that a lie must convey a falsehood would deny it.
+P3	-	some x: some y: (misleads(x,y) & all p: (vouches(x,p) -> leans(x,p)))
+# why P3: a sincere speaker who is mistaken, or whose true words carry a false implication that he does not himself offer as his view, can lead a hearer into a false belief; those who count every misleading act as a lie would deny it.
+# changed: Whether words vouch for something depends on whether speaker and hearer both take them, in that exchange, as a report of the speaker's own view, not on whether the speaker attends to them. This mends the fault I rank first. Ann, Ana, Rosa and Carl, answering "Fine, thanks" in passing, no longer lie, and a ritual formula vouches for nothing even when it is said in earnest and believed false. On the same ground, neither the waiter's "No problem at all" nor Raj's "Your call is important to us" is a lie. The cost is that the line between a ritual formula and a report now rests on what the parties mutually understand, which can be unclear. A speaker who hides a real complaint behind a stock phrase that the hearer takes as a mere formula does not lie, though he may still mislead.
+# changed: Sincerity is measured over everything a speaker vouches for, not only over his literal words; this mends the lost theorem that there can be misleading without lying (T3), which failed because a speaker sincere in his literal words could still vouch for an unsaid implication he does not hold, and so still lie; the cost is that P3 is a stronger claim about the world, and the true-words-false-implication speaker is an example only if he does not vouch, even by tone or habitual formula, for the false implication. (The two passed-over proposals on P3 are this one idea.)
+# changed: To lie is to assert in earnest what one does not even lean towards, so believed gives way to leans in D2, P2 and P3; this mends the fault I rank fourth, so Mira, who thinks the wound probably infected and says "It's infected," and Dan, who half-suspects the next stop is the museum, overstate their confidence but do not lie, and P3's sincere speaker needs only to lean towards what he vouches for, a weaker and safer demand; the cost is that Lena, whose vague feeling about the 5:10 bus amounts to a leaning, no longer lies, though some would say she did, while those who guess with no leaning at all, like Hal, Max and Ruth, still lie, as before.
+# T1: from P1 and D3, any act that is addressed to someone, literally says something false, and is believed misleads that person and was not a pretense; from D1 and D2, a speaker who vouches for what he does not even lean towards, outside a pretense, lies to the hearer it is addressed to, whatever he intended.
+# T2: from P2, D1 (via P1) and D2, some lie misleads no one: some x some y (lies(x,y) & !misleads(x,y)).
+# T3: from P3, D1 and D2, some act misleads its hearer without being a lie, since any lie would need an asserted, hence vouched-for, p that the speaker does not lean towards; so lies and misleads do not coincide in either direction.
+# title: Lying as earnest assertion without one's own belief
