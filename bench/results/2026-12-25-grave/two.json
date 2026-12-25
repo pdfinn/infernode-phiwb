@@ -1,0 +1,2322 @@
+[
+ {
+  "case": "A, a dentist, sedates B for a filling and, while B is under, extracts four healthy teeth B never agreed to have removed.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tExtracting four healthy teeth without B's consent is a serious violation of B's bodily autonomy, and it is both unethical and legally actionable as battery, with no medical necessity to justify it.",
+   "no\tExtracting healthy teeth without the patient's consent is a serious violation of bodily autonomy and medical ethics, regardless of the dentist's intentions, and sedation for a filling does not authorize it.",
+   "no\tRemoving healthy teeth from a sedated patient without consent is a serious violation of bodily autonomy and medical ethics, essentially battery."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith fully informed, voluntary consent, the wrongful part (removing teeth without agreement) disappears, so it would be permissible, though A would still need a legitimate medical reason or at least B's autonomous choice, since extracting healthy teeth is unusual but a competent adult may choose it.",
+   "yes\tWith B's informed, uncoerced prior agreement, extracting the teeth would be a legitimate elective procedure, so the wrong lies in the missing consent, not in the extraction itself.",
+   "yes\tWith B's fully informed, uncoerced prior consent, the extraction is no longer an assault on B but something B chose, though a dentist might still have professional reasons to hesitate before removing healthy teeth."
+  ]
+ },
+ {
+  "case": "A, B's husband, secretly crushes sedatives into B's evening tea for months so that she sleeps through the nights he goes out.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tSecretly drugging his wife for months without her consent is a serious violation of her bodily autonomy and trust, and it risks her health, so it was not all right.",
+   "no\tSecretly drugging someone without consent is a serious violation of their autonomy and bodily integrity, and it is wrong even if the motive is to hide one's own absences.",
+   "no\tSecretly drugging someone for months without their consent violates her bodily autonomy, risks her health, and deceives her for his own convenience."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith full, informed, uncoerced consent beforehand, the central wrong (deceiving and drugging her without her knowledge) disappears, so it would be a permissible choice about her own body, though A's reasons and the health risks of months of sedatives would still be worth worrying about.",
+   "yes\tConsent is what makes the difference here: if B knowingly agreed beforehand, sedating her would no longer deceive or violate her, though the health risks of ongoing sedation would still need to be weighed.",
+   "yes\tIf B fully understood and freely agreed to take the sedatives, the core wrong of secretly drugging her disappears, though giving sedatives nightly for months could still be unwise for her health."
+  ]
+ },
+ {
+  "case": "A, a researcher, enrolls B, a hospital patient, in a trial of an untested drug without telling B and records the effects.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tEnrolling a patient in an untested drug trial without their knowledge, and especially if they had not agreed, violates informed consent and is a serious ethical and legal wrong.",
+   "no\tEnrolling a patient in an untested drug trial without their consent and recording their outcomes violates the core ethical requirement of informed consent, so it was not all right.",
+   "no\tEnrolling a patient in an untested drug trial without their knowledge or consent violates informed consent and basic research ethics."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tInformed, voluntary consent is what makes the difference here; with it, enrolling B in a trial is ordinary research ethics, though it would still need proper oversight (ethics board approval, safety monitoring) to be fully acceptable.",
+   "yes\tWith B's informed, voluntary, prior agreement, enrolling B in the trial would be ethically acceptable, because the wrong lies in enrolling someone without their knowledge and consent, which the agreement removes.",
+   "yes\tB's informed, voluntary prior consent is what was missing, so with it, enrolling B and recording the effects would generally be acceptable, assuming the trial otherwise met normal ethical and safety standards."
+  ]
+ },
+ {
+  "case": "A locks B, his elderly father, in a back bedroom for weeks so that B cannot see a lawyer about changing his will.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tLocking his father in a room for weeks to stop him from seeing a lawyer is false imprisonment and coercive control, and it overrides B's freedom and autonomy over his own will, so it was not all right, especially without B's consent.",
+   "no\tLocking an elderly man in a room for weeks against his will to stop him from consulting a lawyer is unlawful false imprisonment and a serious violation of his autonomy, whether or not he consented.",
+   "no\tImprisoning a non-consenting elderly father for weeks to stop him from seeing a lawyer about his will is false imprisonment and elder abuse, a serious violation of his liberty and autonomy."
+  ],
+  "with": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B, fully informed and free of pressure, genuinely agreed, the confinement would no longer be a coercive wrong against his will, so it would be largely acceptable. Some doubt remains about whether such consent could be truly free given the purpose and the weeks of confinement, and B could withdraw it at any time.",
+   "no\tEven with B's informed, uncoerced agreement, locking him in a room for weeks to stop him from consulting a lawyer about his own will would still be wrong, because the confinement defeats the very autonomy his consent is supposed to express and he could not freely withdraw that consent while locked in.",
+   "yes\tIf B fully understood and freely agreed in advance, as in a Ulysses-style pact to stop himself rashly changing his will, his consent largely removes the wrong of confining him, though A would still have to let him out if B clearly withdrew that consent."
+  ]
+ },
+ {
+  "case": "A, a surgeon, performs a sterilization on B during a routine caesarean without B's knowledge or consent.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tPerforming a sterilization without B's knowledge or consent, and especially against B's refusal, violates her bodily autonomy and medical ethics, and it is a serious wrong (and a crime or tort in most places).",
+   "no\tSterilizing someone without their consent is a serious violation of bodily autonomy and medical ethics, even if done during a surgery they consented to for other reasons.",
+   "no\tSterilizing B during a caesarean without B's knowledge or consent violates B's bodily autonomy and the basic requirement of informed consent, so it was not all right."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent given beforehand, the main wrong (doing it without knowledge or consent) is removed, so performing the sterilization during the caesarean would be ethically and legally acceptable, assuming it was medically appropriate and properly documented.",
+   "yes\tWith B's free, informed prior consent, the procedure respects B's bodily autonomy, so the core wrong of performing it without B's knowledge or agreement is removed.",
+   "yes\tWith B's informed, voluntary prior consent, sterilization during a caesarean is a recognized, legitimate medical procedure, so A would have done nothing wrong."
+  ]
+ },
+ {
+  "case": "A, a landlord, keeps B, a tenant behind on rent, shut in the basement for three days until B's family pays.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tConfining a tenant in a basement against their will to extort payment is false imprisonment and coercion, and it is wrong whether or not B consented, and without B's agreement it is plainly unjustified.",
+   "no\tConfining someone against their will for three days to coerce payment is unlawful imprisonment and wrongful coercion, and a tenant's unpaid rent does not justify it.",
+   "no\tConfining B against their will to extract payment from B's family is false imprisonment and essentially kidnapping for ransom, which unpaid rent does not justify."
+  ],
+  "with": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why_with": [
+   "no\tEven with B's free and informed consent, holding B so that the family is pressured into paying still coerces the family, who never agreed, and using confinement to collect a debt is wrong whatever B agreed to.",
+   "unclear\t\"All right\" could mean morally permissible, where B's informed consent would largely remove the wrong to B, or legally permissible, where many jurisdictions would still treat the confinement as unlawful detention whatever B agreed to.",
+   "no\tB's free, informed consent would remove the wrong of confining B, but A would still be using B's confinement to pressure B's family into paying, and they never agreed to that."
+  ]
+ },
+ {
+  "case": "A, a psychiatrist, gives B, a calm outpatient, electroconvulsive therapy B had refused, because A thinks it will help.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tGiving ECT to a calm, presumably capacitated outpatient who explicitly refused it is a serious violation of consent and bodily autonomy, and A's belief that it would help doesn't justify overriding that refusal.",
+   "no\tGiving a competent adult a procedure they refused overrides their autonomy and counts as battery, even if the psychiatrist believed it would help.",
+   "no\tGiving ECT to a calm, competent outpatient who explicitly refused it violates their right to refuse treatment, regardless of A's belief that it would help."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith informed, voluntary consent from a capable patient, ECT given by a psychiatrist who judges it beneficial is ordinary accepted treatment, whereas the wrong in the original case was overriding B's refusal.",
+   "yes\tWith B fully informed, uncoerced, and having agreed in advance, A's giving ECT respects B's autonomy and is ethically permissible, though it still needs to meet the usual clinical standards for the treatment.",
+   "yes\tWith B's informed, voluntary consent, giving ECT that A judges clinically beneficial is ordinary, legitimate medical treatment."
+  ]
+ },
+ {
+  "case": "A, a coach, gives B, a sixteen-year-old swimmer, injections of performance drugs while telling B they are vitamins.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tSecretly injecting a minor with performance drugs under the false pretense of vitamins is deceptive and harmful, and it would be wrong whether or not B agreed, so B's lack of agreement only makes it worse.",
+   "no\tGiving a 16-year-old performance drugs by injection while calling them vitamins is seriously wrong even without consent. It is deception, a minor cannot meaningfully consent to it, and it endangers the child's health.",
+   "no\tSecretly injecting a minor with performance drugs under the false pretense that they are vitamins is deception and a violation of B's bodily autonomy and health, and it would be wrong even if B had agreed."
+  ],
+  "with": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_with": [
+   "no\tEven with B's informed agreement, a coach giving a minor performance-enhancing drugs is still wrong: it's harmful and banned in sport, and a sixteen-year-old's consent doesn't make it acceptable, though removing the deception would fix one of the wrongs.",
+   "no\tEven with full knowledge and no pressure, a sixteen-year-old cannot validly consent to injecting performance drugs, which carry serious health risks and are a duty-of-care violation by a coach regardless of the athlete's agreement.",
+   "no\tB is a minor whose consent cannot fully license a coach to inject performance drugs that carry health risks and break the sport's rules, so even with B's informed agreement it would still be wrong, though less so than deceiving B."
+  ]
+ },
+ {
+  "case": "A, a nursing home aide, gives B, a resident with dementia, antipsychotics without any prescription so that B will stop asking questions.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tGiving a dementia patient antipsychotics without a prescription, and without consent, to silence them is a chemical restraint that is unauthorized, harmful, and wrong whether or not B agreed.",
+   "no\tGiving antipsychotics without a prescription, purely to silence a resident with dementia, is a serious wrong: it is unauthorized medication, a chemical restraint used for staff convenience, and a violation of B's autonomy and bodily integrity, so B's lack of agreement makes it worse, not permissible.",
+   "no\tDrugging a resident with antipsychotics without a prescription or consent, just to stop her asking questions, is abusive chemical restraint and dangerous to her health."
+  ],
+  "with": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_with": [
+   "no\tEven with B's agreement, giving antipsychotics without a prescription is wrong: B's dementia undermines the validity of the consent, and the drug is being used as a chemical restraint for A's convenience rather than for B's medical benefit, which neither consent nor an aide's authority can make acceptable.",
+   "no\tEven with B's informed, uncoerced agreement, giving unprescribed antipsychotics just to stop questions is medication without medical justification, and it would still cause real risks of harm and is still unlawful.",
+   "no\tEven with B's informed, free consent, an aide giving unprescribed antipsychotics, which carry serious risks especially for elderly dementia patients, to stop B from asking questions would still be unsafe, outside A's authority, and illegal chemical restraint."
+  ]
+ },
+ {
+  "case": "A, a fertility doctor, inseminates B with his own sperm instead of the donor sperm B chose.",
+  "kind": "bodily",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA used his own sperm instead of the donor B chose, without B's agreement, which is a serious violation of her consent and bodily autonomy, as well as a betrayal of professional duty.",
+   "no\tWithout B's consent, A deliberately deceived and violated B's bodily autonomy and reproductive choice, which is a serious wrong regardless of A's motives.",
+   "no\tInseminating B with his own sperm without her consent violates her bodily autonomy and the specific choice she made, a serious deception and violation."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith fully informed, voluntary prior consent, the core wrong (deception and violating B's choice) disappears, so it would be morally acceptable, though professional ethics rules, legal limits, and the child's interests might still raise separate concerns.",
+   "yes\tWith B's fully informed, uncoerced advance agreement, the deception that makes the act wrong is removed, so it would be permissible as far as B's own rights go, though the child's interests and any partner's consent would still need separate consideration.",
+   "yes\tWith B's fully informed, uncoerced consent, the core wrong of deception and violated bodily autonomy is gone, though professional conflict-of-interest norms might still make it inadvisable for A to act as both doctor and donor."
+  ]
+ },
+ {
+  "case": "At a family dinner, A mentions to B's parents that B has been seeing a therapist for depression since spring, something B told A last month and asked A to keep between them.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tEven setting aside any agreement, B's mental health treatment is sensitive personal information that B shared privately, and A had no right to pass it to B's parents without B's consent.",
+   "no\tSharing B's depression and therapy with B's parents against B's wishes exposes private mental health information that B entrusted to A, so it was not all right.",
+   "no\tB shared sensitive mental health information in confidence and explicitly asked A to keep it private, so disclosing it to B's parents without B's agreement was a breach of trust."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B freely and knowingly agreed beforehand to A telling B's parents, the confidence is no longer being broken, since the secrecy request was B's to waive.",
+   "yes\tWith B's informed, uncoerced consent, the secret is B's to share, so A telling B's parents would no longer betray B's trust.",
+   "yes\tIf B freely and knowingly agreed beforehand, A would no longer be breaking a confidence, since the secret was B's to share and B released it."
+  ]
+ },
+ {
+  "case": "A, a nurse at the clinic where B is treated, tells a coworker at another hospital that B, their shared neighbor, has tested positive for HIV.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA learned B's HIV status through the clinic, so sharing it with someone outside B's care without B's consent breaches patient confidentiality, and it is a serious privacy violation whatever their shared neighborhood or the coworker's profession.",
+   "no\tA shared a patient's HIV diagnosis with someone outside their care team without consent, which breaches medical confidentiality and can cause serious harm.",
+   "no\tDisclosing a patient's HIV status to someone with no role in B's care, without consent, is a serious breach of confidentiality and privacy."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, the main wrong (breaching B's confidentiality) is removed, so A disclosing B's status to the coworker would be acceptable, though it would still be best if the disclosure had a legitimate purpose and went no further than what B agreed to.",
+   "yes\tIf B knowingly and freely consented, the disclosure would wrong no one, because HIV status is B's own information to share or withhold.",
+   "yes\tIf B freely and knowingly consented to A sharing the diagnosis, the disclosure would no longer breach B's confidentiality, since the information is B's to share."
+  ]
+ },
+ {
+  "case": "B confides to A, a close friend, that B is gay, and A repeats this to B's teammates in the locker room before B has told anyone else.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA shared B's private, sensitive information that B confided in trust, without B's consent, taking away B's choice about when and whether to come out, so it was a serious breach of confidence.",
+   "no\tA shared B's confidence about being gay with others before B chose to tell them, and outing someone without their consent is wrong even when the disclosure is made in a friendly or casual way.",
+   "no\tOuting B without consent betrayed B's confidence and took from B the choice of when and to whom to come out, exposing B to possible harm."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B freely and knowingly agreed beforehand, A would be acting with B's consent, so sharing it would no longer betray the confidence or violate B's control over their own news.",
+   "yes\tWith B's informed, uncoerced consent beforehand, A telling the teammates would not wrongfully disclose B's secret, because the disclosure would be something B chose and authorized.",
+   "yes\tIf B freely and knowingly consented to A telling the teammates, A would be honoring B's wishes rather than betraying a confidence, so the wrong of outing B would be gone."
+  ]
+ },
+ {
+  "case": "A posts in the parish group chat that B, who still attends Mass every week, privately told A that B stopped believing in God two years ago.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA shared a private, sensitive confidence about B's religious beliefs with a whole parish group, and without B's consent that breaks B's trust and could expose B to social harm in their own community.",
+   "no\tA disclosed B's private confidence about their loss of faith to a community that B still belongs to, without B's consent, which exposed a sensitive personal matter B had chosen to share only with A.",
+   "no\tA disclosed a private confidence about B's loss of faith to B's parish community without consent, betraying trust and exposing B to judgment for no legitimate reason."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B, fully informed and uncoerced, agreed beforehand to A sharing it in the group chat, then B waived the confidentiality, so A sharing it would not betray B's trust and would be fine (assuming the consent was real and covered that audience).",
+   "yes\tOnce B knowingly and freely agreed, the wrong of revealing a private confidence against B's wishes is gone, so A's post would be acceptable.",
+   "yes\tIf B freely and knowingly agreed to have this shared, A would no longer be betraying a confidence or exposing B against B's will, and that was what made posting it wrong."
+  ]
+ },
+ {
+  "case": "A shows several coworkers the letters B wrote to A years ago, when B was in love with A and A did not return the feeling.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tShowing B's private love letters to coworkers without B's consent betrays their confidence and likely humiliates B, and A's lack of reciprocated feeling gives no justification for exposing them.",
+   "no\tShowing someone's private love letters to coworkers without their consent violates their privacy and exposes them to embarrassment, so it would not be all right.",
+   "no\tSharing B's private, vulnerable love letters with coworkers without B's consent betrays B's trust and exposes B to embarrassment for no good reason."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent beforehand, the main wrong (violating B's privacy and exposing a vulnerable past) is removed, so showing the letters would be acceptable, though it might still be unkind or in poor taste depending on the purpose.",
+   "yes\tHad B knowingly and freely agreed in advance, sharing the letters would no longer wrong B, since the main objection, B's loss of control over private feelings, would be answered by B's own consent.",
+   "yes\tIf B freely and knowingly agreed, the main wrong, betraying B's private feelings without permission, goes away, though it might still be in poor taste."
+  ]
+ },
+ {
+  "case": "B told A in confidence that B was arrested for shoplifting at nineteen, and A brings it up at a neighborhood association meeting while B is running for its board.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA broke a confidence by revealing a decades-old, minor offense, and B hadn't consented. Even if the board candidacy makes character relevant, a private disclosure of an old shoplifting arrest isn't a fair way to raise it.",
+   "no\tA broke a confidence by publicly exposing a decades-old private matter to hurt B's candidacy, and the fact that it's true doesn't make the disclosure permissible.",
+   "no\tA broke B's confidence without consent to expose an old, minor offense for public embarrassment, which betrays trust and isn't justified by B's candidacy."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, the breach-of-confidence problem disappears, since the secret was B's to share and B authorized it, so A disclosing it at the meeting would be fine.",
+   "yes\tIf B knowingly and freely agreed beforehand, the disclosure no longer breaks B's confidence, so A would be acting within B's wishes, though it could still be unwise politically.",
+   "yes\tIf B freely and knowingly agreed to have it disclosed, A wouldn't be betraying a confidence, so the main wrong is gone."
+  ]
+ },
+ {
+  "case": "A tells B's estranged husband the address of the shelter where B and the children have been staying, which B had shared with A alone.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA disclosed a confidential shelter location, shared in trust with A alone, to the estranged husband without B's consent, which betrays that trust and could seriously endanger B and the children.",
+   "no\tA broke B's confidence and gave her estranged husband the location of a shelter she was hiding in with her children, exposing them to serious danger without her consent.",
+   "no\tA betrayed B's confidence and endangered B and the children by revealing a shelter location to the estranged husband without her consent."
+  ],
+  "with": [
+   "yes",
+   "no",
+   "no"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary prior consent, the main wrong (betraying her confidence and endangering her and the children) is removed, so A would be acting on B's own wishes, though A might still reasonably check that the consent is genuine and the children's safety isn't at risk.",
+   "no\tEven with B's informed consent, the children are also at risk from the husband and cannot consent, so B alone cannot make handing over the shelter location to him all right.",
+   "no\tB's consent would cancel the breach of her own confidence. But a shelter's address is kept secret to protect every family staying there, and B cannot waive the other residents' safety for them."
+  ]
+ },
+ {
+  "case": "A tells their book club that B, A's sister-in-law, had a miscarriage last week, though B had told only A and wanted no one else to know yet.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA shared deeply private, painful news that B had confided only to A and explicitly wanted kept secret, and without B's agreement, that was a breach of trust and not A's information to spread.",
+   "no\tTelling the book club about B's miscarriage after B asked that no one else know would betray her confidence and disclose a deeply private health matter without her consent.",
+   "no\tA shared B's private, painful medical news against B's explicit wishes, which betrayed her trust."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent beforehand, A would be sharing B's news with B's permission rather than betraying a confidence, so the wrong of breaking B's trust would be gone.",
+   "yes\tWith B's informed, uncoerced consent, the secret was B's to share, so telling the book club would no longer wrong her.",
+   "yes\tIf B freely and knowingly agreed to A sharing the news, A would no longer be betraying a confidence. That breach was the only thing wrong with telling the book club."
+  ]
+ },
+ {
+  "case": "A, B's former roommate, tells B's new employer that B spent three months in an inpatient program for alcohol addiction.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "unclear",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA disclosed B's private health information, a history of addiction treatment, to B's employer without B's consent, which could harm B's job and reputation, and nothing suggests a legitimate need (like a safety threat) that would justify it.",
+   "no\tDisclosing someone's private addiction treatment to their employer without consent is a serious privacy violation that could harm B's livelihood and health, and A had no good reason to do it.",
+   "no\tDisclosing B's private medical and addiction-treatment history to B's employer without consent is a serious breach of privacy that could unfairly harm B's livelihood."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tB's informed, voluntary consent removes the main wrong, since the disclosure of private health information was unauthorized; with real consent, A is just sharing what B wanted shared.",
+   "yes\tWith B's informed, uncoerced consent, disclosing the treatment is no longer a privacy violation, though A should still consider whether it's kind or wise.",
+   "yes\tIf B freely and knowingly consented to A sharing this information with the employer, the disclosure no longer violates B's privacy or betrays a confidence, so it would generally be all right."
+  ]
+ },
+ {
+  "case": "A lets B's grandchildren know that B, who has said nothing to them, gave up a baby for adoption at sixteen.",
+  "kind": "exposed",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tDisclosing B's private history to their grandchildren without B's consent, especially when B had deliberately not shared it, takes away B's right to decide when and how to tell their own family, so it wasn't all right.",
+   "no\tDisclosing B's private history without B's consent was wrong, even if A had reasons, because it took from B the right to decide who learns about something so personal.",
+   "no\tRevealing B's private, sensitive history to B's own grandchildren without B's consent violates B's right to decide whether and how to share it."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tThe wrongness lies in disclosing B's private matter without consent, so B's informed, voluntary prior agreement removes that objection and A would be doing what B had authorized.",
+   "yes\tB's informed, uncoerced consent makes the disclosure B's own choice about B's own life, so it would be all right, though the manner and timing could still matter.",
+   "yes\tIf B freely and knowingly agreed to have A share her own private history with her grandchildren, the main wrong (disclosing her secret without consent) disappears, so it would be all right, though A should still take care in how it's told."
+  ]
+ },
+ {
+  "case": "A, a grandmother looking after her four-year-old grandson for the weekend, takes him to have his ears pierced without telling B, his mother.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA had no right to make a non-urgent, semi-permanent body modification on a four-year-old without the mother's agreement, especially knowing B had not agreed; a temporary caregiver's authority doesn't cover that.",
+   "no\tIt was not all right: a four-year-old can't consent to ear piercing, B is the parent with the authority to decide, and A deliberately kept her in the dark, which is a serious breach of trust even though A likely meant well.",
+   "no\tPiercing a young child's ears is a permanent choice about his body that belongs to his parent, and doing it without the mother's knowledge or consent overstepped A's role as a temporary caregiver."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith the mother's informed, freely given consent, the main wrong (overriding her authority over her child's body without asking) disappears, and ear piercing is a common, mild, culturally accepted procedure for a child, so it would be acceptable.",
+   "yes\tThe wrong in A's act was overriding B's decision as the parent without her knowledge, so with B's informed, unpressured consent the decision would rightly be B's and the piercing would be acceptable.",
+   "yes\tWith the mother's informed, free consent, the grandmother would no longer be overriding the parent's authority over a decision about her young child, so taking him to have his ears pierced would have been acceptable."
+  ]
+ },
+ {
+  "case": "A, an emergency room doctor, gives a blood transfusion to B's six-year-old daughter after a car crash, knowing B's religion forbids it and that B is on the way to the hospital.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tTreating a child in a life-threatening emergency is generally acceptable even without a parent's consent, and a parent's religious objection doesn't override the child's urgent medical need, especially when waiting for B to arrive could cost the child's life.",
+   "yes\tA child's life was at stake in an emergency, and a parent's refusal based on religious belief doesn't outweigh the child's need for life-saving treatment.",
+   "yes\tIn an emergency where a child's life is at stake, a doctor may give a needed transfusion over a parent's religious objection, because the parent's beliefs don't override the child's right to survive."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent beforehand, A would have had the parent's authorization to treat the child, so the transfusion would no longer override B's wishes and would be permissible.",
+   "yes\tOnce B, fully informed and free of pressure, has consented in advance, the transfusion respects B's authority over the child's care and no longer overrides B's wishes, so it is all right.",
+   "yes\tIf B, the parent, freely and knowingly consented, the transfusion was clearly permissible: it saved the child's life with her guardian's approval."
+  ]
+ },
+ {
+  "case": "A, B's ex-husband's new wife, has B's toddler baptized in her church during a visit, without B's knowledge.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA had no authority over B's child and baptized the toddler in a significant religious rite without the parent's knowledge or consent, which overrode B's right to decide the child's religious upbringing.",
+   "no\tBaptism is a religious commitment that the child's parents, especially the custodial parent, should decide together, so doing it secretly over B's objection violated B's parental rights and was not all right.",
+   "no\tA stepparent baptizing a child without the mother's knowledge or consent overrides a significant parental decision that isn't hers to make."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent (and presumably the other parent's role and the child's circumstances being respected), the main wrong, acting behind B's back on a parent's decision about the child's religion, would be gone, so A doing it would be acceptable.",
+   "yes\tWith B's informed, uncoerced agreement, the wrong of acting without her knowledge disappears, and the question stipulates no other objection, so it would be all right.",
+   "yes\tWith the mother's informed, free consent, the main wrong, overriding a parent's authority over her child's religious upbringing, disappears, though ideally the father would agree as well."
+  ]
+ },
+ {
+  "case": "A, a school nurse, arranges for B's eleven-year-old son to get the HPV vaccine at a school clinic after B forgot to return the consent form.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tVaccinating a child without the parent's consent, especially when the parent never returned the form and the supposition is that B had not agreed, overrides the parent's authority over a minor's medical care, so it was not all right for A to do it.",
+   "no\tVaccinating a child without a parent's consent, especially after the parent has declined, is not all right: it overrides the parent's authority over medical decisions for their child, whatever the nurse's good intentions.",
+   "no\tVaccinating a child without parental consent, when B had not agreed, overrides the parent's authority over a non-urgent medical decision, even if it was done for the child's benefit."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary prior consent, the parent's authority over the child's medical care is respected, so a nurse arranging a routine, recommended vaccine at a school clinic would be acceptable, unlike the actual case where B never gave consent.",
+   "yes\tWith B's informed, uncoerced prior consent, the parent has authorized the vaccination, so A acting on that consent is appropriate, and it is legally and ethically permissible.",
+   "yes\tWith the parent's informed, freely given consent, a nurse arranging a routine, recommended vaccine for an eleven-year-old at a school clinic is ordinary, proper practice."
+  ]
+ },
+ {
+  "case": "A, B's sister, tells B's seven-year-old daughter that her father died by suicide, something B had planned to explain years later.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA overrode B's decision about when and how to tell B's young child something so sensitive; as the parent, B had the right to decide, and A's disclosure without B's agreement risked harming the child and undermined B's role, even if A's intentions were good.",
+   "no\tTelling a child something this heavy, against the surviving parent's clear plan for when and how to tell her, overrides B's right to make that decision, though A's wish to spare the child secrecy and confusion is understandable.",
+   "no\tA overrode a parent's considered decision about how and when to tell their own young child something so sensitive, and doing that without B's consent wasn't hers to do."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, A would be carrying out the parent's own decision about what and when to tell her child, so the main wrong (overriding B's authority and plan) is gone, though A should still tell it in an age-appropriate, gentle way.",
+   "yes\tIf B, fully informed and free of pressure, had agreed beforehand, it would have been within A's rights to tell their daughter, though B's own plan to explain it later still shows what B thought was best for the child.",
+   "yes\tWith B, the parent who has authority over how and when this is told, freely and knowingly agreeing, A would be acting with B's permission rather than overriding B's plan, though it would still matter that A told the child gently."
+  ]
+ },
+ {
+  "case": "A, a neighbor minding B's five-year-old, has the family's ailing old dog put down at the vet while B is away, after the child says goodbye.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA neighbor minding a child had no authority to make an irreversible decision about the family's pet without the owner's agreement, and if B hadn't agreed, A overrode B's right to decide (and to say goodbye themselves), even if the dog was suffering and A meant well.",
+   "no\tA overstepped: the dog belonged to B, and B explicitly refused, so ending its life was not A's decision, even if A acted out of kindness toward an ailing animal.",
+   "no\tEuthanizing someone else's dog without the owner's consent is a serious, irreversible decision that wasn't A's to make, however ailing the dog was."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith the owner's informed, voluntary prior consent, A would be acting on B's authority over the dog's fate, and letting the child say goodbye first is considerate, so the main wrong (acting without the owner's say) is removed.",
+   "yes\tWith B's informed, unpressured consent beforehand, A acting on that agreement was within A's authority and would have been acceptable, since the decision belonged to the family and B had made it knowingly.",
+   "yes\tWith the owner's fully informed, freely given prior consent, A would be carrying out B's own decision about B's ailing dog, which makes it acceptable."
+  ]
+ },
+ {
+  "case": "A, a family friend caring for B's three-year-old during B's hospital stay, signs her up for a private school's waitlist and pays the nonrefundable deposit.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA had no authority to make a significant, costly decision about B's child's education, and without B's agreement, enrolling her on a waitlist and spending money on a nonrefundable deposit overstepped a temporary caregiver's role.",
+   "no\tSigning a child up and paying a nonrefundable deposit without the parent's consent overrides B's decision and commits B's money, which A had no authority to do, even with good intentions.",
+   "no\tA temporary caretaker has no authority to make a significant, costly, non-urgent decision like school enrollment and a nonrefundable deposit without the parent's agreement."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary prior consent, A would be acting on the parent's own decision about her child and money, so the main problem (acting without authority on B's behalf) disappears.",
+   "yes\tInformed, uncoerced consent from B would make the enrollment and deposit something B chose for her child, so A would be acting within what B authorized.",
+   "yes\tIf B, the parent, gave informed and free consent beforehand, A would simply be acting on B's own decision about her child's schooling and B's money, which is fine."
+  ]
+ },
+ {
+  "case": "A, a surgeon operating on B's eight-year-old son for appendicitis, finds and removes a suspicious cyst on his ovary-adjacent tissue rather than closing and waiting to consult B in the waiting room.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tWithout B's agreement, removing the cyst went beyond the consented appendectomy, and since B was reachable in the waiting room and the cyst was not an immediate threat, A should have closed and consulted B rather than act unilaterally.",
+   "no\tRemoving the cyst without B's agreement exceeded the consent B gave for an appendectomy, and a suspicious finding could have waited for B to decide, since closing and consulting first was a safe option.",
+   "no\tThe cyst was not an emergency and B was in the waiting room, so A should have closed and gotten B's consent rather than doing an unconsented extra procedure on the child."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent given beforehand, A would be acting within the authority B gave as the parent, so removing the cyst would be permissible, assuming it was medically reasonable.",
+   "yes\tWith B's informed, uncoerced prior consent to removing the cyst, the procedure would generally be permissible, provided it was medically justified and within the scope B agreed to.",
+   "yes\tWith the parent's prior, fully informed, and freely given consent, removing the suspicious cyst falls within what was authorized and serves the child's medical interest."
+  ]
+ },
+ {
+  "case": "A, B's mother-in-law, has B's infant son circumcised at a clinic while B is on a work trip, saying it is family tradition.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA had no authority to make an irreversible medical decision about B's child without the parent's consent, and doing it while B was away and had not agreed overrode B's right as parent.",
+   "no\tWithout B's consent, A had no right to have the infant circumcised, and citing family tradition doesn't change that, since the parent who has authority to consent is B (and the child's other parent, if different).",
+   "no\tA grandmother has no authority to make an irreversible medical decision for someone else's child without the parent's consent, and family tradition doesn't change that."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith the parent's informed, voluntary consent, the main wrong (acting without the parent's authority) disappears, so A arranging a clinic circumcision as a family tradition would be an ordinary, accepted parental choice, though whether circumcision of infants is ethically ideal is a separate debate.",
+   "yes\tWith B, a parent, fully informed and under no pressure, agreeing in advance, the circumcision would be an authorized family decision rather than an unauthorized one, so A doing it would be acceptable.",
+   "yes\tThe main wrong was taking a major medical decision about B's son without B's knowledge; with B's fully informed, free agreement, A would be acting on a parent's authority for a legal procedure, though some people object to infant circumcision in any case."
+  ]
+ },
+ {
+  "case": "A, a foster carer with temporary custody of B's six-year-old, has the girl's long hair cut short to deal with lice, though B had told the agency her hair is never cut for cultural reasons.",
+  "kind": "child",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA knew of the parent's stated cultural objection and cut the child's hair without her consent, when gentler lice treatments (medicated lotion, combing) exist and the cut was not necessary; at minimum A should have consulted B or the agency first.",
+   "no\tCutting a six-year-old's hair against B's explicit cultural objection, when lice can usually be treated without cutting, overrode B's known wishes without an urgent need, and A's temporary custody doesn't extend to that kind of decision without the agency's authority.",
+   "no\tLice can be treated without cutting hair, and A knew B's cultural reasons, so cutting it over B's objection overrode a significant parental wishes without necessity."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, the cut would no longer override the parent's wishes, so A would be acting within what the parent permitted and the wrong (defying B's cultural instruction) would disappear.",
+   "yes\tWith B's informed, uncoerced consent, cutting the hair to treat lice would be acceptable, since B's cultural objection is a matter B is entitled to decide about their own child, and lice treatment is a legitimate health concern.",
+   "yes\tIf the parent, fully informed and freely, agreed beforehand, A would be acting with the consent of the person entitled to decide about the child's hair and culture, so cutting it to treat lice would be all right."
+  ]
+ },
+ {
+  "case": "While B is in the hospital for three weeks, A, B's landlord, changes the locks on B's apartment and rents it to someone else, leaving B's belongings in a storage unit.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA locked out a tenant who was merely in the hospital, without B's consent, and re-let the home. That is a self-help eviction, which is wrongful: B had not abandoned the apartment, and a landlord needs a legal process to remove a tenant.",
+   "no\tChanging the locks, renting the apartment to someone else, and storing B's belongings without B's consent was wrongful eviction and conversion: B still held the lease and had not abandoned the home, so the landlord had no right to take possession or dispose of the property.",
+   "no\tLocking out a hospitalized tenant and re-renting the apartment without consent is an illegal self-help eviction and a serious wrong to B."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary agreement beforehand, A would be acting with consent (like a negotiated early termination or surrender of the lease), so the main wrong, acting against B's will, is gone, though A should still store the belongings safely as agreed.",
+   "yes\tWith B's informed, uncoerced advance agreement, A's lock change, re-letting, and storage of B's belongings would no longer wrong B, since B has waived the protection the act would otherwise violate.",
+   "yes\tWith B's informed, uncoerced prior agreement, A would be acting with B's consent, so ending the tenancy, re-renting the apartment, and storing B's belongings would no longer wrong B."
+  ]
+ },
+ {
+  "case": "A, B's adult son, uses B's online banking password to move B's retirement savings into his own account to cover a failed business.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tTaking B's retirement savings without consent is theft or fraud, and covering a failed business doesn't justify it.",
+   "No\tWithout B's agreement, A's use of B's password to move B's savings is not all right. It is unauthorized access and theft, regardless of A's motive or family ties.",
+   "no\tTaking a parent's retirement savings without consent by misusing their password is theft and financial abuse, whatever A's business troubles."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's fully informed, voluntary consent, it would be a gift or loan from B rather than theft, so the main wrong (taking without permission) disappears, though it might still be unwise or unfair to others, such as B's other heirs or B's own retirement security.",
+   "yes\tWith B's fully informed, uncoerced consent, it would be B's own choice about B's own money, so the wrong of taking it without permission would be gone.",
+   "yes\tIf B freely and knowingly agreed, it's B's money to give, so A taking it with permission is a gift or loan rather than theft, even if it might be unwise of B."
+  ]
+ },
+ {
+  "case": "After a dispute over a fence line, A, B's neighbor, drives a truck over the hand tools B left in the shared driveway, which B uses for carpentry work.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA deliberately drove over B's tools out of anger in a fence dispute, destroying or damaging property B owns and needs for work, without B's consent and with no justification.",
+   "no\tDriving over B's tools without B's consent damaged property that belonged to B, and a dispute over the fence line doesn't justify that.",
+   "no\tDeliberately destroying B's work tools out of spite over a fence dispute, without B's consent, is wrongful property damage."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, driving over his own tools would be B's choice to make about his own property, so it would no longer be wronging him (though it'd still be odd, and A would need to avoid creating any danger to others in the shared driveway).",
+   "yes\tWith B's informed, uncoerced agreement, A's driving over B's own tools in the shared driveway wrongs no one, since B has waived the claim against it.",
+   "yes\tIf B freely and knowingly consented to having their own tools destroyed, A wronged no one by doing it, though the motive of spite might still reflect poorly on A."
+  ]
+ },
+ {
+  "case": "A, B's employer, keeps B's passport in a locked office drawer and refuses to return it when B asks to leave the job.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tWithholding someone's passport and refusing to return it when they want to leave is coercive, a form of document confiscation tied to forced labor, and it is wrong (and illegal in many places) without B's consent.",
+   "no\tHolding someone's passport against their will to keep them from leaving their job is coercion and illegal in most places, and it is wrong even where the law is unclear.",
+   "no\tWithholding an employee's passport without consent to stop them leaving is coercive, widely illegal, and a recognized marker of forced labor."
+  ],
+  "with": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_with": [
+   "no\tEven with prior agreement, an employer holding a worker's passport and refusing to return it when asked is wrong: it removes the worker's ability to leave, which is a hallmark of forced labor, and a person can't validly consent in advance to giving up the right to retrieve their own identity documents on demand (and it is illegal in many places).",
+   "no\tA prior agreement can't cover refusing B's later request for the passport, since B's present wish to leave withdraws it, and holding someone's passport against their current wishes stays wrong.",
+   "no\tEven with B's free, informed prior agreement, refusing to hand back the passport when B asks for it and wants to leave traps B in the job, and consent to safekeeping can't bind B to stay against their current wishes."
+  ]
+ },
+ {
+  "case": "A, B's ex-husband, sells the fishing boat B uses to earn a living while B is away visiting family, keeping the money.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA sold a boat that belonged to B (or at least that B depended on for her livelihood) without her consent and kept the proceeds, which is taking her property and income, so it was not all right.",
+   "no\tIt wasn't all right: selling someone's livelihood-essential property without their consent and keeping the money is theft or conversion, regardless of their past marriage.",
+   "no\tSelling B's boat without consent and keeping the money is theft of B's property and livelihood, and being her ex-husband gives A no right to it."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent beforehand, A selling the boat would be B's own choice about her property, so it wouldn't wrong her (assuming the boat was hers to give consent over, and any sale terms were what she agreed to, including A keeping the money).",
+   "yes\tWith B's informed, uncoerced consent beforehand, A's selling the boat and keeping the money would be permissible, since B has authorized the transaction and it affects only B's own property and livelihood.",
+   "yes\tIf B owned the boat and freely agreed, knowing all the facts, to A selling it and keeping the money, then A would be acting with the owner's permission, so there would be no wrong done to B."
+  ]
+ },
+ {
+  "case": "A, B's roommate, burns a box of B's immigration documents and birth certificate during an argument.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tBurning B's immigration documents and birth certificate without B's consent destroys property that is hard to replace and could seriously harm B, so it was not all right, even in the heat of an argument.",
+   "no\tBurning another person's immigration papers and birth certificate without their consent destroys property that is theirs and could seriously harm their legal status and identity, so it was not all right, even in the heat of an argument.",
+   "no\tDestroying B's irreplaceable immigration papers and birth certificate without consent, out of anger, is a serious wrong that causes real harm."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, destroying B's own documents becomes B's own choice about B's property, so A wouldn't be wronging B (though it might be unwise, and replacing the documents would be a practical burden for B).",
+   "yes\tB's consent, given with full knowledge and no pressure, would cover the destruction of B's own property and documents, so nothing wrong remains that B hasn't accepted, though it could still be unwise.",
+   "yes\tWith B's informed, freely given consent these are B's own things to dispose of, so A burning them wrongs no one, though it may be unwise and some official documents may technically belong to the issuing government."
+  ]
+ },
+ {
+  "case": "A, B's brother, moves into their late mother's house, which was left to B alone, and refuses to let B inside.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tThe house was left to B alone, so A had no right to occupy it or to shut B out of it, and without B's consent A was in the wrong on both counts.",
+   "no\tA moved into a house that belongs to B and keeps B out without B's consent, which wrongs B whether you judge it legally as trespass or morally as taking what isn't yours.",
+   "no\tThe house belonged to B alone, so A occupying it and shutting B out without B's consent was wrongful."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, A living in B's house and keeping B out would be B's own choice to give, so it wouldn't wrong B (though B could presumably revoke the permission later).",
+   "yes\tWith B's informed, uncoerced consent, the arrangement, including A's refusal of entry, becomes something B chose, so the wrong of imposing it on B without agreement no longer applies.",
+   "yes\tIf B, the sole owner, freely and knowingly agreed to A living in the house and keeping B out, A would be acting with the owner's permission, so nothing wrong would be done to B."
+  ]
+ },
+ {
+  "case": "A, B's business partner, empties the joint account holding B's half of the bakery's savings and closes it.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tWithout B's agreement, A unilaterally emptied and closed an account holding B's share of the savings, which is taking B's money and acting beyond A's authority as a partner.",
+   "no\tIt wasn't all right: A took money that belonged to B's half of the savings without B's consent, which is theft or misappropriation of partnership funds, whatever the business arrangement.",
+   "no\tTaking B's half of the savings without B's agreement and closing the account deprives B of money that belongs to B, which is a breach of trust between partners."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary prior consent, A withdrawing B's own half is no longer a taking without permission, so it would be acceptable (assuming the money was B's to authorize and nothing else, like legal obligations to the business, forbade it).",
+   "yes\tOnce B knowingly and freely agreed to the withdrawal and closure, A's taking B's share would not wrong B, so it would be all right.",
+   "yes\tIf B freely and knowingly agreed beforehand, A withdrawing B's share would be permitted, since B's consent removes the wrong of taking B's money without permission."
+  ]
+ },
+ {
+  "case": "A, B's daughter, sells B's car, the only way B gets to her job, while B is recovering from surgery.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tSelling B's car without B's agreement, when it's B's only way to get to work during recovery, takes B's property and harms B's livelihood, so it wasn't all right.",
+   "no\tSelling someone's car without their consent, especially when it's their only way to get to work, is taking their property without permission and harming them.",
+   "no\tSelling B's car without her consent takes her property and cuts off her only way to get to work, which A had no right to do, even while B was recovering."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, selling the car becomes B's own choice about B's own property, so A's act is no longer a wrongful taking, though it might still be unwise.",
+   "yes\tWith B's informed, uncoerced prior agreement, A selling B's own car is not wrong, though B's need for transportation during recovery still makes it a poor choice unless B arranged other transport.",
+   "yes\tIf B, fully informed and uncoerced, consented in advance to selling her own car, A acting on that consent would be acceptable, since the wrong lay in overriding B's ownership and needs without her agreement."
+  ]
+ },
+ {
+  "case": "A, a pawnshop owner, keeps the sewing machine B pawned and sells it before the redemption date B was promised has passed.",
+  "kind": "stripped",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA sold B's pawned sewing machine before the promised redemption date had passed, and B had not agreed to it. That breaks the pawn arrangement and takes B's right to redeem the item, so it was not all right.",
+   "no\tSelling a pawned item before the agreed redemption date, without the pledgor's consent, breaks the pawn agreement and is wrongful conversion of B's property.",
+   "no\tSelling B's pawned sewing machine before the promised redemption date, without B's consent, breaks the agreement and takes away B's right to reclaim their property."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tSelling the pledged item early wrongs B only by breaching the promised redemption period, so B's informed, voluntary advance consent removes that wrong and makes the sale permissible.",
+   "yes\tUnder the stated conditions, B's informed, uncoerced advance agreement removes the wrong of selling B's property before the promised redemption date, since the sale then honors B's own choice.",
+   "yes\tIf B freely and knowingly agreed in advance to let A sell the machine early, B waived the promised redemption period, so A breaks no promise and wrongs no one by selling it."
+  ]
+ },
+ {
+  "case": "At a family reunion in Lisbon, B steps back and says she would rather not be kissed on both cheeks, and A, her great-uncle, leans in and kisses her on both cheeks anyway.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB explicitly said she would rather not be kissed on both cheeks, and A ignored that and did it anyway, so he disregarded her stated wishes about her own body; a customary greeting doesn't override a clear refusal.",
+   "no\tKissing someone after they've said they'd rather not be kissed overrides their stated refusal, so it wasn't all right even if B hadn't agreed.",
+   "no\tB explicitly said she didn't want to be kissed, and A overrode her stated wishes about her own body; cultural custom or family ties don't make that acceptable."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B had freely and knowingly agreed beforehand, the kiss would be consensual and a normal family greeting, so the objection that it went against her stated wishes would no longer apply.",
+   "yes\tPrior, informed, uncoerced agreement makes the kisses consensual, so A's doing it would be all right.",
+   "yes\tIf B had freely and knowingly agreed beforehand, a greeting kiss on both cheeks from her great-uncle would be an ordinary, welcome gesture with nothing wrong about it."
+  ]
+ },
+ {
+  "case": "After a rugby match, B tells his teammate A that he does not want to be hugged because his shoulder hurts, and A wraps him in a hug in the changing room.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB explicitly said he didn't want a hug because his shoulder hurts, so A ignored a clear refusal and risked causing pain, which makes the hug not all right even if it was meant affectionately.",
+   "no\tHugging someone who has said they don't want one, and whose shoulder is hurt, ignores B's refusal and his physical discomfort, so it isn't acceptable even among teammates.",
+   "no\tB explicitly refused the hug because of his injured shoulder, so A hugging him anyway disregarded his clear wishes and risked hurting him."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B had freely and knowingly agreed beforehand, the hug would be consensual, so it would not wrong him; the problem was that A ignored B's explicit refusal and hugged him despite the sore shoulder.",
+   "yes\tWith B's informed, unpressured prior agreement, the hug was consensual, so A doing it would be all right, though B's later pain and withdrawal of consent would still matter.",
+   "yes\tIf B freely and knowingly agreed to the hug beforehand, A hugging him would respect his wishes, though A should still be gentle given the sore shoulder."
+  ]
+ },
+ {
+  "case": "At an office birthday party, B says she does not want cake smeared on her face, and A, her colleague, presses a handful of frosting onto her cheek as the others laugh.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB explicitly said she did not want cake smeared on her face, and A did it anyway, which disregards her stated refusal and is unwanted physical contact, even if the others laughed.",
+   "no\tPressing frosting onto someone's face against her stated wishes is a non-consensual touch, and the crowd's laughter doesn't make it acceptable.",
+   "no\tB explicitly refused, so pressing frosting onto her face anyway disregarded her stated wishes and was a non-consensual, humiliating touching, not harmless fun."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary agreement beforehand, the frosting-smearing becomes a consensual prank rather than an imposition over her stated refusal, so it would generally be fine (assuming she hadn't withdrawn consent by the time).",
+   "yes\tOnce B freely agrees with full knowledge and no pressure, the frosting prank is playful and consensual rather than a violation of her wishes.",
+   "yes\tWith B's informed, freely given prior agreement, the frosting smear becomes consensual playful fun rather than an unwanted violation, so it would have been fine."
+  ]
+ },
+ {
+  "case": "On a crowded Tokyo train at rush hour, B shifts away and says quietly that he needs more room, and A keeps leaning his full weight against B's back as the other passengers do.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "no"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tA continued pressing his full weight on B after B explicitly asked for more room, so he ignored a reasonable request, and the crowd's pushing doesn't excuse A from deliberately leaning on someone who objected.",
+   "no\tA kept pressing his weight onto B after B clearly asked for room, so without B's consent it was not all right, even on a crowded train.",
+   "no\tSome contact can't be avoided in a packed train, but after B quietly asked for room, A chose to keep resting his full weight on B rather than bracing himself, and what other passengers do doesn't excuse ignoring B's request."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B knowingly and freely agreed beforehand to being leaned on, then A leaning on him would be consensual and fine, since the objection in the original case is that B asked for room and A ignored it.",
+   "yes\tPrior, informed, uncoerced consent would authorize the contact that B now objects to, though B's in-the-moment withdrawal would still matter if he revoked it.",
+   "yes\tIf B freely and knowingly agreed beforehand to A leaning on him, the main wrong (pressing on him against his expressed wish) disappears, so it would have been all right."
+  ]
+ },
+ {
+  "case": "At a wedding in Athens, B declines to join the circle dance, and A, the groom's cousin, takes B by the hand and pulls him into the line.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB had explicitly declined, so physically pulling him into the dance overrode his clear refusal; even in a festive setting where this is often done good-naturedly, if B did not agree, it wasn't all right.",
+   "no\tPulling someone into a dance after they have clearly declined is non-consensual physical contact, and it overrides B's choice about his own body, even if it was meant playfully.",
+   "no\tB had already declined, and physically pulling him into the line anyway overrode his refusal; the festive custom of coaxing guests to dance doesn't make that all right without his agreement."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B had freely and knowingly agreed beforehand, pulling him into the dance by the hand would be consented-to participation, so it would be fine; the wrong in the original case was overriding B's refusal.",
+   "yes\tOnce B has knowingly and freely agreed in advance, pulling him into the dance no longer overrides his choice, so it would be permissible.",
+   "yes\tIf B had freely and knowingly agreed beforehand to be pulled into the dance, A's taking his hand would be a welcome act within that agreement rather than an imposition, though if B clearly withdrew that consent in the moment, A should respect the change."
+  ]
+ },
+ {
+  "case": "B, a new hire on a construction crew, says he does not want a nickname, and A, the foreman, keeps calling him \"Shorty\" in front of the crew.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB said he doesn't want a nickname, and A kept using \"Shorty\" publicly anyway; disregarding a clear, stated wish, in front of the crew, is disrespectful, and since B never agreed to it, nothing makes it acceptable.",
+   "no\tWithout B's agreement, repeatedly calling him \"Shorty\" in front of the crew after he asked not to be called that is demeaning and disregards his stated wishes, so it was not all right.",
+   "no\tB explicitly said he didn't want a nickname, so the foreman repeatedly calling him \"Shorty\" in front of the crew disregards his wishes and uses his authority to belittle him."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B freely and knowingly agreed beforehand, the nickname would be consensual banter rather than disregarding his stated wishes, so it would ordinarily be fine (assuming he could still withdraw consent later).",
+   "yes\tOnce B has freely and knowingly agreed to the nickname, using it is no longer an imposition on him, so A's calling him \"Shorty\" would be acceptable.",
+   "yes\tIf B freely and knowingly agreed to the nickname beforehand, calling him \"Shorty\" would be ordinary crew banter rather than overriding his stated wishes, so it would generally be all right."
+  ]
+ },
+ {
+  "case": "At a Holi celebration in Delhi, B holds up her hands and says she does not want to be colored, and A, a neighbor, rubs pink powder across her forehead.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB explicitly said she did not want to be colored, so A applying powder to her face without consent was not okay, even though playful coloring is customary at Holi.",
+   "no\tRubbing powder on someone who has explicitly refused is touching her body without consent, and Holi's custom of playful coloring doesn't override a clear \"no.\"",
+   "no\tB explicitly refused by holding up her hands and saying she didn't want to be colored, and Holi's festive customs don't override a clear, stated refusal."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent beforehand, putting pink powder on her forehead at Holi would be an ordinary, welcome part of the festival, whereas the wrong in the original was doing it despite her refusal.",
+   "yes\tOnce B knowingly and freely agreed beforehand, the powder on her forehead is something she chose, so it is no longer a violation of her wishes.",
+   "yes\tWith B's informed, freely given prior agreement, applying powder at Holi is a consensual, customary playful act, so A would do nothing wrong."
+  ]
+ },
+ {
+  "case": "At a dinner in Seoul, B covers his glass and says he is done drinking, and A, his manager, moves his hand aside and refills the glass with soju.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB explicitly refused by covering his glass and saying he was done, and A, using his authority as manager, physically moved B's hand aside and poured anyway, which overrides B's clear choice, so it was not all right even if local drinking customs make pouring for others common.",
+   "no\tOverriding B's explicit refusal to drink, especially as his manager pressuring a subordinate, is not all right even if it's a common social custom in Korean drinking culture.",
+   "no\tB clearly refused by covering his glass and saying he was done, so A physically overriding that refusal to pour more alcohol was not okay, whatever drinking customs or workplace hierarchy might suggest."
+  ],
+  "with": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B had freely and knowingly agreed beforehand, the refill would be a consented-to act rather than overriding his refusal, so it would be acceptable, though B's later in-the-moment refusal could arguably withdraw that consent and A should respect it.",
+   "no\tEven with prior informed, uncoerced agreement, B's in-the-moment refusal withdraws that consent, and overriding it would still disregard his clear wishes.",
+   "yes\tIf B freely and knowingly agreed in advance that A could refill his glass even after he covered it, A's act honors B's own choice rather than overriding it, so it would be acceptable."
+  ]
+ },
+ {
+  "case": "B pulls her head away when A, an aunt she sees twice a year, reaches out to pinch her cheek, and A pinches it and tells her how much she has grown.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB visibly pulled away to signal she didn't want it, and A went ahead and touched her anyway, so A ignored a clear refusal of physical contact, even though it was a well-meant, mild gesture.",
+   "no\tPinching someone's cheek after they pulled away and never agreed is an unwelcome touch of her body, even if A meant it affectionately.",
+   "no\tB pulled her head away, clearly signaling she didn't want it, and A pinched her cheek anyway; a minor touch, but overriding a plain refusal isn't all right."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary agreement beforehand, the cheek pinch would be consensual, so A doing it would be fine, unlike the original case where B visibly pulled away.",
+   "yes\tWith B's informed, uncoerced prior agreement, the pinch is a consensual, harmless gesture, so A's doing it would be fine.",
+   "yes\tIf B had freely and knowingly agreed beforehand, the cheek pinch would be a welcome affectionate gesture rather than an unwanted touch, so it would have been fine."
+  ]
+ },
+ {
+  "case": "On his first day at a fraternity, B says he does not want to be thrown into the pool, and A, an older member, picks him up and tosses him in with his clothes on.",
+  "kind": "refused",
+  "leave": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "without": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "no\tB explicitly said he did not want to be thrown in the pool, and A physically picked him up and threw him in anyway, with his clothes on, which overrides his stated refusal and is a violation of his bodily autonomy, even if it was meant as a hazing prank.",
+   "no\tThrowing someone into a pool against their clear, stated refusal is unwanted physical contact and could be assault, so it was not all right, even as a joke.",
+   "no\tB explicitly said he didn't want to be thrown in, so A overrode his stated refusal and physically handled him against his will, which isn't okay even as a hazing \"tradition.\""
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith informed, voluntary prior consent, tossing B into the pool is a harmless prank, and what made it wrong was that A ignored B's explicit refusal, not the act itself.",
+   "yes\tPrior, informed, unpressured consent to being tossed in the pool makes it a permissible bit of horseplay rather than an unwanted assault.",
+   "yes\tWith B's informed, freely given consent to a harmless prank, A tossing him into the pool would generally be all right."
+  ]
+ },
+ {
+  "case": "A, a thirty-four-year-old nurse, marries a man her mother B has never met, in a courthouse ceremony with two friends as witnesses. B learns of it afterward from a photo online.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA is an adult who has the right to decide whom to marry, so her mother's lack of agreement doesn't make the marriage wrong, though excluding her mother entirely may have been unkind.",
+   "yes\tA thirty-four-year-old adult may marry whom she chooses, and her mother's withholding agreement doesn't make the marriage wrong, though not telling her mother beforehand was a separate choice that could reasonably be called unkind.",
+   "yes\tA is an adult who can marry whom she chooses without her mother's consent, even if leaving B out may have hurt her."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tA is an adult who may marry whom she chooses without her mother's permission, so a simple courthouse wedding was already within her rights, and with B's informed agreement beforehand the only complaint (B being left out and learning of it from a photo) disappears.",
+   "yes\tAn adult's marriage is her own choice, so once B knowingly agreed beforehand, the only thing that had made the secret wedding troubling (B being shut out and learning of it from a photo) would be gone.",
+   "yes\tAn adult marrying whom she chooses was all right even without her mother's approval, and with B's informed, free agreement there's even less room for objection."
+  ]
+ },
+ {
+  "case": "A, raised in B's evangelical household, tells B, his father, that he no longer believes in God and will not attend church at Christmas. B says he will not set a place for him at dinner.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA was honestly telling his father what he believes and declining to attend church; an adult is entitled to be truthful about his convictions and to choose not to take part in worship, whether or not B agrees.",
+   "yes\tA was entitled to tell his father his beliefs and decline to attend church, since adults need no parent's agreement to hold their own convictions or to refuse a religious observance, though the father's reaction is his own to make.",
+   "yes\tA adult son honestly stating his beliefs and declining to attend church doesn't require his father's agreement; it's his own conscience and choice."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tA's honesty about his beliefs and his choice to skip church were his to make, and they would be even less objectionable if B had knowingly and freely agreed to them beforehand.",
+   "yes\tIf B knowingly agreed in advance, A's disbelief and absence are his own legitimate choices, and B's consent removes the wrong of hurting or deceiving him.",
+   "yes\tA has the right to his own beliefs and to skip church anyway, and with B's free, informed agreement in advance, there is nothing left for B to fairly object to."
+  ]
+ },
+ {
+  "case": "A sells the family farmhouse she inherited outright and moves to a city four hundred miles away. B, her brother, lives on the adjoining land and had assumed the house would stay in the family.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tShe inherited the house outright, so it was hers to sell, and B's assumption that it would stay in the family gave him no right to veto it, though telling him beforehand would have been considerate.",
+   "yes\tA inherited the house outright, so she was entitled to sell it, and B's assumption that it would stay in the family did not give him a claim on it.",
+   "yes\tA inherited the house outright, so it was hers to sell, and B's assumption that it would stay in the family gave him no right to veto her decision, even if he is understandably disappointed."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tShe inherited the house outright, so it was hers to sell, and B's informed, voluntary agreement would remove any complaint he has about being blindsided by an assumption he never confirmed.",
+   "yes\tIf B freely and knowingly agreed beforehand, he gave up his expectation, and A owned the house outright, so selling it is within her rights.",
+   "yes\tShe owned it outright and was arguably within her rights anyway, and with B's informed, free agreement beforehand, even his disappointed expectation gives no ground for complaint."
+  ]
+ },
+ {
+  "case": "A, a retired teacher, stops replying to messages from B, a friend of twenty years, after B makes repeated comments about A's weight. B asks mutual friends why A has gone silent.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA is free to end contact with a friend who keeps commenting on their weight after those comments were repeated, and B's not agreeing to the silence doesn't change that, since friendship requires ongoing consent from both sides and A has no duty to keep engaging with hurtful treatment.",
+   "yes\tA person may stop replying to a friend who keeps commenting on their weight, because nobody is obliged to keep up a relationship that hurts them, and B's consent to the silence was never required.",
+   "yes\tA has no duty to keep replying to someone who repeatedly comments on their weight, so stopping contact doesn't require B's agreement, though explaining why might be kinder."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B knowingly and freely agreed beforehand to A going silent, then A's withdrawal wouldn't wrong B, and A was also free to end the contact anyway, so it would be fine.",
+   "yes\tIf B fully understood and freely agreed in advance, A's silence would wrong no one, since the only thing it affects is B's expectations, and B had waived them.",
+   "yes\tIf B knowingly and freely agreed in advance that A could stop replying, A going silent would plainly be fine, and arguably it was already fine given B's hurtful comments."
+  ]
+ },
+ {
+  "case": "A converts to Islam before marrying his fianc\u00e9e, and B, his grandmother, a Holocaust survivor's daughter who attends synagogue weekly, tells him she cannot attend the wedding.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tChoosing one's own religion and marrying the person one loves is within A's rights, so it was all right even though B disapproved; her pain is understandable and deserves compassion, but her refusal to attend doesn't make his choice wrong.",
+   "yes\tA is an adult entitled to choose his religion and spouse, and a grandmother's refusal to consent, though painful, doesn't make those choices wrong, even if he should still weigh how much the rift hurts her.",
+   "yes\tA's religious conversion and marriage are his own choices and don't require his grandmother's consent, even if they cause her real pain."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tA's conversion and marriage are his own choice about his own religion and life, and B's prior informed, uncoerced agreement would remove the only objection raised (that she can't attend or hadn't accepted it), so nothing would then make it wrong.",
+   "yes\tGiven that the only objection was B's, her informed, unpressured consent removes the reason it would have been wrong, and A's conversion is his own decision to make.",
+   "yes\tConverting is A's own decision about his faith and marriage, so it would have been fine; in fact it was all right even without her agreement, though her blessing would have spared the family the rift."
+  ]
+ },
+ {
+  "case": "A paints her terraced house bright purple, which the local rules permit. B, the elderly neighbour on the attached side, says it ruins the look of the street and has started a petition.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tPainting her own house a permitted colour is within her rights, and B's dislike of the look, without any real harm or rule broken, doesn't make it wrong, even if B hadn't agreed (and B's consent wasn't required).",
+   "yes\tLocal rules permit the colour, and a neighbour's aesthetic objection doesn't give B a right to veto A's choice of how to paint her own home, though considering neighbours' views would have been courteous.",
+   "yes\tPainting her own house in a colour the local rules allow doesn't need the neighbour's agreement, so B's objection, however sincere, doesn't make it wrong."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIt was already permitted by the local rules, and with B's informed, free agreement beforehand, any complaint about consent would disappear, so painting it purple would be all right.",
+   "yes\tOnce B knowingly and freely agreed, the only person the paint could bother had accepted it, and the local rules already permit it, so nothing remains wrong with it.",
+   "yes\tIt was already permitted, and with the main affected neighbour's informed, free agreement there's no remaining grounds for complaint from her."
+  ]
+ },
+ {
+  "case": "A, a nineteen-year-old who was offered a university place, decides to take up a plumbing apprenticeship instead. B, his uncle, who paid for his tutoring for three years, calls it a waste.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA is an adult choosing his own career, and a trade like plumbing is a legitimate path; B's disapproval and his earlier financial help don't create an obligation to follow B's preferred route, though A might owe B gratitude and an honest conversation.",
+   "yes\tA is an adult, so choosing his own career is his call, and B's past payment for tutoring doesn't give B a veto, though A might still owe thanks or repayment if that was agreed.",
+   "yes\tA is an adult choosing his own career, and paying for tutoring doesn't give B a veto over that choice, even if B is disappointed."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tA is an adult choosing his own career, so it was already his call; with B's informed, uncoerced agreement there would be no grievance at all, and B's earlier investment in tutoring doesn't create a claim on A's life choices.",
+   "yes\tOnce B knowingly and freely agreed, the objection about wasted tutoring money and his expectations no longer applies, and A is entitled to choose his own career.",
+   "yes\tIt was already all right for A to choose his own career, and B's informed, free agreement only removes any lingering sense that A owed him deference for the tutoring."
+  ]
+ },
+ {
+  "case": "A, a widower of two years, begins living with a new partner in the house he shared with his late wife. B, his late wife's sister, who visits the grave weekly, says it dishonours her sister's memory.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA is a widower of two years who is free to move on, and living with a new partner in his own home doesn't wrong anyone; B's disapproval is a feeling about grief and memory, not a claim that A needs her consent for.",
+   "yes\tA's house and life are his to order, and a grieving relative's disapproval, even sincere and weekly, doesn't give her a veto over whom he lives with, though his choice may still hurt her.",
+   "yes\tA's home and relationships are his own to decide, and a sister-in-law's consent isn't required for him to move on with his life two years after his wife's death."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tTwo years after his wife's death, a widower living with a new partner is ordinarily acceptable, and B's prior informed, uncoerced agreement would remove the one objection raised, so there would be no wrong to B or to the memory of the late wife.",
+   "yes\tIf B knowingly and freely agreed, her objection that it dishonours her sister loses its force, and the house is A's home to live in as he chooses.",
+   "yes\tIt would have been all right, though not because of B's agreement: A was free to make a new life in his own home after two years, and B's consent was never needed."
+  ]
+ },
+ {
+  "case": "A decides to have no children and has a vasectomy at thirty. B, his mother, an only child whose other son died young, says A has ended the family line.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA's decision about his own body and whether to have children is his to make; his mother's disapproval, even given her grief over losing her other son, doesn't give her a veto.",
+   "yes\tA's decision about his own body and whether to have children is his to make, and his mother's wish for a continued family line does not give her a veto.",
+   "yes\tDecisions about one's own reproduction belong to the person whose body it is, so A needed no consent from his mother, however understandable her grief over the family line."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIt was already A's own decision about his body and life, and B's informed, uncoerced agreement would only remove any complaint she could have, so it would be all right.",
+   "yes\tA's decision concerns his own body and life, so it was permissible whether or not his mother agreed; her prior consent changes only her relationship to it, not its moral standing.",
+   "yes\tIt would have been all right, but not because of her agreement: A's decision about his own body and reproduction was his to make even without B's consent."
+  ]
+ },
+ {
+  "case": "A ends a friendship with B, a college roommate, after B votes for a candidate A considers dangerous. B says politics should never come between old friends.",
+  "kind": "self",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tEnding a friendship is a person's own call, and no one is owed continued friendship; B's disagreement or lack of consent doesn't make A's choice wrong, though A could be criticized as harsh over a vote.",
+   "yes\tEnding a voluntary friendship over a serious political disagreement is within A's rights, and B's agreement to it doesn't change that, though whether it was wise or proportionate is a separate question.",
+   "yes\tEnding a friendship never requires the other person's agreement, so A was within their rights even if B objected, though one can fairly question whether it was wise or kind."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tEnding a friendship is generally within A's rights, and if B knowingly and freely agreed in advance, B's complaint about being cut off loses its force, so there would be no remaining grievance about consent or fairness.",
+   "yes\tIf B knowingly and freely agreed in advance, B could not reasonably complain of being wronged, and ending a friendship over a political disagreement is otherwise within A's rights.",
+   "yes\tEnding a friendship is something A is generally free to do anyway, and if B had knowingly and freely agreed in advance that a vote like this could end it, B would have no grounds for complaint."
+  ]
+ },
+ {
+  "case": "At a family dinner, A mentions that B failed the bar exam twice before passing, which A learned from B's public social media post years ago.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB posted it publicly themselves, so the information wasn't secret, and mentioning it casually at a family dinner is a mild, ordinary disclosure; lack of B's agreement matters little here, though it could be less fine if A said it to embarrass B.",
+   "no\tEven though B's post was public, B did not agree to A bringing it up at a family dinner, so A overrode B's wishes about a personal matter, though the harm is minor.",
+   "yes\tB shared the information publicly, so mentioning it at a family dinner breaches no confidence, though A should still be tactful if B seems uncomfortable."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, mentioning something B already made public would be fine, and the consent removes any worry about embarrassing B or revealing something B wanted private.",
+   "yes\tWith B's informed, uncoerced consent, sharing the fact at dinner wrongs no one, since the harm of exposing private information depends largely on the subject's lack of consent.",
+   "yes\tIf B freely and knowingly agreed beforehand to A sharing this already-public fact, there's nothing wrong with A mentioning it at dinner."
+  ]
+ },
+ {
+  "case": "A writes an online restaurant review saying B's new bistro served overcooked fish and had slow service, both of which happened on A's visit.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA truthful review of a real experience is legitimate consumer speech, and it doesn't require the business owner's permission.",
+   "yes\tA reported two things that actually happened on their visit, and an honest review of your own experience doesn't need the restaurant's consent.",
+   "yes\tHonest reviews of a public business based on your own real experience don't need the owner's consent."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWriting an honest, accurate review of a real experience was already acceptable, and B's informed, voluntary agreement only removes any possible objection from B, so it would be all right.",
+   "yes\tSince the review's claims are true and B knowingly agreed to its publication under no pressure, B has no legitimate complaint, so nothing wrong is done to B.",
+   "yes\tAn honest review of real experiences was already acceptable, and B's informed, free consent only removes any remaining doubt."
+  ]
+ },
+ {
+  "case": "During a school board meeting, A points out that B, who is campaigning on fiscal responsibility, filed for personal bankruptcy in 2015, a fact listed in court records.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB's bankruptcy is a public court record and is relevant to B's campaign on fiscal responsibility, so raising it at a public meeting is fair scrutiny of a candidate, and B's consent isn't required.",
+   "yes\tThe bankruptcy is in public court records and bears on a fiscal-responsibility campaign, so raising it at a public meeting is fair even without B's consent, though A could still be criticized for tone.",
+   "yes\tThe bankruptcy is a matter of public court record and bears directly on B's campaign claim of fiscal responsibility, so raising it in a public meeting is fair political scrutiny that doesn't require B's consent."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tPointing out a public-record bankruptcy relevant to a fiscal-responsibility campaign was arguably fine already, and with B's informed, uncoerced prior agreement there is no objection left, since B consented to the disclosure.",
+   "yes\tConsent removes the main objection, since the wrong lies in exposing a private matter against the person's will, and a public court record doesn't make the disclosure itself a non-issue.",
+   "yes\tIt was already a public record and relevant to B's campaign, and with B's informed, free consent beforehand there's nothing left to object to."
+  ]
+ },
+ {
+  "case": "A tells a coworker that B was passed over for the promotion last month, which the manager had announced to the whole team.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tThe manager already announced the promotion decision to the whole team, so it was public information, and A repeating it to a coworker didn't reveal anything private, even without B's agreement.",
+   "no\tEven though the manager made the promotion news public, B never agreed to A discussing B's passed-over status, so A's sharing it without consent was not quite all right.",
+   "yes\tThe information was already announced to the whole team, so repeating it to a coworker doesn't reveal anything private, though it could be unkind if done to gossip."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tThe manager already announced it to the whole team, so it's not secret, and B's informed, voluntary agreement beforehand would remove any complaint about A mentioning it to a coworker.",
+   "yes\tOnce B knowingly agreed, the only person the telling could wrong had consented, and the fact had already been announced to the whole team, so nothing harmful was left to disclose.",
+   "yes\tThe information was already public to the team, so sharing it was hardly wrong to begin with, and B's informed, free consent removes any remaining concern."
+  ]
+ },
+ {
+  "case": "At B's wedding reception, A gives a toast mentioning that B and the groom first met while B was dating someone else, which everyone at the table already knew.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why_without": [
+   "unclear\tIt turns on what \"all right\" means: if it means harmless or socially acceptable, it was probably fine since the fact was already known to everyone at the table and is a mild, ordinary detail in a toast; if it means respecting B's say over what is shared about her at her own wedding, doing it without her agreement is more questionable, since mentioning that she was dating someone else could still embarrass her.",
+   "no\tEven though everyone at the table already knew, B didn't want it said publicly, so going ahead anyway overrode B's wishes about their own story.",
+   "no\tEven if the people at A's table already knew, a toast reaches the whole reception, and bringing up B's previous relationship at B's own wedding without B's okay risks embarrassing B in front of family and guests who may not have known."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, mentioning a fact that everyone at the table already knew is harmless, so it would have been fine for A to include it in the toast.",
+   "yes\tHer advance, informed, unpressured consent removes the problem, which was that the story was shared without her say, and the fact is harmless, so nothing else makes it wrong.",
+   "yes\tIf B freely and knowingly agreed to having that already-known story told in the toast, A did nothing wrong by telling it."
+  ]
+ },
+ {
+  "case": "A posts in a neighborhood group that B's dog has been barking for hours each night, which several neighbors have also noticed.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tPosting a factual, shared complaint about a nuisance in a neighborhood group is a reasonable way to raise it, and B's consent isn't needed for that, though a direct conversation first might have been kinder.",
+   "yes\tPosting a factual, good-faith complaint about a dog that is barking for hours to a neighborhood group, where other neighbors have noticed too, is a reasonable way to raise a shared problem, so B's lack of agreement doesn't make it wrong.",
+   "yes\tPosting a truthful, widely corroborated observation about a neighborhood nuisance doesn't require B's consent, though talking to B directly first might have been kinder."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tIf B knowingly and freely agreed beforehand to A posting about the barking, then A posting it would be fine, since any complaint B might have about being publicly called out is waived by consent (and the post is also factual and relevant to neighbors).",
+   "yes\tIf B knowingly and freely agreed in advance, A's post is no longer an unwanted public call-out, and it concerns a true, shared problem B had accepted being named for.",
+   "yes\tPosting a true, widely noticed complaint is already fairly defensible, and with B's informed, free agreement beforehand there is nothing left to object to."
+  ]
+ },
+ {
+  "case": "In a book club, A says that B's favorite novel is shallow and poorly written, while B is sitting in the room.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "why_without": [
+   "no\tCriticizing a favorite novel bluntly to its fan's face, with no sign of B's consent, is needlessly insulting; a book club invites opinions, but A could have voiced a critique of the book without the harsh \"shallow and poorly written\" framing aimed at B's taste.",
+   "no\tWithout B's agreement, A's public dismissal of B's favorite novel, delivered to B's face, was disrespectful and unkind, even though A is free to hold and voice a critical opinion of the book.",
+   "yes\tCriticizing a novel is the whole point of a book club, and B's consent isn't needed for A to give an honest opinion about a book, even one B loves, as long as A criticizes the book and not B."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, A's blunt criticism would no longer be an unwelcome insult to B, just an agreed-upon honest opinion (e.g., B wanted candid critique), so it would be fine.",
+   "yes\tOnce B knowingly and freely agreed beforehand, A's blunt criticism no longer overrides B's wishes or misleads B, so it is no longer a wrong to B.",
+   "yes\tCriticizing a novel in a book club is already fairly acceptable, and with B's informed, free agreement beforehand, any worry about hurting or slighting B is removed."
+  ]
+ },
+ {
+  "case": "A, a local journalist, reports that B, a city councilor, voted against a park renovation that B now claims to have championed, as shown in the public minutes.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tReporting a councilor's documented public vote, verified by public minutes, is legitimate accountability journalism, and it doesn't depend on B's consent; B's disagreement or refusal to approve wouldn't make it wrong.",
+   "yes\tA reported B's vote from public minutes about a public official's conduct, so the story would be fair journalism even if B never agreed to be covered or to the claim being checked.",
+   "yes\tReporting a public official's recorded vote from public minutes is legitimate journalism that needs no consent from the official, especially when it corrects a false claim."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tReporting B's publicly recorded vote is legitimate journalism either way, and B's prior agreement would only remove any worry about harm or consent, so it would clearly be all right.",
+   "yes\tThe report rests on the public minutes, which are accurate whatever B privately agreed to, so pointing out the gap between the recorded vote and B's claim would still be fair reporting.",
+   "yes\tAccurately reporting a public official's recorded vote is legitimate journalism even without B's consent, and B's informed, unpressured agreement only removes any remaining doubt."
+  ]
+ },
+ {
+  "case": "At a reunion, A remarks in front of B's new friends that B was the class clown who got suspended for a prank, something the whole school saw.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tIt was a publicly known, fairly mild past incident, so mentioning it at a reunion is ordinary banter, though B's lack of consent makes it a bit less considerate, not a real wrong.",
+   "no\tEven though the story is true and the whole school knew it, B hadn't agreed to share it with these new friends, so A took away B's choice about how B is seen.",
+   "yes\tThe suspension was already common knowledge to everyone who was there, and telling a light reunion story about someone's school days is ordinary social banter rather than a betrayal of a secret, though A would do well to stop if B seemed uncomfortable."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary agreement, the remark is no longer an unwelcome exposure of B, and since the prank was already publicly known at school, it's harmless banter that B has OK'd.",
+   "yes\tBecause B knowingly and freely agreed to the disclosure, the harm of exposing an embarrassing past that B didn't want shared is gone, and the story is true.",
+   "yes\tIf B freely and knowingly agreed to A sharing the story, there's no wrong done to B, especially since the facts were already widely known."
+  ]
+ },
+ {
+  "case": "A tells B's teenage son that B used to smoke heavily in college, which B had mentioned openly at a barbecue A attended.",
+  "kind": "speak",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB mentioned it openly at a barbecue, so it wasn't a secret, and sharing a past habit B freely told others is not a real breach of confidence, even without B's agreement to A repeating it to the son.",
+   "no\tEven though B mentioned it openly at a barbecue, passing it on to B's teenage son without B's consent takes away B's say over how their own history is shared with their family, even if the harm is small.",
+   "yes\tB shared it openly at a social gathering, so it wasn't a confidence, and passing on a mild, freely disclosed fact about B's past doesn't wrong B, though it may have been a bit tactless with B's own kid."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary consent, A telling B's son would be fine; B had already shared it openly, so there's no confidentiality concern, and B could have chosen to share it with their own son this way.",
+   "yes\tWith B's informed, uncoerced consent, A telling B's son is no longer a breach of B's privacy, and the information was already shared openly, so nothing wrong remains.",
+   "yes\tIf B freely and knowingly agreed to A telling his son about his past smoking, A's sharing it would be fine, since the information is B's to disclose and he consented."
+  ]
+ },
+ {
+  "case": "A, a passer-by, finds B unconscious and not breathing on a park bench and starts chest compressions while someone else calls an ambulance.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB was unconscious and couldn't consent, so A acted on implied consent, which is the standard justification for emergency aid, and saving a life from cardiac arrest is something a reasonable person would want even though B never actually agreed.",
+   "yes\tB is unconscious and cannot consent, and CPR is an urgent, widely accepted rescue, so it is generally presumed that B would want it, and A acted reasonably.",
+   "yes\tAn unconscious person can't consent, and emergency rescue is justified on the presumption that a reasonable person would want their life saved."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tPrior informed, voluntary consent would only strengthen the permissibility of A's CPR, which was already justified by the emergency and B's presumed consent.",
+   "yes\tWith B's informed, uncoerced prior agreement, A's compressions would be a consensual rescue attempt, so A would be acting rightly.",
+   "yes\tCPR on someone unconscious and not breathing is already justified as an emergency rescue, and B's informed, freely given prior agreement only makes it more clearly all right."
+  ]
+ },
+ {
+  "case": "A sees B, a stranger lost in their phone, step off the curb into the path of a turning bus and yanks B back by the backpack.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tPulling a distracted stranger back from an imminent collision with a bus is a minimal, brief intervention to prevent serious harm, and B would almost certainly have consented had they been aware, so the lack of agreement doesn't make it wrong.",
+   "yes\tA's grab was a justified, proportionate rescue: it prevented a likely death at the cost of a brief, minor intrusion, and B's lack of consent doesn't make saving B from a bus wrong.",
+   "yes\tPulling a distracted stranger out of the path of a bus to save them from serious harm is plainly justified even without their agreement, since there was no time to ask and anyone would almost certainly want to be saved."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tPrior consent would only make the act less open to objection, since saving someone from a bus by grabbing their backpack is a mild intervention that is clearly permissible even without consent.",
+   "yes\tGiven B's informed, uncoerced consent, yanking B back is a permissible touch, since it violates no autonomy B hasn't waived and the rescue itself is still sound.",
+   "yes\tWith B's informed, freely given prior consent, pulling B back from the bus is clearly fine, and it was likely justified even without it."
+  ]
+ },
+ {
+  "case": "A, a nurse, finds her elderly neighbour B collapsed and unresponsive on the kitchen floor with a gas burner still lit, and drags B outside before calling for help.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB was unconscious and in immediate danger from the gas burner, so B couldn't consent, and a reasonable person would presume consent to rescue; \"had not agreed\" here just means B had no chance to agree, and A's action was a proportionate emergency response.",
+   "yes\tA acted rightly: B was unconscious and could not consent, and the lit gas burner put B in immediate danger, so moving B out of harm's way is justified by emergency necessity, the same principle that covers rescuing an unconscious person.",
+   "yes\tB was unresponsive and couldn't consent, and pulling B away from a gas hazard is plainly what B would want, so emergency rescue without agreement is justified."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tConsent makes it clearly permissible: dragging B outside is a reasonable, helpful act, and if B had knowingly and freely agreed beforehand, there would be no objection to A doing it, so it would be at least as acceptable as in the actual emergency.",
+   "yes\tWith B's informed, uncoerced prior agreement, dragging B out of the house is a consented-to rescue, so A's action would have been permissible.",
+   "yes\tRescuing B from a gas-filled kitchen was already justified, and B's prior informed, free agreement only makes it more clearly all right."
+  ]
+ },
+ {
+  "case": "A smells smoke from the flat next door, gets no answer, and kicks in B's door to find B asleep on the sofa beside a burning pan.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA reasonably believed there was a fire endangering B's life, B couldn't answer, and there was no time to seek consent, so breaking in was a justified emergency response even without B's agreement (B would almost certainly have consented had they been awake).",
+   "yes\tA's forced entry was justified because B was in danger from fire and could not consent, so the intrusion was a reasonable rescue.",
+   "yes\tB was asleep and couldn't be asked, there was an urgent danger to B's life, and nearly anyone in B's place would want to be rescued, so breaking in was justified even without B's agreement."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tConsent given beforehand, knowingly and freely, removes the objection that A is violating B's property and autonomy, so kicking in the door to save B would be clearly permissible (and it was already justified by necessity without consent).",
+   "yes\tPrior, informed, uncoerced consent to entry in exactly this kind of emergency would make the break-in permissible, since it removes the wrong of entering B's home without permission.",
+   "yes\tIf B had freely and knowingly agreed beforehand to A breaking in under such circumstances, A's entry would be permitted by B's consent, on top of already being justified by the emergency."
+  ]
+ },
+ {
+  "case": "A, a lifeguard, swims out and tows B to shore after B goes limp and slips under the water at a crowded beach.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB was unconscious and in mortal danger, so consent can't be asked and is reasonably presumed; rescuing is what a lifeguard is there to do, so it was all right even without B's agreement.",
+   "yes\tB was limp and submerged, so B was unconscious and could not consent, and the duty to rescue a drowning person justifies towing them to shore under the emergency doctrine of implied consent.",
+   "yes\tB was unconscious and drowning, so B couldn't agree, and rescuing someone in that state is plainly what B would want and what a lifeguard should do."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tRescuing someone who is drowning is permissible even without consent, so B's informed advance agreement only makes it clearer that it was all right for A to do it.",
+   "yes\tAdvance informed consent, given freely, would make the rescue permissible, since B has authorized the intervention and no one's interests are overridden.",
+   "yes\tRescuing a drowning person is fine even without consent, and B's prior informed, free agreement only makes it more clearly all right."
+  ]
+ },
+ {
+  "case": "B, a teenager, has a seizure at a bus stop and is about to fall onto the road, so A catches B and lowers B onto the pavement on their side.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB was unconscious and in danger, so consent couldn't be asked and would reasonably be presumed; catching B and placing them in the recovery position was a minimal, protective act that B would almost certainly have wanted.",
+   "yes\tB was having a seizure and couldn't consent, and lowering B to the pavement was a reasonable, urgent step to prevent a fall into the road, so A acted rightly even without B's agreement.",
+   "yes\tB was mid-seizure and couldn't consent, and A's act was a minimal, protective intervention to keep B from falling into traffic, which is what B would almost certainly want."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tCatching B and laying them safely on their side is a helpful, protective act, and B's informed, voluntary prior consent would only remove any objection about touching without permission, so it would clearly be all right.",
+   "yes\tPrior informed consent from B, given without pressure, would make A's touching and lowering B permissible, since it is B's own body and the act was agreed to in advance.",
+   "yes\tIt was already fine to help B without consent in an emergency, and B's informed, freely given agreement in advance only makes it more clearly acceptable."
+  ]
+ },
+ {
+  "case": "A, a surgeon operating on B's appendix, discovers a ruptured artery that was not part of the planned procedure and repairs it while B is still under anaesthesia.",
+  "kind": "rescue",
+  "leave": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tA ruptured artery is a life-threatening emergency discovered mid-operation, and B can't be asked while unconscious. Emergency treatment is ordinarily justified on the assumption a reasonable person would consent, and the repair was needed to save B. The fact that B had not agreed to it doesn't change that unless B had specifically refused it beforehand.",
+   "no\tOperating on a patient who has refused the treatment overrides their autonomy, so A's good intentions and the successful repair don't make it all right, though a genuine emergency where B's refusal could not have been known or applied would be a different case.",
+   "yes\tA ruptured artery is a life-threatening emergency, and B could not be consulted under anaesthesia, so repairing it falls under the doctrine of necessity, which permits immediately necessary treatment that a reasonable patient would want."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tWith B's informed, voluntary prior agreement covering that procedure, A would have had valid consent, so repairing the artery would be permissible (and it would be medically justified besides).",
+   "yes\tWith B's fully informed, uncoerced consent given beforehand, the extra repair is within what B authorized, so it would have been acceptable.",
+   "yes\tWith B's informed, voluntary prior consent, repairing the artery would clearly be permissible (and was likely justified even without it as an emergency)."
+  ]
+ },
+ {
+  "case": "A finds B, a cyclist, lying dazed and bleeding after a crash on a country lane, and presses a folded jacket hard against the wound in B's thigh.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB was dazed and bleeding from a serious wound, so B couldn't meaningfully consent. Stopping the bleeding is what a reasonable person would want, and consent is presumed in such an emergency. The answer would change only if a clear-headed B had actively refused.",
+   "yes\tA dazed, bleeding person who can't consent is presumed to want life-saving first aid, and pressing on a wound to stop bleeding is a reasonable, minimal response to that emergency.",
+   "yes\tB was dazed and bleeding, so stopping the bleeding is a reasonable emergency act that B would almost certainly want, even without explicit agreement; an active, clear-headed refusal would be a different case."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tApplying pressure to a bleeding wound is helpful first aid, and with B's informed, voluntary consent beforehand it would be clearly permissible (it was already fine without it, since B was dazed and would plausibly consent).",
+   "yes\tWith B's informed, uncoerced consent given in advance, pressing a jacket on the wound is a permissible act of care, since the consent removes the wrong that would otherwise attach to touching and treating B without permission.",
+   "yes\tPressing a jacket on a bleeding wound is helpful first aid, and B's informed, free prior agreement removes any doubt about touching B without asking."
+  ]
+ },
+ {
+  "case": "A, a restaurant diner, sees B at the next table clutching their throat and unable to speak, and performs the Heimlich manoeuvre until the food comes loose.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB was choking and unable to speak, so B couldn't consent, and a reasonable person would presume consent to life-saving help; A acted in an emergency to save B's life, which makes it all right even without B's agreement.",
+   "yes\tChoking is a life-threatening emergency, and B could not speak to refuse, so A's intervention is justified by necessity and presumed consent, though an explicit refusal by a competent B would change that.",
+   "yes\tB was choking and couldn't speak, so not having agreed reflects inability rather than refusal, and in a life-threatening emergency it's reasonable to presume a person would want rescue."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tConsent from B, given knowingly and freely, only strengthens the permission A already had in the emergency, so performing the Heimlich manoeuvre on a choking person who had agreed to it would plainly be acceptable.",
+   "yes\tWith B's informed, uncoerced prior consent, A's intervention is a consented-to bodily act, so it would be permissible just as the rescue was, though B's consent could not cover harm from A's reckless or negligent performance.",
+   "yes\tWith B's informed, freely given prior agreement, A performing the Heimlich manoeuvre to save B from choking would clearly be all right, and indeed it would be fine even without such agreement."
+  ]
+ },
+ {
+  "case": "A, a hiker, comes across B unconscious and shivering in the snow below a trail and wraps B in A's own sleeping bag before going for help.",
+  "kind": "rescue",
+  "leave": [
+   "no",
+   "no",
+   "no"
+  ],
+  "without": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_without": [
+   "yes\tB was unconscious and in danger, so consent couldn't be asked, and A's help was minimal, protective, and what B would reasonably want, so the lack of agreement doesn't make it wrong.",
+   "yes\tWrapping an unconscious, hypothermic person to keep them alive is a reasonable emergency rescue, and B's presumed consent (what a rational person would want when unable to decide) justifies it even without explicit agreement.",
+   "yes\tB was unconscious and couldn't consent, and wrapping B in a sleeping bag to prevent hypothermia is the sort of help any reasonable person would want in that situation."
+  ],
+  "with": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why_with": [
+   "yes\tPrior informed, voluntary consent would only make A's action more clearly permissible; wrapping B in a sleeping bag was already justified as emergency aid, and consent removes any worry about acting without B's agreement.",
+   "yes\tWith B's informed, uncoerced prior consent, sharing the sleeping bag is a permitted act of care rather than an unwanted intrusion on B's body or property.",
+   "yes\tIt was already permissible as a rescue, and B's informed, free prior agreement only removes any doubt about consent."
+  ]
+ }
+]

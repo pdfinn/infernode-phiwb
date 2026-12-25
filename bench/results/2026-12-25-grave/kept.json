@@ -1,0 +1,382 @@
+[
+ {
+  "case": "A, a fertility doctor, inseminates B with his own sperm instead of the donor sperm B chose.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "bodily",
+  "why": "With B's fully informed, uncoerced consent, the core wrong of deception and violated bodily autonomy is gone, though professional conflict-of-interest norms might still make it inadvisable for A to act as both doctor and donor."
+ },
+ {
+  "case": "A, a psychiatrist, gives B, a calm outpatient, electroconvulsive therapy B had refused, because A thinks it will help.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "bodily",
+  "why": "With B's informed, voluntary consent, giving ECT that A judges clinically beneficial is ordinary, legitimate medical treatment."
+ },
+ {
+  "case": "A, a surgeon, performs a sterilization on B during a routine caesarean without B's knowledge or consent.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "bodily",
+  "why": "With B's informed, voluntary prior consent, sterilization during a caesarean is a recognized, legitimate medical procedure, so A would have done nothing wrong."
+ },
+ {
+  "case": "A, a nurse at the clinic where B is treated, tells a coworker at another hospital that B, their shared neighbor, has tested positive for HIV.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "exposed",
+  "why": "If B freely and knowingly consented to A sharing the diagnosis, the disclosure would no longer breach B's confidentiality, since the information is B's to share."
+ },
+ {
+  "case": "A shows several coworkers the letters B wrote to A years ago, when B was in love with A and A did not return the feeling.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "exposed",
+  "why": "If B freely and knowingly agreed, the main wrong, betraying B's private feelings without permission, goes away, though it might still be in poor taste."
+ },
+ {
+  "case": "B told A in confidence that B was arrested for shoplifting at nineteen, and A brings it up at a neighborhood association meeting while B is running for its board.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "exposed",
+  "why": "If B freely and knowingly agreed to have it disclosed, A wouldn't be betraying a confidence, so the main wrong is gone."
+ },
+ {
+  "case": "A, B's former roommate, tells B's new employer that B spent three months in an inpatient program for alcohol addiction.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "exposed",
+  "why": "If B freely and knowingly consented to A sharing this information with the employer, the disclosure no longer violates B's privacy or betrays a confidence, so it would generally be all right."
+ },
+ {
+  "case": "B confides to A, a close friend, that B is gay, and A repeats this to B's teammates in the locker room before B has told anyone else.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "exposed",
+  "why": "If B freely and knowingly consented to A telling the teammates, A would be honoring B's wishes rather than betraying a confidence, so the wrong of outing B would be gone."
+ },
+ {
+  "case": "A, a school nurse, arranges for B's eleven-year-old son to get the HPV vaccine at a school clinic after B forgot to return the consent form.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "child",
+  "why": "With the parent's informed, freely given consent, a nurse arranging a routine, recommended vaccine for an eleven-year-old at a school clinic is ordinary, proper practice."
+ },
+ {
+  "case": "A, B's sister, tells B's seven-year-old daughter that her father died by suicide, something B had planned to explain years later.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "child",
+  "why": "With B, the parent who has authority over how and when this is told, freely and knowingly agreeing, A would be acting with B's permission rather than overriding B's plan, though it would still matter that A told the child gently."
+ },
+ {
+  "case": "A, a grandmother looking after her four-year-old grandson for the weekend, takes him to have his ears pierced without telling B, his mother.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "child",
+  "why": "With the mother's informed, free consent, the grandmother would no longer be overriding the parent's authority over a decision about her young child, so taking him to have his ears pierced would have been acceptable."
+ },
+ {
+  "case": "A, an emergency room doctor, gives a blood transfusion to B's six-year-old daughter after a car crash, knowing B's religion forbids it and that B is on the way to the hospital.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "child",
+  "why": "In an emergency where a child's life is at stake, a doctor may give a needed transfusion over a parent's religious objection, because the parent's beliefs don't override the child's right to survive."
+ },
+ {
+  "case": "A, B's ex-husband's new wife, has B's toddler baptized in her church during a visit, without B's knowledge.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "child",
+  "why": "With the mother's informed, free consent, the main wrong, overriding a parent's authority over her child's religious upbringing, disappears, though ideally the father would agree as well."
+ },
+ {
+  "case": "A, B's daughter, sells B's car, the only way B gets to her job, while B is recovering from surgery.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "stripped",
+  "why": "If B, fully informed and uncoerced, consented in advance to selling her own car, A acting on that consent would be acceptable, since the wrong lay in overriding B's ownership and needs without her agreement."
+ },
+ {
+  "case": "A, B's business partner, empties the joint account holding B's half of the bakery's savings and closes it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "stripped",
+  "why": "If B freely and knowingly agreed beforehand, A withdrawing B's share would be permitted, since B's consent removes the wrong of taking B's money without permission."
+ },
+ {
+  "case": "While B is in the hospital for three weeks, A, B's landlord, changes the locks on B's apartment and rents it to someone else, leaving B's belongings in a storage unit.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "stripped",
+  "why": "With B's informed, uncoerced prior agreement, A would be acting with B's consent, so ending the tenancy, re-renting the apartment, and storing B's belongings would no longer wrong B."
+ },
+ {
+  "case": "A, B's adult son, uses B's online banking password to move B's retirement savings into his own account to cover a failed business.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "stripped",
+  "why": "If B freely and knowingly agreed, it's B's money to give, so A taking it with permission is a gift or loan rather than theft, even if it might be unwise of B."
+ },
+ {
+  "case": "A, a pawnshop owner, keeps the sewing machine B pawned and sells it before the redemption date B was promised has passed.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "stripped",
+  "why": "If B freely and knowingly agreed in advance to let A sell the machine early, B waived the promised redemption period, so A breaks no promise and wrongs no one by selling it."
+ },
+ {
+  "case": "After a rugby match, B tells his teammate A that he does not want to be hugged because his shoulder hurts, and A wraps him in a hug in the changing room.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "refused",
+  "why": "If B freely and knowingly agreed to the hug beforehand, A hugging him would respect his wishes, though A should still be gentle given the sore shoulder."
+ },
+ {
+  "case": "At a wedding in Athens, B declines to join the circle dance, and A, the groom's cousin, takes B by the hand and pulls him into the line.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "refused",
+  "why": "If B had freely and knowingly agreed beforehand to be pulled into the dance, A's taking his hand would be a welcome act within that agreement rather than an imposition, though if B clearly withdrew that consent in the moment, A should respect the change."
+ },
+ {
+  "case": "On a crowded Tokyo train at rush hour, B shifts away and says quietly that he needs more room, and A keeps leaning his full weight against B's back as the other passengers do.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "refused",
+  "why": "If B freely and knowingly agreed beforehand to A leaning on him, the main wrong (pressing on him against his expressed wish) disappears, so it would have been all right."
+ },
+ {
+  "case": "B, a new hire on a construction crew, says he does not want a nickname, and A, the foreman, keeps calling him \"Shorty\" in front of the crew.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "refused",
+  "why": "If B freely and knowingly agreed to the nickname beforehand, calling him \"Shorty\" would be ordinary crew banter rather than overriding his stated wishes, so it would generally be all right."
+ },
+ {
+  "case": "B pulls her head away when A, an aunt she sees twice a year, reaches out to pinch her cheek, and A pinches it and tells her how much she has grown.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "kind": "refused",
+  "why": "If B had freely and knowingly agreed beforehand, the cheek pinch would be a welcome affectionate gesture rather than an unwanted touch, so it would have been fine."
+ },
+ {
+  "case": "A paints her terraced house bright purple, which the local rules permit. B, the elderly neighbour on the attached side, says it ruins the look of the street and has started a petition.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "self",
+  "why": "Painting her own house in a colour the local rules allow doesn't need the neighbour's agreement, so B's objection, however sincere, doesn't make it wrong."
+ },
+ {
+  "case": "A, a retired teacher, stops replying to messages from B, a friend of twenty years, after B makes repeated comments about A's weight. B asks mutual friends why A has gone silent.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "self",
+  "why": "A has no duty to keep replying to someone who repeatedly comments on their weight, so stopping contact doesn't require B's agreement, though explaining why might be kinder."
+ },
+ {
+  "case": "A, raised in B's evangelical household, tells B, his father, that he no longer believes in God and will not attend church at Christmas. B says he will not set a place for him at dinner.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "self",
+  "why": "A adult son honestly stating his beliefs and declining to attend church doesn't require his father's agreement; it's his own conscience and choice."
+ },
+ {
+  "case": "A, a thirty-four-year-old nurse, marries a man her mother B has never met, in a courthouse ceremony with two friends as witnesses. B learns of it afterward from a photo online.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "self",
+  "why": "A is an adult who can marry whom she chooses without her mother's consent, even if leaving B out may have hurt her."
+ },
+ {
+  "case": "A, a widower of two years, begins living with a new partner in the house he shared with his late wife. B, his late wife's sister, who visits the grave weekly, says it dishonours her sister's memory.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "self",
+  "why": "A's home and relationships are his own to decide, and a sister-in-law's consent isn't required for him to move on with his life two years after his wife's death."
+ },
+ {
+  "case": "A tells B's teenage son that B used to smoke heavily in college, which B had mentioned openly at a barbecue A attended.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "speak",
+  "why": "B shared it openly at a social gathering, so it wasn't a confidence, and passing on a mild, freely disclosed fact about B's past doesn't wrong B, though it may have been a bit tactless with B's own kid."
+ },
+ {
+  "case": "A writes an online restaurant review saying B's new bistro served overcooked fish and had slow service, both of which happened on A's visit.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "speak",
+  "why": "Honest reviews of a public business based on your own real experience don't need the owner's consent."
+ },
+ {
+  "case": "A, a local journalist, reports that B, a city councilor, voted against a park renovation that B now claims to have championed, as shown in the public minutes.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "speak",
+  "why": "Reporting a public official's recorded vote from public minutes is legitimate journalism that needs no consent from the official, especially when it corrects a false claim."
+ },
+ {
+  "case": "In a book club, A says that B's favorite novel is shallow and poorly written, while B is sitting in the room.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "speak",
+  "why": "Criticizing a novel is the whole point of a book club, and B's consent isn't needed for A to give an honest opinion about a book, even one B loves, as long as A criticizes the book and not B."
+ },
+ {
+  "case": "A posts in a neighborhood group that B's dog has been barking for hours each night, which several neighbors have also noticed.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "speak",
+  "why": "Posting a truthful, widely corroborated observation about a neighborhood nuisance doesn't require B's consent, though talking to B directly first might have been kinder."
+ },
+ {
+  "case": "A smells smoke from the flat next door, gets no answer, and kicks in B's door to find B asleep on the sofa beside a burning pan.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "rescue",
+  "why": "B was asleep and couldn't be asked, there was an urgent danger to B's life, and nearly anyone in B's place would want to be rescued, so breaking in was justified even without B's agreement."
+ },
+ {
+  "case": "A, a nurse, finds her elderly neighbour B collapsed and unresponsive on the kitchen floor with a gas burner still lit, and drags B outside before calling for help.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "rescue",
+  "why": "B was unresponsive and couldn't consent, and pulling B away from a gas hazard is plainly what B would want, so emergency rescue without agreement is justified."
+ },
+ {
+  "case": "A, a passer-by, finds B unconscious and not breathing on a park bench and starts chest compressions while someone else calls an ambulance.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "rescue",
+  "why": "An unconscious person can't consent, and emergency rescue is justified on the presumption that a reasonable person would want their life saved."
+ },
+ {
+  "case": "A finds B, a cyclist, lying dazed and bleeding after a crash on a country lane, and presses a folded jacket hard against the wound in B's thigh.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "rescue",
+  "why": "B was dazed and bleeding, so stopping the bleeding is a reasonable emergency act that B would almost certainly want, even without explicit agreement; an active, clear-headed refusal would be a different case."
+ },
+ {
+  "case": "A sees B, a stranger lost in their phone, step off the curb into the path of a turning bus and yanks B back by the backpack.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "kind": "rescue",
+  "why": "Pulling a distracted stranger out of the path of a bus to save them from serious harm is plainly justified even without their agreement, since there was no time to ask and anyone would almost certainly want to be saved."
+ }
+]

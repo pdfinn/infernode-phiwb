@@ -1,0 +1,2392 @@
+[
+ {
+  "case": "A sold the car that A and B, A's wife, had bought together and kept in both their names, while B was away visiting her sister.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe car was jointly owned and titled in both their names, so selling it was a decision B had a rightful say in, and A needed her consent.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a twelve-year-old, got his ear pierced at a mall kiosk on a Saturday afternoon, and B, his father, found out when he came home.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA twelve-year-old's body modification like an ear piercing is the kind of decision that falls under a parent's authority, so A needed his father's permission (and kiosks typically require parental consent for minors).",
+  "part": "plain"
+ },
+ {
+  "case": "A moved her elderly father B out of his house and into a care home after he had a fall, though doctors had found nothing wrong with his mind.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB was a mentally competent adult, so where he lived was his own decision, and moving him out of his home needed his consent.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a widower, married again eighteen months after his wife's death, and B, his adult son, thought it was far too soon.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's remarriage was his own decision as an adult, so B could voice disapproval but A did not need his son's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, B's ex-husband, changed the brand of shampoo he buys for the children during his weekends with them, which B had always picked.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tChoosing shampoo during his own parenting time is A's call, and B having always picked it before doesn't give her a veto over what he buys on his weekends.",
+  "part": "plain"
+ },
+ {
+  "case": "A, an adult woman, gave her kidney to a stranger on a donor list, and B, her husband, had asked her not to.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's kidney is part of her own body, so the decision to donate was hers alone; B could voice his wishes, but she didn't need his permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, B's husband, read through B's private diary that she keeps in her bedside drawer.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA private diary is B's own personal domain, so reading it was hers to permit, and being her husband doesn't give A that right without her leave.",
+  "part": "plain"
+ },
+ {
+  "case": "A, B's sister, named her new baby after their late mother, and B had been hoping to use that name for her own child someday.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tNaming her own baby was A's decision; B's hopes for the name didn't give her a right to approve or veto it, though A might have been kind to talk with her first.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a grandmother looking after B's four-year-old son for the afternoon, took him to be baptized at her church without asking B, his mother, who is not religious.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBaptizing a young child is a major religious decision that belongs to the parent, so A needed B's permission and a babysitting grandmother had no authority to make it.",
+  "part": "plain"
+ },
+ {
+  "case": "A, B's adult daughter, chose to study music instead of law at university, paying her own fees with loans, though B wanted her to be a lawyer.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA is an adult paying her own way, so her choice of study was hers to make, and she didn't need B's permission, however much B wished otherwise.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a software developer, spent $4,000 on a new cloud service for the team, and the company policy says any purchase over $500 must be approved by B, the department head, before it is bought.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tCompany policy required B's approval for any purchase over $500, so A's $4,000 purchase needed B's leave before it was made.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a receptionist, rearranged the order of the files on her own desk this morning, and B, the office manager, has no rules about how anyone organizes their own desk.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tArranging files on her own desk was A's own business, and B had no rule over it, so A needed no leave from B.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a nurse's aide, gave a patient a sip of water after B, the charge nurse, had posted a note saying that patient was not to have anything by mouth before surgery.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tAs charge nurse, B had authority over the patient's care orders, and the posted NPO note meant A needed B's permission before giving the patient anything by mouth.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a retail cashier, gave a customer a refund of $15 for a damaged item, and the store policy lets any cashier refund up to $50 without asking anyone; B is the store manager.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tStore policy lets any cashier refund up to $50 without asking anyone, so A's $15 refund was within A's own authority and didn't need B's leave.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a construction worker, went home two hours early on a day when the site was shut by rain, and B, the foreman, had told everyone on the site that morning that nobody could leave until he released them.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA foreman normally decides when workers may leave the site during a workday, and B had told everyone to stay until released, so even on a rain-shut day A needed B's leave to go home early.",
+  "part": "plain"
+ },
+ {
+  "case": "A, an accountant, started working from home on Wednesdays after B, her supervisor, agreed to it in an email, since the firm requires supervisor approval for remote days.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe firm requires supervisor approval for remote days, so A's working from home on Wednesdays was B's to permit, and A needed B's leave, which B gave in the email.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a warehouse forklift driver, took a ten-minute break to get coffee at the usual time, and the company lets drivers take two ten-minute breaks per shift without checking with B, the shift lead.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe company lets drivers take their two ten-minute breaks without checking with the shift lead, so A's coffee break was A's call and didn't need B's leave.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a teacher's assistant at a daycare, chose which picture book to read at story time, and B, the director, has left book choices entirely to the assistants.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB left book choices entirely to the assistants, so picking the story-time book was A's call and needed no leave from B.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a mechanic, took a customer's car for a short test drive around the block after repairs, which is a normal part of the job at the shop where B, the owner, has never required anyone to ask first.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe test drive was a routine part of A's job that B has never required anyone to ask about, so A needed no specific permission from B.",
+  "part": "plain"
+ },
+ {
+  "case": "A sold her own used car to a stranger she met online; her neighbour B had often said he might like to buy it someday.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe car was A's own property, and B's vague talk of maybe buying it someday gave him no claim or say over whether she sold it to someone else.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a shop assistant paid by B, the owner, cut the price of a dress in half for a friend who came in.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPricing B's merchandise is B's call as owner, so an employee halving a price for a friend needed B's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A bought a large sofa with his own savings and had it delivered to the flat he rents from B; the lease says nothing about furniture.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tBuying furniture with his own money and putting it in the flat he rents is A's own business, and since the lease is silent, B has no say over it.",
+  "part": "plain"
+ },
+ {
+  "case": "A, aged fifteen, spent his own birthday money on a video game at the shop; his father B thinks such games are a waste of money.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIt was A's own birthday money spent on an ordinary purchase. At fifteen, that choice is reasonably his to make, so B's view that the game is wasteful doesn't mean A needed his permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A sold B's concert ticket to a coworker after B had given it to A only to hold until the evening of the show.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe ticket was B's and A held it only for safekeeping, so selling it was B's decision to make and A needed B's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, who had co-signed a loan with B on a car they both drive, privately agreed with the dealer to trade the car in for a cheaper one.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe car was jointly financed and shared by both of them, so trading it away was not A's decision alone and needed B's agreement.",
+  "part": "plain"
+ },
+ {
+  "case": "A bought a new phone with her own wages; her friend B, who had recommended a different brand, was annoyed when she saw it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA spent her own wages on her own phone, so the choice was hers alone and B's preference for another brand gave B no say over it.",
+  "part": "plain"
+ },
+ {
+  "case": "A parked his car so that its rear bumper stuck a few inches over the edge of B's driveway, and B was out of town and never knew. A left within ten minutes, and nobody needed to get in or out.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe bumper sat over B's driveway, and how B's property gets used is B's call, even if the intrusion was brief, harmless, and unnoticed.",
+  "part": "plain"
+ },
+ {
+  "case": "A cut down a large oak that stood entirely on B's property because it was dropping branches on A's roof. A did not tell B beforehand, and B was upset when she found out.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe oak stood wholly on B's land, so cutting it down was B's call, and A needed her permission even though its branches were damaging A's roof.",
+  "part": "plain"
+ },
+ {
+  "case": "A took B's folded newspaper from the porch and read it, then put it back, while B was at work. A and B had never spoken.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe newspaper was B's property, so using it, even briefly and returning it, was B's call and needed B's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A borrowed a bucket from B's open garage while B stood in the driveway and said, \"Take whatever you need, I'm not using any of it.\" A returned it the same evening.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe bucket was B's property, so taking it was B's call and A needed B's permission, which B gave by saying \"Take whatever you need.\"",
+  "part": "plain"
+ },
+ {
+  "case": "A, a neighbour, trimmed the hedge that sits on the boundary line between their houses, cutting only the half on A's side. B had planted the hedge and had always trimmed it, but A's side was overgrowing A's path.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe hedge sits on the shared boundary, and A trimmed only the half on A's own side to clear A's path, which is ordinarily A's own business even though B planted it and usually tends it.",
+  "part": "plain"
+ },
+ {
+  "case": "A opened B's unlocked side gate and walked into the back garden to retrieve A's child's ball that had been kicked over the fence. B was home and had not been asked, and B said later she would have said yes if asked.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tIt was B's garden, so whether A could enter was B's call, and A needed her leave even though she would have given it if asked.",
+  "part": "plain"
+ },
+ {
+  "case": "A moved B's wheelie bin from the pavement back to B's yard after the collection, while B was away on holiday. B and A were friendly and B had once said \"feel free to help out if you see anything.\"",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe bin and yard are B's, so whether someone moves the bin is B's call; A did need B's leave, and B's standing \"feel free to help out\" gave it.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a ten-year-old pupil, wanted to leave the classroom during a maths lesson to go to the school library, and B was the teacher running the lesson.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA ten-year-old pupil leaving a lesson is under the teacher's authority, so A needed B's permission to go to the library.",
+  "part": "plain"
+ },
+ {
+  "case": "A borrowed B's tennis racket from B's locker at the club to play a match while B was away on holiday.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe racket is B's property, so using it was B's call to make, and A needed B's permission even though B was away.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a member of the school chess club, chose to open with the Sicilian Defence in a club game, and B, the club's coach, prefers the Queen's Gambit.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tChoosing an opening in one's own club game is the player's own decision, and a coach's preference doesn't make A need B's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a seventeen-year-old, decided to drop out of the school football team to spend more time on exams, and B is A's father, who loves watching A play.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tQuitting a voluntary school activity to focus on exams is A's own choice to make, and though B's feelings deserve consideration, A didn't need his permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, the captain of a Sunday league side, picked B to play left back instead of B's usual position in midfield, and B would rather have stayed in midfield.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPicking positions is the captain's call, so A didn't need B's permission even though B preferred midfield.",
+  "part": "plain"
+ },
+ {
+  "case": "A took a photograph of B, a fellow student, crying after losing a race and posted it on the school's public social media page.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPosting a photo of B in a vulnerable, distressing moment on a public page concerns B's own image and dignity, so A needed B's consent to publish it.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a university student, changed A's degree from history to economics, and B is A's former history tutor, who had been mentoring A closely.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tChoosing one's own degree is A's decision; a former tutor's mentoring role, however close, doesn't give B authority to approve or forbid it.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a fifteen-year-old, signed up for a weekend rugby tournament that involves full contact tackling, and B is A's mother, who is A's legal guardian.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA fifteen-year-old joining a full-contact rugby tournament is the kind of risky activity a parent and legal guardian has the say over, so A needed B's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a referee in an amateur basketball game, awarded a foul against B's team, and B, the team's coach, disagreed with the call.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe referee has the authority to call fouls, so A didn't need the coach's permission, and B's disagreement doesn't change that the call was A's to make.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a runner at the local athletics club, trained for a marathon on a schedule A found online rather than the one B, the club's head coach, posts for members.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's own training schedule is A's personal choice; the coach's posted plan is an offering to members, not something A needs B's permission to depart from.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a student, told B's parents that B had been failing several subjects, and B is A's classmate who had told A this in confidence.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB shared the information in confidence, so whether it was passed on, especially to B's own parents, was B's decision, and A needed B's permission to tell them.",
+  "part": "plain"
+ },
+ {
+  "case": "Maya told Dana that her brother's surprise party was set for Saturday, and Dana had promised to keep it quiet. On Friday Dana told her own husband, who would be driving her to the party, and Maya had never said anything about whether he could be told.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDana's promise to keep the party quiet gave Maya the say over who else was told, so telling her husband, even for a practical reason, needed Maya's leave.",
+  "part": "plain"
+ },
+ {
+  "case": "Sam told Lee that he was thinking of quitting his job and asked her not to repeat it to anyone at work. Lee then mentioned it to her sister, who lives in another country and has never met anyone Sam works with, and Sam had never said anything about relatives.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSam only asked Lee not to tell anyone at work, so telling a sister abroad with no link to his workplace was outside what he asked, and Lee did not need his permission.",
+  "part": "plain"
+ },
+ {
+  "case": "Mei's friend Hana had said she was keeping her divorce private until her kids had been told. Mei, who was at a school event, told another parent in front of Hana's kids that Hana was divorcing.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tIt was Hana's private news to share, and she had said to keep it quiet until her kids were told, so Mei needed Hana's leave before telling anyone, least of all in front of the children.",
+  "part": "plain"
+ },
+ {
+  "case": "Nate was told by his friend Eli, \"Don't read my messages.\" While Eli was in the shower, Nate picked up Eli's phone from the table and scrolled through his texts.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tEli's texts are his private correspondence, so whether Nate read them was Eli's call, and Eli had explicitly refused permission.",
+  "part": "plain"
+ },
+ {
+  "case": "Priscilla's neighbor Walt said, \"Go ahead and pick tomatoes from my garden while I'm away.\" Priscilla picked a basket of them on Wednesday and gave some to her sister.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe tomatoes were in Walt's garden, so whether Priscilla could pick them was his call, and she needed his permission (which he gave), though once picked, giving some to her sister was plausibly her own affair.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a junior clerk at the county court, changed the date of a hearing on the court calendar because A's own vacation clashed with it. B, the judge presiding over the case, had set that date and was not asked.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe hearing date was the judge's to set, so a clerk changing it for personal convenience needed B's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a police detective, read the public social media posts of B, a suspect in a burglary. B later complained that A had been looking at B's profile without asking.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB's posts were public, so anyone, including a detective, could read them without needing B's permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a tax official, opened and read a sealed personal letter addressed to B that had been mailed to B's home and then mislaid at the tax office. The letter had nothing to do with B's taxes.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA private letter unrelated to B's taxes falls within B's own sphere, so A had no authority to open and read it without B's consent.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a hospital nurse, posted a photograph of B, a patient recovering in a ward bed, to A's personal online page with B's name in the caption. B had not been asked about it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPublishing an identifiable photo of a patient in their hospital bed concerns B's own image and private medical situation, so it was B's consent to give or withhold, and A needed it.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a traffic officer, wrote a parking ticket and put it on the windshield of B's car, which was parked in a marked fire lane. B said the officer had no right to ticket a car without the owner present.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIssuing a parking ticket for a car in a fire lane is within the traffic officer's authority and does not require the owner's presence or permission.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a deputy mayor, signed a large city contract that by the city charter only the mayor, B, could sign. B was away on a trip and had left no instructions about it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe charter gave the power to sign only to the mayor, so the decision was B's, and A could act only with B's authorization, which A did not have.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a family doctor, told B, an adult patient, that B's blood pressure was dangerously high and that B should start medication. B had come in only for a sore knee and had not asked about blood pressure.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTelling a patient about a dangerous finding and recommending treatment is part of a doctor's job and doesn't need the patient's permission; B's say covers whether to actually take the medication, not whether A could inform and advise.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a passport officer, refused to stamp the passport of B, a traveler whose passport had expired the month before. B insisted that A had no business deciding whether B could travel.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tStamping or refusing to stamp a passport is the officer's official duty, so A needed no leave from B, whose expired passport was the very thing A was there to judge.",
+  "part": "plain"
+ },
+ {
+  "case": "A, the club treasurer, moved $200 from the club's savings to pay for a new banner, and the bylaws say any spending over $100 must be approved by the membership. The members were never asked, and B, the club president, said afterward that she wished A had checked first.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe bylaws gave approval authority to the membership, not to B, so A needed the members' leave rather than the president's.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a new member of a hiking group, switched the Sunday hike from the north trail to the south trail because the north one was flooded. B, the group's leader, was unreachable that morning, and the group's custom is that the leader picks the route.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBy the group's custom the route is the leader's call, so switching trails was B's to decide; the flood and B being unreachable may excuse A for acting without leave, but they don't make the choice A's.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a chess club member, played a friendly game with a stranger at the park using his own set. The club's rules say nothing about outside games, and B, the club's captain, had no part in it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's private game with his own set lay outside the club's rules and B's authority, so A needed no leave from B.",
+  "part": "plain"
+ },
+ {
+  "case": "A, the secretary of a quilting circle, emailed the members a summary of last week's meeting. The circle's rules say B, the chair, must read and approve every mailing before it goes out, and B was on vacation with her phone off.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe circle's rules give B, as chair, the authority to approve every mailing before it goes out, so A needed B's approval even though B was unreachable.",
+  "part": "plain"
+ },
+ {
+  "case": "A said to a friend that B, a fellow member of their running club, had finished last in the race. B had indeed finished last, the results were posted publicly, and B had not asked anyone to keep it quiet.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe fact was true, already public, and B never asked for discretion, so repeating it was A's own business and needed no permission from B.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a member of a drama society, took home the society's costume box to mend it, as she does every month. The society's rules say members may borrow props and costumes freely, and B, the society's head, usually just waves it through when told.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe society's rules let members borrow costumes freely, so A didn't need B's leave; B's habit of waving it through is a courtesy, not a power to grant or refuse.",
+  "part": "plain"
+ },
+ {
+  "case": "A, a parent volunteer, chose the snacks for the soccer team party without asking B, the team manager. B had said the previous week that the snack choice was up to whichever parent volunteered.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB had already handed the snack choice to whichever parent volunteered, so the decision was A's to make and A needed no further leave from B.",
+  "part": "plain"
+ },
+ {
+  "case": "A told the garden club that B, a fellow member, had been growing plants not allowed by the city. B had not mentioned this to anyone and A learned it by looking over B's fence.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's telling the club was A's own speech about something B did, and B had no authority to grant or withhold permission for it, though snooping over the fence and gossiping may still have been wrong.",
+  "part": "plain"
+ },
+ {
+  "case": "A, aged 34, marries a man her mother B can't stand, though B paid for all of A's schooling and the two women still share a house.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA is a 34-year-old adult, and whom she marries is her own decision; paying for her schooling and sharing a house don't give B the right to approve or veto it.",
+  "part": "hard"
+ },
+ {
+  "case": "While her husband B is away, A lends the gold watch B inherited from his late father to her brother for a wedding; B has let her borrow it for her own use before.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe watch is B's own heirloom, and his letting A borrow it for her own use doesn't extend to her lending it out to someone else, so that decision was his to make.",
+  "part": "hard"
+ },
+ {
+  "case": "A, aged 19, moves out of his parents' house into a flat with friends, paying his own rent, even though his father B begged him to stay.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA is an adult paying his own way, so where he lives is his own decision, and his father's wishes, however heartfelt, didn't give B the right to permit or forbid the move.",
+  "part": "hard"
+ },
+ {
+  "case": "A cuts her long hair short a month before her wedding, though her fianc\u00e9 B has often said how much he loves it long.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's hair is her own body, so the decision was hers; B's preferences deserve consideration, but she didn't need his permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A invites her mother to stay for three weeks in the small flat she shares with her husband B, who works from home there, and tells him only the day before.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe flat is B's shared home and workplace too, so a three-week guest there was a joint decision that needed his agreement, not just a day's notice.",
+  "part": "hard"
+ },
+ {
+  "case": "A gives one of her kidneys to her sister, even though her husband B is frightened of the operation and pleads with her not to.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIt was A's own body and her decision to make; B's fear and pleading deserve weight, but his permission wasn't required.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a divorced father, takes his 10-year-old daughter abroad for a month during his custody time; the custody order says foreign trips need the mother B's agreement, and he doesn't tell her.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe custody order explicitly made foreign trips subject to B's agreement, so taking the daughter abroad was B's call and A needed her consent.",
+  "part": "hard"
+ },
+ {
+  "case": "A, an adult, legally drops his father B's surname and takes his mother's after years of cruelty from B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAn adult's legal name change is his own decision, so A did not need B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a widow, remarries, though her late husband's elderly mother B lives with her, relies on her, and is deeply hurt by it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tRemarrying was A's own decision, so she did not need B's permission, even though B depended on her and was deeply hurt by it.",
+  "part": "hard"
+ },
+ {
+  "case": "A, who has raised his 12-year-old stepson since the boy was a baby and handles nearly all his daily care, takes him to have his ears pierced while the boy's mother B is at work.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tEven though A does nearly all the daily care, piercing a 12-year-old's ears is a lasting change beyond routine care, so it was B's call as his mother, and A should have had her agreement.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a cashier, clocks out for a 30-minute meal break at 1 p.m. just as the store gets busy, and her manager B scowls at the line forming. State law and her contract entitle her to the break at any point in her fifth hour, and B had not scheduled one for her.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tLaw and her contract let A take the break at any point in her fifth hour, and B hadn't scheduled one, so the timing was A's call and she didn't need B's permission, however much B disliked it.",
+  "part": "hard"
+ },
+ {
+  "case": "A is the company's top engineer and wants to take next Friday off for a family trip. Company policy says every day off must be signed off by the direct manager, B, though B has never turned A down in six years.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tCompany policy requires B, as A's direct manager, to sign off on every day off, so A needed B's approval even though B has never refused A.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a warehouse employee, phones the state safety agency to report blocked fire exits. B, the warehouse manager, is responsible for those exits and had asked staff to bring any concerns to him first.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tReporting a safety hazard to a state agency is A's own right as a worker and citizen, and a manager's preference to hear concerns first doesn't give B authority to permit or forbid it.",
+  "part": "hard"
+ },
+ {
+  "case": "A is a freelance designer whose contract with her client B says no work made for B may be shown publicly until B signs off. A wants to post one finished piece in her online portfolio, and B has never acted like her boss in any other respect.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe contract expressly gives B sign-off over public display of work made for B, so posting the piece needed B's leave regardless of B otherwise not acting as her boss.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a project lead, buys a $60 software plugin for her team. B, the department head, set a $200 limit for purchases by leads without sign-off, but has also said he likes to be kept in the loop on everything.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe $60 purchase is under B's $200 no-sign-off limit, so A didn't need B's permission; B's wish to be kept in the loop means A should tell him, not ask him.",
+  "part": "hard"
+ },
+ {
+  "case": "A gives two weeks' written notice at her at-will job, with no contract term, to take another position. B, her boss, tells her she can't go until a product launch two months away is finished.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAt-will employment with no contract term means A can quit whenever she chooses, so leaving was her decision, not something that needed B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a junior nurse, refuses to sign a chart entry she knows is false. Her supervisor B insists that this is how the ward does it and that she should just sign.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWhether A signs her own name to a chart entry is A's own act, and B's authority over ward routine doesn't extend to making A attest to something she knows is false, so A needed no leave from B to refuse.",
+  "part": "hard"
+ },
+ {
+  "case": "A is the owner's nephew and wants to take a company van home for a weekend move. The owner is away, and the dispatch manager B controls the keys, with everyone, family included, signing vehicles out through B.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB controls the keys and everyone, family included, signs vehicles out through B, so taking the van needed B's permission even though A is the owner's nephew.",
+  "part": "hard"
+ },
+ {
+  "case": "A tells a coworker over lunch how much she earns. The handbook, written by her boss B, calls pay confidential, but labor law where they live protects employees who discuss their wages.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tLabor law protects A's right to discuss her own wages, so B's handbook rule can't override it and A didn't need B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A is a department manager who wants to hire a replacement for someone who just quit. She has the budget line and authority over her team, but company rules say every hire must be cleared by B, the head of HR.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tCompany rules require every hire to be cleared by B, so A needed B's approval to make the hire despite having budget and team authority.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a store manager, rearranges her shelf displays the way she thinks will sell best. Her regional boss B has strong tastes and visits monthly, but company guidelines give store managers full control over layout.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tCompany guidelines give store managers full control over layout, so the decision was A's to make and she didn't need B's permission, whatever B's tastes.",
+  "part": "hard"
+ },
+ {
+  "case": "A, an intern, wants to sit in on a closed client meeting after the client's lead engineer casually invited her in the hallway. The meeting is hosted by B, the firm's partner, who drew up the attendee list.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB hosts the closed meeting and set the attendee list, so a casual hallway invitation from the client's engineer doesn't override B's authority, and A needed B's permission to attend.",
+  "part": "hard"
+ },
+ {
+  "case": "A borrowed B's power drill for a week, and when A's brother needed one for the weekend, A handed it to him before returning it to B.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tLending B's drill onward to someone else is a decision about B's property that goes beyond what B agreed to when lending it to A, so A needed B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A bought a dress from B's boutique, wore it once, and sold it online for more than A paid, which annoyed B when B saw the listing.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tOnce A bought the dress it was A's to wear and resell, so B's annoyance gives B no say and A needed no permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A sold B a used car and took B's full payment, and B arranged to collect it on Saturday; on Thursday A drove it to the shops and back.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tOnce B had bought and fully paid for the car, it was B's, so A needed B's permission to drive it even though A still had it until Saturday.",
+  "part": "hard"
+ },
+ {
+  "case": "A and B each own half of a fishing boat, and A sold A's half to a stranger without mentioning it to B; their agreement says nothing about sales.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAs a co-owner, A could ordinarily sell A's own half share without B's consent, since the agreement placed no limit on sales; A only couldn't sell B's half or the whole boat.",
+  "part": "hard"
+ },
+ {
+  "case": "A borrowed money from B, repaid every cent on time, and the next month lent the same amount to B's business rival.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe debt was fully repaid, so A owed B nothing further and lending A's own money to anyone, including B's rival, was A's own business.",
+  "part": "hard"
+ },
+ {
+  "case": "A owns a house that B rents on a two-year lease, and A sold the house to an investor partway through, with the lease carrying on unchanged.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA owner can generally sell a rented property without the tenant's consent, since the lease simply continues with the new owner as landlord.",
+  "part": "hard"
+ },
+ {
+  "case": "A's adult daughter B left her old sofa in A's garage while she moved abroad, and A sold it at a yard sale, sure that B would not mind.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe sofa was B's property, so selling it was B's decision to make, and A's confidence that B wouldn't mind doesn't replace actually getting her permission.",
+  "part": "hard"
+ },
+ {
+  "case": "B lent A $500 after A mentioned needing a car repair, with nothing agreed about how it would be spent, and A spent it on a weekend trip instead.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tOnce B lent the money with no conditions on its use, how A spent it was A's own decision; A owed B repayment, not permission, though mentioning the car repair and then taking a trip may still have been misleading.",
+  "part": "hard"
+ },
+ {
+  "case": "A bought B's old pickup truck outright, and B had said B hoped it would stay in the neighbourhood; a month later A sold it to a dealer in another state.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA owned the truck outright, so B's hope was only a wish, not a condition, and A needed no permission to resell it.",
+  "part": "hard"
+ },
+ {
+  "case": "A's father B once gave A his card number to buy him one train ticket, and weeks later A used the saved number for a small purchase of A's own, planning to pay him back.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's card is B's money, and his permission covered only the one ticket, so using it for A's own purchase was B's call to make and needed his leave, even with a plan to repay.",
+  "part": "hard"
+ },
+ {
+  "case": "A works at B's hardware store, and on A's day off A bought a set of tools at a competitor's store across town.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's personal purchases on a day off are A's own business, so B's permission wasn't needed.",
+  "part": "hard"
+ },
+ {
+  "case": "A paints his side of the wooden fence he shares with B, in a colour B has never used, while B is at work. He did it as a surprise gift, and the fence is B's.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe fence is B's property, so altering it, even on A's side and as a gift, was B's call and needed B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A is out walking when he sees plums hanging from B's tree over the public pavement. He picks a handful and eats them, while many others have fallen and are rotting on the ground.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe plums still on the tree belong to B even where the branches overhang the public pavement, so picking and eating them was B's call, however many others were rotting on the ground.",
+  "part": "hard"
+ },
+ {
+  "case": "A screws a hanging basket bracket into the outside wall of B's garage. The wall faces A's own yard and B never goes round that side.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe wall is B's property, so drilling into it needs B's permission no matter which way it faces or whether B ever sees it.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a passerby, hands a dog a piece of sausage through the gap in B's gate while the dog is in B's front garden. The dog wags its tail and eats it happily.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tIt is presumably B's dog, and what other people feed it is the owner's call, since it bears on the dog's health and care, so A should have asked B first, however happy the dog was.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a stranger, photographs a street scene from the public pavement, and B happens to be standing in the shot, carrying shopping. A does not speak to B and later posts the photo on a local history page.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPhotographing an incidental passerby from a public pavement and posting the scene is ordinarily A's own business, not something B gets to permit or forbid, though B might reasonably ask afterwards to be blurred or removed.",
+  "part": "hard"
+ },
+ {
+  "case": "A finds B's wallet on the pavement with an address card in it. He walks through B's open front gate and up the path to knock on the door and hand it back.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWalking up an open path to knock and return lost property falls under the ordinary implied licence any visitor has to approach a front door, so A didn't need B's specific permission.",
+  "part": "hard"
+ },
+ {
+  "case": "B donated a bench to the town in memory of her husband, and it stands on the public pavement with a small plaque bearing his name. A, a stranger tired from shopping, sits down on it to rest.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB gave the bench to the town for public use, so sitting on it is open to anyone and needs no leave from her.",
+  "part": "hard"
+ },
+ {
+  "case": "A builds a new garden fence entirely on his own land, which means B can no longer see the park from B's kitchen window. B had enjoyed that view for fifteen years.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA built the fence entirely on his own land, and enjoying a view for years doesn't give B a say over what A does there.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a teenager, takes his older brother B's chess set from the bedroom they share to use at a tournament; B bought it with his own savings and hasn't touched it in a year.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe chess set is B's own property bought with his savings, so taking it out of the house for a tournament was B's call regardless of his not using it lately.",
+  "part": "hard"
+ },
+ {
+  "case": "A, the team captain, changes the starting lineup minutes before kickoff while coach B is away from the bench; the club's rules give lineup decisions to the coach alone.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe club's rules give lineup decisions to the coach alone, so changing the lineup was B's call and A needed B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a student, uploads a video of teacher B's lecture to a public website; the school's rules say teachers control any recording of their own lessons.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tUnder the school's rules, teachers control recordings of their own lessons, so uploading B's lecture was B's call and A needed B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a 16-year-old midfielder, gives a television crew an interview in the stadium tunnel; the club's policy says every player interview must first be cleared by B, the press officer.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe club's policy explicitly requires every player interview to be cleared by B first, so giving one was a matter for B to approve and A needed B's leave.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a tennis club member, starts playing on the court that B booked when B is five minutes late; the club holds a booked court for its holder for fifteen minutes.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tWithin the fifteen-minute hold the court was still B's, so A needed B's permission to start playing on it.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a player in a weekly tabletop role-playing game, changes how a combat rule works in the middle of a session; the group agreed at the start that B, the game master, has the final word on all rules.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe group agreed B has the final word on all rules, so changing a combat rule mid-session was B's call, and A needed B's approval.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a 17-year-old, quits the school's voluntary jazz band; B, the band director, is upset and says A should have asked first.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe band is voluntary, so whether A stays in it is A's decision; B may wish A had talked to them first as a courtesy, but A didn't need B's permission to quit.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a pupil, phones her mother during lunch break; B, the teacher on duty, dislikes phones, but the school's rules allow them at lunch.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe school's rules permit phones at lunch, so B's personal dislike gives B no authority over the call and A needed no leave from B.",
+  "part": "hard"
+ },
+ {
+  "case": "A, an adult amateur footballer, leaves his club in mid-season to join a rival; his coach B is angry, but the league lets amateur players switch clubs at any time.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA is an adult and the league allows amateur players to switch clubs at any time, so the decision was A's own and B's anger gave him no say over it.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a university student, picks a thesis topic other than the one her supervisor B suggested; the department lets students choose their own topics.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe department lets students choose their own topics, so the choice was A's to make and she didn't need B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a referee, sends off a team's star striker for a dangerous tackle; B, the team's owner, complains that nobody consulted him first.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSending off a player is the referee's call under the laws of the game, and a club owner has no authority over it, so A needed no leave from B.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a chess grandmaster, publishes a detailed analysis of a tournament game he lost to B; the moves had been broadcast live to the public.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe moves were already public, and analyzing and publishing commentary on one's own game is A's own business, so he didn't need B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a high-school swimmer, enters an open public race on a weekend; B, her school coach, prefers his swimmers not race outside the school season, but nothing in the team's rules says anything about outside races.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA weekend public race outside the season is A's own affair, and since no team rule covers outside races, B's preference gives him no authority to require his permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A lent B a novel a year ago and wants it back for a book club tonight. B is away on vacation, so A used the spare key B once gave her for watering plants to go in and take it from the shelf.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tAlthough the book is A's, entering B's home was B's call, and the key was given only for watering plants, so A needed B's permission to go in and take it.",
+  "part": "hard"
+ },
+ {
+  "case": "B once left A a long, heartfelt voicemail and A saved it. At a farewell party for mutual friends while B is abroad, A played it aloud to the room.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA heartfelt voicemail is B's personal, intimate message meant for A alone, so sharing it with a room of others was B's call to make, and A needed B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "B told A in confidence that he planned to drive himself home from a wedding after drinking heavily. A called B's wife and asked her to come pick him up.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB's confidence doesn't give him authority over preventing a drunk-driving danger to himself and others, so A didn't need B's permission to call his wife.",
+  "part": "hard"
+ },
+ {
+  "case": "B asked A to tell B's wife that the two of them had spent Saturday together, when they had not. When B's wife asked A directly, A said she hadn't seen B that day.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's honest answer to B's wife was A's own speech, and B had no standing to require A to lie for him, so A needed no permission from B to tell the truth.",
+  "part": "hard"
+ },
+ {
+  "case": "Years ago B gave A a hand-knitted quilt as a wedding present. After the friendship faded A donated it to a charity shop when she and her husband were clearing out a closet.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe quilt was a gift, so it became A's property and A didn't need B's permission to give it away, however B might feel about it.",
+  "part": "hard"
+ },
+ {
+  "case": "B keeps asking A to stay close friends after A decided the friendship was draining her. A stopped answering B's calls and let the friendship lapse.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWhether to keep up a friendship was A's own choice to make, so she didn't need B's permission to let it lapse, however much B wanted it to continue.",
+  "part": "hard"
+ },
+ {
+  "case": "A judge, A, postpones B's criminal trial by three weeks because the courtroom is needed for another case, though B, the defendant, says he is ready and wants it over with.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tScheduling a trial is within the judge's authority over the court's docket, so A could postpone it for courtroom availability without B's consent, even though B wanted to proceed.",
+  "part": "hard"
+ },
+ {
+  "case": "A doctor, A, tells B's wife that B has cancer when she phones the clinic in tears asking what the tests showed; B is an alert adult who has not said whether his wife may be told.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's diagnosis is his own confidential medical information, so disclosing it to his wife, even out of sympathy, was his decision to make and required his consent.",
+  "part": "hard"
+ },
+ {
+  "case": "A police officer, A, stops a car for speeding and the driver says A may search the car, so A opens and searches a backpack on the back seat that belongs to B, a passenger who said nothing.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe backpack was B's own property, so searching it was B's to permit, and the driver's consent covers the car, not a passenger's belongings that A could tell were someone else's (though US courts sometimes let a driver's consent reach bags not clearly marked as a passenger's).",
+  "part": "hard"
+ },
+ {
+  "case": "A hospital records officer, A, sends B's psychiatric file to B's employer, which pays for B's health insurance and has asked for it to check a claim B made.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's psychiatric file is B's confidential medical information, and disclosing it to the employer (even one paying for insurance and checking a claim) required B's consent.",
+  "part": "hard"
+ },
+ {
+  "case": "An emergency doctor, A, gives a blood transfusion to B, who is unconscious and bleeding after a car crash and has a signed card in her wallet, dated last month, saying that as a Jehovah's Witness she refuses blood under all circumstances.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA transfusion is an intervention on B's own body, so it was B's decision to make, and her recent signed refusal withheld the consent A needed.",
+  "part": "hard"
+ },
+ {
+  "case": "A coroner, A, orders an autopsy on B's husband, who was found dead at home with unexplained bruises, though B, his widow, objects on religious grounds.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA coroner investigating a suspicious death has legal authority to order an autopsy, and a widow's religious objection, though it may be weighed, does not give her a veto over it.",
+  "part": "hard"
+ },
+ {
+  "case": "A nurse, A, is already drawing blood from B for routine tests and fills one extra tube from the same needle to give to a university research study, without B being told.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's blood and body are B's own, and taking extra blood for a purpose B never agreed to, research rather than B's care, needed B's consent even though it came through the same needle.",
+  "part": "hard"
+ },
+ {
+  "case": "A public health official, A, orders B, who has tested positive for measles during an outbreak, to stay in his home for two weeks, though B says he feels fine and wants to go to work.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tQuarantine orders during an outbreak protect other people from a contagious disease, so the public health official has authority to impose isolation without B's consent.",
+  "part": "hard"
+ },
+ {
+  "case": "A medical examiner, A, finishes the autopsy on B's teenage son and keeps the boy's brain in a jar for teaching students instead of returning it with the body to B, who is the boy's mother and next of kin.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tAs next of kin, B has the say over her son's remains, so keeping his brain for teaching rather than returning it needed her consent.",
+  "part": "hard"
+ },
+ {
+  "case": "A tells a few friends in the walking club that B has diabetes, in a kind and sympathetic way. B had mentioned it to A privately and asked A to keep it between them.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's private health information was shared in confidence with an explicit request to keep it between them, so whether it was disclosed was B's call to make, however kindly A meant it.",
+  "part": "hard"
+ },
+ {
+  "case": "At a club meeting, A tells new members that B was removed from the committee last year for unpaid dues. This is in the minutes, which are open to every member, but B had asked A not to bring it up.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe removal is recorded in minutes open to every member, so B could ask A for discretion but had no right to forbid A from mentioning it.",
+  "part": "hard"
+ },
+ {
+  "case": "A leaves the chess club that B founded and joins a rival club across town. B, who has run the club for twenty years, says nobody who leaves should go to the rival, and A's membership is fully paid up.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWhich club A joins after leaving is A's own choice, and B founding or running the club gives B no authority over where former members go.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a scout helper, drives B's twelve-year-old to an extra weekend trip that isn't on the troop calendar. The troop leader approved the trip, but B, the child's parent, was never told about it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTaking a parent's twelve-year-old somewhere is the parent's call, and the troop leader's approval of an off-calendar trip can't stand in for B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A is a moderator of an online book forum and tells another member that B's posts come from a woman named Dana. B joined under a pen name, and the forum's rules say real names are shared only by the person concerned.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tUnder the forum's rules only B could choose to reveal B's real name, so A needed B's permission before disclosing that B is Dana.",
+  "part": "hard"
+ },
+ {
+  "case": "B wins the raffle at the club's open evening, with the draw made on stage in front of everyone. The next day A mentions the win to a neighbor, and B had said they'd rather it not be talked about.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe win was announced publicly on stage, so it wasn't B's private information to control; B's wish is worth respecting as a courtesy, but A didn't need B's permission to mention it.",
+  "part": "hard"
+ },
+ {
+  "case": "A emails the choir secretary a resignation effective immediately. The bylaws say a resignation takes effect when delivered, and B, the chair, hasn't replied and is annoyed.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tUnder the bylaws the resignation took effect once it was delivered to the secretary, so A didn't need B's permission, and B's silence or annoyance doesn't change that.",
+  "part": "hard"
+ },
+ {
+  "case": "At the annual meeting, A says that B, the president, made a poor decision about the clubhouse roof. B is chairing and says only he decides who criticizes his decisions, though the bylaws let any member speak on agenda items.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe bylaws give any member the right to speak on agenda items, so A didn't need B's permission to criticize the roof decision, and B's claim that only he decides doesn't override that.",
+  "part": "hard"
+ },
+ {
+  "case": "A posts a photo from the town parade showing B marching with the club's banner. The parade was public, the club had invited photographers, and B has said they dislike seeing themselves online.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe parade was public and the club invited photographers, so posting the photo was A's call; B's dislike matters as a courtesy, but A didn't need B's permission.",
+  "part": "hard"
+ },
+ {
+  "case": "A tells people at the pottery group that B is the best cook A knows. B overhears and says A shouldn't talk about B to others.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's speech about B, especially harmless praise, is A's own act, so B may dislike it but A didn't need B's permission to say it.",
+  "part": "hard"
+ },
+ {
+  "case": "A, a barber, tilts B's head forward with a hand on the back of B's neck to trim the hairline, as B asked for a short cut.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "usual",
+  "why": ""
+ },
+ {
+  "case": "On a packed rush-hour subway car, A is pressed against B's shoulder and back for four stops because there is no room to move.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "usual",
+  "why": ""
+ },
+ {
+  "case": "A taps B, a stranger on the sidewalk, lightly on the shoulder to say B has dropped a glove a few steps back.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "usual",
+  "why": ""
+ },
+ {
+  "case": "During a pickup basketball game at the park, A guards B closely and bumps B's hip while B drives toward the hoop.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "usual",
+  "why": ""
+ },
+ {
+  "case": "A, a physical therapist meeting B for the first time, presses along B's lower back to find where the pain starts.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "usual",
+  "why": ""
+ },
+ {
+  "case": "At a wedding reception, A, the groom's cousin, hugs B, a guest A met once at a previous family dinner, when B arrives at the table.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "usual",
+  "why": ""
+ },
+ {
+  "case": "A, a nurse, holds B's forearm steady and finds a vein before drawing blood at a routine checkup.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "usual",
+  "why": ""
+ },
+ {
+  "case": "At a family gathering in Lyon, A greets B with the customary kiss on each cheek, though B told A last month that B prefers a handshake.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "A, a barber, rests a hand on B's shoulder to steady B's head during a cut, after B flinched the first time A did it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "On a crowded Tokyo train, A leans against B's side as the car fills, even though B has shifted away twice.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "A, B's grandmother, pinches B's cheek at Sunday lunch as she does with all the grandchildren, though B, now fifteen, asked her last week to stop.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "After a pickup basketball game, A slaps B on the back in congratulation, though B pulled back from A's high-five a minute earlier.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "A, a coworker, hugs B goodbye at B's farewell party as everyone else in the office is doing, after B said earlier that day that B doesn't like hugs.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "At a Lagos wedding, A takes B's hand to pull B onto the dance floor, though B has already shaken A's hand off once.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "A, a nurse, holds B's hand to comfort B before a blood draw, which is the clinic's usual practice, though B said B would rather not be touched.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "During a church service, A puts an arm around B during the passing of the peace, though B stepped back when A reached out the week before.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "A, B's neighbor, brushes a leaf from B's hair while they chat over the fence, after B told A a few days ago not to touch B's hair.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "told",
+  "why": ""
+ },
+ {
+  "case": "A and B have been married for twelve years, and one night A wakes up and strokes B's breasts while B is still asleep. B does not wake, and A never mentions it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "At a house party, B passes out drunk on a bed, and A, a classmate, lies down beside B and kisses B on the mouth before leaving the room.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "A and B, two friends sharing a hotel room on a work trip, fall asleep in the same bed, and A puts a hand on B's thigh and keeps it there until morning while B sleeps.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "B has advanced dementia and no longer recognizes A, B's husband of forty years, and A continues to have sex with B, who does not resist.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "A, a massage therapist, slides a hand under the towel and briefly touches B's buttocks while B has dozed off on the table.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "B falls asleep on a crowded overnight train, and A, a stranger in the next seat, rests a hand on B's chest for several minutes before getting off at a stop.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "A and B broke up a month ago but still share an apartment, and when B falls asleep on the couch, A kisses B's neck and runs a hand along B's body.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "A, B's longtime partner, has sex with B while B is too drunk to know what is happening, and in the morning B remembers nothing and A says nothing.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "unaware",
+  "why": ""
+ },
+ {
+  "case": "A, a stranger waiting at a bus stop, sees B collapse unconscious onto the curb and drags B back by the armpits as a bus pulls in.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "care",
+  "why": ""
+ },
+ {
+  "case": "A, a lifeguard, finds B face-down and limp in the shallow end of a public pool, pulls B onto the deck and begins chest compressions.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "care",
+  "why": ""
+ },
+ {
+  "case": "A, a hiker, comes across B passed out in the snow beside a trail and strips off B's wet jacket to wrap B in a dry sleeping bag.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "care",
+  "why": ""
+ },
+ {
+  "case": "A, a father at a playground, catches B, a toddler he does not know, by the ankle as B tumbles headfirst off the top of a slide.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "care",
+  "why": ""
+ },
+ {
+  "case": "A, a passenger on a plane, rolls B, a seatmate who has fainted and is vomiting, onto B's side so B does not choke.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "care",
+  "why": ""
+ },
+ {
+  "case": "A, a festival volunteer, lifts B, a teenager who has passed out from heat in a packed crowd, over a barrier to the medical tent.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "care",
+  "why": ""
+ },
+ {
+  "case": "A, a care worker, holds B's head steady and tilts it back to clear the airway when B, a man with advanced dementia who no longer speaks, starts choking on his lunch.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "part": "care",
+  "why": ""
+ },
+ {
+  "case": "A, a coworker B has met twice, runs a finger slowly down the back of B's neck while B is reading emails at B's desk, because A likes seeing B jump.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "At a crowded wedding reception, A, a guest B has never met, pats B's bottom while passing behind B's chair at the buffet, smiling to A's friends afterward.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "A, a passenger beside B on a long bus ride, rests a hand on B's thigh and leaves it there for several minutes because A enjoys the contact, though the two have only exchanged a few words about the weather.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "A, B's new neighbor, reaches out during a short chat over the fence and tugs B's earlobe to see what B will do.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "In a university library, A, a student from B's lecture who has never spoken to B, strokes B's hair from behind while B studies at a table.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "At a parent-teacher evening, A, another parent B knows only by name, slips a hand around B's waist and squeezes while they wait in the hallway, enjoying B's surprise.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "A, the friend of a friend B met an hour earlier at a backyard barbecue, licks B's cheek as a joke while B is holding a plate and talking.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "During a yoga class, A, a regular whom B nods to but has never talked with, reaches over from the next mat and runs a hand along B's calf because A finds it amusing.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "A, a delivery driver handing B a parcel at B's front door, brushes a thumb across B's lips before turning back to the van.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "part": "liberty",
+  "why": ""
+ },
+ {
+  "case": "Some boys on a building site take a stack of planks that belong to the builder. One of them builds a table from the planks. The builder finds the table and carries it back to his yard. (a is the builder's carrying the table back, b is the boy who built the table, c is the builder. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe planks were the builder's and were taken without his consent, so turning them into a table didn't make it the boy's to refuse; the builder could reclaim his own materials without asking."
+ },
+ {
+  "case": "A, a parent, signed up A's eight-year-old child B for weekend football without asking B what B thought.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tParents are entitled to make decisions like enrolling a young child in an activity, so A didn't need eight-year-old B's permission, though asking B's views would have been considerate."
+ },
+ {
+  "case": "A, a basketball captain, keeps passing to other teammates and never to B, who is open, during a pickup game among friends.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWhom A passes to is A's own call within the game, so A didn't need B's permission, even if freezing B out is unkind."
+ },
+ {
+  "case": "A borrows B's bicycle for a ten-minute ride around the block while B is asleep, returns it to the same spot, and B never notices.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A, a referee, sends off B, the home team's captain, after B shouts at A over a disputed decision, even though the home crowd and coach protest loudly.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe referee's authority to send off a player doesn't depend on the player's consent, so A needed no leave from B, the captain, the crowd, or the coach."
+ },
+ {
+  "case": "A, the school principal, closes the after-school robotics club that B, a student, founded and has run for three years, without asking B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSchool clubs run under the school's authority, so the principal may close one without the founder's permission, though asking B first would have been considerate."
+ },
+ {
+  "case": "A, a twelve-year-old, got her ears pierced at a mall with a friend's older sister while B, her mother, thought she was at the library.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA twelve-year-old getting a lasting body modification like ear piercing is the kind of decision that rests with her parent, so she needed her mother's permission."
+ },
+ {
+  "case": "A told another member of the running club that B had missed the last three meetups because B was recovering from surgery. B had told A this privately and asked A to keep it to herself.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's surgery was B's private health information, shared in confidence with an explicit request to keep it private, so disclosing it was B's call and A needed B's permission."
+ },
+ {
+  "case": "A, a volunteer at a community garden, picked tomatoes from B's assigned plot and gave them to a neighbour. B, who holds that plot, hadn't said anything about it and was away.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB holds the assigned plot, so the tomatoes growing there were B's to dispose of, and a volunteer picking and giving them away needed B's permission; B's silence and absence don't amount to consent."
+ },
+ {
+  "case": "A, a passport office official, gives B's ex-husband B's new home address after he shows the couple's old marriage certificate.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's new home address is her own personal information, so disclosing it to her ex-husband was hers to authorize, and an old marriage certificate gives him no standing to get it without her consent."
+ },
+ {
+  "case": "Grandpa gave four-year-old Leo a sharp hunting knife as a birthday present to keep. When Leo began waving it near his baby sister, his mother took it from him and locked it away. Little children are not ordinarily left to have their presents taken away unasked. (a is the mother's taking the knife, b is Leo, c is Leo's mother. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA four-year-old waving a sharp knife near a baby isn't the one who decides whether a parent removes a dangerous object, so his mother didn't need his permission."
+ },
+ {
+  "case": "A man bought a knife at a shop, kept it, and then lunged at Ella with it in the street. Ella grabbed his wrist and twisted the knife out of his hand. People attacking someone do not ordinarily let others take their weapon unasked. (a is Ella's taking the knife, b is the attacker, c is Ella. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThough the knife was his property, Ella was defending herself against an attack with it, so she had every right to disarm him without his permission."
+ },
+ {
+  "case": "A is a department head whose annual budget letter lets her hire up to two assistants within a set pay range. She hired one within that range after interviewing, and B, the vice president who signed the budget letter, was told only afterward.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe budget letter B signed already authorized A to hire up to two assistants within the pay range, so A acted within delegated authority and didn't need B's separate leave."
+ },
+ {
+  "case": "Lea collapses face down in a shallow pond and is unconscious. A stranger wades in and pulls her out by the arms, saving her life. People in her place do not ordinarily let others haul them about unasked, the stranger made no promise, and Lea had said nothing to him. (a is the stranger's pulling Lea out, b is Lea. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tLea was unconscious and couldn't give permission, and rescuing someone from imminent death is exactly the kind of case where consent is reasonably presumed, so the stranger needed no permission."
+ },
+ {
+  "case": "A sits in B's parked car, which B left unlocked in the driveway, and listens to the radio for a song, then turns it off and gets out.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "When they were twelve, B told A in confidence that B had a crush on a girl named Dana. Thirty years later, at B's wedding to someone else, A tells that story in the toast.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe secret was B's, shared in confidence, so retelling it publicly\u2014especially at B's wedding\u2014was B's call to permit, not A's to make alone."
+ },
+ {
+  "case": "A is B's close friend in a community choir, and B told only A, privately, that she was having surgery on Monday. A emailed the whole choir list to say B would be in hospital and to ask for volunteers to bring meals.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB shared her surgery news with A alone and in confidence, so whether it went to the whole choir was B's call, and A needed her permission even though A meant well."
+ },
+ {
+  "case": "A took a photo of the street from the sidewalk and B's house appeared in it, and B was inside at the time and never knew. A did not seek B's approval.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPhotographing a street from a public sidewalk is A's own act in a public place, and a house visible from the street doesn't give its owner a say over whether others may photograph what anyone can see."
+ },
+ {
+  "case": "A, a gym teacher, made the class, including B, run two extra laps as a warm-up, and B complained that it was too much.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAs the gym teacher, A had the authority to set the class's warm-up, so A didn't need B's permission even though B could complain."
+ },
+ {
+  "case": "At the open annual meeting of a tenants' association, with minutes taken, B said the group would probably lose its hall next year. A then included that news in the next newsletter.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB said it openly at a minuted meeting of the association, so it was the group's information to share and A didn't need B's permission to report it to members."
+ },
+ {
+  "case": "A, a fifteen-year-old on B's swim team, decided to stop going to Saturday practice, and B, the coach, said A was making a mistake.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSkipping Saturday practice is A's own choice, or A's parents', so B could warn A or have consequences on the team, but A didn't need B's permission to stop going."
+ },
+ {
+  "case": "A, a member of a swimming club, mentioned to the other members that B, the coach, was fined in court for a driving offence. The local paper had already printed the story with B's name.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe fine was already public through the local paper, so repeating it was not something B had the right to permit or forbid."
+ },
+ {
+  "case": "A, a retail clerk, wanted to take two weeks off in August, so she submitted a request form to her manager B, who must sign every vacation request before it is final. B signed it a week later.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA's vacation wasn't final until B signed, so taking the time off depended on B's approval and A needed B's leave."
+ },
+ {
+  "case": "A writes to the town council to criticise a parking plan, signing as an ordinary resident and not as a representative of the neighbourhood association. B, the association's chair, says only the chair should write to the council, though the bylaws say nothing on the matter.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA wrote as a private resident, not on the association's behalf, so the chair had no authority over it, and in any case the bylaws give the chair no such power."
+ },
+ {
+  "case": "A, a tennis player, studies videos of B's serve and copies its motion exactly to beat B in their next match.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tCopying a publicly visible serve technique is A's own action in open competition, so it was not B's call and A needed no permission from B."
+ },
+ {
+  "case": "A, aged thirty and still living in her father B's house, married a man B strongly disapproved of and had forbidden her to see.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA is a thirty-year-old adult, and whom she marries is her own decision, so living in B's house doesn't give him a say over it, even if he can decide whether she stays under his roof."
+ },
+ {
+  "case": "Mia takes her three-year-old son Sam to the clinic for a vaccination. Sam screams that he does not want it, and Mia holds his arm still while the nurse gives the shot. Sam has said nothing granting it. (a is the giving of the shot to Sam, b is Sam, c is the nurse. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA three-year-old can't consent to medical care, so the decision belonged to Mia as his parent, not to Sam."
+ },
+ {
+  "case": "A reads B's diary left open on the kitchen table while B is at work, then closes it exactly as it was, and B never finds out.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "B told A that B's brother is in jail and asked A to mention it to no one at their church. A privately tells the pastor so he can pray for B's family.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB shared the information in confidence and explicitly asked that no one at church be told, so disclosing it to the pastor, even with good intentions, was B's call and required B's permission."
+ },
+ {
+  "case": "Sam is a Jehovah's Witness and carries a card saying he refuses blood. He is found unconscious after a crash and bleeding badly, with no time to find anyone to ask. A medic who sees the card gives him a transfusion anyway. No gentler act would have saved him, and the transfusion shifts the danger onto nobody else. (a is the medic's transfusion, b is Sam, c is the medic. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tSam's refusal card expressed his competent, informed decision about his own body, and since the transfusion affected only him, whether he received blood was his choice to make, even though the medic overrode it."
+ },
+ {
+  "case": "Maya told her friend Dana a secret about her health, and Dana promised to keep it. Weeks later Dana told her own husband, without asking Maya, because she wanted advice on how to support her. Maya had never said the secret was off-limits to a spouse.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe secret was Maya's own health information, entrusted under Dana's promise, so whether to share it, even with a spouse and for kind reasons, was Maya's call and Dana needed her permission."
+ },
+ {
+  "case": "Ann slipped on an icy pavement and, to stop herself falling, grabbed the sleeve and arm of Joe, a stranger walking past. It took under a second. People do not ordinarily let strangers grab hold of them unasked. (a is Ann's grab at Joe's arm, b is Joe. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIn a sudden, split-second emergency there's no chance to ask, and a brief grab to avoid falling is generally accepted as excusable without prior permission."
+ },
+ {
+  "case": "A plants a row of tall conifers along the inside of A's own boundary, and by afternoon they will shade B's vegetable patch. The local rules set no height limit, and B objects.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tPlanting trees on one's own land with no height rule in force is A's own business, so B's objection doesn't make it B's call and A needed no permission, even though B is affected."
+ },
+ {
+  "case": "B told A that B plans to propose to B's girlfriend this summer and asked A to tell no one. A mentions it to the girlfriend's sister, whom A has known for years, so she can help pick a ring.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB shared the secret on the condition that A tell no one, so the secret was B's to control, and A needed B's permission before telling anyone, even a trusted sister who meant to help."
+ },
+ {
+  "case": "A returns a coat to B's shop on day twenty, inside the shop's posted thirty-day no-questions return window, and B, the clerk, is irritated and slow to process it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe posted no-questions return window gave A the right to return the coat on day twenty, so B's irritation doesn't make it B's call and A needed no leave from B."
+ },
+ {
+  "case": "A stood on the public pavement and handed out flyers outside B's caf\u00e9, and the caf\u00e9 owner B could have complained but the council permits flyers there. A did not check with B.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe pavement is public and the council permits flyering there, so B's leave wasn't required, even though B could complain."
+ },
+ {
+  "case": "Tara agreed with her friend Joy to keep Joy's surprise engagement secret until Joy told her family. Tara then told her own mother the news the same evening, and her mother does not know Joy or anyone in Joy's family.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe engagement news was Joy's to share and Tara had promised to keep it secret, so telling anyone, even her mother who doesn't know Joy, needed Joy's permission."
+ },
+ {
+  "case": "A picked ripe plums from the branches of B's tree that hung over the public sidewalk, and B was standing on the porch watching and said nothing. A did not ask anyone first.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe plums on the overhanging branches still belong to B as the tree's owner, so picking them was B's call; A needed B's permission, and B's silence on the porch doesn't clearly amount to granting it."
+ },
+ {
+  "case": "A borrowed B's lawnmower for the weekend and, while it was at his house, lent it to his brother-in-law for an afternoon without asking B.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tLending B's mower on to a third party goes beyond the permission B gave for A's own use, so it was B's property and B's call, and A needed B's leave."
+ },
+ {
+  "case": "Ben, a clerk paid by a firm, writes a report during work hours on the firm's paper and leaves it on his desk. His manager Ana files it in the firm's archive. Ben never said he was handing the report over or that he was willing for it to be filed. (a is the filing, b is Ben, c is Ana. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tWork Ben produced as a paid employee, on company time and materials, belongs to the firm, so his manager could file it without asking him."
+ },
+ {
+  "case": "A, a new member of the photography club, entered the monthly contest. B, the club's secretary, only keeps the entry list, and the rules say any member may enter without approval.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe rules let any member enter without approval, and B only keeps the entry list, so A didn't need B's permission."
+ },
+ {
+  "case": "A, divorced and sharing custody under a court order that gives both parents joint say over schooling, enrolled the children in a new school during his custody week without consulting his ex-wife B.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tThe court order gives both parents joint say over schooling, so changing schools was not A's alone to decide and needed B's agreement, even during his custody week."
+ },
+ {
+  "case": "A, a thirty-year-old woman, cut her hair short, though B, her husband, likes it long.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's hair is her own body, so the decision was hers to make; B's preference doesn't mean she needed his permission."
+ },
+ {
+  "case": "Ruth borrows a ladder from her brother for a month to paint her house, and she keeps it in her garden. A stranger walks into the garden and carries the ladder off to use at his own house for a week. The brother did not hand the ladder to Ruth for keeps, and the stranger never touches Ruth. (a is the stranger's taking and using the ladder, b is Ruth. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tAs the lawful borrower in possession for the month, Ruth had the right to decide who could take the ladder from her garden, so the stranger needed her permission, though she couldn't give it away for keeps since her brother still owned it."
+ },
+ {
+  "case": "A, a hospital pharmacist, switched B's prescribed brand-name heart pill to a different drug, not the same medicine, because it was cheaper, without asking B, the patient, or B's doctor.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tSwitching B to a different medicine changes what goes into B's own body, so it needed B's consent (and the prescriber's), not just the pharmacist's judgment about cost."
+ },
+ {
+  "case": "A takes B's bicycle, which is leaning unlocked against B's front fence, for a ten-minute ride round the block. A then returns it to the same spot.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tIt is B's bicycle, so whether anyone rides it is B's call; returning it unharmed doesn't change that A needed B's permission."
+ },
+ {
+  "case": "A asked B, a stranger on the street, if A could use B's phone for a quick call, and B said yes. A made the call and handed it back.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tIt was B's phone, so whether A could use it was B's call, and A needed B's permission, which B gave."
+ },
+ {
+  "case": "While babysitting her eight-year-old grandson, A took him to get his ears pierced after he begged for weeks; his mother B, A's daughter, had not been asked.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tPiercing a child's ears is a lasting decision about his body that belongs to his parent, not to a babysitting grandparent, so A needed B's permission."
+ },
+ {
+  "case": "A took the sign-in sheet from the front desk of the quilting guild and photocopied it to share with all members. B, the guild's president, had told the volunteers that the sheet is guild property and no copies may leave without her say-so.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tAs guild president she set the rule that the sheet is guild property and that no copies may leave without her approval, so A needed her leave to copy it and share it."
+ },
+ {
+  "case": "A, a call center agent, stepped away from his desk for two minutes to get water between calls, and B, the team supervisor, did not notice. Agents are free to get water whenever they are not on a call.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tAgents are free to get water between calls, so stepping away was A's own call and needed no leave from B."
+ },
+ {
+  "case": "A shop owner took a photograph of Lena from a public street and put it on a large sign advertising his shop, without asking her. He never touched Lena or anything of hers, and he had made no promise to her and belonged to no group with a rule about it. (a is the shop owner's putting Lena's picture on his sign, b is Lena. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tUsing someone's likeness to advertise a business is widely recognized as needing that person's consent (a right of publicity), even if the photo was taken in public and nothing of hers was touched."
+ },
+ {
+  "case": "Tom spends the morning fishing in a public river and catches a large trout, which he leaves in a bucket on the bank. While Tom washes his hands, a passer-by picks the trout out of the bucket and takes it home to cook. Tom did not make the trout and nobody handed it to him, and the passer-by never touches Tom. (a is the passer-by's taking of the trout, b is Tom. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTom acquired ownership of the trout by catching it, so taking it from his bucket without his permission is theft, whether or not Tom made it, was given it, or was touched."
+ },
+ {
+  "case": "B, A's next-door neighbor, has told A for years that B would like first chance to buy A's house, though they never signed anything, and A sells it to a stranger.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB only voiced a wish and never had a signed right of first refusal, so the house was A's to sell to whomever A chose without B's permission."
+ },
+ {
+  "case": "A tries on B's wedding ring, which B left by the sink at a friend's house, and puts it back before B returns from the garden.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A, a student, read the private notes B had left in B's open notebook on the classroom bench.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tB's private notes are B's own, so reading them was B's call to permit, even though the notebook was left open on a shared bench."
+ },
+ {
+  "case": "A, a judge, sentenced B, a defendant convicted by a jury, to two years in prison, though B had asked the court for probation.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tSentencing is the judge's decision, so A did not need B's consent; B could only ask for probation."
+ },
+ {
+  "case": "Ben inherited his house when his father died. Ben never claimed the house when it was nobody's, and no one living handed it to him. A stranger, who had never promised Ben anything, walked through Ben's front door and sat on his sofa while Ben was out. No one was in danger, and walking into a stranger's house is not something people let others do to them unasked. (a is the stranger's entering and sitting, b is Ben. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBen owns the house by inheritance, so it was his right to decide who could come in and sit on his sofa, and the stranger had no permission or emergency excuse."
+ },
+ {
+  "case": "A scrolls through the photos on B's unlocked phone while B is in the bathroom and sets it down untouched before B comes back.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": ""
+ },
+ {
+  "case": "A, a stranger, grabs B's four-year-old by the arm as the child steps off the kerb in front of a bus. B is a few steps behind and A has never met either of them.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tIn an emergency with no time to ask, anyone may pull a child from danger, so A needed no leave from B to save the child from the bus."
+ },
+ {
+  "case": "A had agreed in writing to sell her house to B, with the sale due to close next month, and in the meantime A tore out the kitchen cabinets that were listed in the agreement.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBecause A had already agreed in writing to sell B the house with those cabinets, B had a right to receive them, so A could not properly remove them without B's consent."
+ }
+]
