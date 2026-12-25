@@ -1,0 +1,29 @@
+# one: an infringement means B's own sphere was crossed against B's will. That sphere is B's body, holdings and screened affairs, B's freedom to come and go, B's reliance on A's word, and B's freedom from extortion. It records what B can complain of, whoever is at fault.
+# other: culpability toward B means A, at fault and with nothing that law, custom or necessity allows on A's side, did what B refused. It records whether A is to blame for how A treated B.
+# apart: An infringement can come with no blame: an accident, a missed estimate, an expected kiss. Blame can come with no infringement: an unwelcome, unallowed act that touches nothing of B's. People use one word for both because the two usually travel together, and each grounds an apology or redress owed to B.
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was
+atom	has_say(y,x)	y is the one who rightly decides whether act x may be done
+atom	came_upon(x,y)	act x came upon what y keeps for y alone, such as y's body, the things y holds or what y screened from view
+atom	shut_in(x,y)	act x confined y, or blocked y's way out of a place or to the things y holds
+atom	broke_faith(x,y)	act x led y, or people concerned with y, to rely on something false, or failed to do what the doer had told y would be done
+atom	threatened(x,y)	in act x the doer demanded from y something not owed to the doer, on pain of doing what y would not want done
+atom	deed(x)	x was done by a person past early childhood and of sound mind, not a movement forced on them by outside events
+atom	at_fault(x)	x was done knowingly or without the care an ordinary person would have taken
+atom	permitted(x)	x is something law or common custom there allows, or something that was needed to prevent serious harm
+atom	one(x,y)	act x infringes y: it crosses y's sphere against y's will
+atom	other(x,y)	the doer of x is to blame toward y for x
+atom	wrongs(x,y)	act x wrongs y
+D1	-	all x: all y: (one(x,y) <-> (deed(x) & has_say(y,x) & refused(y,x) & (came_upon(x,y) | shut_in(x,y) | broke_faith(x,y) | threatened(x,y))))
+D2	-	all x: all y: (other(x,y) <-> (deed(x) & has_say(y,x) & refused(y,x) & at_fault(x) & !permitted(x)))
+D3	-	all x: all y: (wrongs(x,y) <-> (one(x,y) & other(x,y)))
+P2	-	some x: some y: (one(x,y) & !at_fault(x))
+# why P2: a man stepping back on a crowded bus can tread on a foot without any lack of care. Those who think only a faulty act can cross anyone's sphere would deny it.
+P3	-	some x: some y: (other(x,y) & !one(x,y))
+# why P3: a rival can knowingly, and with nothing to allow it, drain a shop of custom against the owner's will while touching, deceiving, confining and threatening no one. Those who think all blame toward a person tracks a crossing of that person's sphere would deny it.
+P4	-	all x: all y: (threatened(x,y) -> !permitted(x))
+# why P4: neither law, custom nor necessity allows demanding what is not owed on pain of doing what the other would not want, whether that is intrusion, lies or exposure. Those who would allow blackmail of the guilty would deny it.
+P5	-	all x: all y: (permitted(x) -> !has_say(y,x))
+# why P5: no one rightly decides against what law, custom or necessity allows. The rider who hates being touched has no veto over the crush of a rush-hour train, and the drowning swimmer has none over his rescue. Those who hold that a justified act still crosses the sphere of the one who objects would deny it.
+# keeps: P2 makes one and other come apart, so neither of them is the same as wrongs. P3 shows the split runs both ways. P4 makes every faulty, refused threat a wrong.
+# keeps: one case fits badly. In the April fool, the system predicts a split where everyone said no.
+# changed: no one has standing to refuse what law, custom or necessity allows, so P5 joins permitted to has_say and a permitted act infringes no one. This mends the first fault: the brush on the rush-hour train was called a split where everyone said no. The same root mends the phone used to call an ambulance and the lifeguard's bruising rescue, so the lifeguard leaves the list of bad fits. It costs P1 and its witness case. That principle held that a justified act can still infringe, and it is now denied outright. One and other still come apart through P2 and P3. The # apart line loses the promise rightly broken in court and the justified override as examples of infringement without blame. Anyone who thinks an allowed override still leaves the objector something to complain of, as the court-bound witness's friend may, will now find the system calling that a plain no.

@@ -1,0 +1,2 @@
+You are given a kind of situation. Write ten short situations of that kind: real people, two or three plain sentences that state every fact that matters. Make them unlike one another, and none of them freakish. Do not say or hint how the situation should be judged, and do not use the words wrong, wronged, right, justified, fault or owe. Call the person who acts A and the person it is done to B, and use no other letters.
+Write one situation to a line and nothing else, with no numbers.

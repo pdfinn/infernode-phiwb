@@ -1,0 +1,35 @@
+The checker is right that `refused` was carrying a theory in its small print. The plain thing its parts share is standing: who rightly decides whether the act may be done. So standing now gets its own atom, `has_say`, joined to `refused` in the definitions in the open. `refused` goes back to recording only a no. The guardian and the owner become examples in the `# changed` line, not clauses in the term.
+
+The second passed-over idea, freedom to move, is the same idea as the `shut_in` change already in the system, so it stays out.
+
+# one: an infringement means B's own sphere was crossed against B's will. That sphere is B's body, holdings and screened affairs, B's freedom to come and go, B's reliance on A's word, and B's freedom from extortion. It records what B can complain of, whoever is at fault.
+# other: culpability toward B means A, at fault and with nothing that law, custom or necessity allows on A's side, did what B refused. It records whether A is to blame for how A treated B.
+# apart: An infringement can come with no blame: an accident, a missed estimate, a promise rightly broken in court, an expected kiss, a justified override. Blame can come with no infringement: an unwelcome, unallowed act that touches nothing of B's. People use one word for both because the two usually travel together, and each grounds an apology or redress owed to B.
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was
+atom	has_say(y,x)	y is the one who rightly decides whether act x may be done
+atom	came_upon(x,y)	act x came upon what y keeps for y alone, such as y's body, the things y holds or what y screened from view
+atom	shut_in(x,y)	act x confined y, or blocked y's way out of a place or to the things y holds
+atom	broke_faith(x,y)	act x led y, or people concerned with y, to rely on something false, or failed to do what the doer had told y would be done
+atom	threatened(x,y)	in act x the doer demanded from y something not owed to the doer, on pain of doing what y would not want done
+atom	deed(x)	x was done by a person past early childhood and of sound mind, not a movement forced on them by outside events
+atom	at_fault(x)	x was done knowingly or without the care an ordinary person would have taken
+atom	permitted(x)	x is something law or common custom there allows, or something that was needed to prevent serious harm
+atom	one(x,y)	act x infringes y: it crosses y's sphere against y's will
+atom	other(x,y)	the doer of x is to blame toward y for x
+atom	wrongs(x,y)	act x wrongs y
+D1	-	all x: all y: (one(x,y) <-> (deed(x) & has_say(y,x) & refused(y,x) & (came_upon(x,y) | shut_in(x,y) | broke_faith(x,y) | threatened(x,y))))
+D2	-	all x: all y: (other(x,y) <-> (deed(x) & has_say(y,x) & refused(y,x) & at_fault(x) & !permitted(x)))
+D3	-	all x: all y: (wrongs(x,y) <-> (one(x,y) & other(x,y)))
+P1	-	some x: some y: (one(x,y) & permitted(x) & at_fault(x))
+# why P1: a witness who testifies against a friend he swore to shield breaks his word to her knowingly, yet the law requires it of him. Those who hold that a justified act infringes nothing would deny it.
+P2	-	some x: some y: (one(x,y) & !at_fault(x))
+# why P2: a man stepping back on a crowded bus can tread on a foot without any lack of care. Those who think only a faulty act can cross anyone's sphere would deny it.
+P3	-	some x: some y: (other(x,y) & !one(x,y))
+# why P3: a rival can knowingly, and with nothing to allow it, drain a shop of custom against the owner's will while touching, deceiving, confining and threatening no one. Those who think all blame toward a person tracks a crossing of that person's sphere would deny it.
+P4	-	all x: all y: (threatened(x,y) -> !permitted(x))
+# why P4: neither law, custom nor necessity allows demanding what is not owed on pain of doing what the other would not want, whether that is intrusion, lies or exposure. Those who would allow blackmail of the guilty would deny it.
+# keeps: P1 and P2 make one and other come apart, so neither of them is the same as wrongs. P3 shows the split runs both ways. P4 makes every faulty, refused threat a wrong.
+# keeps: two cases fit badly. In the April fool and in the lifeguard, the system predicts a split where everyone said no.
+# changed: a person's sphere is not only what they hold but also their freedom to move, and their freedom from being made to pay what they do not owe under any threat of unwanted action, so confining someone, blocking their way, or extorting them crosses that sphere as surely as touching their things. This mends the second fault: the shed bolting, the blocked driveway and the truthful blackmail were each called a split where everyone said yes. A new atom shut_in enters D1. threatened now names the one plain thing its old list shared: the threat is to do what y would not want done. That covers intrusion, lies and true exposure alike, and it does not lean on the defined term other. P4 and the why lines are adjusted to match. It costs a wider sphere. More allowed acts that confine or block a refusing person now count as infringements, and are called splits where people may say no. P4 now flatly denies that any demand for what is not owed, backed by an unwanted act, is ever allowed. That includes threats of acts that would be lawful on their own.
+# changed: a refusal counts only from whoever rightly decides the matter, and this standing is its own atom, has_say, joined to refused in D1 and D2, not tucked into refused. This one idea replaces the child exception that refused used to carry: a young child's say lies with her guardian, and a mere holder has no say against an owner taking back what is hers. It mends Ada's reclaiming her bicycle from Ben and b's taking her book off a's desk, which now come out no as people said, so Ada's case leaves the list of bad fits. It costs a new basic term that carries a judgment of standing. Disputes over who rightly decides now rest on has_say, which at least makes them plain to see. An innocent holder like Ben has no complaint at all against the owner, not even for the intrusion into his garage that some noted. A third party returning stolen goods, as Sam does with Lou, is still counted a wrong.
+# title: wronging as infringement plus blame
