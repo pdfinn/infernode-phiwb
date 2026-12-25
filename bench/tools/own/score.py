@@ -18,47 +18,31 @@ if not os.path.exists(bank):
 B=json.load(open(bank)); B=[b for b in B if max(b['judges'].count(x) for x in('yes','no'))==3]
 print('%d situations all three judged alike: %d yes, %d no'%(len(B),sum(b['judges'][0]=='yes' for b in B),sum(b['judges'][0]=='no' for b in B)))
 goal=pred.replace('ACT','a').replace('A','p').replace('B','q')    # wrongs(ACT,B), free(A,ACT)
-who={'a':'what A did','p':'A','q':'B','r':'some other person','o':'something else A could have done instead'}; dom='pqrao'
-def sx(t):    # a formula, by way of its form for Z3, as lists
-    t=re.findall(r'[()]|[^\s()]+',t); p=[0]
-    def go():
-        w=t[p[0]]; p[0]+=1
-        if w!='(': return w
-        l=[]
-        while t[p[0]]!=')': l.append(go())
-        p[0]+=1; return l
-    return go()
-def holds(e,env,facts,defs):    # is it so, among these five
-    o,a=e[0],e[1:]; h=lambda x,v=env:holds(x,v,facts,defs)
-    if o=='not': return not h(a[0])
-    if o=='and': return all(map(h,a))
-    if o=='or': return any(map(h,a))
-    if o=='=>': return not h(a[0]) or h(a[1])
-    if o=='=': return h(a[0])==h(a[1])
-    if o in('forall','exists'): return (all if o=='forall' else any)(h(a[1],{**env,a[0][0][0]:c}) for c in dom)
-    v=tuple(env.get(x,x) for x in a)
-    if o in defs: vs,b=defs[o]; return holds(b,dict(zip(vs,v)),facts,defs)
-    return (o,)+v in facts
+who={'a':'what A did','p':'A','q':'B','r':'some other person','o':'something else A could have done instead',
+    's':'what A said, taken word for word','i':'what A gave B to believe, by words or otherwise'}; dom='pqrao'
 for f in systems:
     s=open(f).read(); at,st=parse(s); d={re.match(r'(?:\s*all \w+:)*\s*\(\s*(\w+)',x)[1] for k,x in st.items() if k[0]=='D'}; D=[k for k in st if k[0]=='D']
     basic=[(k,re.findall(r'\w+',v[0].split('(',1)[1]),v[1]) for k,v in at.items() if k not in d]
-    defs={}
-    for k in D:
-        e=sx(smt(st[k])[0])
-        while e[0]=='forall': e=e[2]
-        defs[e[1][0]]=(e[1][1:],e[2])
+    defs=definitions(st)
     def one(b):
         T=[]
         for k,vs,g in basic:
-            for c in itertools.product('apqro',repeat=len(vs)):
+            for c in itertools.product(dom,repeat=len(vs)):
                 if len(set(c))==len(c) and fits(k,vs,g,c): T.append(('%s(%s)'%(k,','.join(c)),'%s, where %s'%(g,' and '.join('%s is %s'%(v,who[x]) for v,x in zip(vs,c)))))
         a=dict((int(i),w) for i,w in re.findall(r'^\s*(\d+)\W+(yes|no)',ask('facts.md',b['case']+'\n\n'+'\n'.join('%d %s'%(i+1,t[1]) for i,t in enumerate(T)),'claude-opus-5-5').lower(),re.M))
         F={tuple(re.findall(r'\w+',x[0])) for i,x in enumerate(T) if a.get(i+1)=='yes'}
-        return F,holds(sx('(%s)'%' '.join(re.findall(r'\w+',goal))),{},F,defs)
+        return F,holds(sx('(%s)'%' '.join(re.findall(r'\w+',goal))),{},F,defs,dom)
+    kinds={}    # what a letter stands for: by its own term's words, or by the other terms' where they agree
+    KW=r'\b(person|act|proposition|claim|statement|sentence)\s+%s\b'
+    for k,vs,g in basic:
+        for v in vs:
+            m=re.search(KW%v,g)
+            if m: kinds.setdefault(v,set()).add(m[1] if m[1] in('person','act') else 'said')
+    dom='pqraosi' if any('said' in x for x in kinds.values()) else 'pqrao'
     def fits(k,vs,g,c):
         for v,x in zip(vs,c):
-            m=re.search(r'\b(person|act)\s+%s\b'%v,g); kind=m[1] if m else ''
-            if kind=='person' and x in 'ao' or kind=='act' and x in 'pqr': return False
+            m=re.search(KW%v,g); kind=(m[1] if m[1] in('person','act') else 'said') if m else min(kinds[v]) if len(kinds.get(v,()))==1 else ''
+            if x not in {'person':'pqr','act':'ao','said':'si','':'pqrao'}[kind]: return False
         return True
     with Ex(10) as ex: R=list(ex.map(one,B))
     right=0; miss=[]

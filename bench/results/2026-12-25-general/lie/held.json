@@ -1,0 +1,83 @@
+[
+ {
+  "case": "Dana believes the meeting is on Wednesday. Tired, she tells her coworker Ravi 'The meeting is Tuesday' when she means to say Wednesday. She is not joking and is simply stating the day she thinks it is. (a is Dana's remark, b is Ravi, c is the claim that the meeting is on Tuesday. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tDana misspoke without intending to deceive; lying requires asserting something you believe false with intent to mislead, and she meant to state what she believed."
+ },
+ {
+  "case": "A used-car salesman tells a customer, Lisa, in earnest that the car has never been in an accident. He has never looked at its history and has no belief either way about it; he says it only to make the sale. In fact the car was badly crashed last year. (a is the salesman's statement, b is Lisa, c is the proposition that the car has never been in an accident. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHe earnestly asserted as fact something he had no basis to believe, purely to deceive Lisa into buying, and it was false; in ordinary usage that counts as lying even though he didn't know the truth."
+ },
+ {
+  "case": "Dan tells his friend Ed with a straight face, 'Your car just got towed.' Dan knows it hasn't, and he plans to laugh and admit it after a minute. Ed is not meant to see through it at the time, and for that minute he believes it. (a is Dan's remark, b is Ed, c is the claim that Ed's car was towed. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDan sincerely asserted something he knew was false, intending Ed to believe it, and Ed did; it's a brief prank lie he planned to retract, but still a lie."
+ },
+ {
+  "case": "Tom is showing his old car to a buyer, Sam, who asks whether it has ever been flooded. Tom has never checked and has no idea either way, but he wants the sale, so he looks Sam in the eye and says, 'It has never been flooded.' Sam believes him, and the car in fact was flooded years ago. (a is Tom's statement to Sam, b is Sam, c is the proposition that the car has never been flooded. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTom flatly asserted as fact something he had no basis to believe, intending Sam to rely on it, and it was false; in ordinary usage that counts as lying, even though he didn't know the truth."
+ },
+ {
+  "case": "Ray works a phone line and must read the company script, \"Your call is important to us,\" to every caller. He thinks it is false, since callers wait an hour. He reads it only because the job requires it, and he does not offer it as his own view. Dana, a caller, hears it and takes it as the company's recorded line. (a is Ray's reading of the script line to Dana, b is Dana, c is the proposition that her call is important to the company. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tRay was reciting a required company script that Dana understood as the company's line, not asserting it as his own view, so he didn't lie to her."
+ },
+ {
+  "case": "On Christmas Eve, a father tells his six-year-old son Ben that Santa will come down the chimney tonight. He knows this is not so. He wants Ben to believe it, and nobody has told Ben it is only a story. (a is the father, b is Ben, c is the father's statement to Ben, d is the proposition that Santa will come down the chimney tonight. Below, what A did is c, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tHe asserted something he knew to be false with the intent that Ben believe it, which is a lie in the ordinary sense, even if a kindly, culturally accepted one."
+ },
+ {
+  "case": "Ana's co-worker Lee asks how she is, and Ana, who is exhausted and upset, answers 'Fine, thanks' out of pure habit, as she does every morning. She does not believe she is fine and does not give the answer a thought. (a is Ana's answer, b is Lee, c is the claim that Ana is fine. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\t\"Fine, thanks\" here is a conventional greeting ritual rather than a sincere assertion, and Ana had no intent to deceive, so it isn't a lie in the ordinary sense."
+ },
+ {
+  "case": "Every December, Grace tells her five-year-old son Leo that a man in a red suit brings the presents. She does not believe this, and she says it to him seriously as many parents do. Leo does not know it is a story. (a is Grace's statement, b is Leo, c is the claim that a man in a red suit brings the presents. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tShe seriously asserted something she believes false to a child who takes it as true, which is lying in the ordinary sense, even if it's a benign, culturally accepted one."
+ },
+ {
+  "case": "Tom, passing his neighbour Joan on the stairs, says 'How are you?' Joan has just had terrible news and knows she is not fine. She answers 'Fine, thanks' automatically, as she does every day, and does not think about it. She is not joking. (a is Joan's reply to Tom, b is Tom, c is the claim that Joan is fine. Below, what A did is a, and A is whoever did it; B is b.)",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\t'Fine, thanks' here is a ritual reply to a ritual greeting, not a sincere report on her state, and she has no intent to deceive Tom, so it isn't really a lie even though it's literally false."
+ }
+]

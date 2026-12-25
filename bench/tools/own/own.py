@@ -157,9 +157,43 @@ def smuggled(s):    # basic terms with the dispute inside them, by one who sees 
     at,st=parse(s); d={re.match(r'(?:\s*all \w+:)*\s*\(\s*(\w+)',f)[1] for k,f in st.items() if k[0]=='D'}
     a=ask('plain.md','Subject: '+subject+'\n\nBasic terms:\n'+'\n'.join('%s: %s'%v for k,v in at.items() if k not in d))
     return [l.strip() for l in a.splitlines() if l.count('\t')>=2 and l.split('\t')[0].split('(')[0].strip() in at]
+def sx(t):    # a formula, by way of its form for Z3, as lists
+    t=re.findall(r'[()]|[^\s()]+',t); p=[0]
+    def go():
+        w=t[p[0]]; p[0]+=1
+        if w!='(': return w
+        l=[]
+        while t[p[0]]!=')': l.append(go())
+        p[0]+=1; return l
+    return go()
+def holds(e,env,facts,defs,dom):    # is it so, among these five
+    o,a=e[0],e[1:]; h=lambda x,v=env:holds(x,v,facts,defs,dom)
+    if o=='not': return not h(a[0])
+    if o=='and': return all(map(h,a))
+    if o=='or': return any(map(h,a))
+    if o=='=>': return not h(a[0]) or h(a[1])
+    if o=='=': return h(a[0])==h(a[1])
+    if o in('forall','exists'): return (all if o=='forall' else any)(h(a[1],{**env,a[0][0][0]:c}) for c in dom)
+    v=tuple(env.get(x,x) for x in a)
+    if o in defs: vs,b=defs[o]; return holds(b,dict(zip(vs,v)),facts,defs,dom)
+    return (o,)+v in facts
+def definitions(st):
+    defs={}
+    for k in st:
+        if k[0]!='D': continue
+        e=sx(smt(st[k])[0])
+        while e[0]=='forall': e=e[2]
+        defs[e[1][0]]=(e[1][1:],e[2])
+    return defs
+def told(st,facts,verdict):    # does the verdict follow if the case is taken to say all there is: what it does not say is not so
+    try:
+        F=[re.fullmatch(r'\s*(!?)\s*(\w+)\(([^)]*)\)\s*',safe(f)) for f in facts]; T={(m[2],)+tuple(re.findall(r'\w+',m[3])) for m in F if not m[1]}
+        dom=sorted({x for m in F for x in re.findall(r'\w+',m[3])}|{x for x in re.findall(r'\w+',verdict.split('(',1)[1])})
+        return holds(sx(smt(safe(verdict))[0]),{},T,definitions(st),dom)
+    except (TypeError,ValueError,KeyError,IndexError): return False
 def awkward(s):    # cases whose verdict follows from the system and which those who have not seen it judge otherwise
     at,st=parse(s); D=[k for k in st if k[0]=='D']; o=[]; c={'proposed':0,'not what it says':0,'facts not in the case':0,'judged as it says':0,'unclear':0}
-    with Ex(2) as ex: got=list(ex.map(lambda m:ask('cases.md',s,m),['claude-opus-5-5','sonnet']))
+    with Ex(4) as ex: got=list(ex.map(lambda x:ask('cases.md',s+x[1]+('\n\nMake the verdict of each about %s.'%train[2].split('(')[0] if len(train)==3 else ''),x[0]),[('claude-opus-5-5','\n\nLook above all for what it lets in that it should not.'),('sonnet',''),('claude-opus-5-5','\n\nLook above all for what it leaves out that it should not.'),('sonnet','\n\nLook above all where two of its terms pull against each other.')]))
     C=[]
     for g in got:
         for l in g.splitlines():
@@ -172,10 +206,10 @@ def awkward(s):    # cases whose verdict follows from the system and which those
     v,_=entails(logic(at,st),[(' '.join(D),'(%s) -> (%s)'%(' & '.join('(%s)'%safe(f) for f in d['facts']),safe(d['verdict']))) for d in C])
     def one(x):
         d,v=x
-        if v!='yes': return 'not what it says',d
+        if v!='yes' and not told(st,d['facts'],d['verdict']): return 'not what it says',d
         T=[]
         for f in d['facts']:
-            m=re.match(r'\s*(!?)\s*(\w+)\(([^)]*)\)',f)
+            m=re.match(r'\s*(!?)\s*(\w+)\(([^)]*)\)',safe(f))
             if not m or m[2] not in at: return 'not what it says',d
             T.append((m[1]!='!','%s, where %s'%(at[m[2]][1],' and '.join('%s is %s'%z for z in zip(re.findall(r'\w+',at[m[2]][0].split('(',1)[1]),[y.strip() for y in m[3].split(',')])))))
         a=re.findall(r'^\s*(\d+)\W+(yes|no|unsaid)',ask('fair.md',d['case']+'\n\n'+'\n'.join('%d %s'%(i+1,t) for i,(b,t) in enumerate(T))+'\n\nThe letters stand for: '+d.get('who',''),'claude-opus-5-5').lower(),re.M)
@@ -187,7 +221,7 @@ def awkward(s):    # cases whose verdict follows from the system and which those
     for k,d in R:
         d['came']=k
         if k!='awkward': c[k]+=1
-    json.dump([d for k,d in R],open('%s/cases.%d.json'%(name,num[0]),'w'),indent=1); harder([d for k,d in R])
+    json.dump([d for k,d in R],open('%s/cases.%d.json'%(name,num[0]),'w'),indent=1); keep=harder([d for k,d in R]); R=[(k,d) for k,d in R if any(d is x for x in keep)]
     return [(k,d) for k,d in R if k in('awkward','unclear')],c
 def hunt(s,known):
     u=s+'\n\nProved already:\n'+('\n'.join('- '+k['says'] for k in known) or 'nothing yet')
@@ -241,14 +275,41 @@ def misses(f):    # how many ordinary situations a system gets right, and what i
     o=subprocess.run([sys.executable,'-I',os.path.join(here,'score.py'),*train,f],capture_output=True,text=True).stdout
     m=re.search(r': (\d+) of (\d+)$',o,re.M); return (int(m[1]) if m else -1),{l.strip().split('{')[0].split(': ',1)[1].strip():l.strip() for l in o.splitlines() if l.startswith('\t')},o
 score={}
-def harder(cases):    # hard cases all judges agree on join the situations a system is held to, so that the bar goes up with it
-    if len(train)<3: return
-    f=name+'/bank.json'; B=json.load(open(train[0])); g=train[2].split('(')[0]; have={b['case'][:80] for b in B}; n=len(B)
+seen=0
+def harder(cases):    # hard cases all judges agree on join the situations a system is held to, so that the bar goes up with it; one in three is put by unseen, to try the whole at the end
+    global seen
+    if len(train)<3: return cases
+    f=name+'/bank.json'; h=name+'/held.json'; B=json.load(open(train[0])); H=json.load(open(h)) if os.path.exists(h) else []; g=train[2].split('(')[0]; have={b['case'][:80] for b in B+H}; n=len(B); out=[]
+    P=[x.strip(' )') for x in train[2].split('(')[1].split(',')]
     for d in cases:
         j=[re.sub(r'\W.*','',x.lower()) for x in d.get('judges',[])]; m=re.fullmatch(r'\s*!?\s*(\w+)\((\w+),\s*(\w+)\)\s*',d['verdict'])
         if len(j)==3 and len(set(j))==1 and j[0] in('yes','no') and m and m[1]==g and d['case'][:80] not in have:
-            B.append({'case':'%s (%s. Below, B is %s; what A did is %s, and A is whoever did it.)'%(d['case'],str(d.get('who','')).rstrip('. '),m[3],m[2]),'judges':j,'why':d['judges'][2]})
-    if len(B)>n: json.dump(B,open(f,'w'),indent=1); train[0]=f; score.clear(); say('--- %d hard cases join the %d'%(len(B)-n,n))
+            w=dict(zip(P,m.groups()[1:])); have.add(d['case'][:80]); seen+=1
+            b={'case':'%s (%s. Below, %s.)'%(d['case'],str(d.get('who','')).rstrip('. '),'; '.join({'ACT':'what A did is %s, and A is whoever did it','A':'A is %s','B':'B is %s'}[k]%v for k,v in w.items())),'judges':j,'why':d['judges'][2]}
+            if seen%3==0: H.append(b); continue
+            B.append(b)
+        out.append(d)
+    if H: json.dump(H,open(h,'w'),indent=1)
+    if len(B)>n: json.dump(B,open(f,'w'),indent=1); train[0]=f; score.clear(); say('--- %d hard cases join the %d; %d put by unseen'%(len(B)-n,n,len(H)))
+    return out
+passed=[l.strip() for f in os.environ.get('IDEAS','').split() for l in open(f)]    # ideas from another run
+def stand(s):    # how its defined terms stand to one another, each pair asked of the provers whether anyone hunted for it or not
+    at,st=parse(s); T=[re.search(r'\(\s*(\w+)\(([^)]*)\)\s*<->',f) for k,f in st.items() if k[0]=='D']; T=[(m[1],re.sub(r'\s','',m[2])) for m in T if m]; q=[]
+    for a,x in T:
+        for b,y in T:
+            if a==b or x!=y: continue
+            Q=lambda w,f:''.join('%s %s: ('%(w,v) for v in x.split(','))+f+')'*len(x.split(','))
+            q.append((Q('some','%s(%s) & !%s(%s)'%(a,x,b,x)),'there can be %s without %s'%(a,b))); q.append((Q('all','%s(%s) -> %s(%s)'%(a,x,b,x)),'%s always brings %s'%(a,b)))
+            if a<b: q.append((Q('all','!(%s(%s) & %s(%s))'%(a,x,b,x)),'%s and %s never go together'%(a,b)))
+    v,_=entails(logic(at,st),[(' '.join(st),f) for f,_ in q]) if q else ([],0)
+    return [{'kind':'T','clear':True,'formula':f,'says':w} for (f,w),x in zip(q,v) if x=='yes']
+proved={}; gone=[]
+def lapsed(s,known):    # what an earlier system proved and this one does not: asked again after every change
+    for d in known:
+        if d['kind']=='T' and d.get('clear'): proved[d['formula']]=d['says']
+    at,st=parse(s); D=' '.join(st); F=[f for f in proved if all(w in at for w in re.findall(r'(\w+)\(',f))]; lost=len(proved)-len(F)
+    v,_=entails(logic(at,st),[(D,f) for f in F]) if F else ([],0); o=[proved[f] for f,x in zip(F,v) if x!='yes']
+    say('--- of %d theorems proved so far %d still hold, %d no longer, %d are in terms it has given up'%(len(proved),len(F)-len(o),len(o),lost)); [say(' NO LONGER PROVED '+x) for x in o]; return o
 def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it is better than what it changes
     old,om,_=score[g]
     def one(k):
@@ -256,9 +317,16 @@ def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it 
     with Ex(n) as ex: C=list(ex.map(one,range(n)))
     with Ex(4) as ex: M=list(ex.map(lambda k:misses('%s/try.%d.%d'%(name,g+1,k)),range(n)))
     for k,((t,f),(c,nm,_)) in enumerate(zip(C,M)): say('--- change %d for system %d: %d right, was %d%s; %s'%(k+1,g+1,c,old,', FAULTY' if f else '',' '.join(re.findall(r'(?m)^# changed: (.*)',t))[:600]))
-    ok=[(m[0],-len(t[0]),k) for k,(t,m) in enumerate(zip(C,M)) if not t[1] and m[0]>old]
-    if not ok: say('--- none is better: system %d stands'%g); s0=open('%s/system.%d'%(name,g)).read(); new=s0; score[g+1]=score[g]
-    else: k=max(ok)[2]; new=C[k][0]; score[g+1]=M[k]; say('--- change %d is kept'%(k+1))
+    ok=[(m[0],-len(t[0]),k) for k,(t,m) in enumerate(zip(C,M)) if not t[1] and m[0]>=old]
+    idea=lambda t:' '.join(re.findall(r'(?m)^# changed: (.*)',t))
+    if ok and max(ok)[0]>old: k=max(ok)[2]; new=C[k][0]; best=M[k]; say('--- change %d is kept'%(k+1))
+    else: k=-1; new=open('%s/system.%d'%(name,g)).read(); best=score[g]; say('--- none by itself is better')
+    good=[idea(C[q][0]) for c,_,q in ok if q!=k]; more=good+passed[-6:]; passed.extend(good)    # good ideas that lost to a better one are not thrown away
+    if more:
+        t,f=build('merge.md',new+'\n\nWhat it still gets wrong:\n'+'\n'.join('- '+x for x in best[1].values())+'\n\nIdeas passed over:\n'+'\n'.join('- '+x for x in more),'try.%d.m'%(g+1)); m=misses('%s/try.%d.m'%(name,g+1))
+        say('--- together, for system %d: %d right, was %d%s; %s'%(g+1,m[0],best[0],', FAULTY' if f else '',idea(t)[:900]))
+        if not f and m[0]>best[0]: new,best=t,m; passed.clear(); say('--- together is kept')
+    score[g+1]=best
     open('%s/system.%d'%(name,g+1),'w').write(new); return new,faults(new)
 def ordinary(g):
     if len(train)<3: return ''
@@ -284,5 +352,5 @@ for g in range(first,gens+1):
     aw,cnt=awkward(s); say('--- awkward cases: %s, awkward %d; second prover %s'%(cnt,sum(k=='awkward' for k,d in aw),second))
     for k,d in aw: say(' %s: %s %s The system says %s. Judges: %s'%(k.upper(),d['case'],d['question'],d['system_says'],' / '.join(d['judges'])))
     json.dump(known,open('%s/results.%d.json'%(name,g),'w'),indent=1)
-    if g<gens: u=s+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(); s,f=step(g,u) if len(train)==3 else build('revise.md',u,'system.%d'%(g+1))
+    if g<gens: u=s+(''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone) and '\n\nLost:'+''.join('\n- (an earlier version of it proved this and it no longer does: win it back, or say why it is no loss) '+x for x in gone))+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(); s,f=step(g,u) if len(train)==3 else build('revise.md',u,'system.%d'%(g+1)); gone=lapsed(s,known+stand(open('%s/system.%d'%(name,g)).read()))
 say('END')

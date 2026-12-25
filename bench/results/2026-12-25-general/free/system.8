@@ -1,0 +1,24 @@
+# changed: An act is the doer's own when they did it on purpose and knew what act it was, not when they would say they decided it. This mends the kidney fault: the woman who prayed for months and then said God, not she, had decided counted as unfree only because of how she described her choice. It also mends the misread receipt, since Ann did not know the act was a guarantee, so guaranteeing the loan was not hers. Only the basic term `decided` changes. The cost is that ownership now ignores the doer's own sense of authorship: someone who acts on purpose but feels driven, like a compulsive thief, counts as owning the act. And "knew what act it was" needs a description of the act, so whether an act is owned can turn on how it is described.
+atom	does(x,y)	person x performs act y
+atom	alt(y,z)	at the moment act y was done, a different act z was one the agent would have done had they tried to
+atom	decided(x,y)	x did y on purpose, knowing at the time what act it was, whether or not they wanted to do it
+atom	threat(w,y)	person w's words or deeds led the doer of act y to expect that someone would be harmed unless y was done
+atom	lawful(w,y)	person w had a lawful right to back the demand that y be done with the harm w named
+atom	because(w,y)	the doer of act y would not have done y had w not made the threat
+atom	induced(w,y)	person w brought the doer of act y to do it by deliberately leading them to believe something false or by giving them a drug, without the doer knowing it
+atom	objects(x,y)	x, on learning how they were brought to do y, would object to having been brought to it that way
+D1	-	all x: all y: (open(x,y) <-> (does(x,y) & some z: alt(y,z)))
+atom	open(x,y)	x did y while able to do otherwise
+D2	-	all x: all y: (coerced(x,y) <-> (does(x,y) & some w: (threat(w,y) & !lawful(w,y) & because(w,y))))
+atom	coerced(x,y)	x did y because of someone's unlawful threat, against x or against anyone else
+D3	-	all x: all y: (owned(x,y) <-> (does(x,y) & decided(x,y) & !(some w: induced(w,y) & objects(x,y))))
+atom	owned(x,y)	x did y on x's own decision, and no one secretly produced that decision in a way x would object to, so the act is x's own even if x did not want it
+D4	-	all x: all y: (free(x,y) <-> (owned(x,y) & !coerced(x,y)))
+atom	free(x,y)	x chose y freely: it was x's own and no one forced it, whether or not x could have done otherwise
+P1	-	all w: all y: (threat(w,y) -> some z: alt(y,z))
+# why P1: a threat works only by making the refusal costly, so refusing must still be possible; someone who thinks coercion removes every alternative would deny it.
+P2	-	all x: all y: (coerced(x,y) -> decided(x,y))
+# why P2: the victim who hands over the wallet at gunpoint does decide, given the gun, to hand it over; someone who thinks the coerced make no decision at all, but are simply moved, would deny it.
+P3	-	some x: some y: (coerced(x,y) & !some w: induced(w,y))
+# why P3: coercion without trickery happens in the world, as in the open holdup; only someone who denies that any plain threat ever moves anyone would deny it.
+# title: Coercion leaves the will and the alternatives intact

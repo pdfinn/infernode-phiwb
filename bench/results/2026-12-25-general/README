@@ -1,0 +1,31 @@
+Does the loop that worked on wronging (../2026-12-25-own) work on another subject? Two were tried from a bare start, with bench/tools/own.
+
+Set apart before either began and never shown to the agent: test.json, situations meant to mislead at first glance; and held.json (held2.json
+for freedom), one in three of the cases its own attackers made that three judges agreed on.
+	lying			test (31 yes, 33 no)	held (5 yes, 4 no)
+	system 1		59, 58 of 64		4 of 9
+	system 3		64
+	system 6		64			6 of 9
+	freedom			test (41 yes, 30 no)	held2 (12 yes, 3 no)
+	system 1		68, 67 of 71		7, 7 of 15
+	system 5		67			6
+	system 8		68, 68			11, 10
+So: on lying it gained, to the top of an examination that was too easy. On freedom it did not on test, where the first system left four to gain;
+on held2 it did, but that set is small and mostly yes (to say yes to all of it is 12 of 15), and cases made against a system are ones it was
+likely to miss, the first above all. Judges are models. One run each.
+
+What was wrong in the loop, and is mended:
+- Attacks were thrown out as not following from the system when they did (a fact in a renamed term; "she said nothing else" never written). Up to
+  21 of 21 in a round. The runs lie/log.1-3 and an earlier one on freedom, not kept here, were made so.
+- Of four changes tried the best was kept and the rest thrown away, good or not. They are now offered together (merge.md): freedom went from 78
+  to 83 of 130 by the best single change, and to 92 by it with others that had been passed over.
+- Nothing saw a result go. The first system of lying proved that one can mislead without lying; by the third it could not, its principle still
+  speaking of a term the definition had left. Every theorem and the standing of every two defined terms are now asked again after each change.
+  That was tried on these systems afterwards; no run has used it yet, and lie/system.6 still has the fault.
+
+What it came to:
+	lying	to vouch, by a sign one chose, for what one does not believe, to someone it is meant to reach; not in play. No falsehood is needed
+		(proved: a lie can mislead no one), nor a contrary belief: to vouch for what one has no idea of is to lie.
+	freedom	where the act came from and not what else was possible: done on purpose, knowing what it was; not brought about by a trick or drug
+		one would object to; not because of a threat that its maker had no right to make. Proved: an act can have alternatives and be one's
+		own, and not be free. Given up along the way: that a free act must have an alternative.

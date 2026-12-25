@@ -1,0 +1,2 @@
+64 situations all three judged alike: 31 yes, 33 no
+go/system.3: 64 of 64
