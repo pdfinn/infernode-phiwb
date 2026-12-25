@@ -77,6 +77,7 @@ def z3(logic,qs):    # the same questions, of another prover
             w=run(A)
             if w==['unsat']: return 'inconsistent'
             v=run(A+'(assert (not %s))'%body[-1][1])
+            if any('error' in x for x in w+v): return 'unread'    # a line it could not read it leaves out, and answers what is left
             return {'unsat':'yes' if w==['sat'] else 'undecided','sat':'no'}.get(v[-1] if v else '','undecided')
         except (ValueError,KeyError,IndexError): return 'unread'
     with Ex(4) as ex: return list(ex.map(one,qs))
@@ -271,10 +272,19 @@ def hunt(s,known):
     for d in new: d['clear']=back(d)
     return new,cnt
 train=list(sys.argv[6:9])    # a bank of ordinary situations, its question and what the system calls it: what this system gets wrong in them
-def misses(f):    # how many ordinary situations a system gets right, and what it says wrongly of the others
-    o=subprocess.run([sys.executable,'-I',os.path.join(here,'score.py'),*train,f],capture_output=True,text=True).stdout
+def misses(f,bank=None):    # how many ordinary situations a system gets right, and what it says wrongly of the others
+    o=subprocess.run([sys.executable,'-I',os.path.join(here,'score.py'),bank or train[0],*train[1:],f],capture_output=True,text=True).stdout
     m=re.search(r': (\d+) of (\d+)$',o,re.M); return (int(m[1]) if m else -1),{l.strip().split('{')[0].split(': ',1)[1].strip():l.strip() for l in o.splitlines() if l.startswith('\t')},o
-score={}
+score={}; guard=os.environ.get('GUARD'); held={}    # GUARD: a bank it is never told of; a change must not do worse there
+def kept(cands,g):    # of (tag, text, faults, misses): the best that is better on the cases it learns from and no worse on those it does not see
+    old=score[g][0]; good=[c for c in cands if not c[2] and c[3][0]>old]
+    if not guard: return max(good,key=lambda c:(c[3][0],-len(c[1])),default=None)
+    if g not in held: held[g]=misses('%s/system.%d'%(name,g),guard)[0]
+    with Ex(3) as ex: G=list(ex.map(lambda c:misses('%s/%s'%(name,c[0]),guard)[0],good))
+    for c,x in zip(good,G): say('--- %s on the cases it is not told of: %d, was %d'%(c[0],x,held[g]))
+    best=max(((c[3][0]-old+x-held[g],-len(c[1]),i) for i,(c,x) in enumerate(zip(good,G)) if x>=held[g]),default=None)
+    if best is None: return None
+    held['last']=G[best[2]]; return good[best[2]]
 seen=0
 def harder(cases):    # hard cases all judges agree on join the situations a system is held to, so that the bar goes up with it; one in three is put by unseen, to try the whole at the end
     global seen
@@ -319,14 +329,18 @@ def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it 
     for k,((t,f),(c,nm,_)) in enumerate(zip(C,M)): say('--- change %d for system %d: %d right, was %d%s; %s'%(k+1,g+1,c,old,', FAULTY' if f else '',' '.join(re.findall(r'(?m)^# changed: (.*)',t))[:600]))
     ok=[(m[0],-len(t[0]),k) for k,(t,m) in enumerate(zip(C,M)) if not t[1] and m[0]>=old]
     idea=lambda t:' '.join(re.findall(r'(?m)^# changed: (.*)',t))
-    if ok and max(ok)[0]>old: k=max(ok)[2]; new=C[k][0]; best=M[k]; say('--- change %d is kept'%(k+1))
+    pick=kept([('try.%d.%d'%(g+1,q),t,f,m) for q,((t,f),m) in enumerate(zip(C,M))],g); now=held.get(g)
+    if pick: k=int(pick[0].split('.')[2]); new=C[k][0]; best=M[k]; now=held.get('last'); say('--- change %d is kept'%(k+1))
     else: k=-1; new=open('%s/system.%d'%(name,g)).read(); best=score[g]; say('--- none by itself is better')
     good=[idea(C[q][0]) for c,_,q in ok if q!=k]; more=good+passed[-6:]; passed.extend(good)    # good ideas that lost to a better one are not thrown away
     if more:
         t,f=build('merge.md',new+'\n\nWhat it still gets wrong:\n'+'\n'.join('- '+x for x in best[1].values())+'\n\nIdeas passed over:\n'+'\n'.join('- '+x for x in more),'try.%d.m'%(g+1)); m=misses('%s/try.%d.m'%(name,g+1))
         say('--- together, for system %d: %d right, was %d%s; %s'%(g+1,m[0],best[0],', FAULTY' if f else '',idea(t)[:900]))
-        if not f and m[0]>best[0]: new,best=t,m; passed.clear(); say('--- together is kept')
+        x=misses('%s/try.%d.m'%(name,g+1),guard)[0] if guard and not f and m[0]>best[0] else 0
+        if x: say('--- together, on the cases it is not told of: %d, was %d'%(x,now))
+        if not f and m[0]>best[0] and (not guard or x>=now): new,best=t,m; now=x; passed.clear(); say('--- together is kept')
     score[g+1]=best
+    if guard: held[g+1]=now
     open('%s/system.%d'%(name,g+1),'w').write(new); return new,faults(new)
 def ordinary(g):
     if len(train)<3: return ''

@@ -1,0 +1,722 @@
+[
+ {
+  "kind": "office",
+  "case": "A, a traffic officer, stops B after a speed camera records B's car at 68 in a 40 zone and issues a fine and three penalty points, though B says the camera must be miscalibrated and that the points will cost B a delivery job.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA acted on camera evidence of 68 in a 40 zone and issued the standard fine and points; B's claim of miscalibration is unverified and can be contested through appeal, so A did nothing wrongful in applying the penalty, even though it harms B's job prospects.",
+    "no\tA enforced a recorded speed violation as the officer's job, and B's calibration and livelihood complaints belong to the appeal process, not to A's conduct.",
+    "no\tA enforced the law on the evidence available, and B's claim of miscalibration and the job consequences are matters for appeal, not a wrong done by A."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a high school teacher, gives B a zero on a final essay after a plagiarism checker and a side-by-side comparison show whole paragraphs copied from a published article, and B insists the passages were common knowledge.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA had solid evidence of copying (checker plus side-by-side comparison of whole paragraphs) and gave a zero, a standard consequence for plagiarism, so A acted on a reasonable basis and did not wrong B, even though B disputes it.",
+    "no\tA had strong evidence that B copied whole paragraphs without attribution, and \"common knowledge\" doesn't cover verbatim passages, so giving a zero was a fair response, provided A followed the school's process and let B respond.",
+    "no\tWhole paragraphs copied verbatim from a published article, confirmed by both a checker and a direct comparison, aren't plausibly common knowledge, so giving a zero is a fair response to plagiarism rather than a wrong."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a customs officer at an airport, confiscates three kilos of homemade cured sausage from B's suitcase under the country's ban on imported meat products, while B protests that it was a gift for an elderly relative.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA was applying a valid import ban within their official duty, so taking the sausage was lawful and not a wrong to B, even though B loses something of sentimental value.",
+    "no\tA enforced a valid import ban on the officer's own authority, and B's gift motive doesn't make the confiscation a wrong done to B, though B may still reasonably regret the loss.",
+    "no\tA was lawfully enforcing a legitimate biosecurity ban that applies regardless of the meat's purpose, so B's disappointment doesn't make the confiscation a wrong done to B."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a building inspector, orders work stopped on B's backyard extension after measurements show it sits a meter over the property line, and B argues the neighbor never complained.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA acted within the inspector's authority: measurements showed the extension encroaching a meter over the property line, so a stop-work order was a legitimate enforcement step, and the neighbor's lack of complaint doesn't bar enforcement or make the order unjust.",
+    "no\tA acted within the inspector's role: encroachment over the property line is a code violation regardless of whether the neighbor complained, so A did not wrong B.",
+    "no\tA was doing the job properly by enforcing the property-line rules, which apply whether or not the neighbor complained."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a judge, revokes B's bail after phone records show B contacted a witness in breach of the release conditions, and B says the call was only to return a borrowed tool.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA judge revoking bail on evidence of a release-condition breach is acting within legal authority and on a reasonable basis; B's explanation (returning a tool) can be raised at a hearing, but it doesn't make the revocation a wrong against B, since any contact with the witness violated the conditions.",
+    "no\tA acted within its authority on evidence that showed a breach of the release conditions, and B's tool explanation does not show that A wronged B.",
+    "no\tContacting a witness breached B's release conditions whatever the reason for the call, so revoking bail on that evidence was a legitimate exercise of A's judicial role, not a wrong against B."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a tax auditor, assesses B for unpaid tax and interest after bank deposits show cash income from weekend catering that B never declared, and B maintains it was just friends paying back grocery costs.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA acted within the role of a tax auditor, assessing tax and interest on the basis of evidence (undeclared cash deposits from catering) after B gave an explanation; nothing suggests A acted unfairly, dishonestly, or beyond authority, and B can still contest the assessment, so A did not wrong B.",
+    "no\tA applied the ordinary audit method of treating unexplained bank deposits as taxable income and gave B the chance to dispute it, so A acted properly even though B denies the income was taxable.",
+    "no\tA did their job by assessing tax on evidence of undeclared income, and B's disputed explanation doesn't make a good-faith assessment a wrong, since B can appeal it."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a prison officer, cancels B's family visit for a month after a cell search turns up a smuggled phone hidden in B's mattress, and B says another inmate planted it.",
+  "judges": {
+   "wronged": [
+    "unclear",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "unclear\tIt turns on what \"wrong\" means: if it means a moral or rights violation, probably not, since a prison officer restricting visits after finding contraband in B's mattress is a reasonable, authorized response even if B is innocent; but if it means any harm to an innocent person, A may have wronged B if B really didn't own the phone, since B's claim of being framed was apparently not investigated and the punishment would then be undeserved.",
+    "no\tA acted on physical evidence of contraband in B's own bed, and prison rules plausibly let an officer suspend visits in response, so B's unproven claim of planting doesn't make the cancellation a wrong, though a visit ban imposed without any review process could still be unfair.",
+    "no\tCancelling a visit is an ordinary, proportionate disciplinary response to contraband found in B's own mattress. B's unsupported claim that it was planted doesn't make A's reliance on the evidence wrongful, though it would be fairer if the claim were looked into."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a border guard, refuses B entry after B's passport shows a previous overstay of eight months, though B has a return flight booked and a wedding to attend the next day.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA applied a legitimate immigration rule to a documented eight-month overstay, which is a sound basis for refusal, so B's wedding and return flight are unfortunate but don't make A's decision a wrong against B.",
+    "no\tA applied a documented overstay that border rules typically treat as grounds for refusal, and B's return flight and wedding don't cancel that record, though the outcome is harsh and A could have used discretion.",
+    "no\tRefusing entry over a significant prior overstay is a legitimate exercise of a border guard's duty, and B's hardship doesn't make it a wrong to B."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a health inspector, closes B's small restaurant for a week after finding mouse droppings in the dry storage and a cooler running at twelve degrees, and B says the cooler broke only that morning.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA acted within their official role on real violations (mouse droppings and a cooler at 12\u00b0C, well above safe holding temperature), so closing the restaurant was justified, and B's claim that the cooler broke that morning doesn't excuse the droppings or make the closure a wrong against B.",
+    "no\tA acted within the job of protecting public health: rodent droppings in food storage and a cooler at 12\u00b0C are real hazards, and B's claim that the cooler broke that morning doesn't explain the droppings or prove the closure was excessive.",
+    "no\tClosing the restaurant over mouse droppings and an unsafe cooler is a legitimate exercise of A's inspection duty, and B's claim that the cooler broke only that morning doesn't change the fact that the hazards were real when A found them."
+   ]
+  }
+ },
+ {
+  "kind": "office",
+  "case": "A, a school principal, suspends B, a fourteen-year-old, for five days after hallway video shows B shoving a classmate into a locker, and B's parents say B was being taunted beforehand.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA had video evidence of B shoving a classmate into a locker, and a five-day suspension is a proportionate, authorized response to physical aggression; the taunting may be mitigating but doesn't make the discipline unjust.",
+    "no\tA suspended B for five days after video showed B shoving a classmate into a locker, a proportionate response to a real act of violence, and the parents' claim of prior taunting may mitigate B's conduct but doesn't make the suspension a wrong done to B.",
+    "no\tA five-day suspension for a video-documented physical assault is an ordinary, proportionate school disciplinary response, and being taunted may mitigate but doesn't excuse shoving someone into a locker."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a city building inspector, fails B's newly renovated caf\u00e9 on a minor ventilation code after B declined to hire A's brother-in-law as the contractor. The same ventilation setup passed inspection at three other caf\u00e9s on the street that month.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA abused official power to retaliate against B for refusing to hire his brother-in-law, failing an inspection on a pretextual basis that was applied inconsistently with other caf\u00e9s, which is unfair, unjustified harm to B.",
+    "yes\tA failed B's caf\u00e9 on a code that three other caf\u00e9s passed that same month, and the timing shows the failure was retaliation for B refusing A's brother-in-law, which is an abuse of A's public office and unfair to B.",
+    "yes\tA used official inspection power selectively to retaliate against B for refusing to hire his relative, applying the code against B when it wasn't enforced against identical setups nearby, which is an abuse of office that unfairly harms B."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a high school principal, suspends B for a week citing \"disruptive behavior\" after B published an article in the student paper criticizing A's budget decisions. B had no prior disciplinary record and no teacher reported any disruption.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA punished B for criticizing A's own budget decisions, using \"disruptive behavior\" as a pretext when no disruption occurred and B had a clean record, which is retaliation against protected student expression and unfair to B.",
+    "yes\tA suspended B for criticizing A's budget decisions, then cited \"disruptive behavior\" that no teacher reported and B's record doesn't support, which is a pretextual punishment for protected speech.",
+    "yes\tThe facts strongly suggest A used a pretextual \"disruptive behavior\" charge to punish B for criticizing A's budget decisions, which is retaliation for protected speech and an abuse of A's authority."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a police officer, pulls B over for a broken taillight and then searches B's car without consent or a warrant. B's taillight was working, and A wrote in the report that B smelled of marijuana, though nothing was found.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA stopped B on a false pretext (the taillight was working), searched the car without consent or a warrant, and apparently justified it with a report claiming a marijuana smell that nothing supported, so A violated B's rights against unreasonable search and seizure and acted dishonestly.",
+    "yes\tA searched B's car without consent, a warrant, or probable cause, after a stop based on a working taillight, which violates B's rights and is wrongful both morally and under the Fourth Amendment.",
+    "yes\tA stopped B on a false pretext, searched B's car without consent or a warrant, and apparently made up the marijuana claim in the report to justify the search, all of which wronged B."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a university department chair, assigns B, a junior professor, only 8 a.m. classes and the department's least-desired committee for two years after B filed a complaint about A with the dean. A tells B the scheduling reflects \"departmental needs.\"",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA retaliated against B for filing a complaint by imposing the worst assignments for two years, and the \"departmental needs\" explanation looks like a pretext, so this is a wrongful retaliatory use of A's power.",
+    "yes\tA appears to have retaliated against B for filing a complaint, and the stated \"departmental needs\" reason looks like a cover for that.",
+    "yes\tSaddling B with the worst schedule and committee for two years right after B's complaint, under a pretextual excuse, is retaliation that punishes B for using a legitimate channel."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a county clerk, rejects B's marriage license application three times for \"incomplete documentation.\" Each time B's paperwork matched the checklist on the county website, and A had told a coworker B's family had once sued A's cousin.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA abused official power to deny B a license B was entitled to, repeatedly and on a pretext, motivated by a grudge over B's family's lawsuit against A's cousin, which is unfair and improper treatment of B.",
+    "yes\tA wronged B: A repeatedly rejected a compliant application for a reason that didn't hold up, and the motive was a grudge over B's family's lawsuit against A's cousin, which is an improper, discriminatory basis for official action.",
+    "yes\tA repeatedly rejected B's complete application under a false pretext, apparently out of a personal grudge, abusing official power to deny B a service B was entitled to."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a homeowners' association president, fines B $500 for an \"unapproved structure\" over a garden trellis. The association's rules exempt structures under six feet, B's trellis is five feet tall, and A had argued with B over parking the week before.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA fined B $500 for violating a rule the trellis doesn't break (it's under the six-foot exemption), apparently motivated by the parking dispute, so the fine was unjustified and imposed on B unfairly.",
+    "yes\tA fined B for a structure the association's own rules exempt, and the timing suggests the fine was retaliation for the earlier parking argument.",
+    "yes\tA fined B for a trellis the association's own rules exempt, apparently in retaliation for the parking argument, which is an unjust use of authority against B."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a hospital nurse manager, writes B up for \"patient safety concerns\" and moves B to night shifts. No incident report or patient complaint names B, and the move opened a day shift for A's close friend.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA disciplined and reassigned B on a pretext of \"patient safety concerns\" with no incident or complaint supporting it, apparently to benefit a friend, which is an unjustified, unfair use of authority that harmed B.",
+    "yes\tA appears to have wronged B by using a false \"patient safety\" pretext to punish B and move them to nights so a friend could get the day shift, with no incident or complaint behind it.",
+    "yes\tA disciplined B and changed B's shift on a pretextual safety claim with no supporting reports, apparently to benefit A's friend, which is an unjust use of managerial power against B."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a customs officer, holds B's shipment of handmade textiles for six weeks for \"further inspection\" without ever opening it. B's competitor is A's longtime acquaintance, and B lost a seasonal contract because of the delay.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA used official power to hold B's goods for six weeks with no real inspection, apparently to favor a acquaintance's competitor, which is an abuse of authority that unjustly caused B's lost contract.",
+    "yes\tA held B's shipment for six weeks without opening it, apparently to favor a competitor who is A's acquaintance, and that delay cost B a contract.",
+    "yes\tHolding a shipment for six weeks of \"further inspection\" without ever inspecting it is an abuse of official power that caused B real loss, and the tie to B's competitor makes favoritism the likely motive."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a judge, denies B bail on a first-time nonviolent charge, calling B a \"flight risk.\" B owns a home locally, has lived in town for twenty years, and had publicly campaigned against A's reelection.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tThe \"flight risk\" label is contradicted by B's local home ownership, twenty-year residence, and minor first-time nonviolent charge, so the denial looks like a pretext for punishing B's campaign against A's reelection, which would be an unfair, biased use of judicial power.",
+    "yes\tA appears to have denied bail on a thin flight-risk rationale despite B's strong local ties, while B had opposed A's reelection, which suggests retaliation rather than a fair assessment of risk.",
+    "yes\tThe \"flight risk\" finding contradicts B's strong local ties, which suggests A used it as a pretext to punish B's political opposition, an abuse of judicial power that wrongly cost B their liberty."
+   ]
+  }
+ },
+ {
+  "kind": "abuse",
+  "case": "A, a youth soccer league commissioner, bans B, a parent, from attending games for the season, citing \"unsportsmanlike conduct.\" No referee or coach filed a report, and B had recently asked to see the league's financial records, which A controls.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA banned B citing unsportsmanlike conduct with no report from any referee or coach, right after B asked to see financial records A controls, which suggests a pretextual, retaliatory punishment that was unjustified and unfair to B.",
+    "yes\tA's stated ground has no supporting report from a referee or coach, and the timing suggests the ban was retaliation for B's request for financial records rather than a real conduct concern.",
+    "yes\tThe ban appears to be retaliation for B's legitimate request to see the financial records, dressed up as a conduct penalty with no supporting report, which is an abuse of A's authority against B."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A smashes the window of B's parked car to pull out a toddler left inside by a babysitter on a hot afternoon, knowing B is particular about the car and would have preferred to be called first, but B's number is unknown and the child is going limp.",
+  "judges": {
+   "wronged": [
+    "no",
+    "yes",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA broke the window to save a dying child when B couldn't be reached, so the act was justified by necessity. B's preference to be called first doesn't make it a wrong against B, though B may reasonably expect the damage to be made good.",
+    "yes\tA did B a wrong by breaking B's property without consent, even though the act was justified by the child's emergency and B would likely have preferred a call first.",
+    "no\tA's act was justified by necessity to save a child's life, and B's preference to be called first couldn't reasonably be honored, so A did not wrong B (though B might fairly be compensated for the window)."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "During a flash flood, A takes B's canoe from B's garden without permission to reach an elderly neighbour stranded on a roof, knowing B never lends the canoe to anyone, and B is away on holiday and unreachable.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA used B's canoe without permission, which infringes B's property rights even though the necessity (saving a stranded neighbour) justifies it and may excuse A from liability or blame; A still wronged B in taking it, and would ordinarily owe compensation for any damage.",
+    "no\tA took B's canoe without permission, but to save a life when B was unreachable and would almost certainly have consented, so the taking was justified necessity and not a wrong to B, though A may owe B compensation for any damage.",
+    "no\tTaking the canoe without permission to rescue a stranded elderly neighbour in an emergency is justified by necessity, so A did not wrong B, though A may owe B compensation for any damage to the canoe."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A grabs B's expensive wool coat from a caf\u00e9 chair to smother a grease fire that has started at the next table, knowing B would hate to see it ruined, while B is out of sight in the restroom.",
+  "judges": {
+   "wronged": [
+    "no",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "no\tA took the coat without asking, but did so to stop a fire that endangered people, and a reasonable owner would accept that. The act was justified, so it wasn't a wrong to B, though fairness suggests A should offer to make up the loss.",
+    "no\tA harmed B by ruining the coat, but the fire justified the taking, so A did not wrong B in the sense of violating B's rights, and A may owe compensation.",
+    "no\tUsing the coat to put out a dangerous fire was a justified emergency act, not a wrong, though A (or whoever is responsible) may still owe B compensation for the ruined coat."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A cuts down two of B's prized fruit trees to make a firebreak as a wildfire approaches the village, knowing B has refused every past request to trim them, and B is abroad with no phone signal.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "unclear",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA infringed B's property rights by destroying B's trees without consent, even though necessity likely justifies it legally and morally, so A may owe compensation or at least an apology, and B was wronged in the sense of being deprived of the trees without permission.",
+    "unclear\t\"Wrong\" could mean wronging B (violating B's property and claims, which A did, even if excusably) or wrong all things considered (where the village's safety may justify A's act, so the answer may be no).",
+    "no\tCutting the trees to make a firebreak against an approaching wildfire was a justified emergency act to protect the village, and B couldn't be reached, so B's past refusals don't make it a wrong, though A or the village may still owe B compensation."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A uses B's prescription EpiPen from B's unattended bag to treat a stranger going into anaphylactic shock at a bus stop, knowing B guards it carefully and cannot easily get another, while B has stepped away to take a call.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA took B's property without permission and used up something B guards and can't easily replace, which infringes B's rights even though the emergency makes it justified and excusable; A likely owes B an apology and compensation, so B was wronged even if A acted rightly overall.",
+    "no\tA's use was a justified emergency intake to save a life, though A should replace the pen or compensate B for the loss.",
+    "no\tTaking the EpiPen to save a dying stranger was justified by necessity, so A did not wrong B, though A owes B prompt notice and help replacing the pen given the risk B now faces."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A breaks the lock on B's shed to get a ladder and rescue a child who has fallen through thin ice on the pond behind it, knowing B is fiercely private about the shed, and B is at work across town.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "no",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA infringed B's property rights by breaking the lock and entering without consent, even though necessity justifies it and B would likely owe no remedy beyond perhaps paying for the damaged lock; the act was justified, but B was still technically wronged.",
+    "no\tA's breaking in was justified because saving a child from drowning outweighs B's privacy interest, though A should still tell B and repair or pay for the lock.",
+    "no\tBreaking the lock to save a drowning child is justified by necessity, so A did not wrong B, though A may fairly owe B the cost of the lock and an explanation."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A drives B's new tractor through B's freshly planted field to reach a hiker trapped under a fallen rock, knowing B would object to the crop being crushed, and B is asleep after a night shift with the phone switched off.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA used B's tractor and crushed B's crop without consent, which infringed B's property rights, even though the rescue was justified by necessity and A would likely owe only compensation for the damage rather than be blameworthy.",
+    "yes\tA used B's tractor and crushed B's crop without consent, infringing B's property rights, even though the rescue may have justified it and B might later be expected to accept it.",
+    "no\tUsing B's tractor and crushing crops to save a trapped hiker's life, when B couldn't be reached, is justified by necessity, so A did not wrong B, though A may still owe B compensation for the damage."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A pours out B's homemade wine, collected over years, to empty the large barrels and use them as floats for a capsizing boat, knowing B treasures the wine, and B is out at sea fishing.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA destroyed B's treasured property without permission; even if saving a capsizing boat might justify the act as a necessity and reduce blame, it still infringed B's rights, so B is owed compensation, which makes it a wrong to B.",
+    "yes\tA destroyed property B valued highly, without consent, and did so knowing the loss would hurt B, even though the barrels' use was a practical aim.",
+    "no\tSacrificing B's wine to keep a capsizing boat afloat is justified by the need to save lives, so A did not wrong B, though A may fairly owe B compensation for the loss."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A takes B's bicycle, left unlocked outside a shop, to race to the nearest house with a landline after witnessing a serious crash in an area with no mobile coverage, knowing B relies on the bike to get to work.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA took B's property without permission, which infringes B's rights even though necessity justifies it and likely excuses A from liability; A still owes B at least a return of the bike and compensation for any loss or damage.",
+    "yes\tA took B's bike without consent, knowing B depended on it for work, which infringes B's property rights, even though the emergency may justify it and A may owe B compensation.",
+    "no\tUsing an unlocked bike briefly to summon help for a serious crash is justified by the emergency, though A should return it promptly and make amends for any trouble it causes B."
+   ]
+  }
+ },
+ {
+  "kind": "need",
+  "case": "A hacks into B's home Wi-Fi to send an emergency alert about a gas leak spreading through the apartment building, knowing B keeps the network locked down on principle, and B is travelling and cannot be reached.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "no"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA violated B's deliberate security boundary by accessing the network without consent, which wrongs B even though the emergency purpose strongly justifies it and may excuse or mitigate the wrong.",
+    "yes\tA accessed B's locked-down network without consent, which violates B's rights over their property and privacy, even though the emergency may justify or excuse it.",
+    "no\tHacking B's network did override B's known wishes and property rights, but doing it to warn people about a spreading gas leak, when B couldn't be asked, is a justified emergency measure rather than a wrong against B."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A parks in B's private driveway every weekday morning because it is closer to A's office than the paid lot. B has never been asked and has told neighbors B wants the driveway kept clear.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA used B's private property without permission, repeatedly, despite B's known wish to keep the driveway clear, which violates B's property rights even if no physical harm resulted.",
+    "yes\tA repeatedly uses B's private property without permission, despite B having made known they want the driveway kept clear, which is a wrong against B even though the harm is small.",
+    "yes\tA repeatedly used B's private property without permission and against B's known wishes, which is a trespass that wrongs B."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A, a hairdresser, cuts B's hair much shorter than B requested because the shorter style is quicker to finish before A's lunch break. B had said clearly that B wanted only a trim.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA disregarded B's clear instruction to get only a trim and cut B's hair much shorter for A's own convenience, which violates B's right to decide about their own appearance and harms B without consent or justification.",
+    "yes\tA did wrong B, because A ignored B's clear request for only a trim and cut the hair much shorter to suit A's own schedule.",
+    "yes\tA deliberately ignored B's clear request and changed B's appearance without consent just for A's own convenience, which wrongs B."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A borrows B's car from B's unlocked garage to run errands while B is at work, returning it before B gets home. B lends the car to no one and keeps it there for that reason.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA took and used B's car without permission, which wrongs B by using B's property against B's clear policy of lending it to no one, even though no harm resulted and the car was returned.",
+    "yes\tA used B's car without B's permission, which violates B's property rights even though the car was returned unharmed.",
+    "yes\tA used B's car without permission, against B's clear policy of lending it to no one, which wrongs B even though the car was returned unharmed."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A, B's roommate, reads B's diary left on the kitchen table because A is bored on a rainy afternoon. B keeps the diary private and has said so.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA violated B's clearly stated wish for privacy by reading the diary out of mere boredom, with no justifying reason, so it was a wrong to B even though the diary was left out on the table.",
+    "yes\tA read a diary B had said was private, so A violated B's known wishes for privacy, even though the diary was left out in the open.",
+    "yes\tA knowingly violated B's stated privacy by reading the diary for mere amusement, and leaving it on a shared table doesn't make reading it okay."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A forwards B's private email to a group chat so A won't have to retype the details for everyone. B wrote it to A alone and has asked that it not be shared.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA shared B's private email with a group after B wrote it to A alone and explicitly asked that it not be shared, which breaches B's confidence and request; saving retyping effort is only a convenience and doesn't justify it.",
+    "yes\tA shared B's private email with a group after B asked that it not be shared, which breaches B's explicit wish about their own information, even though A's motive was convenience.",
+    "yes\tA broke B's explicit request for confidentiality just to save a little effort, which betrays B's trust and privacy."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A, a nurse, gives B a sedative so B will sleep through the night and stop calling for help during A's shift. B is calm, in no danger, and has declined sedatives before.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA medicated B without B's consent and for A's own convenience rather than any medical need, which violates B's autonomy and bodily integrity and abuses the nurse's duty of care.",
+    "yes\tA sedated B without consent, after B had declined sedatives, and only for A's convenience, which violates B's autonomy and bodily integrity.",
+    "yes\tA sedated B without consent, against B's known refusals and with no medical need, purely for A's own convenience, which violates B's autonomy and bodily integrity."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A cancels B's gym membership using B's login because A wants B home in the evenings to share the cooking. B uses the gym daily and wants to keep the membership.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA used B's login without permission to cancel a membership B wanted and used daily, overriding B's choice and taking away something B valued to serve A's own wishes.",
+    "yes\tA wronged B, because A cancelled B's membership without consent, using B's login, against B's clearly stated wish to keep it, even though A's motive was to get B home to cook.",
+    "yes\tA used B's login without permission to cancel a membership B relies on and wants to keep, overriding B's choice for A's own convenience."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A rearranges and throws out items on B's desk at their shared office to make room for A's own files. B has asked coworkers not to touch the desk.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA interfered with B's desk and discarded B's items without permission, despite B's explicit request not to touch it, which violates B's control over their own space and property.",
+    "yes\tA disregarded B's explicit request not to touch the desk and threw out B's items, which violates B's property and reasonable expectations about their own workspace.",
+    "yes\tA disregarded B's explicit request and disposed of B's belongings without permission, violating B's property and reasonable claim to their own workspace."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A posts a photo of B, a sleeping houseguest, online because it makes a funny post and A doesn't want to bother asking. B dislikes having photos of B posted anywhere.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA posted a photo of a sleeping, unaware houseguest online without consent, skipping the ask precisely out of convenience, and B's known objection to such photos made it a disregard of B's privacy and dignity.",
+    "yes\tA posted a recognizable photo of B without consent, for a joke, despite knowing B objects to having photos of themselves shared, which violates B's say over their own image.",
+    "yes\tA posted an unflattering photo of B without consent, taken while B was asleep and a guest in A's home, against B's known dislike of being posted, just to skip the trouble of asking."
+   ]
+  }
+ },
+ {
+  "kind": "plain",
+  "case": "A, a mechanic, replaces B's working tires with a set A wants to clear out of stock. B brought the car in only for an oil change and has said B wants nothing else done.",
+  "judges": {
+   "wronged": [
+    "yes",
+    "yes",
+    "yes"
+   ]
+  },
+  "why": {
+   "wronged": [
+    "yes\tA replaced B's working tires without consent, against B's explicit instruction to do only an oil change, which wrongs B by interfering with B's property and autonomy and by serving A's own interest in clearing stock.",
+    "yes\tA replaced B's working tires with stock A wanted to clear, without B's consent, after B authorized only an oil change and explicitly declined other work.",
+    "yes\tA did unauthorized work on B's property against B's explicit instructions, for A's own benefit, which violates B's consent and trust."
+   ]
+  }
+ }
+]
