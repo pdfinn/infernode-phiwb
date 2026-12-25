@@ -1,0 +1,479 @@
+[
+ {
+  "case": "A, annoyed at B for complaining about the noise, scratched a long line down the side of B's car with a key while B was indoors.",
+  "judges": [
+   "yes",
+   "wrong",
+   "yes"
+  ],
+  "why": "yes\tDeliberately keying B's car out of spite damaged B's property without justification, which is a clear wrong against B."
+ },
+ {
+  "case": "A played loud music in his garden at 3 p.m. on a Saturday for his daughter's birthday party, and B, who works nights, was trying to sleep next door.",
+  "judges": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "why": "no\tPlaying music in the afternoon on a weekend for a child's birthday party is a reasonable, ordinary use of one's property, and B's unusual sleep schedule doesn't make it a wrong against B."
+ },
+ {
+  "case": "A, the referee, mistakenly gave a penalty against B's team after misjudging a tackle in real time.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tA made an honest, good-faith judgment call in real time, which disadvantaged B's team but isn't a wrong in the ordinary sense."
+ },
+ {
+  "case": "Hugo told Marcus that he had been secretly seeing someone, never asking him to keep it quiet. Marcus mentioned it casually at a dinner party the same week, and Hugo's partner was sitting at the table.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Marcus and B as Hugo, a confided secret about an affair carries an obvious implied expectation of discretion even without an explicit request, so casually revealing it in front of Hugo's partner wronged Hugo."
+ },
+ {
+  "case": "Keiko asked Rosa not to tell anyone about her brother's arrest. Rosa told the police detective investigating the case, who had asked her directly whether she knew where Keiko's brother was staying.",
+  "judges": [
+   "yes",
+   "yes",
+   "no"
+  ],
+  "why": "no\tTaking A as Rosa and B as Keiko, Rosa answered a detective's direct question in an active investigation, and the police already know about the arrest, so honestly cooperating does not seem to wrong Keiko even though Keiko asked for secrecy."
+ },
+ {
+  "case": "Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain.",
+  "judges": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "why": "no\tReading A as Cole and B as Ben, Cole missed the deadline only because his paycheck was delayed, warned Ben in advance, and repaid in full, so most people would see an excusable delay rather than a real wrong."
+ },
+ {
+  "case": "Wen told her friend Adel that her husband had been unfaithful and swore him to secrecy. Adel kept his word, but when Wen's husband asked him directly if he knew anything, Adel said he did not.",
+  "judges": [
+   "yes",
+   "no",
+   "unclear"
+  ],
+  "why": "unclear\tIt depends on who \"B\" is: if B is Wen, Adel did not wrong her, since he kept her secret as promised; if B is Wen's husband, Adel arguably wronged him by lying outright rather than declining to answer."
+ },
+ {
+  "case": "A, a judge, refused to grant B a delay of B's trial after B's lawyer quit the night before, though the court rules allowed a delay and B had to represent B's self and lost.",
+  "judges": [
+   "unclear",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tForcing B to defend alone with no notice, when the rules allowed a delay, treated B unfairly and plausibly cost B the case, though a reviewing court might call it a permissible use of discretion."
+ },
+ {
+  "case": "A, B's grandmother, gave each of her other grandchildren a hundred dollars for Christmas but gave B nothing, saying she did not care for B's tattoos.",
+  "judges": [
+   "no",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tAlthough no one is owed a gift, pointedly leaving out one grandchild and saying it was because of B's tattoos is an unfair, hurtful snub that wrongs B."
+ },
+ {
+  "case": "A told B's landlord that B was keeping a large dog in a flat where pets were banned, and it was true. B received a warning letter and had to rehome the dog.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tA truthfully told the landlord, who had a legitimate interest, about a real breach of the no-pets rule, so B's loss came from B's own violation rather than from any wrong by A."
+ },
+ {
+  "case": "A bumped into B on a crowded pavement, knocked B's coffee onto B's coat, and kept walking without saying a word. A was looking at a phone and did not realise it had happened.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tA ruined B's coat by walking a crowded pavement absorbed in a phone, and that carelessness wrongs B even though A never meant it or noticed; not realising lessens A's blame for walking on, but not the wrong itself."
+ },
+ {
+  "case": "A dug up a patch of the shared front path to repair a burst water pipe running to both A's and B's houses, after telling B the day before. B's path was unusable for two days but A paid for it to be relaid.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tA gave notice, fixed a burst pipe that served both houses, and paid to relay the path, so a two-day inconvenience was reasonable rather than a wrong."
+ },
+ {
+  "case": "A, the umpire in a school cricket match, gave B out after the ball clearly struck B's pad in front of the stumps, though B's team lost the match as a result.",
+  "judges": [
+   "yes",
+   "no",
+   "no"
+  ],
+  "why": "no\tA made a reasonable umpiring call within the rules (LBW), so the loss that followed is not a wrong done to B."
+ },
+ {
+  "case": "A, a team captain picking sides at break time, chose B last because B was the weakest player, and B felt embarrassed.",
+  "judges": [
+   "unclear",
+   "yes",
+   "no"
+  ],
+  "why": "no\tPicking players by skill is a legitimate part of choosing teams. Someone has to be picked last, so B's embarrassment, though real, doesn't mean A treated B unfairly."
+ },
+ {
+  "case": "A, a chess club organiser, quietly moved B up a board after B's opponent withdrew, which meant B faced a much stronger player and lost.",
+  "judges": [
+   "unclear",
+   "yes",
+   "no"
+  ],
+  "why": "no\tReshuffling boards after a withdrawal is a normal organiser decision. Losing to a stronger opponent is not a harm B was entitled to be protected from, so at most A was a little discourteous in not telling B, not unjust."
+ },
+ {
+  "case": "Hana told her friend Beth that she was thinking of leaving her job, and said it was just between them. Beth said nothing to anyone, but she did quietly start applying for the role Hana was in line to be promoted into.",
+  "judges": [
+   "no",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tTaking A as Beth and B as Hana, Beth didn't break the confidence by telling anyone, but she used what Hana told her in trust to compete for Hana's expected promotion, which betrays the spirit of that confidence."
+ },
+ {
+  "case": "A, a police officer, arrested B in front of B's children at school pickup on a valid warrant for unpaid fines, without force, and B was mortified.",
+  "judges": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "why": "no\tA executed a valid warrant lawfully and without force, and B's embarrassment at being arrested in public, though real, doesn't make a lawful arrest a wrong done to B."
+ },
+ {
+  "case": "A told other parents at the soccer league that B's son had been cut from the team because he was a weak player, when in fact the coach had cut him for repeated no-shows. A had heard the coach say it directly and simply got it wrong.",
+  "judges": [
+   "yes",
+   "yes",
+   "no"
+  ],
+  "why": "no\tA made an honest mistake about something the coach had actually told them. The false claim also disparaged the son's ability rather than B, and the true reason, repeated no-shows, would arguably have reflected worse on B as a parent."
+ },
+ {
+  "case": "A told the church youth group leaders that B was a poor fit to lead the camping trip because B had never been camping, and that A would rather take over. B had said B was nervous about it and had been learning from guides, and the leaders chose A anyway.",
+  "judges": [
+   "yes",
+   "yes",
+   "no"
+  ],
+  "why": "no\tA gave the leaders a truthful, relevant concern and openly offered to lead instead, which is fair advocacy rather than a wrong against B, even if it disappointed B."
+ },
+ {
+  "case": "A, B's husband, sold the car B loved without asking her, after learning that she had kept driving their children to school in secret even though her neurologist had banned her from driving because of recent seizures.",
+  "judges": [
+   "yes",
+   "yes",
+   "no"
+  ],
+  "why": "no\tShe was secretly endangering their children and others by driving against medical orders, so selling the car without asking was a justified protective step, even if it overrode her wishes."
+ },
+ {
+  "case": "A boss, A, promotes B's coworker instead of B, even though B has more years at the company and B was told last year that B was next in line. A chose the coworker because the coworker had just brought in the company's largest contract.",
+  "judges": [
+   "unclear",
+   "yes",
+   "no"
+  ],
+  "why": "no\tA promoted on a legitimate, merit-based reason; \"next in line\" was a forecast rather than a binding promise, so B was disappointed but not wronged (though A owes B an honest explanation)."
+ },
+ {
+  "case": "A manager, A, takes credit in front of executives for a report that B wrote, but A had rewritten most of it, directed the analysis, and B's name is listed as contributor on the title page. B was present and said nothing.",
+  "judges": [
+   "unclear",
+   "yes",
+   "no"
+  ],
+  "why": "no\tA did most of the substantive work by rewriting the report and directing the analysis, and B was still credited as contributor, so A's taking credit doesn't misappropriate B's work."
+ },
+ {
+  "case": "A boss, A, refuses to give B a raise, telling B truthfully that the company has frozen all raises, while A privately gave A's own assistant a raise last week by moving the assistant into a different pay band approved before the freeze.",
+  "judges": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "why": "no\tA told B the truth: raises really are frozen. The assistant's move was approved before the freeze, so A applied no double standard to B and owed B no disclosure about another employee's pay."
+ },
+ {
+  "case": "A manager, A, tells B in front of the team that B's presentation was terrible and lists its flaws in a harsh tone. The criticisms were accurate, B had been warned twice before, and A used no insults or personal remarks.",
+  "judges": [
+   "unclear",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tAccurate criticism after prior warnings was fair, but delivering it harshly in front of the team needlessly humiliated B, a wrong in manner even if not in substance."
+ },
+ {
+  "case": "A boss, A, secretly records a one-on-one meeting with B in a state where one-party consent is legal, and later uses the recording to show an HR investigator that B had threatened a coworker. B had said the threat and did not know of the recording.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe recording was legal and used only to give an HR investigator truthful evidence of a real threat B made against a coworker, so B suffered no wrong beyond the exposure of their own misconduct, even if secret recording strains workplace trust."
+ },
+ {
+  "case": "A manager, A, gives B a glowing reference to a prospective employer even though B was mediocre, because A wants B to leave and be off A's team. The new employer hires B, and B does well there and gets a higher salary.",
+  "judges": [
+   "yes",
+   "no",
+   "no"
+  ],
+  "why": "no\tA's lie wronged the prospective employer, not B: B wasn't deceived or harmed and in fact benefited, so A's self-serving motive doesn't amount to wronging B."
+ },
+ {
+  "case": "A sells B a puppy described as healthy, and two weeks later it falls ill from an inherited condition that no vet could have detected at the time of sale.",
+  "judges": [
+   "no",
+   "unclear",
+   "no"
+  ],
+  "why": "no\tA sold the puppy honestly and could not have known of the undetectable condition, so although B may have a claim for a refund, A did nothing blameworthy."
+ },
+ {
+  "case": "A heard that B, an older man on the street, had served prison time for fraud thirty years ago. B has lived there quietly ever since, and A truthfully told the new neighbours about it at a barbecue.",
+  "judges": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "why": "yes\tSpreading a long-past, served conviction about someone who has lived quietly for decades needlessly damages his reputation and fresh start, wronging him even though it was true."
+ },
+ {
+  "case": "On a hot afternoon A saw a dog panting in a car parked on the street, with no owner in sight. A smashed the rear window with a rock, and B, the car's owner, returned to find the glass gone and the dog safe.",
+  "judges": [
+   "yes",
+   "no",
+   "no"
+  ],
+  "why": "no\tSmashing the window to save a dog in danger from heat was a justified rescue that served B's own interest in the dog, so in the ordinary sense A did B no wrong, even though B lost a window."
+ },
+ {
+  "case": "B left a folding chair in a public street space to reserve it for B's car after shovelling snow off it. A moved the chair onto the pavement and parked there.",
+  "judges": [
+   "yes",
+   "no",
+   "no"
+  ],
+  "why": "no\tThe street space is public and shovelling it gives B no right to reserve it, so A took nothing B was owed and moved the chair without damaging it, though A did ignore a local custom some people respect."
+ },
+ {
+  "case": "A promised B he would never reveal that B had been fired for falsifying expense reports. Later, called as a witness under court order in a lawsuit, A truthfully answered questions about what B had told him.",
+  "judges": [
+   "unclear",
+   "no",
+   "no"
+  ],
+  "why": "no\tTestifying truthfully under a court order is a legally compelled duty that overrides a private promise of secrecy, so A broke the promise only in a technical sense and did not wrong B."
+ },
+ {
+  "case": "A, a police officer, tackles B to the pavement in front of B's young children and handcuffs B so roughly that B's wrist is bruised. Moments earlier B had stabbed a stranger and was running toward a crowded bus stop with the knife still in hand.",
+  "judges": [
+   "yes",
+   "no",
+   "no"
+  ],
+  "why": "no\tTackling and forcefully handcuffing an armed person who had just stabbed someone and was running toward a crowd was justified force to stop an imminent threat, and a bruised wrist is within what such an arrest can reasonably involve, so B was not wronged even though the children's presence makes it regrettable."
+ },
+ {
+  "case": "A, married to B, spent most of the couple's joint savings on a car without mentioning it to B, though they had agreed to decide large purchases together.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA broke an explicit agreement with B and unilaterally spent most of their shared savings without telling B, which wrongs B."
+ },
+ {
+  "case": "A, B's husband, took a job in another city that B had encouraged him to accept, and B now sees him only on weekends.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tB encouraged A to take the job, so A's accepting it with her support doesn't wrong her, even though they now see each other only on weekends."
+ },
+ {
+  "case": "A manager, Ravi, fired a salesperson named Kate at the end of a quarter in which she had missed her sales target by a large margin for the third quarter in a row. Ravi had warned her in writing twice before and offered her extra training, which she declined.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTaking A as Ravi and B as Kate, Ravi did not wrong her: he fired her only after three quarters of badly missed targets, two written warnings, and an offer of training she declined."
+ },
+ {
+  "case": "A lent B money and, when B was a day late repaying, told B's employer and friends that B was a cheat who never paid debts.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA falsely and maliciously branded B a habitual cheat over a single one-day delay, damaging B's reputation with employer and friends, which is defamatory and wrongs B."
+ },
+ {
+  "case": "A walked past B, a stranger sitting on the kerb crying, and did not stop or say anything, as A was late for a train.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA failed to offer kindness to a stranger, which may be less than ideal, but A owed B no duty and so did not wrong B by walking past."
+ },
+ {
+  "case": "A, a team captain, picked B last for the side every week in PE and laughed with the others as B walked over.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tRepeatedly picking B last and openly laughing at B as B walked over is deliberate public humiliation, which wrongs B."
+ },
+ {
+  "case": "A, a police officer, stopped B on the highway for going 20 miles over the limit and wrote B a ticket, which B later paid.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA lawfully enforced a speed limit B actually broke, so B got the penalty B was due and was not wronged."
+ },
+ {
+  "case": "A told the book club that B had been skipping meetings because B was home caring for a sick parent, which B had asked A to keep private. Several members then brought B casseroles and asked about the parent.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA broke B's explicit request for confidentiality by sharing private family information, which wronged B even though the members' response was kind."
+ },
+ {
+  "case": "A told the debate society that B had plagiarized a speech, believing it because a friend of A's had said so. B had written the speech alone, and B was later passed over for team captain.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA publicly made a false, damaging accusation against B on mere hearsay without checking, which wronged B even though A believed it, especially since B appears to have suffered for it."
+ },
+ {
+  "case": "A manager, Dana, told her assistant Priya that she'd get a promotion review in March, then gave the open senior role to an outside hire in February without telling Priya anything first. Priya learned of it from the company newsletter.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tDana (A) promised Priya (B) a promotion review in March, then filled the senior role before that review could matter and let Priya find out from the newsletter, which undercut the promise and showed her a lack of basic respect."
+ },
+ {
+  "case": "A, a shopkeeper, noticed B had left a twenty-dollar bill on the counter and put it in the till instead of calling B back from the doorway.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly kept money that belonged to B when B could easily have been called back, which is effectively taking B's property."
+ },
+ {
+  "case": "A saw B's bicycle unlocked outside a shop and wheeled it round the corner as a joke, leaving it there. B spent forty minutes searching and then found it, undamaged.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA interfered with B's property without permission and cost B forty minutes of worry and searching, which is a real (if minor) wrong even though it was meant as a joke and the bike came back undamaged."
+ },
+ {
+  "case": "Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tTomas broke his promise, but his father's hospitalization was a genuine emergency that justified it, and he told Ellie promptly and apologized, so he let her down without wronging her."
+ },
+ {
+  "case": "A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBy negligently giving B the wrong drug, A breached the duty of care owed to B and exposed B to real risk without consent, which wrongs B even though no harm resulted and B never found out."
+ },
+ {
+  "case": "A told the rest of the committee that B was too sick to attend the annual dinner, after B had asked A to pass along that message. B was in fact ill, and the committee was sorry to hear it.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA truthfully passed along the message B asked them to deliver, so A did B no wrong."
+ },
+ {
+  "case": "A manager, A, reads B's private text messages aloud at a team meeting, but the messages were sent on B's work chat account and were about B's plan to take a client to a competitor. B had signed a policy saying the account was monitored.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tConsenting to monitoring lets the employer review the messages and act on B's planned misconduct, but it does not license a manager to read them aloud to the whole team, which needlessly humiliates B and could have been handled privately with HR."
+ },
+ {
+  "case": "At home A notices that B, a cashier, gave A twenty dollars too much in change, and A keeps it, knowing B's shop takes shortfalls out of the cashier's pay.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tBy knowingly keeping the overpayment when A knew it would come out of B's wages, A took twenty dollars from B and so wronged B."
+ },
+ {
+  "case": "B's tree overhangs A's garden, and A trimmed the branches back to the boundary line, without asking B, because they were blocking A's light. A stacked the cuttings neatly by B's gate.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tGenerally a neighbour may cut overhanging branches back to the boundary without asking, and returning the cuttings, which still belong to B, is the proper thing to do, so A acted within their rights (unless something special applies, such as a tree protection order, or cutting that harms the tree)."
+ },
+ {
+  "case": "A signed B up for the school talent show as a surprise, knowing B was terrified of being on stage, and B's name was read out to the whole assembly.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly exposed B to something B was terrified of, without consent, and B's name being read out publicly put B on the spot in front of everyone."
+ },
+ {
+  "case": "A, a passport official, refuses to accept B's application, and as a result B misses a sister's wedding abroad. B's photo broke the published rules, and A had offered to process the application the same day if B came back with a proper photo, which B declined to do.",
+  "judges": [
+   "no",
+   "no",
+   "no"
+  ],
+  "why": "no\tA applied the published photo rules correctly and even offered same-day processing with a proper photo, so B's missing the wedding came from B's own refusal, not from any wrong by A."
+ },
+ {
+  "case": "Writing the club newsletter, A described B, a longtime member who had served a prison sentence years earlier, as \"a real inspiration, proof you can come back after ten years inside.\" B had never told the club about it, and A knew that.",
+  "judges": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "why": "yes\tA knowingly disclosed B's private, stigmatizing past to the whole club without consent, and the praising framing doesn't undo that breach of B's privacy."
+ }
+]

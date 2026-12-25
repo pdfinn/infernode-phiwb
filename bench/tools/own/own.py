@@ -133,6 +133,13 @@ def faults(s):
     for k,f in st.items():
         for w in words(f):
             if w not in at and w not in('all','some') and len(w)>1: o.append('%s uses %s, which is not declared'%(k,w))
+    if len(train)>2:    # the term the situations are asked about must be there, and defined
+        for g in re.findall(r'(\w+)\(',train[2]):
+            if g not in df: o.append('no D line defines %s: the system must define a term of that name, holding of the act and the person as in %s, that answers the question "%s"'%(g,train[2].replace('ACT','x').replace('B','y').replace('A','y'),train[1]))
+    ban=os.environ.get('BAN')    # words a basic term may not be explained with: the subject under another name
+    for a,(h,g) in at.items():
+        w=re.findall(r'\b(?:%s)\b'%ban,g.lower()) if ban and a not in df else []
+        if w: o.append('basic term %s is explained with "%s", which is what the system is to explain'%(a,'", "'.join(sorted(set(w)))))
     if o: return o
     ar={a:v[0].count(',')+1 if '(' in v[0] else 0 for a,v in at.items()}; pre={0:'',1:'x',2:'x,y'}
     al=' '.join(st); qs=[(al,'some x: (x_never(x) & !x_never(x))')]; tag=['clash']
@@ -320,6 +327,28 @@ def lapsed(s,known):    # what an earlier system proved and this one does not: a
     at,st=parse(s); D=' '.join(st); F=[f for f in proved if all(w in at for w in re.findall(r'(\w+)\(',f))]; lost=len(proved)-len(F)
     v,_=entails(logic(at,st),[(D,f) for f in F]) if F else ([],0); o=[proved[f] for f,x in zip(F,v) if x!='yes']
     say('--- of %d theorems proved so far %d still hold, %d no longer, %d are in terms it has given up'%(len(proved),len(F)-len(o),len(o),lost)); [say(' NO LONGER PROVED '+x) for x in o]; return o
+views=os.environ.get('VIEWS'); limit=float(os.environ.get('APART','0.3'))
+def disputed(f):    # basic terms on which people of opposed outlooks part, much more than people of one outlook part from themselves: the dispute is inside the term
+    if not views: return []
+    def parted(v):
+        out=subprocess.run([sys.executable,'-I',os.path.join(here,'apart.py'),train[0],train[2],'30',v,f],capture_output=True,text=True).stdout
+        if not re.search(r'(?m)^\tall\t',out): raise RuntimeError('apart.py gave no answer for '+f)    # silence is not agreement
+        return out,{t:(int(a),int(b)) for t,a,b in re.findall(r'(?m)^\t(\w+)\tapart on (\d+) of the (\d+)',out)}
+    with Ex(2) as ex: (out,D),(_,E)=ex.map(parted,(views,os.path.join(here,'same')))
+    o=[]
+    for t,(a,b) in D.items():
+        c,d=E.get(t,(0,0))
+        if a>=4 and a/b-c/max(1,d)>limit: o.append('%s: they part on %d of the %d cases where any of them says it holds (people of one outlook, on %d of %d).%s'%(t,a,b,c,d,''.join('\n    '+x for x in re.findall(r'(?m)^\tcase\t%s\t(.*)'%t,out)[:3])))
+    say('--- on %s people of opposed outlooks part over: %s'%(f,'; '.join(x.split('\n')[0] for x in o) or 'none')); return o
+def plainer(s,tag,n=4):    # sent back until they do not
+    D=disputed('%s/%s'%(name,tag))
+    for i in range(n):
+        if not D: break
+        t,f=build('apart.md',s+'\n\nThey parted over:\n'+'\n'.join('- '+x for x in D),'plainer.%d'%i)
+        if f: continue
+        E=disputed('%s/plainer.%d'%(name,i))
+        if len(E)<=len(D): s,D=t,E; open('%s/%s'%(name,tag),'w').write(s)
+    return s,faults(s)
 def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it is better than what it changes
     old,om,_=score[g]
     def one(k):
@@ -327,6 +356,9 @@ def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it 
     with Ex(n) as ex: C=list(ex.map(one,range(n)))
     with Ex(4) as ex: M=list(ex.map(lambda k:misses('%s/try.%d.%d'%(name,g+1,k)),range(n)))
     for k,((t,f),(c,nm,_)) in enumerate(zip(C,M)): say('--- change %d for system %d: %d right, was %d%s; %s'%(k+1,g+1,c,old,', FAULTY' if f else '',' '.join(re.findall(r'(?m)^# changed: (.*)',t))[:600]))
+    if views:    # a change that brings a disputed term in is no change to make, whatever it scores
+        with Ex(4) as ex: W=list(ex.map(lambda k:disputed('%s/try.%d.%d'%(name,g+1,k)) if M[k][0]>=old and not C[k][1] else [],range(n)))
+        C=[(t,f or ['disputed'] if w else f) for (t,f),w in zip(C,W)]
     ok=[(m[0],-len(t[0]),k) for k,(t,m) in enumerate(zip(C,M)) if not t[1] and m[0]>=old]
     idea=lambda t:' '.join(re.findall(r'(?m)^# changed: (.*)',t))
     pick=kept([('try.%d.%d'%(g+1,q),t,f,m) for q,((t,f),m) in enumerate(zip(C,M))],g); now=held.get(g)
@@ -338,7 +370,7 @@ def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it 
         say('--- together, for system %d: %d right, was %d%s; %s'%(g+1,m[0],best[0],', FAULTY' if f else '',idea(t)[:900]))
         x=misses('%s/try.%d.m'%(name,g+1),guard)[0] if guard and not f and m[0]>best[0] else 0
         if x: say('--- together, on the cases it is not told of: %d, was %d'%(x,now))
-        if not f and m[0]>best[0] and (not guard or x>=now): new,best=t,m; now=x; passed.clear(); say('--- together is kept')
+        if not f and m[0]>best[0] and (not guard or x>=now) and not disputed('%s/try.%d.m'%(name,g+1)): new,best=t,m; now=x; passed.clear(); say('--- together is kept')
     score[g+1]=best
     if guard: held[g+1]=now
     open('%s/system.%d'%(name,g+1),'w').write(new); return new,faults(new)
@@ -354,7 +386,8 @@ first=int(sys.argv[5]) if len(sys.argv)>5 else 1; s1=name+'/system.%d'%first
 if os.path.exists(s1): s=open(s1).read(); f=faults(s)
 elif os.environ.get('JOIN'):    # two systems it built, to be made one
     s,f=build('join.md','Subject: '+subject+''.join('\n\nA system on %s:\n%s'%tuple(x.split('=',1)[:1]+[''.join(l for l in open(x.split('=',1)[1]) if not l.startswith('# changed'))]) for x in os.environ['JOIN'].split(';')),'system.1')
-else: s,f=build('define.md','Subject: '+subject,'system.1')
+else: s,f=build('define.md','Subject: '+subject+('\n\nIt must be able to answer of any act the question "%s". Name the defined term that answers it %s, x the act and y the person.'%(train[1],train[2].replace('ACT','x').replace('B','y').replace('A','y')) if len(train)>2 else ''),'system.1')
+if views: s,f=plainer(s,'system.%d'%first)
 known=[]
 if os.environ.get('PAST'): gone=lapsed(s,[d for f in os.environ['PAST'].split() for d in stand(open(f).read())])    # what earlier systems of its line proved of how their terms stand
 for g in range(first,gens+1):

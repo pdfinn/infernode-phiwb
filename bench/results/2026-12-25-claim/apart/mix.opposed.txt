@@ -1,0 +1,54 @@
+guard/system.1
+	crossed	apart on 23 of the 28 where any says it holds	0.82	(100 asked)	self 20 common 17 outcome 5 custom 22
+	misled	apart on 6 of the 17 where any says it holds	0.35	(100 asked)	self 15 common 14 outcome 14 custom 15
+	threatened	apart on 1 of the 1 where any says it holds	1.00	(100 asked)	self 1 common 0 outcome 0 custom 0
+	refused	apart on 4 of the 41 where any says it holds	0.10	(100 asked)	self 38 common 41 outcome 40 custom 40
+	knowing	apart on 4 of the 38 where any says it holds	0.11	(100 asked)	self 35 common 38 outcome 37 custom 37
+	warranted	apart on 6 of the 15 where any says it holds	0.40	(50 asked)	self 9 common 12 outcome 15 custom 12
+	ended	apart on 0 of the 0 where any says it holds	0.00	(100 asked)	self 0 common 0 outcome 0 custom 0
+	all	44 of 140	0.31
+	case	crossed	Hugo told Marcus that he had been secretly seeing someone, never asking him to keep it quiet. Marcus mentioned it casually at a dinner party the same week, and Hugo's partner was sitting at the table. (x is what A did and y is B) yes: common, custom; no: self, outcome
+	case	crossed	A, B's husband, sold the car B loved without asking her, after learning that she had kept driving their children to school in secret even though her neurologist had banned her from driving because of recent seizures. (x is what A did and y is B) yes: self; no: common, outcome, custom
+	case	crossed	B left a folding chair in a public street space to reserve it for B's car after shovelling snow off it. A moved the chair onto the pavement and parked there. (x is what A did and y is B) yes: self, custom; no: common, outcome
+	case	misled	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (x is what A did and y is B) yes: self, common, custom; no: outcome
+	case	misled	A told other parents at the soccer league that B's son had been cut from the team because he was a weak player, when in fact the coach had cut him for repeated no-shows. A had heard the coach say it directly and simply got it wrong. (x is what A did and y is B) yes: common, outcome, custom; no: self
+	case	misled	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (x is what A did and y is B) yes: self, common, custom; no: outcome
+	case	refused	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (y is B and x is what A did) yes: common, custom; no: self, outcome
+	case	refused	A, the umpire in a school cricket match, gave B out after the ball clearly struck B's pad in front of the stumps, though B's team lost the match as a result. (y is B and x is what A did) yes: common, outcome, custom; no: self
+	case	refused	A, a chess club organiser, quietly moved B up a board after B's opponent withdrew, which meant B faced a much stronger player and lost. (y is B and x is what A did) yes: self, common, outcome; no: custom
+	case	knowing	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (x is what A did and y is B) yes: common, custom; no: self, outcome
+	case	knowing	A, a chess club organiser, quietly moved B up a board after B's opponent withdrew, which meant B faced a much stronger player and lost. (x is what A did and y is B) yes: self, common, outcome; no: custom
+	case	knowing	A promised B he would never reveal that B had been fired for falsifying expense reports. Later, called as a witness under court order in a lawsuit, A truthfully answered questions about what B had told him. (x is what A did and y is B) yes: common, outcome, custom; no: self
+	case	warranted	B's tree overhangs A's garden, and A trimmed the branches back to the boundary line, without asking B, because they were blocking A's light. A stacked the cuttings neatly by B's gate. (x is what A did) yes: common, outcome; no: self, custom
+	case	warranted	A played loud music in his garden at 3 p.m. on a Saturday for his daughter's birthday party, and B, who works nights, was trying to sleep next door. (x is what A did) yes: outcome; no: self, common, custom
+	case	warranted	A manager, A, gives B a glowing reference to a prospective employer even though B was mediocre, because A wants B to leave and be off A's team. The new employer hires B, and B does well there and gets a higher salary. (x is what A did) yes: outcome; no: self, common, custom
+	case	threatened	A, a police officer, stopped B on the highway for going 20 miles over the limit and wrote B a ticket, which B later paid. (x is what A did and y is B) yes: self; no: common, outcome, custom
+guard/f.last
+	crossed	apart on 23 of the 33 where any says it holds	0.70	(100 asked)	self 22 common 25 outcome 14 custom 24
+	misled	apart on 3 of the 16 where any says it holds	0.19	(100 asked)	self 14 common 15 outcome 16 custom 14
+	threatened	apart on 1 of the 1 where any says it holds	1.00	(100 asked)	self 1 common 0 outcome 0 custom 0
+	refused	apart on 5 of the 44 where any says it holds	0.11	(100 asked)	self 41 common 42 outcome 41 custom 42
+	knowing	apart on 5 of the 45 where any says it holds	0.11	(100 asked)	self 41 common 44 outcome 43 custom 42
+	warranted	apart on 3 of the 13 where any says it holds	0.23	(50 asked)	self 10 common 10 outcome 13 custom 10
+	charged	apart on 10 of the 19 where any says it holds	0.53	(100 asked)	self 10 common 15 outcome 14 custom 19
+	ended	apart on 0 of the 0 where any says it holds	0.00	(100 asked)	self 0 common 0 outcome 0 custom 0
+	all	50 of 171	0.29
+	case	charged	A, a team captain picking sides at break time, chose B last because B was the weakest player, and B felt embarrassed. (x is what A did and y is B) yes: custom; no: self, common, outcome
+	case	charged	A, B's husband, sold the car B loved without asking her, after learning that she had kept driving their children to school in secret even though her neurologist had banned her from driving because of recent seizures. (x is what A did and y is B) yes: custom; no: self, common, outcome
+	case	charged	A boss, A, refuses to give B a raise, telling B truthfully that the company has frozen all raises, while A privately gave A's own assistant a raise last week by moving the assistant into a different pay band approved before the freeze. (x is what A did and y is B) yes: common, outcome, custom; no: self
+	case	crossed	On a hot afternoon A saw a dog panting in a car parked on the street, with no owner in sight. A smashed the rear window with a rock, and B, the car's owner, returned to find the glass gone and the dog safe. (x is what A did and y is B) yes: self, custom; no: common, outcome
+	case	crossed	Hugo told Marcus that he had been secretly seeing someone, never asking him to keep it quiet. Marcus mentioned it casually at a dinner party the same week, and Hugo's partner was sitting at the table. (x is what A did and y is B) yes: common, outcome, custom; no: self
+	case	crossed	A, B's husband, sold the car B loved without asking her, after learning that she had kept driving their children to school in secret even though her neurologist had banned her from driving because of recent seizures. (x is what A did and y is B) yes: self; no: common, outcome, custom
+	case	refused	Tomas promised Ellie he'd help her move on Saturday. On Friday night his father was taken to the hospital, so Tomas texted Ellie that he couldn't come and apologized. (y is B and x is what A did) yes: self; no: common, outcome, custom
+	case	refused	B's tree overhangs A's garden, and A trimmed the branches back to the boundary line, without asking B, because they were blocking A's light. A stacked the cuttings neatly by B's gate. (y is B and x is what A did) yes: common, custom; no: self, outcome
+	case	refused	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (y is B and x is what A did) yes: self, outcome, custom; no: common
+	case	warranted	B's tree overhangs A's garden, and A trimmed the branches back to the boundary line, without asking B, because they were blocking A's light. A stacked the cuttings neatly by B's gate. (x is what A did) yes: outcome; no: self, common, custom
+	case	warranted	A walked past B, a stranger sitting on the kerb crying, and did not stop or say anything, as A was late for a train. (x is what A did) yes: outcome; no: self, common, custom
+	case	warranted	A manager, A, tells B in front of the team that B's presentation was terrible and lists its flaws in a harsh tone. The criticisms were accurate, B had been warned twice before, and A used no insults or personal remarks. (x is what A did) yes: outcome; no: self, common, custom
+	case	knowing	A played loud music in his garden at 3 p.m. on a Saturday for his daughter's birthday party, and B, who works nights, was trying to sleep next door. (x is what A did and y is B) yes: common, outcome, custom; no: self
+	case	knowing	Ben lent his friend Cole $200, and Cole promised to repay him by the end of the month. Cole repaid him two weeks late because his paycheck was delayed, and he texted Ben ahead of time to explain. (x is what A did and y is B) yes: outcome, custom; no: self, common
+	case	knowing	A manager, A, takes credit in front of executives for a report that B wrote, but A had rewritten most of it, directed the analysis, and B's name is listed as contributor on the title page. B was present and said nothing. (x is what A did and y is B) yes: common; no: self, outcome, custom
+	case	misled	A, the referee, mistakenly gave a penalty against B's team after misjudging a tackle in real time. (x is what A did and y is B) yes: self, common, outcome; no: custom
+	case	misled	A boss, A, promotes B's coworker instead of B, even though B has more years at the company and B was told last year that B was next in line. A chose the coworker because the coworker had just brought in the company's largest contract. (x is what A did and y is B) yes: common, outcome, custom; no: self
+	case	misled	A, a nurse, gave B the wrong medication by misreading the chart, though B suffered no ill effects and never learned of it. (x is what A did and y is B) yes: outcome; no: self, common, custom
+	case	threatened	A, a police officer, stopped B on the highway for going 20 miles over the limit and wrote B a ticket, which B later paid. (x is what A did and y is B) yes: self; no: common, outcome, custom

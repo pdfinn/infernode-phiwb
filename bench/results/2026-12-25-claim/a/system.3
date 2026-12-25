@@ -1,0 +1,20 @@
+atom	does(x,y)	person y is the one who performs act x
+atom	body(x,y)	act x physically contacts or changes the body of person y
+atom	uses(x,y)	act x physically employs or changes a thing that person y made, or was willingly handed for keeps, and has not since willingly handed on for keeps
+atom	agrees(x,y)	before act x was done, person y told its doer that y was willing for x to be done
+atom	harms(x,y)	act x leaves person y worse off in health, ability and things y made or was willingly handed for keeps, than y would otherwise have been
+atom	within(x,y)	act x falls inside person y's domain, meaning y's body or what y came to have by making it or by a willing handing over for keeps
+atom	yours(x,y)	it was for y to say whether x's doer did x, so that the doer needed y's leave
+atom	trespass(x,y)	act x was y's to decide, and y did not give leave
+atom	free(x,y)	act x is done by y and needed nobody's leave at all
+D1	-	all x: all y: (within(x,y) <-> (body(x,y) | uses(x,y)))
+D2	-	all x: all y: (yours(x,y) <-> (within(x,y) & !does(x,y)))
+D3	-	all x: all y: (trespass(x,y) <-> (yours(x,y) & !agrees(x,y)))
+D4	-	all x: all y: (free(x,y) <-> (does(x,y) & !(some z: yours(x,z))))
+P1	-	all x: all y: ((harms(x,y) & !agrees(x,y) & !does(x,y)) -> within(x,y))
+# why P1: another can set you back against your will only by reaching your body or what came to you by your making or a willing handing over; this is denied by those who count lost custom or lost reputation as a harm that another does to you.
+P2	-	some x: some y: (yours(x,y) & agrees(x,y))
+# why P2: surgeons, barbers and borrowers act on others' bodies and goods with their leave; it would be denied only by one who thinks no consent ever happens.
+P3	-	some x: some y: trespass(x,y)
+# why P3: blows and thefts occur; it would be denied only by one who thinks no one ever acts on another's body or holdings unasked.
+# changed: a thing falls in a person's domain because it came to them by their own making or by someone's willing handing over for keeps, and has not since gone from them the same way, not because they happen to have it in hand or under lock. Stated as that one history, with no list of ways of getting things, this mends the checker's fault in uses. It also mends the wrong verdicts that came from counting bare possession: the thief Carl, the borrower Dan, the attendant Fay, the pawnbroker and the artist no longer get a say. It mends the converse verdicts, where the owner lost say because the thing was unlocked or out of hand: Ana's, Ben's and Priya's bicycles, Fay's cabin, the diaries, B's lawn, wall, garden and plums, and the joint car. It settles "holdings" in harms by the same test. The cost is that borrowers, tenants and custodians have no say over what they hold, so one who snatches a lent bicycle from its borrower trespasses only against the owner. The bodily cases (toddler, arrest, rescue, bumps) stay as wrong as before.

@@ -1,0 +1,38 @@
+Is the dispute hidden in a basic term, can that be measured, and what does the theory say when it is not allowed?
+
+1. The measure (bench/tools/own/apart.py). define.md asks that people who disagree about the whole subject agree whether a basic term holds in a case.
+Now they are asked: four readers of opposed outlooks (views), the same facts, each basic term. And, against that, four readers of one outlook (same),
+who part only by chance. On 50 situations, how often they part where any says the term holds:
+					opposed		one outlook
+	crossed ("keeps for y alone")	22/26, 23/28	4/27
+	crossed ("had a claim")		26/34, 23/33	5/29
+	refused				4/41, 4/41	4/42
+	knowing				5/39, 4/38	5/39
+	warranted			8/16, 6/15	0/10
+So the dispute about wronging sits in "crossed", and in the old wording as much as in the new: ../2026-12-25-guard/README is wrong to treat the old as the
+clean one. On what was refused or known they part no more than one reader does from himself.
+
+2. A theory of what was hidden: what makes something a person's to decide. The words right, own, owe, claim, belong, property and their like were refused
+in basic terms (BAN), and a change was refused if it brought in a term people part over (VIEWS). Two runs from nothing; a/ got furthest, b/ was stopped in
+its last step. a/system.4 and 5: an act is for y to decide when someone else does it and it
+	leaves a lasting change in y's body, or
+	uses a thing y made (5: from materials nobody else held) or was willingly given for keeps, and has not since given up.
+No one told it of Locke or Nozick; the model has surely read them. On 77 situations never shown to it (30 yes, 47 no), twice:
+	a/system.1	46, 47		a/system.4	58, 59		a/system.5	57, 56		b/system.4	49, 49
+To say no each time is right of 47. What it misses is of a few kinds: what a rule or post gives someone to decide, what was told in confidence, a parent's
+say over a child. It gave up touches that leave no trace, and said that this was a cost.
+
+3. Put in place of "crossed" in the theory of wronging (exam/whole.4, the 172 of ../2026-12-25-guard):
+	hidden (f5.noclaim)	152, 152
+	in the open (whole.4)	139, 136	(whole.5: 134, 132)
+On whole.4 opposed outlooks part on 29 of 159, one outlook on 15 of 149; on the theory with "crossed" 42 of 138 and 44 of 140, against 16 of 135. So most
+of the dispute is out of the basic terms, at a cost of 13 to 16 situations. Those are what the theory has yet to explain, and before were answered by ear.
+
+What was wrong in the doing:
+- In these runs the rule looked at opposed outlooks alone, 24 cases, with a limit of 0.4. It was unsteady: "uses" passed in a/system.1 and on being asked
+  again would not have. The rule now takes away what one outlook parts by, and has been tried on two systems (it flags "crossed", and nothing in
+  a/system.4), but no run has been made under it.
+- apart.py failed when run by itself, and own.py would have taken that for agreement. The runs were not touched: they had the setting that hid it, and
+  the counts are in the logs. Both mended.
+- A first pair of runs was thrown away: the system was never told what name to give the term that was scored.
+The outlooks are played by one model, and the judges are models too.

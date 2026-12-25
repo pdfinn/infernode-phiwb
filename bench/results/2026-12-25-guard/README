@@ -27,3 +27,5 @@ Other things found:
 - The second prover, asked about a term the system never declares, left that line out and answered what remained. That could make a yes into a no and never
   a no into a yes. Mended. Of 24,198 questions kept from all runs it could have touched 5, all in free/ here.
 The judges are models, and one of them writes the systems.
+
+Later: the old wording of "crossed" hides the dispute as much as the new (../2026-12-25-claim), so f5.noclaim is no clean measure of what hiding is worth.

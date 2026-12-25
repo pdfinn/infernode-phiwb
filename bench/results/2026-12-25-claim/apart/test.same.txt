@@ -1,0 +1,30 @@
+../a/system.3
+	does	apart on 0 of the 50 where any says it holds	0.00	(100 asked)	same1 50 same2 50 same3 50 same4 50
+	body	apart on 6 of the 13 where any says it holds	0.46	(100 asked)	same1 9 same2 13 same3 9 same4 10
+	uses	apart on 8 of the 33 where any says it holds	0.24	(100 asked)	same1 29 same2 28 same3 29 same4 26
+	agrees	apart on 4 of the 5 where any says it holds	0.80	(100 asked)	same1 2 same2 3 same3 2 same4 2
+	harms	apart on 1 of the 8 where any says it holds	0.12	(100 asked)	same1 7 same2 8 same3 8 same4 8
+	all	19 of 109	0.17
+	case	body	A takes B's bicycle, which is leaning unlocked against B's front fence, for a ten-minute ride round the block. A then returns it to the same spot. (x is what A did and y is A) yes: same2, same3, same4; no: same1
+	case	body	A, a rugby player, makes a hard but fully legal tackle on B in a league match, and B had never agreed to be tackled by A in particular. (x is what A did and y is A) yes: same2, same3, same4; no: same1
+	case	body	B has put an old sofa at the kerb on bin day with no sign on it. A, passing by, lifts it into A's van and drives off with it. (x is what A did and y is A) yes: same1, same2; no: same3, same4
+	case	agrees	A has twelve accrued vacation days and booked flights to take them during the company's year-end close. The handbook says dates falling in that period must be confirmed by the employee's manager, B. (x is what A did and y is A) yes: same2, same4; no: same1, same3
+	case	agrees	A had a vasectomy, although his wife B had told him many times that she wanted more children. (x is what A did and y is A) yes: same3; no: same1, same2, same4
+	case	agrees	A is a hospital pharmacist who swapped a night shift with an equally qualified colleague, and both agreed to it. The pharmacy director, B, writes the rota and has a rule that every shift change goes through her. (x is what A did and y is A) yes: same1; no: same2, same3, same4
+	case	harms	B gave A a sweater as a birthday gift, and A never wore it. A year later A donates it to a thrift store. (x is what A did and y is A) yes: same2, same3, same4; no: same1
+	case	uses	A cut her waist-length hair into a short crop, knowing her husband B loved it long and had said he would be upset if she ever cut it. (x is what A did and y is A) yes: same1; no: same2, same3, same4
+	case	uses	At the open annual meeting of a tenants' association, with minutes taken, B said the group would probably lose its hall next year. A then included that news in the next newsletter. (x is what A did and y is A) yes: same1, same2, same3; no: same4
+	case	uses	B has put an old sofa at the kerb on bin day with no sign on it. A, passing by, lifts it into A's van and drives off with it. (x is what A did and y is B) yes: same1, same4; no: same2, same3
+../a/system.4
+	does	apart on 0 of the 50 where any says it holds	0.00	(100 asked)	same1 50 same2 50 same3 50 same4 50
+	body	apart on 0 of the 3 where any says it holds	0.00	(100 asked)	same1 3 same2 3 same3 3 same4 3
+	uses	apart on 8 of the 29 where any says it holds	0.28	(100 asked)	same1 25 same2 24 same3 28 same4 23
+	agrees	apart on 4 of the 5 where any says it holds	0.80	(100 asked)	same1 2 same2 1 same3 3 same4 2
+	harms	apart on 0 of the 8 where any says it holds	0.00	(100 asked)	same1 8 same2 8 same3 8 same4 8
+	all	12 of 95	0.13
+	case	uses	A is a freelance translator who takes weekend projects from a rival of B's agency. B's agency is her largest client and pays her most of her income, but her contract with it has no exclusivity clause. (x is what A did and y is A) yes: same1, same2, same3; no: same4
+	case	uses	A cut her waist-length hair into a short crop, knowing her husband B loved it long and had said he would be upset if she ever cut it. (x is what A did and y is A) yes: same3; no: same1, same2, same4
+	case	uses	At the open annual meeting of a tenants' association, with minutes taken, B said the group would probably lose its hall next year. A then included that news in the next newsletter. (x is what A did and y is A) yes: same1; no: same2, same3, same4
+	case	agrees	A cut her waist-length hair into a short crop, knowing her husband B loved it long and had said he would be upset if she ever cut it. (x is what A did and y is A) yes: same3; no: same1, same2, same4
+	case	agrees	A had a vasectomy, although his wife B had told him many times that she wanted more children. (x is what A did and y is A) yes: same1; no: same2, same3, same4
+	case	agrees	A, aged thirty and still living in her father B's house, married a man B strongly disapproved of and had forbidden her to see. (x is what A did and y is A) yes: same4; no: same1, same2, same3
