@@ -36,7 +36,7 @@ def smt(f):    # a formula for Z3
         if w=='!': return '(not %s)'%unary(b)
         if w=='(': e=iff(b); eat(')'); return e
         if w in('all','some') and look()!='(' :
-            v=eat(); eat(':'); return '(%s ((%s U)) %s)'%('forall' if w=='all' else 'exists',v,unary(b|{v}))
+            v=eat(); eat(':'); return '(%s ((%s U)) %s)'%('forall' if w=='all' else 'exists',v,iff(b|{v}))    # the body runs as far as it can, as phil's does
         if look()=='(':
             eat(); a=[eat()]
             while look()==',': eat(); a.append(eat())
@@ -187,7 +187,7 @@ def awkward(s):    # cases whose verdict follows from the system and which those
     for k,d in R:
         d['came']=k
         if k!='awkward': c[k]+=1
-    json.dump([d for k,d in R],open('%s/cases.%d.json'%(name,num[0]),'w'),indent=1)
+    json.dump([d for k,d in R],open('%s/cases.%d.json'%(name,num[0]),'w'),indent=1); harder([d for k,d in R])
     return [(k,d) for k,d in R if k in('awkward','unclear')],c
 def hunt(s,known):
     u=s+'\n\nProved already:\n'+('\n'.join('- '+k['says'] for k in known) or 'nothing yet')
@@ -236,15 +236,42 @@ def hunt(s,known):
         return False
     for d in new: d['clear']=back(d)
     return new,cnt
-train=sys.argv[6:9]    # a bank of ordinary situations, its question and what the system calls it: what this system gets wrong in them
+train=list(sys.argv[6:9])    # a bank of ordinary situations, its question and what the system calls it: what this system gets wrong in them
+def misses(f):    # how many ordinary situations a system gets right, and what it says wrongly of the others
+    o=subprocess.run([sys.executable,'-I',os.path.join(here,'score.py'),*train,f],capture_output=True,text=True).stdout
+    m=re.search(r': (\d+) of (\d+)$',o,re.M); return (int(m[1]) if m else -1),{l.strip().split('{')[0].split(': ',1)[1].strip():l.strip() for l in o.splitlines() if l.startswith('\t')},o
+score={}
+def harder(cases):    # hard cases all judges agree on join the situations a system is held to, so that the bar goes up with it
+    if len(train)<3: return
+    f=name+'/bank.json'; B=json.load(open(train[0])); g=train[2].split('(')[0]; have={b['case'][:80] for b in B}; n=len(B)
+    for d in cases:
+        j=[re.sub(r'\W.*','',x.lower()) for x in d.get('judges',[])]; m=re.fullmatch(r'\s*!?\s*(\w+)\((\w+),\s*(\w+)\)\s*',d['verdict'])
+        if len(j)==3 and len(set(j))==1 and j[0] in('yes','no') and m and m[1]==g and d['case'][:80] not in have:
+            B.append({'case':'%s (%s. Below, B is %s; what A did is %s, and A is whoever did it.)'%(d['case'],str(d.get('who','')).rstrip('. '),m[3],m[2]),'judges':j,'why':d['judges'][2]})
+    if len(B)>n: json.dump(B,open(f,'w'),indent=1); train[0]=f; score.clear(); say('--- %d hard cases join the %d'%(len(B)-n,n))
+def step(g,u,n=4):    # n small changes, each by itself; the best is kept if it is better than what it changes
+    old,om,_=score[g]
+    def one(k):
+        t=build('step.md',u+'\n\nOf the faults found, most telling first, take the one you would put at number %d.'%(k+1),'try.%d.%d'%(g+1,k)); return (*t,)
+    with Ex(n) as ex: C=list(ex.map(one,range(n)))
+    with Ex(4) as ex: M=list(ex.map(lambda k:misses('%s/try.%d.%d'%(name,g+1,k)),range(n)))
+    for k,((t,f),(c,nm,_)) in enumerate(zip(C,M)): say('--- change %d for system %d: %d right, was %d%s; %s'%(k+1,g+1,c,old,', FAULTY' if f else '',' '.join(re.findall(r'(?m)^# changed: (.*)',t))[:600]))
+    ok=[(m[0],-len(t[0]),k) for k,(t,m) in enumerate(zip(C,M)) if not t[1] and m[0]>old]
+    if not ok: say('--- none is better: system %d stands'%g); s0=open('%s/system.%d'%(name,g)).read(); new=s0; score[g+1]=score[g]
+    else: k=max(ok)[2]; new=C[k][0]; score[g+1]=M[k]; say('--- change %d is kept'%(k+1))
+    open('%s/system.%d'%(name,g+1),'w').write(new); return new,faults(new)
 def ordinary(g):
     if len(train)<3: return ''
-    o=subprocess.run([sys.executable,'-I',os.path.join(here,'score.py'),*train,'%s/system.%d'%(name,g)],capture_output=True,text=True).stdout; say('--- ordinary situations\n'+o)
+    if g not in score: score[g]=misses('%s/system.%d'%(name,g))
+    o=score[g][2]; say('--- ordinary situations\n'+o)
     m=[l.strip() for l in o.splitlines() if l.startswith('\t')]
     return '' if not m else '\n\nThese are ordinary situations and the question "%s". Where the system goes against what everyone asked said, it is given here: what the system says, the situation {why people say otherwise}, [which basic terms held]. Look for what the ones it leaves out share, and what the ones it lets in share; one thing the theory has not seen may be behind several.\n'%train[1]+'\n'.join('- '+l for l in m)
 #main
+harder([d for f in os.environ.get('HARD','').split() for d in json.load(open(f))])
 first=int(sys.argv[5]) if len(sys.argv)>5 else 1; s1=name+'/system.%d'%first
 if os.path.exists(s1): s=open(s1).read(); f=faults(s)
+elif os.environ.get('JOIN'):    # two systems it built, to be made one
+    s,f=build('join.md','Subject: '+subject+''.join('\n\nA system on %s:\n%s'%tuple(x.split('=',1)[:1]+[''.join(l for l in open(x.split('=',1)[1]) if not l.startswith('# changed'))]) for x in os.environ['JOIN'].split(';')),'system.1')
 else: s,f=build('define.md','Subject: '+subject,'system.1')
 known=[]
 for g in range(first,gens+1):
@@ -257,5 +284,5 @@ for g in range(first,gens+1):
     aw,cnt=awkward(s); say('--- awkward cases: %s, awkward %d; second prover %s'%(cnt,sum(k=='awkward' for k,d in aw),second))
     for k,d in aw: say(' %s: %s %s The system says %s. Judges: %s'%(k.upper(),d['case'],d['question'],d['system_says'],' / '.join(d['judges'])))
     json.dump(known,open('%s/results.%d.json'%(name,g),'w'),indent=1)
-    if g<gens: s,f=build('revise.md',s+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(),'system.%d'%(g+1))
+    if g<gens: u=s+'\n\nFound in it:\n'+'\n'.join('- (%s) %s'%(d['kind'],d['says']) for d in known)+''.join('\n- (a basic term is not plain) '+l.replace('\t',': ') for l in sm)+''.join('\n- (%s) %s %s The system says %s. People who had not seen it said: %s'%('a case it gets wrong, or a price' if k=='awkward' else 'a case that turns on what a word means',d['case'],d['question'],d['system_says'],' / '.join(d['judges'])) for k,d in aw)+ordinary(g)+'\n\n'+open(here+'/define.md').read(); s,f=step(g,u) if len(train)==3 else build('revise.md',u,'system.%d'%(g+1))
 say('END')

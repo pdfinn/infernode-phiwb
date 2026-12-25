@@ -1,0 +1,53 @@
+# title: wronging as overriding a person's no, or counting them less than their like
+
+The first system was about **veto**. It asked when an act overrides a person's no over what is theirs alone. The second was about **parity**. It asked when an agent gives a person less than someone who did just the same, a hearing included.
+
+The two do not conflict. The first said itself that the cake refusal lies beyond its sense of wrong, and the second supplies that sense. Neither is a case of the other. Each has instances the other lacks (P3, P4), and the second's contempt turns out to be a case of its own slight (T2).
+
+The common ground is in the # line after D4. Each part also has its own way for y to have no complaint. Under veto, y has none if y did not refuse. Y also has none if the act only undid or stopped an act of y's that someone else refused, or penalised it no more heavily than it cost them. Under parity, y has none if no one who did the same got more from the same doer.
+
+The whole proves one thing neither part could state. Taking back what is owed can still treat a person wrongly, when it is done to one person and not to another who did the same (T1).
+
+atom	answerable(x)	x was done willingly or carelessly by a person past early childhood and of sound mind
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	laid_hold(x,y)	act x came, by any means, upon what y keeps for y alone: y's body, the things y holds, or what y screened from view
+atom	misled(x,y)	act x led y, or others about y, to rely on something false the doer had no evidence for, or on a promise to y the doer broke
+atom	threatened(x,y)	in act x the doer told y that unless y met a demand, the doer would lay hold of someone or deceive someone
+atom	ended(x,y)	act x only undid or stopped y's act that another refused, penalised it no more heavily than it cost its refuser, or reclaimed something its earlier holder asked back
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+atom	shorted(x,y)	act x leaves person y with less than its doer gives, on the same matter, to someone who did just what y did
+atom	unheard(x,y)	in act x the doer acts on y without hearing y out, though y asked to be heard and the doer heard out someone who did just what y did
+atom	violates(x,y)	act x overrides y's no over what is y's alone
+atom	slights(x,y)	act x counts y for less than someone who did the same
+atom	contemns(x,y)	act x refuses y the hearing it gives y's like
+atom	amiss(x,y)	act x treats person y wrongly, as people ordinarily mean it
+atom	mere_harm(x,y)	act x costs y pain, a power or a held thing without treating y wrongly
+D1	-	all x: all y: (violates(x,y) <-> (answerable(x) & refused(y,x) & !ended(x,y) & (laid_hold(x,y) | misled(x,y) | threatened(x,y))))
+D2	-	all x: all y: (slights(x,y) <-> (answerable(x) & shorted(x,y)))
+D3	-	all x: all y: (contemns(x,y) <-> (answerable(x) & unheard(x,y)))
+D4	-	all x: all y: (amiss(x,y) <-> (violates(x,y) | slights(x,y)))
+# why D4 is one term: in both ways, the act counts y's will for less than its due. In a violation that is measured absolutely, by y's no over y's own; in a slight it is measured relatively, by the like claim of another. They are two things under one complaint, and neither is a case of the other.
+D5	-	all x: all y: (mere_harm(x,y) <-> (lost(x,y) & !amiss(x,y)))
+P1	-	all x: all y: (unheard(x,y) -> shorted(x,y))
+# why P1: being heard when one has asked is itself something given, so the one denied it gets less. Someone who counts only material outcomes would deny it.
+P2	-	some x: some y: (answerable(x) & ended(x,y) & laid_hold(x,y) & refused(y,x) & shorted(x,y))
+# why P2: a lender can reclaim his book from one borrower who kept it, while leaving it with another who did just the same. Those who think enforcing a right can never be unfair would deny it.
+P3	-	some x: some y: (answerable(x) & laid_hold(x,y) & refused(y,x) & !ended(x,y) & !lost(x,y) & !shorted(x,y))
+# why P3: a man can watch a woman through her drawn curtains, cost her nothing, and treat no one else better. Those who think every wrong is an unequal treatment would deny it.
+P4	-	some x: some y: (answerable(x) & shorted(x,y) & !lost(x,y) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y))
+# why P4: a baker can refuse one couple a cake he sells to another just like them, touching, deceiving and threatening no one, and taking nothing they held. Those who think only intrusion or deceit wrongs would deny it.
+P5	-	some x: some y: (answerable(x) & lost(x,y) & refused(y,x) & !laid_hold(x,y) & !misled(x,y) & !threatened(x,y) & !shorted(x,y))
+# why P5: a rival can draw away a shopkeeper's customers by fair competition, open to all alike, and leave him short against his will. Those who think any unwanted loss is a wrong would deny it.
+# T1: some x: some y: (ended(x,y) & amiss(x,y)), from P2, D2 and D4. Taking back can treat a person wrongly. The first part exempted every taking back, and the second had no notion of one.
+# T2: all x: all y: (contemns(x,y) -> slights(x,y)), from P1, D2 and D3. Contempt is a slight in the coin of hearing.
+# T3: some x: some y: (amiss(x,y) & !slights(x,y)) and some x: some y: (amiss(x,y) & !violates(x,y)), from P3, P4, D1, D2 and D4. The two ways are distinct.
+# T4: some x: some y: (amiss(x,y) & !lost(x,y)), from P3 or P4. A person can be treated wrongly without losing anything.
+# T5: some x: some y: (mere_harm(x,y) & refused(y,x)), from P5, D1, D2, D4 and D5. Loss against one's will need not be a wrong.
+# T6: all x: all y: (amiss(x,y) -> answerable(x)), from D1, D2 and D4. A falling passenger or an infant can harm or short someone, but cannot treat them wrongly.
+# changed: overriding another's no forfeits one's own veto against being undone or stopped without limit, but against being penalised only up to what one's act cost its refuser. This mends the shopkeeper who broke a thirteen-year-old's arm over a candy bar, and with it the beating in answer to a theft. The handcuffed burglar, the child-beater's removed children and the speeding ticket stay as before. The cost is that ended now asks for a comparison of costs, which is plain only when the gap is gross. A reprisal against P5's fair rival that costs him no more than the customers he drew away still escapes being a violation, and is checked only by shorted.
+# keeps: the second part's three-place comparison is folded into shorted and unheard, each said from the act's side. This costs the ability to prove the second part's asymmetry of "better", which nothing here used, and it frees two basic terms for the first part.
+# keeps: laid_hold now names what is come upon rather than listing the means. Nothing proved used the means.
+# keeps: "did just what y did" counts deeds only, so nationality and the like cannot justify a lesser share. Anyone who thinks otherwise parts company at shorted, and can see where.
+# keeps: the honest broken engagement and the truthful reference remain violations. Whether they are justified is a further question this system does not decide.
+# keeps: a parent's neglect is still neither a violation nor a slight unless a sibling is fed. A duty to give, owed because of a role, would be a third way and is left out.
+# keeps: open scorn while hearing someone out is not contempt here. It is a matter of manner, not of what the person was given.

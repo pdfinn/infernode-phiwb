@@ -1,0 +1,30 @@
+What came of the agent's theories of wronging and of unfairness (../2026-12-24-own) when it was asked to make one of them (bench/tools/own/join.md),
+and then to go on with that. Subject and question as there: did A, by what A did, wrong B?
+
+1. join/system.1. Two ways of wronging, neither a case of the other: to override a person's no over what is theirs (veto), and to give them less than
+   another who did the same (parity). It proves what neither part could say: taking back what is owed can still wrong, done to one and not to his like.
+2. join/system.2. Rewritten whole after its attackers' cases, it was worse: it had an idea (a no over what is yours does not extend to letting it kill)
+   and dropped broken promises to make room. The loop had nothing to stop that.
+3. small/. So now: four changes of one idea each, every one scored, the best kept if it is better than what it changes (step.md). That soon
+   stood at 68 of 70 and could not rise.
+4. harder/. So the attackers' cases on which all three judges agree join what the system is held to, and the bar goes up with it:
+	system	before	best of four changes
+	3 to 4	76 of 118	86	parity binds only what is given by a standing rule, not gifts
+	4 to 5	87 of 121	93	a no does not cover one's own deeds that would hurt a body, one's own included
+	5 to 6	97 of 127	104	to ridicule or demean a person against their will wrongs them in itself
+	6 to 7	105 of 129	108	a young child's no is held for it by its guardian, not added to the guardian's
+
+On situations never shown to it. score/test2.json, 72 (35 yes, 37 no), and score/test3.json, 78 meant to mislead at first glance (45 yes, 33 no):
+	system				test2	again	test3
+	wronging, first			55	54	47
+	wronging, tenth			61	59	61
+	joined				63	62	66
+	joined, revised whole (2)	54
+	small/system.3			64
+	harder/system.6					69
+A system scored twice moves by one or two, so joined against harder/6 (66, 69) is a leaning and not a finding; first against any later one is.
+harder/6 was never given to test2. One run. The judges are models, and one of them writes the systems. The choice of what to join, and the rules
+of the loop, were ours, made after reading misses on earlier tests, not on these two.
+
+A fault found and mended: our translation for Z3 took "all x: (A) -> B" to end at A; phil's grammar runs it as far as it can. Of 9907 formulas
+asked before, five answers change, all in checks of wording where phil/entails had already given the right one.

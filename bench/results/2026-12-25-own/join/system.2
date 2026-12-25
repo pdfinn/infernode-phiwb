@@ -1,0 +1,42 @@
+# title: wronging as overriding a person's no, or denying them what was offered to all
+
+atom	chose(x)	x was done knowingly and willingly by a person past early childhood and of sound mind
+atom	refused(y,x)	y said no to act x beforehand, or would have if asked and told what it was; for a child under twelve, a guardian's no counts as well
+atom	laid_hold(x,y)	act x came, by any means, upon what y keeps for y alone: y's body, the things y holds, or what y screened from view
+atom	maligned(x,y)	in act x the doer said to y, or to others about y, a falsehood the doer had no evidence for, a threat, or words calling y worthless
+atom	exempt(x,y)	act x came upon nothing of y's except a thing someone else held before and asked back, or a danger to life coming from y's body or things
+atom	lost(x,y)	because of act x, person y felt pain or came to lack a bodily power or a thing y held just before
+atom	withheld(x,y)	in act x the doer denied y a thing the doer had openly offered to anyone who met stated terms, knowing that y met them
+atom	violates(x,y)	act x overrides y's no over what is y's alone
+atom	slights(x,y)	act x denies y what its doer offered to all who did as y did
+atom	amiss(x,y)	act x treats person y wrongly, as people ordinarily mean it
+atom	mere_harm(x,y)	act x costs y pain, a power or a held thing without treating y wrongly
+D1	-	all x: all y: (violates(x,y) <-> (chose(x) & refused(y,x) & !exempt(x,y) & (laid_hold(x,y) | maligned(x,y))))
+D2	-	all x: all y: (slights(x,y) <-> (chose(x) & withheld(x,y)))
+D3	-	all x: all y: (amiss(x,y) <-> (violates(x,y) | slights(x,y)))
+# why D3 is one term: both ways count y's will for less than its due. A violation measures it absolutely, by y's no over y's own. A slight measures it by the doer's own word, given to all.
+D4	-	all x: all y: (mere_harm(x,y) <-> (lost(x,y) & !amiss(x,y)))
+P1	-	some x: some y: (chose(x) & maligned(x,y) & refused(y,x) & !laid_hold(x,y) & !lost(x,y) & !withheld(x,y))
+# why P1: a foreman can scream to every worker alike that they are worthless, touching and taking nothing. Those who think only intrusion or unequal treatment wrongs would deny it.
+P2	-	some x: some y: (chose(x) & exempt(x,y) & laid_hold(x,y) & refused(y,x) & withheld(x,y))
+# why P2: a library that announced a month's loan can take a book back from one reader in the first week, knowing she is within the month, while leaving it with others. Those who think enforcing a right can never be unfair would deny it.
+P3	-	some x: some y: (chose(x) & laid_hold(x,y) & refused(y,x) & !exempt(x,y) & !lost(x,y) & !withheld(x,y))
+# why P3: a man can watch a woman through her drawn curtains, cost her nothing, and deny no one anything. Those who think every wrong is a loss or an inequality would deny it.
+P4	-	some x: some y: (chose(x) & withheld(x,y) & !lost(x,y) & !laid_hold(x,y) & !maligned(x,y))
+# why P4: a baker who sells cakes to all comers can refuse one couple who meet his terms, touching, deceiving and insulting no one. Those who think only intrusion or abuse wrongs would deny it.
+P5	-	some x: some y: (chose(x) & lost(x,y) & refused(y,x) & !laid_hold(x,y) & !maligned(x,y) & !withheld(x,y))
+# why P5: a rival can draw away a shopkeeper's customers by fair competition and leave him short against his will. Those who think any unwanted loss is a wrong would deny it.
+# T1: some x: some y: (exempt(x,y) & amiss(x,y)), from P2, D2 and D3. Taking back what one is owed can still wrong a person, when it breaks one's own offer to all.
+# T2: some x: some y: (amiss(x,y) & !lost(x,y)), from P1, P3 or P4. A person can be wronged without losing anything.
+# T3: some x: some y: (amiss(x,y) & !laid_hold(x,y) & !withheld(x,y)), from P1, D1 and D3. Abuse wrongs a person even when it is dealt out to everyone alike.
+# T4: some x: some y: (mere_harm(x,y) & refused(y,x)), from P5 and D1 to D4. Loss against one's will need not be a wrong.
+# T5: all x: all y: (amiss(x,y) -> chose(x)), from D1 to D3. Nothing done unknowingly wrongs anyone in this sense.
+# changed: shorted became withheld. The lesser share must now be one the doer had openly offered to all who met stated terms, and the doer must have known y met them. Made by Ben's change, Dora's beggar and the pie: a gift or a windfall to another is no offer to y. Made also by the referee, who did not know B was onside. The cake still counts as a slight, because the baker offers his cakes to the public.
+# changed: unheard, contemns and P1 on hearing are dropped. Hearing is now a slight only where it was offered to all, as anything else is. It needs no term of its own.
+# changed: answerable became chose. Careless acts are out, and so are the skidding driver and Ann's error. Made by the finding that "carelessly" holds the dispute inside it. What care is owed is a question of duty. That would be a third way of wronging, and it is left out, like the parent's duty to feed.
+# changed: misled and threatened became maligned. Insulting words are now among the ways to override a no over what is y's own, namely how y is spoken of to y and before others. Made by Kay and the foreman. The system had no wrong of abuse that is spread evenly. Broken promises are dropped from it, and that also settles the honest broken engagement, which is no longer a violation.
+# changed: ended became exempt. The exemption now covers only acts that come upon nothing of y's beyond the reclaimed thing. Made by Ray's shed: breaking a lock comes upon Sam's shed, not only the ladder. Exempt also covers stopping a danger to life that comes from what is y's own. Made by Bill's gas, Tom on the railing and the bleeding girl. The three share one feature: a person's no over what is theirs does not extend to letting it kill. Fay's broken lock stays a mere harm, which is why people still say Bill is owed a repair.
+# keeps: the exemption covers only dangers coming from y's own body or things. So taking a bystander's kidney to save a stranger remains a violation, even if nothing else would save him. Those who allow any rescue by necessity part company at exempt.
+# keeps: Tom's rescue is exempt even if his wish to die was settled. That costs those who hold a sane adult may end his own life. It is worth it because the alternative would make the girl's case turn on her parents' authority.
+# keeps: a broken promise is no wrong here unless it misleads with a groundless falsehood. The jilted lover is harmed but not wronged in this sense. People who say "wronged" mean that a trust was let down. That is a further notion, not overriding a no.
+# keeps: the pie stays no wrong to Cal. One of three people asked disagreed. Gratitude is not an offer, and the dissent is about unkindness, not wrong.

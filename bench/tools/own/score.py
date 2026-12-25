@@ -8,7 +8,7 @@ sys.argv=['own.py',os.path.splitext(bank)[0]+'.work',question,'0','0']
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'own.py')).read().split('\n#main\n')[0])
 if not os.path.exists(bank):
     where=['family and marriage','work and its bosses','buying, selling and lending','neighbours and strangers in the street','school, sport and games','friendship, secrets and promises','offices: police, judges, doctors, officials','groups, clubs and what is said of people']
-    with Ex(8) as ex: C=[l.strip() for t in ex.map(lambda i:ask('bank.md','The question: '+question+'\nTake them all from this part of life: '+where[i],['claude-opus-5-5','sonnet'][i%2]),range(8)) for l in t.splitlines() if len(l)>40]
+    with Ex(8) as ex: C=[l.strip() for t in ex.map(lambda i:ask('bank.md',("Make every one of these hard: at first glance the answer seems to be one thing, and on a moment's thought nearly everyone would agree it is the other.\n" if os.environ.get('HARDER') else '')+'The question: '+question+'\nTake them all from this part of life: '+where[i],['claude-opus-5-5','sonnet'][i%2]),range(8)) for l in t.splitlines() if len(l)>40]
     words=lambda c:set(re.findall(r'[a-z]{5,}',c.lower())); seen=[words(b['case']) for f in os.environ.get('NOT','').split() for b in json.load(open(f))]    # NOT: banks this one is to be kept apart from
     n=len(C); C=[c for c in C if not any(len(words(c)&w)>=0.4*min(len(words(c)),len(w)) for w in seen)]; print('%d of %d situations too like the other bank, left out'%(n-len(C),n))
     def j(c):
